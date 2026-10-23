@@ -16,7 +16,7 @@ video:
   max_words: 120
 
 voice:
-  engine: edge
+  engine: kokoro
   kokoro_voice: am_michael     # try: af_heart, af_bella, am_fenrir, bm_george, bf_emma
   edge_voice: en-US-AndrewMultilingualNeural
   speed: 1.1

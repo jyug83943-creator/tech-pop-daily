@@ -40,6 +40,15 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
+      - name: Cache offline voice model
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0-int8
+
+      - name: Download offline voice fallback
+        run: python -m src.download_models
+
       - name: Make (and upload) one Short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
