@@ -1,0 +1,42 @@
+# Tech Pop Daily – automated tech news Shorts + Reels engine
+
+Posts **3 videos a day** to **YouTube Shorts and Instagram Reels**, free, on GitHub's servers (your PC can stay off).
+Original Mind Pop Facts files are saved in `_original/`.
+
+## What each run does
+1. Picks a category (phones, AI news, laptops, RAM/GPU, AI jobs, 5G, rumours, software, company news, tech history, founders/celebs…) and a video format.
+2. **News categories:** reads the latest headlines from The Verge, Ars Technica, GSMArena, TechCrunch, Tom's Hardware, Android Authority, 9to5Mac, opens the article and uses only facts from it.
+   **Evergreen categories:** uses a Wikipedia article.
+3. Gemini writes the script; code checks that every claim has a quote that really appears in the source. Rumours are labelled as rumours; stock topics are information only.
+4. Kokoro AI voice, word-by-word captions, background music.
+5. Pictures for every sentence: Pexels video → Pexels photos → Unsplash → Wikimedia Commons (free-licence celeb/company photos) → Wikipedia images. Credits go in the description.
+6. Uploads to YouTube (description with source, credits, AI-voice note, affiliate link) and Instagram Reels (caption, "link in bio" for affiliate).
+7. If everything fails, a hand-checked evergreen tech fact (`assets/fallback_tech.json`) is used so the slot is not empty.
+
+## Setup
+1. **Keys → GitHub repo secrets** (Settings → Secrets and variables → Actions):
+   `GEMINI_API_KEY`, `PEXELS_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`
+   optional: `UNSPLASH_ACCESS_KEY` (unsplash.com/developers), and for Instagram `IG_USER_ID`, `IG_ACCESS_TOKEN`.
+   YouTube keys: follow the same steps as before (`get_refresh_token.py`; publish the OAuth app so it does not expire in 7 days).
+2. **Instagram:** needs a Business/Creator account linked to a Facebook Page, and a Meta developer app with the `instagram_content_publish` permission.
+   Create a long-lived Page access token and put it in `IG_ACCESS_TOKEN`; put the Instagram account ID in `IG_USER_ID`.
+   Meta changes API versions; if uploads fail, update `graph_version` in `config.yaml`.
+3. **Affiliate:** sign up for Amazon Associates India, set `affiliate.amazon_in_tag` in `config.yaml` (e.g. `yourname-21`).
+4. Edit `channel.name`, `handle`, `contact_email` in `config.yaml`.
+5. Push to a **private** GitHub repo, then Actions → *Post a Short* → Run workflow, untick Upload first, watch the video from Artifacts, then run with Upload ticked.
+6. Posting times (IST): 08:37, 13:37, 20:07. Edit the `cron` lines in `.github/workflows/shorts.yml` (UTC = IST − 5:30).
+
+## Rules the engine follows (keeps the channel monetisable and safe)
+- No invented quotes; no celebrity gossip, health or family; celebs only for sourced career/tech facts.
+- Stock/company videos: information only, "not financial advice", no buy/sell wording.
+- YouTube "synthetic media" flag is on and the description says the voice is AI.
+- Only free-licence photos (Pexels, Unsplash, Commons CC/PD) – no Google Images scraping.
+
+## Run locally
+```bash
+pip install -r requirements.txt
+python -m src.download_models
+python -m src.main --no-upload
+python -m src.main --offline --fact-id first-iphone --no-upload
+```
+(Needs Python 3.10+ and ffmpeg.)

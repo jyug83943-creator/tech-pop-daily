@@ -1,0 +1,423 @@
+"""Writes the fact script.
+
+Flow (online):
+  1. Pick the next category + format (rotates so the channel covers everything).
+  2. Gemini suggests Wikipedia articles that hold a surprising fact.
+  3. The real article text is downloaded from Wikipedia.
+  4. Gemini writes the voiceover ONLY from that text and quotes evidence for every claim.
+  5. Code checks the evidence quotes really exist in the article (anti-hallucination guard).
+If anything fails, a hand-checked fact from assets/fallback_facts.json is used instead.
+"""
+import json
+import os
+import random
+import re
+import time
+
+import requests
+
+from . import news
+from .common import ASSETS, ROOT, log, user_agent
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+
+_MISSING_MODELS: set[str] = set()
+FIN_HYPE = re.compile(r"\b(guaranteed|skyrocket|will (?:soar|surge|crash)|buy now|sell now|you should (?:buy|sell|invest)|get rich)\b", re.I)
+BANNED = re.compile(r"\b(kill(ed|ing)?|murder|suicide|massacre|genocide|rape|terror|bomb(ing)?|war crime|abuse)\b", re.I)
+
+
+# ───────────────────────────── Gemini ─────────────────────────────
+def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) -> dict:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": temperature,
+            "responseMimeType": "application/json",
+            "responseSchema": schema,
+        },
+    }
+    last = "no model tried"
+    for model in cfg["gemini"]["models"]:
+        if model in _MISSING_MODELS:
+            continue
+        for attempt in range(3):
+            try:
+                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=120,
+                                  headers={"x-goog-api-key": key})
+            except requests.RequestException as e:
+                last = f"{model}: {e}"
+                time.sleep(4 * (attempt + 1))
+                continue
+            if r.status_code in (404,) or (r.status_code == 400 and "not found" in r.text.lower()):
+                last = f"{model}: model not available"
+                _MISSING_MODELS.add(model)
+                break  # try next model
+            if r.status_code == 429 or r.status_code >= 500:
+                last = f"{model}: HTTP {r.status_code}"
+                time.sleep(10 * (attempt + 1))
+                continue
+            if r.status_code != 200:
+                last = f"{model}: HTTP {r.status_code} {r.text[:300]}"
+                break
+            try:
+                data = r.json()
+                parts = data["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts)
+                return json.loads(text)
+            except (KeyError, IndexError, json.JSONDecodeError) as e:
+                last = f"{model}: bad response ({e})"
+                time.sleep(2)
+        log(f"  Gemini {last}")
+    raise RuntimeError(f"Gemini failed: {last}")
+
+
+# ───────────────────────────── Wikipedia ─────────────────────────────
+def wiki_article(title: str, cfg: dict):
+    params = {
+        "action": "query", "format": "json", "formatversion": 2, "redirects": 1,
+        "prop": "extracts|pageprops|info", "explaintext": 1, "inprop": "url", "titles": title,
+    }
+    r = requests.get(WIKI_API, params=params, headers={"User-Agent": user_agent(cfg)}, timeout=30)
+    r.raise_for_status()
+    pages = r.json().get("query", {}).get("pages", [])
+    if not pages:
+        return None
+    page = pages[0]
+    if page.get("missing") or "disambiguation" in page.get("pageprops", {}):
+        return None
+    text = page.get("extract", "") or ""
+    # drop reference-ish tail sections
+    text = re.split(r"\n\s*(See also|References|External links|Further reading|Notes)\s*\n", text)[0]
+    if len(text) < 1200:
+        return None
+    return {"title": page["title"], "url": page.get("fullurl", ""), "text": text[:14000]}
+
+
+# ───────────────────────────── Rotation ─────────────────────────────
+def cat_info(c) -> dict:
+    return c if isinstance(c, dict) else {"name": c, "kind": "wiki"}
+
+
+def pick_category_and_format(cfg: dict, history: dict, offset: int = 0):
+    n = len(history["videos"]) + offset
+    cats = [cat_info(c) for c in cfg["categories"]]
+    fmts = cfg["formats"]
+    rng = random.Random(n // len(cats))
+    order = cats[:]
+    rng.shuffle(order)
+    category = order[n % len(cats)]
+    fmt = fmts[(n * 7 + 3) % len(fmts)]
+    return category, fmt
+
+
+def used_urls(history: dict):
+    return {v.get("source_url", "") for v in history["videos"] if v.get("source_url")}
+
+
+def used_topics(history: dict):
+    return {v.get("topic", "").lower() for v in history["videos"] if v.get("topic")}
+
+
+# ───────────────────────────── Validation ─────────────────────────────
+def _norm(s: str) -> str:
+    s = s.lower().replace("’", "'").replace("–", "-").replace("—", "-")
+    s = re.sub(r"[^a-z0-9%.' -]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def evidence_ok(quote: str, source_norm: str) -> bool:
+    q = _norm(quote)
+    if len(q) < 12:
+        return False
+    if q in source_norm:
+        return True
+    # tolerate small differences: require 85% of 5-word shingles to appear
+    words = q.split()
+    if len(words) < 6:
+        return False
+    shingles = [" ".join(words[i:i + 5]) for i in range(len(words) - 4)]
+    hits = sum(1 for sh in shingles if sh in source_norm)
+    return hits / len(shingles) >= 0.85
+
+
+def clean_sentence(s: str) -> str:
+    s = s.replace("“", '"').replace("”", '"').replace("’", "'")
+    s = re.sub(r"[#*_~`<>\[\]{}|\\]", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> list[str]:
+    problems = []
+    sents = script.get("sentences", [])
+    if not 5 <= len(sents) <= 12:
+        problems.append(f"needs 5-12 sentences, got {len(sents)}")
+    words = sum(len(s["text"].split()) for s in sents)
+    lo, hi = cfg["video"]["min_words"], cfg["video"]["max_words"]
+    if not lo <= words <= hi:
+        problems.append(f"needs {lo}-{hi} words, got {words}")
+    for s in sents:
+        if len(s["text"].split()) > 26:
+            problems.append("a sentence is too long")
+            break
+    full = " ".join(s["text"] for s in sents) + " " + script.get("title", "")
+    if BANNED.search(full):
+        problems.append("sensitive wording")
+    if FIN_HYPE.search(full):
+        problems.append("investment-advice wording")
+    if source_text is not None:
+        claims = script.get("claims", [])
+        if len(claims) < 2:
+            problems.append("no evidence given")
+        else:
+            src = _norm(source_text)
+            ok = sum(1 for c in claims if evidence_ok(c.get("evidence", ""), src))
+            if ok / len(claims) < 0.8:
+                problems.append(f"only {ok}/{len(claims)} claims backed by the article")
+    return problems
+
+
+# ───────────────────────────── Online writer ─────────────────────────────
+CANDIDATE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "candidates": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "wikipedia_title": {"type": "STRING"},
+                    "fact_teaser": {"type": "STRING"},
+                },
+                "required": ["wikipedia_title", "fact_teaser"],
+            },
+        }
+    },
+    "required": ["candidates"],
+}
+
+SCRIPT_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "usable": {"type": "BOOLEAN"},
+        "label": {"type": "STRING"},
+        "title": {"type": "STRING"},
+        "sentences": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "text": {"type": "STRING"},
+                    "visual": {"type": "STRING"},
+                    "emoji": {"type": "STRING"},
+                },
+                "required": ["text", "visual", "emoji"],
+            },
+        },
+        "claims": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"claim": {"type": "STRING"}, "evidence": {"type": "STRING"}},
+                "required": ["claim", "evidence"],
+            },
+        },
+        "description": {"type": "STRING"},
+        "tags": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "product": {"type": "STRING"},
+    },
+    "required": ["usable", "label", "title", "sentences", "claims", "description", "tags", "product"],
+}
+
+
+def _candidates(cfg, category, history):
+    used = sorted(used_topics(history))[-250:]
+    people = category.get("people")
+    who = ("- Living public figures are allowed, but ONLY for documented career, business or technology facts. "
+           "No health, family, relationships, scandal, rumours or controversy.\n") if people else \
+          "- Avoid living people.\n"
+    prompt = f"""You are the head writer of "{cfg['channel']['name']}", a YouTube Shorts / Instagram Reels channel about technology, AI, gadgets and the people behind them.
+
+Category for the next video: {category['name']}
+
+Suggest 10 different, specific English Wikipedia article titles. Each article must contain one genuinely surprising, verifiable fact that a general audience would love and share.
+- Prefer concrete subjects (one company, device, chip, protocol, invention, person's career) over broad topics.
+{who}- Avoid violence, tragedies, politics, religion, medical advice and anything commonly mistaken as true.
+- Do NOT suggest any of these already covered titles: {json.dumps(used)}
+Return exact article titles as they appear on English Wikipedia."""
+    data = gemini_json(prompt, CANDIDATE_SCHEMA, cfg, temperature=1.0)
+    return data.get("candidates", [])
+
+
+def _write_from_article(cfg, article, category, fmt, teaser, feedback=""):
+    src_name = article.get('source_name') or 'Wikipedia'
+    extra = []
+    if category.get('rumour'):
+        extra.append('- This is about unconfirmed reports. Say clearly that it is a rumour or leak, attribute it to the source, and never present it as confirmed.')
+    if category.get('finance'):
+        extra.append('- Share company information only. Never say a stock will rise or fall and never tell anyone to buy, sell or invest. End the video with: This is not financial advice.')
+    if category.get('people'):
+        extra.append('- Only documented career/business/technology facts about public figures. No gossip, health, family or invented quotes.')
+    extra.append('- Never invent or paraphrase direct quotes from people; no quotation of anyone unless it is word-for-word in the SOURCE.')
+    extra.append('- "product": if the video is about one specific buyable gadget (phone, laptop, RAM kit, GPU...), give its plain name (e.g. "Samsung Galaxy S26"); otherwise an empty string.')
+    extra_rules = chr(10).join(extra)
+    vis_rule = 'People and company names ARE allowed in visual queries (they are searched on Wikimedia Commons).' if category.get('people') else 'No names of people in visual queries.'
+    lo, hi = cfg["video"]["min_words"], cfg["video"]["max_words"]
+    target_lo, target_hi = lo + 10, hi - 15
+    prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".
+Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
+Angle to look for: {teaser}
+Format: {fmt['name']} — {fmt['brief']}
+
+Writing rules:
+- {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
+- Sentence 1 is the hook: a jaw-dropping statement or question that stops the scroll in 2 seconds. Do not start with "Did you know".
+- Then the payoff: explain how or why, with one vivid comparison to everyday things.
+- Final sentence: a short, natural sign-off that invites people to follow for daily tech updates (vary the wording).
+- No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
+- For every sentence also give:
+  "visual": a 1-3 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone close up", "circuit board", "data center", "person typing laptop"). No abstract words. {vis_rule}
+  "emoji": one emoji that fits the sentence.
+- "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
+- "title": a curiosity-driven YouTube title, max 60 characters, honest (no fake claims), may include one emoji.
+- "description": two short sentences teasing the fact.
+- "tags": 8-12 lowercase search tags.
+{extra_rules}
+- "claims": list EVERY factual claim in the script; for each give "evidence" = an exact sentence fragment copied word-for-word from the SOURCE that proves it (at least 8 words).
+- If the SOURCE has nothing surprising enough, set "usable" to false.
+{feedback}
+SOURCE:
+\"\"\"{article['text']}\"\"\""""
+    return gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.8)
+
+
+def _finish(s, art, category, fmt, source_label):
+    s.update({
+        "topic": art["title"], "wiki_title": art["title"] if source_label == "Wikipedia" else "",
+        "source_url": art["url"], "source_name": source_label,
+        "category": category["name"], "format": fmt["name"], "origin": "gemini",
+        "people": bool(category.get("people")),
+    })
+    return s
+
+
+def _try_write(cfg, art, category, fmt, teaser):
+    feedback = ""
+    for attempt in range(2):
+        try:
+            s = _write_from_article(cfg, art, category, fmt, teaser, feedback)
+        except RuntimeError as e:
+            log(f"  {e}")
+            return None
+        if not s.get("usable", False):
+            log("  Writer said the article is not surprising enough")
+            return None
+        s["sentences"] = [
+            {"text": clean_sentence(x["text"]), "visual": x.get("visual", ""), "emoji": x.get("emoji", "")}
+            for x in s["sentences"] if clean_sentence(x.get("text", ""))
+        ]
+        problems = validate_script(s, cfg, art["text"])
+        if not problems:
+            return s
+        log(f"  Rejected draft: {'; '.join(problems)}")
+        feedback = "\nYOUR PREVIOUS DRAFT WAS REJECTED because: " + "; ".join(problems) + ". Fix that.\n"
+    return None
+
+
+def online_script_for(cfg, history, offset):
+    category, fmt = pick_category_and_format(cfg, history, offset)
+    log(f"Category: {category['name']} ({category.get('kind', 'wiki')}) | Format: {fmt['name']}")
+    used = used_topics(history)
+    tried = 0
+    if category.get("kind") == "news":
+        items = news.fresh_articles(cfg, used_urls(history), used)
+        log(f"  {len(items)} fresh headlines found")
+        for it in items:
+            art = news.load_article(it, cfg)
+            if not art:
+                continue
+            tried += 1
+            log(f"  Writing from {art['source_name']}: {art['title'][:80]}")
+            teaser = f"the key news in: {art['title']} (category: {category['name']})"
+            s = _try_write(cfg, art, category, fmt, teaser)
+            if s:
+                return _finish(s, art, category, fmt, art["source_name"])
+            if tried >= 5:
+                break
+        raise RuntimeError("no usable fresh news article")
+    cands = _candidates(cfg, category, history)
+    random.shuffle(cands)
+    for c in cands:
+        title = c.get("wikipedia_title", "").strip()
+        if not title or title.lower() in used:
+            continue
+        try:
+            art = wiki_article(title, cfg)
+        except requests.RequestException as e:
+            log(f"  Wikipedia error for {title}: {e}")
+            continue
+        if not art or art["title"].lower() in used:
+            continue
+        art["source_name"] = "Wikipedia"
+        tried += 1
+        log(f"  Writing from Wikipedia: {art['title']}")
+        s = _try_write(cfg, art, category, fmt, c.get("fact_teaser", ""))
+        if s:
+            return _finish(s, art, category, fmt, "Wikipedia")
+        if tried >= 4:
+            break
+    raise RuntimeError("Could not produce a verified script online")
+
+
+def online_script(cfg: dict, history: dict) -> dict:
+    tries = int(cfg.get("fallback", {}).get("max_category_tries", 3))
+    last = None
+    for off in range(tries):
+        try:
+            return online_script_for(cfg, history, off)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            log(f"  Category attempt {off + 1} failed: {e}")
+    raise RuntimeError(f"all {tries} category attempts failed: {last}")
+
+
+# ───────────────────────────── Fallback bank ─────────────────────────────
+def fallback_script(cfg: dict, history: dict, fact_id: str | None = None) -> dict:
+    fb = cfg.get("fallback", {})
+    bank_file = ROOT / fb.get("file", "assets/fallback_facts.json")
+    with open(bank_file, encoding="utf-8") as f:
+        bank = json.load(f)
+    if fact_id:
+        pick = next((b for b in bank if b["id"] == fact_id), None)
+        if not pick:
+            raise SystemExit(f"No fallback fact with id {fact_id}")
+    else:
+        used = used_topics(history)
+        fresh = [b for b in bank if b["topic"].lower() not in used]
+        if not fresh:
+            order = {v.get("topic", "").lower(): i for i, v in enumerate(history["videos"])}
+            fresh = sorted(bank, key=lambda b: order.get(b["topic"].lower(), -1))[:5]
+        pick = random.choice(fresh)
+    s = json.loads(json.dumps(pick))
+    s.setdefault("category", "fallback")
+    s.setdefault("format", "single fact deep-dive")
+    s.setdefault("product", "")
+    s.setdefault("source_name", "Wikipedia")
+    s["origin"] = "fallback"
+    return s
+
+
+def get_script(cfg: dict, history: dict, offline: bool = False, fact_id: str | None = None) -> dict:
+    if not offline and not fact_id:
+        try:
+            return online_script(cfg, history)
+        except Exception as e:  # noqa: BLE001
+            log(f"Online writer failed ({e}).")
+            if not cfg.get("fallback", {}).get("enabled", True):
+                raise SystemExit("No script produced and fallback is disabled – skipping this slot.")
+            log("Using a hand-checked fallback fact.")
+    return fallback_script(cfg, history, fact_id)

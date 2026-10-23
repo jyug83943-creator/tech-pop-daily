@@ -1,0 +1,12 @@
+kokoro-onnx==0.6.1
+soundfile>=0.12
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.0
+requests>=2.31
+PyYAML>=6.0
+edge-tts>=7.0
+beautifulsoup4>=4.12
+google-api-python-client>=2.120
+google-auth>=2.28
+google-auth-oauthlib>=1.2

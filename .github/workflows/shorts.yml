@@ -1,0 +1,76 @@
+name: Post a Short
+
+on:
+  schedule:
+    # 3 videos a day (times are UTC). India time = UTC + 5:30
+    - cron: "7 3 * * *"     # 08:37 IST  (morning news)
+    - cron: "7 8 * * *"     # 13:37 IST
+    - cron: "37 14 * * *"   # 20:07 IST  (evening prime time)
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload to YouTube + Instagram? (untick to only make the video)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mindpop-shorts
+  cancel-in-progress: false
+
+jobs:
+  make-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and emoji font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make (and upload) one Short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG }}
+          UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+        run: python -m src.main
+
+      - name: Keep a copy of the video (5 days)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: short-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*.json
+          retention-days: 5
+          if-no-files-found: ignore
+
+      - name: Save history (prevents repeats)
+        if: always()
+        run: |
+          git config user.name "mindpop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Log new Short [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

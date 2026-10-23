@@ -1,0 +1,374 @@
+[
+  {
+    "id": "octopus-hearts", "topic": "Octopus", "wiki_title": "Octopus",
+    "label": "OCTOPUS HEARTS", "title": "Why octopuses have THREE hearts 🐙",
+    "description": "Three hearts, blue blood, and one heart that quits when it swims. Octopuses are wilder than you think.",
+    "tags": ["octopus", "octopus facts", "animal facts", "ocean facts", "sea creatures", "marine biology", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "An octopus has three hearts, and its blood is blue.", "visual": "octopus", "emoji": "🐙"},
+      {"text": "Two small hearts pump blood through the gills, where it picks up oxygen.", "visual": "octopus underwater", "emoji": "💙"},
+      {"text": "The third, bigger heart pushes that blood around the rest of the body.", "visual": "octopus swimming", "emoji": "❤️"},
+      {"text": "Here's the wild part: that main heart stops beating when the octopus swims.", "visual": "octopus ocean", "emoji": "😮"},
+      {"text": "That's one reason octopuses prefer crawling, because swimming tires them out fast.", "visual": "octopus crawling", "emoji": "😮‍💨"},
+      {"text": "And the blue color comes from copper in their blood, instead of the iron our blood uses.", "visual": "blue water", "emoji": "🧪"},
+      {"text": "So every octopus you see is running on three hearts and blue blood.", "visual": "coral reef", "emoji": "🌊"},
+      {"text": "Follow for a new mind-blowing fact every few hours.", "visual": "ocean waves", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "venus-day", "topic": "Venus", "wiki_title": "Venus",
+    "label": "VENUS TIME", "title": "A day on Venus is longer than its year 🪐",
+    "description": "Venus spins so slowly that its year finishes before one full turn. And the Sun rises in the west there.",
+    "tags": ["venus", "space facts", "planets", "solar system", "astronomy", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "On Venus, a single day lasts longer than an entire year.", "visual": "planet space", "emoji": "🪐"},
+      {"text": "Venus spins incredibly slowly, taking about 243 Earth days to turn around once.", "visual": "planet rotating", "emoji": "🔄"},
+      {"text": "But it only needs about 225 Earth days to travel all the way around the Sun.", "visual": "sun space", "emoji": "☀️"},
+      {"text": "So a Venus year ends before a single spin is finished.", "visual": "night sky stars", "emoji": "🤯"},
+      {"text": "It also spins backwards compared to most planets, so the Sun rises in the west and sets in the east.", "visual": "sunrise", "emoji": "🌅"},
+      {"text": "Not that you'd enjoy the view, because the surface is hot enough to melt lead.", "visual": "lava", "emoji": "🔥"},
+      {"text": "Follow for more facts that sound fake but are totally real.", "visual": "galaxy", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "banana-berry", "topic": "Berry (botany)", "wiki_title": "Berry (botany)",
+    "label": "BANANA = BERRY", "title": "Bananas are berries. Strawberries aren't 🍌",
+    "description": "Botanists define berries in a very strange way. Your fruit bowl is lying to you.",
+    "tags": ["banana", "strawberry", "fruit facts", "food facts", "botany", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Bananas are berries, but strawberries are not.", "visual": "bananas", "emoji": "🍌"},
+      {"text": "That sounds backwards, but botanists define a berry in a very specific way.", "visual": "plants laboratory", "emoji": "🔬"},
+      {"text": "A true berry grows from a single flower with one ovary, and usually has its seeds inside the flesh.", "visual": "flower blooming", "emoji": "🌸"},
+      {"text": "Bananas, grapes, tomatoes and even avocados all fit that rule.", "visual": "grapes", "emoji": "🍇"},
+      {"text": "Strawberries don't, because those tiny dots on the outside are the real fruits, each holding a seed.", "visual": "strawberries", "emoji": "🍓"},
+      {"text": "The juicy red part we love is actually swollen flower tissue.", "visual": "strawberry close up", "emoji": "❤️"},
+      {"text": "Follow if your whole fruit bowl just got confusing.", "visual": "fruit bowl", "emoji": "🍎"}
+    ]
+  },
+  {
+    "id": "wombat-cubes", "topic": "Wombat", "wiki_title": "Wombat",
+    "label": "CUBE POOP", "title": "The animal that poops perfect cubes 🟫",
+    "description": "Wombats make cube-shaped poop, and scientists finally figured out how.",
+    "tags": ["wombat", "animal facts", "australia", "weird animals", "nature", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "There's an animal that poops perfect little cubes.", "visual": "wombat", "emoji": "🟫"},
+      {"text": "It's the wombat, a chunky marsupial from Australia.", "visual": "wombat walking", "emoji": "🐾"},
+      {"text": "A single wombat can leave around 80 to 100 of these cubes in one night.", "visual": "night forest", "emoji": "🌙"},
+      {"text": "Scientists found the secret is in the gut, where parts of the walls stretch differently and shape the poop into corners.", "visual": "science laboratory", "emoji": "🔬"},
+      {"text": "Wombats then leave them on rocks and logs as messages for other wombats.", "visual": "forest log", "emoji": "🪵"},
+      {"text": "The flat sides may help stop them from rolling away.", "visual": "rolling dice", "emoji": "🎲"},
+      {"text": "Nature really looked at poop and said, why not make it square?", "visual": "australia landscape", "emoji": "😂"},
+      {"text": "Follow for more facts you'll want to tell everyone.", "visual": "kangaroo", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "cleopatra-moon", "topic": "Cleopatra", "wiki_title": "Cleopatra",
+    "label": "TIME IS WEIRD", "title": "Cleopatra lived closer to the Moon landing than the pyramids 🏛️",
+    "description": "Ancient Egypt lasted so long that the pyramids were already ancient to Cleopatra.",
+    "tags": ["cleopatra", "ancient egypt", "pyramids", "history facts", "moon landing", "fun facts", "did you know", "time"],
+    "sentences": [
+      {"text": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.", "visual": "pyramids egypt", "emoji": "🏛️"},
+      {"text": "The Great Pyramid of Giza was built about 4,500 years ago.", "visual": "great pyramid giza", "emoji": "🔺"},
+      {"text": "Cleopatra ruled Egypt roughly 2,500 years after it was finished.", "visual": "ancient egypt", "emoji": "👑"},
+      {"text": "The Moon landing happened in 1969, less than 2,000 years after her death.", "visual": "moon astronaut", "emoji": "🚀"},
+      {"text": "So to Cleopatra, the pyramids were already ancient history.", "visual": "ancient ruins", "emoji": "📜"},
+      {"text": "And she wasn't even Egyptian by family; she came from a Greek-speaking royal dynasty.", "visual": "greek statue", "emoji": "🏺"},
+      {"text": "Time is a lot bigger than it feels.", "visual": "desert sunset", "emoji": "⏳"},
+      {"text": "Follow for more facts that bend your sense of time.", "visual": "hourglass", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "oxford-aztecs", "topic": "University of Oxford", "wiki_title": "University of Oxford",
+    "label": "OLDER THAN AZTECS", "title": "Oxford University is older than the Aztec Empire 🎓",
+    "description": "Students were studying at Oxford centuries before the Aztec Empire existed.",
+    "tags": ["oxford", "aztec", "history facts", "university", "timeline", "fun facts", "did you know", "history"],
+    "sentences": [
+      {"text": "The University of Oxford is older than the Aztec Empire.", "visual": "oxford university", "emoji": "🎓"},
+      {"text": "Teaching was already happening at Oxford by the year 1096.", "visual": "old library", "emoji": "📚"},
+      {"text": "The Aztec city of Tenochtitlan wasn't founded until 1325, more than 200 years later.", "visual": "ancient temple", "emoji": "🛕"},
+      {"text": "And the Aztec Empire itself only formed in 1428.", "visual": "mexico pyramid", "emoji": "🌋"},
+      {"text": "So students were studying at Oxford long before the great Aztec temples rose over their lake.", "visual": "students studying", "emoji": "✍️"},
+      {"text": "Oxford doesn't even have an exact founding date, because it grew slowly instead of opening on one day.", "visual": "old stone building", "emoji": "🏰"},
+      {"text": "History overlaps in ways that feel totally wrong.", "visual": "old map", "emoji": "🗺️"},
+      {"text": "Follow for a new fact every few hours.", "visual": "clock", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "neutron-teaspoon", "topic": "Neutron star", "wiki_title": "Neutron star",
+    "label": "HEAVIEST SPOON", "title": "A teaspoon that weighs billions of tons 🌌",
+    "description": "Neutron stars are so dense that a spoonful would outweigh hundreds of pyramids.",
+    "tags": ["neutron star", "space facts", "astronomy", "stars", "physics", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "One teaspoon of neutron star would weigh billions of tons on Earth.", "visual": "stars space", "emoji": "🥄"},
+      {"text": "That's heavier than 900 Great Pyramids squeezed into a spoon.", "visual": "pyramids", "emoji": "🔺"},
+      {"text": "Neutron stars are the collapsed cores of giant stars that exploded as supernovas.", "visual": "supernova explosion", "emoji": "💥"},
+      {"text": "They pack more mass than our Sun into a ball only about 20 kilometers wide.", "visual": "sun", "emoji": "☀️"},
+      {"text": "That's roughly the size of a city.", "visual": "city aerial", "emoji": "🏙️"},
+      {"text": "The squeeze is so extreme that atoms collapse, and most of the matter becomes neutrons.", "visual": "atom", "emoji": "⚛️"},
+      {"text": "Some of them spin hundreds of times every second.", "visual": "spinning galaxy", "emoji": "🌀"},
+      {"text": "Follow for more space facts that sound impossible.", "visual": "nebula", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "flamingo-pink", "topic": "Flamingo", "wiki_title": "Flamingo",
+    "label": "PINK FROM FOOD", "title": "Flamingos aren't born pink 🦩",
+    "description": "Flamingos get their famous color from their food. Without it, they fade.",
+    "tags": ["flamingo", "animal facts", "birds", "nature", "science facts", "fun facts", "did you know", "pink"],
+    "sentences": [
+      {"text": "Flamingos are not born pink.", "visual": "flamingo", "emoji": "🦩"},
+      {"text": "Baby flamingos are grey or white, and they only turn pink because of what they eat.", "visual": "flamingo chick", "emoji": "🐣"},
+      {"text": "Their food, like brine shrimp and algae, is packed with natural pigments called carotenoids.", "visual": "shrimp", "emoji": "🦐"},
+      {"text": "Their bodies absorb those pigments and send the color into their feathers, legs and beaks.", "visual": "pink feathers", "emoji": "🎨"},
+      {"text": "Without that diet, a flamingo slowly fades to a pale, washed-out color.", "visual": "flamingo lake", "emoji": "🤍"},
+      {"text": "That's why zoos add special pigments to their food to keep them bright.", "visual": "zoo", "emoji": "🥣"},
+      {"text": "It's one of nature's clearest examples of you are what you eat.", "visual": "flamingos flock", "emoji": "😄"},
+      {"text": "Follow for more facts from the animal world.", "visual": "birds flying", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "lightning-hot", "topic": "Lightning", "wiki_title": "Lightning",
+    "label": "HOTTER THAN SUN", "title": "Lightning is hotter than the Sun's surface ⚡",
+    "description": "A lightning bolt heats the air to around 30,000 degrees in an instant. That's where thunder comes from.",
+    "tags": ["lightning", "thunder", "weather", "storm", "science facts", "physics", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "A bolt of lightning can be about five times hotter than the surface of the Sun.", "visual": "lightning", "emoji": "⚡"},
+      {"text": "It heats the air around it to roughly 30,000 degrees Celsius in a split second.", "visual": "lightning storm", "emoji": "🔥"},
+      {"text": "That sudden heat makes the air expand so fast that it creates a shockwave.", "visual": "storm clouds", "emoji": "💨"},
+      {"text": "That shockwave is the thunder you hear.", "visual": "thunderstorm", "emoji": "🔊"},
+      {"text": "Light travels much faster than sound, so you see the flash before you hear the boom.", "visual": "lightning night", "emoji": "👀"},
+      {"text": "Count the seconds between them and divide by three to get the distance in kilometers.", "visual": "rain window", "emoji": "⏱️"},
+      {"text": "Follow for more science that sounds made up.", "visual": "clouds timelapse", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "tardigrade-space", "topic": "Tardigrade", "wiki_title": "Tardigrade",
+    "label": "SPACE SURVIVOR", "title": "The tiny animal that survived outer space 🐻",
+    "description": "Tardigrades were exposed to open space and some came back alive. Meet the toughest animal on Earth.",
+    "tags": ["tardigrade", "water bear", "space", "animal facts", "microscopic", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "There's a tiny animal that survived being exposed to outer space.", "visual": "outer space", "emoji": "🐻"},
+      {"text": "It's the tardigrade, or water bear, and it's only about half a millimeter long.", "visual": "microscope", "emoji": "🔬"},
+      {"text": "In 2007, scientists sent tardigrades into orbit and exposed them to the vacuum of space.", "visual": "satellite orbit", "emoji": "🛰️"},
+      {"text": "Many came back alive, and some even went on to have babies.", "visual": "earth from space", "emoji": "🍼"},
+      {"text": "Their trick is drying out completely and curling into a little ball called a tun.", "visual": "moss", "emoji": "🟤"},
+      {"text": "In that state, they shut their bodies down almost entirely and wake up again when water returns.", "visual": "water drop", "emoji": "💧"},
+      {"text": "Follow for more creatures that break the rules of life.", "visual": "stars", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "butterfly-feet", "topic": "Butterfly", "wiki_title": "Butterfly",
+    "label": "TASTE WITH FEET", "title": "Butterflies taste with their feet 🦋",
+    "description": "For a butterfly, landing on a leaf is like licking it. Here's why.",
+    "tags": ["butterfly", "insects", "animal facts", "nature", "science facts", "fun facts", "did you know", "bugs"],
+    "sentences": [
+      {"text": "Butterflies taste their food with their feet.", "visual": "butterfly", "emoji": "🦋"},
+      {"text": "They have taste sensors on their legs, so landing on a leaf is like licking it.", "visual": "butterfly on leaf", "emoji": "👅"},
+      {"text": "Female butterflies use this to choose the perfect plant for their eggs.", "visual": "butterfly flower", "emoji": "🥚"},
+      {"text": "They drum their feet on a leaf and taste the juices to check if their caterpillars can eat it.", "visual": "caterpillar", "emoji": "🐛"},
+      {"text": "Then they drink nectar through a long straw-like tongue that stays coiled up when not in use.", "visual": "butterfly drinking nectar", "emoji": "🌺"},
+      {"text": "Imagine knowing if a pizza is good just by stepping on it.", "visual": "pizza", "emoji": "🍕"},
+      {"text": "Follow for a new fact every few hours.", "visual": "garden flowers", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "chess-atoms", "topic": "Shannon number", "wiki_title": "Shannon number",
+    "label": "INFINITE CHESS", "title": "More chess games than atoms in the universe ♟️",
+    "description": "The number of possible chess games is so big it beats the number of atoms in the observable universe.",
+    "tags": ["chess", "math facts", "numbers", "universe", "science facts", "fun facts", "did you know", "chess facts"],
+    "sentences": [
+      {"text": "There are more possible games of chess than atoms in the observable universe.", "visual": "chess board", "emoji": "♟️"},
+      {"text": "Mathematician Claude Shannon estimated around 10 to the power of 120 possible games.", "visual": "chess pieces", "emoji": "🧮"},
+      {"text": "That's a one followed by 120 zeros.", "visual": "numbers", "emoji": "0️⃣"},
+      {"text": "The observable universe has roughly 10 to the power of 80 atoms.", "visual": "galaxy", "emoji": "🌌"},
+      {"text": "After just three moves each, there are already more than 100 million different ways the game could have gone.", "visual": "chess game", "emoji": "🤯"},
+      {"text": "So almost every long game you play has probably never been played before in history.", "visual": "people playing chess", "emoji": "🏆"},
+      {"text": "Follow for more numbers that break your brain.", "visual": "stars", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "sea-otters", "topic": "Sea otter", "wiki_title": "Sea otter",
+    "label": "HOLDING HANDS", "title": "Sea otters hold hands while they sleep 🦦",
+    "description": "Sea otters float, nap, hold paws and wrap themselves in kelp. Nature's cutest seatbelt.",
+    "tags": ["sea otter", "otters", "animal facts", "cute animals", "ocean", "nature", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Sea otters sometimes hold hands while they sleep.", "visual": "sea otter", "emoji": "🦦"},
+      {"text": "They sleep floating on their backs, and holding on stops them from drifting apart.", "visual": "otter floating", "emoji": "🤝"},
+      {"text": "Groups of resting otters are called rafts, and some rafts can be huge.", "visual": "sea otters", "emoji": "🛶"},
+      {"text": "They also wrap themselves in kelp, like a seaweed seatbelt, to stay in place.", "visual": "kelp forest", "emoji": "🌿"},
+      {"text": "Sea otters have the thickest fur of any animal, with up to about a million hairs per square inch.", "visual": "otter fur", "emoji": "🧥"},
+      {"text": "That fur keeps them warm, because unlike whales and seals, they have no thick layer of blubber.", "visual": "cold ocean", "emoji": "❄️"},
+      {"text": "Follow for more adorable animal facts.", "visual": "ocean waves", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "eiffel-grows", "topic": "Eiffel Tower", "wiki_title": "Eiffel Tower",
+    "label": "GROWING TOWER", "title": "The Eiffel Tower grows in summer 🗼",
+    "description": "Heat makes the Eiffel Tower's iron expand. And it was never meant to last this long.",
+    "tags": ["eiffel tower", "paris", "france", "engineering", "landmarks", "history facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "The Eiffel Tower gets taller in summer.", "visual": "eiffel tower", "emoji": "🗼"},
+      {"text": "On hot days its iron heats up and expands, and the tower can grow by up to about 15 centimeters.", "visual": "eiffel tower sunny", "emoji": "☀️"},
+      {"text": "When it cools down, it shrinks back again.", "visual": "paris night", "emoji": "🌙"},
+      {"text": "The sun can even make it lean slightly, because one side gets warmer than the others.", "visual": "paris skyline", "emoji": "📐"},
+      {"text": "When it opened in 1889, it was the tallest structure humans had ever built.", "visual": "old paris", "emoji": "🏗️"},
+      {"text": "And it was only supposed to stand for 20 years before being taken down.", "visual": "construction steel", "emoji": "⏳"},
+      {"text": "It survived partly because it was so useful as a giant radio antenna.", "visual": "radio antenna", "emoji": "📡"},
+      {"text": "Follow for more facts about the world's famous places.", "visual": "paris street", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "koala-fingerprints", "topic": "Koala", "wiki_title": "Koala",
+    "label": "KOALA PRINTS", "title": "Koala fingerprints look almost human 🐨",
+    "description": "Koala fingerprints are so similar to ours that even experts struggle to tell them apart.",
+    "tags": ["koala", "animal facts", "australia", "fingerprints", "nature", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Koalas have fingerprints that look almost exactly like ours.", "visual": "koala", "emoji": "🐨"},
+      {"text": "Under a microscope, even experts struggle to tell koala prints from human ones.", "visual": "fingerprint", "emoji": "🔍"},
+      {"text": "That's surprising, because koalas and humans are very distant relatives.", "visual": "koala tree", "emoji": "🌳"},
+      {"text": "Their fingerprints evolved separately, probably to help them grip branches and handle leaves.", "visual": "koala climbing", "emoji": "🖐️"},
+      {"text": "Koalas eat almost nothing but eucalyptus leaves, which are tough and low in energy.", "visual": "eucalyptus leaves", "emoji": "🍃"},
+      {"text": "That's one reason they sleep up to around 20 hours a day.", "visual": "koala sleeping", "emoji": "😴"},
+      {"text": "Follow for more animal facts you didn't see coming.", "visual": "australia forest", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "earth-short-days", "topic": "Earth's rotation", "wiki_title": "Earth's rotation",
+    "label": "18 HOUR DAYS", "title": "Earth's days used to be 18 hours long 🌍",
+    "description": "The Moon has been slowing Earth down for billions of years. Days are still getting longer.",
+    "tags": ["earth", "moon", "space facts", "planet earth", "science facts", "geology", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Around 1.4 billion years ago, a day on Earth lasted only about 18 hours.", "visual": "earth from space", "emoji": "🌍"},
+      {"text": "Our planet used to spin much faster.", "visual": "planet earth rotating", "emoji": "🔄"},
+      {"text": "The Moon has been slowly putting on the brakes.", "visual": "full moon", "emoji": "🌕"},
+      {"text": "Its gravity pulls on the oceans to make tides, and that friction gradually slows Earth's spin.", "visual": "ocean tide", "emoji": "🌊"},
+      {"text": "As Earth slows, the Moon drifts away, about 3.8 centimeters every year.", "visual": "moon night sky", "emoji": "📏"},
+      {"text": "That's roughly as fast as your fingernails grow.", "visual": "hands", "emoji": "💅"},
+      {"text": "So days are still getting longer, just far too slowly for you to notice.", "visual": "sunset timelapse", "emoji": "🌅"},
+      {"text": "Follow for more facts about our weird planet.", "visual": "stars", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "crows-faces", "topic": "American crow", "wiki_title": "American crow",
+    "label": "CROWS REMEMBER", "title": "Crows remember your face (and hold grudges) 🐦",
+    "description": "Crows can recognize human faces for years and even teach other crows who to avoid.",
+    "tags": ["crows", "birds", "animal facts", "smart animals", "animal intelligence", "nature", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Crows can remember a human face for years.", "visual": "crow", "emoji": "🐦"},
+      {"text": "In one experiment in Seattle, researchers wore masks while catching a few crows.", "visual": "crow on branch", "emoji": "🎭"},
+      {"text": "Years later, crows still scolded and swooped at anyone wearing those masks.", "visual": "crows flying", "emoji": "😠"},
+      {"text": "Even crows that were never caught joined in, which suggests they learned from each other.", "visual": "flock of crows", "emoji": "🗣️"},
+      {"text": "Some crows can also use tools, like bending sticks to fish food out of holes.", "visual": "bird eating", "emoji": "🪝"},
+      {"text": "Scientists rank them among the smartest animals on the planet.", "visual": "crow close up", "emoji": "🧠"},
+      {"text": "So maybe be nice to the crows in your neighborhood.", "visual": "city park", "emoji": "😅"},
+      {"text": "Follow for more animal facts that are a little bit scary.", "visual": "dark forest", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "tittle", "topic": "Tittle", "wiki_title": "Tittle",
+    "label": "IT HAS A NAME", "title": "The dot on the letter i has a name ✏️",
+    "description": "That tiny dot over i and j has its own name. Perfect for your next trivia night.",
+    "tags": ["english", "words", "language facts", "grammar", "alphabet", "trivia", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "That little dot above the letter i actually has a name.", "visual": "handwriting", "emoji": "✏️"},
+      {"text": "It's called a tittle.", "visual": "typewriter", "emoji": "🔤"},
+      {"text": "The same word is used for the dot over the letter j.", "visual": "writing notebook", "emoji": "📝"},
+      {"text": "It's an old word that has been part of English for centuries.", "visual": "old book", "emoji": "📜"},
+      {"text": "Some people think the phrase to a T, meaning perfectly, may come from to a tittle.", "visual": "pen paper", "emoji": "🎯"},
+      {"text": "And Turkish has both a dotted i and a dotless i, as two completely separate letters.", "visual": "istanbul", "emoji": "🇹🇷"},
+      {"text": "Follow for more word facts to win your next trivia night.", "visual": "library", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "scotland-unicorn", "topic": "Unicorn", "wiki_title": "Unicorn",
+    "label": "NATIONAL UNICORN", "title": "Scotland's national animal is a unicorn 🦄",
+    "description": "A mythical creature is an official symbol of Scotland. Here's the story.",
+    "tags": ["scotland", "unicorn", "history facts", "uk", "heraldry", "myths", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Scotland's national animal is the unicorn.", "visual": "scotland highlands", "emoji": "🦄"},
+      {"text": "Yes, a mythical creature is an official national symbol.", "visual": "white horse", "emoji": "🐴"},
+      {"text": "Unicorns have appeared in Scottish royal heraldry for centuries.", "visual": "castle", "emoji": "🏰"},
+      {"text": "In legend, the unicorn was wild, proud and impossible to tame, a perfect match for a fiercely independent nation.", "visual": "horse running", "emoji": "💨"},
+      {"text": "On the royal coat of arms of the United Kingdom, a Scottish unicorn stands opposite the English lion.", "visual": "lion", "emoji": "🦁"},
+      {"text": "And the unicorn is shown wearing a chain, a sign of how powerful it was believed to be.", "visual": "chain", "emoji": "⛓️"},
+      {"text": "You can still spot unicorn statues on old buildings and market crosses across Scotland.", "visual": "edinburgh", "emoji": "🗿"},
+      {"text": "Follow for more facts that sound made up.", "visual": "scotland landscape", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "pineapple-grow", "topic": "Pineapple", "wiki_title": "Pineapple",
+    "label": "2 YEAR FRUIT", "title": "One pineapple can take 2 years to grow 🍍",
+    "description": "Pineapples are slow, strange, and actually made of many fruits fused together.",
+    "tags": ["pineapple", "fruit facts", "food facts", "plants", "nature", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "A single pineapple can take around two years to grow.", "visual": "pineapple", "emoji": "🍍"},
+      {"text": "And each plant usually makes just one big fruit at a time.", "visual": "pineapple plant", "emoji": "🌱"},
+      {"text": "A pineapple isn't really one fruit either, it's lots of berries fused together.", "visual": "pineapple slices", "emoji": "🍇"},
+      {"text": "Each of those little scales on the outside came from a separate flower.", "visual": "pineapple close up", "emoji": "🌸"},
+      {"text": "You can even grow a new plant by planting the leafy top of one you bought.", "visual": "planting pot", "emoji": "🪴"},
+      {"text": "Just be ready to wait a couple of years for your snack.", "visual": "tropical farm", "emoji": "⏳"},
+      {"text": "Follow for more food facts you never knew.", "visual": "fruit market", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "saturn-float", "topic": "Saturn", "wiki_title": "Saturn",
+    "label": "FLOATING PLANET", "title": "Saturn could float in water 🪐",
+    "description": "Saturn is the only planet less dense than water. You would just need a gigantic bathtub.",
+    "tags": ["saturn", "planets", "space facts", "solar system", "astronomy", "science facts", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Saturn is so light for its size that it could float in water.", "visual": "saturn", "emoji": "🪐"},
+      {"text": "Its average density is lower than water's, the only planet in our solar system like that.", "visual": "planet rings", "emoji": "💧"},
+      {"text": "That's because it's made mostly of hydrogen and helium, the two lightest elements.", "visual": "gas clouds", "emoji": "🎈"},
+      {"text": "Of course, you would need a bathtub bigger than Saturn itself.", "visual": "bathtub", "emoji": "🛁"},
+      {"text": "Saturn is also the flattest planet, wider at its middle, because it spins so fast.", "visual": "planet spinning", "emoji": "🌀"},
+      {"text": "A day there lasts only about ten and a half hours.", "visual": "space stars", "emoji": "⏱️"},
+      {"text": "Follow for more space facts.", "visual": "galaxy", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "honey-lasts", "topic": "Honey", "wiki_title": "Honey",
+    "label": "HONEY LASTS", "title": "Why honey almost never goes bad 🍯",
+    "description": "Honey's secret is chemistry. Archaeologists have even found it in ancient Egyptian tombs.",
+    "tags": ["honey", "bees", "food facts", "science facts", "ancient egypt", "nature", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Honey can last for an incredibly long time without spoiling.", "visual": "honey", "emoji": "🍯"},
+      {"text": "Archaeologists have found jars of honey in ancient Egyptian tombs, thousands of years old.", "visual": "ancient egypt tomb", "emoji": "🏺"},
+      {"text": "Honey has very little water, so most bacteria simply can't survive in it.", "visual": "honey dripping", "emoji": "🦠"},
+      {"text": "It's also naturally acidic, which makes it even harder for germs to grow.", "visual": "honeycomb", "emoji": "🧪"},
+      {"text": "Bees even add an enzyme that produces tiny amounts of hydrogen peroxide.", "visual": "bees", "emoji": "🐝"},
+      {"text": "If your honey turns grainy, it hasn't gone bad, it has just crystallized.", "visual": "honey jar", "emoji": "✨"},
+      {"text": "A little warm water bath turns it smooth again.", "visual": "kitchen", "emoji": "♨️"},
+      {"text": "Follow for more food facts.", "visual": "flowers bees", "emoji": "🌼"}
+    ]
+  },
+  {
+    "id": "sharks-trees", "topic": "Shark", "wiki_title": "Shark",
+    "label": "OLDER THAN TREES", "title": "Sharks are older than trees 🦈",
+    "description": "Sharks were swimming the oceans before the first forests grew on land.",
+    "tags": ["sharks", "ocean facts", "animal facts", "prehistoric", "evolution", "nature", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Sharks have been around longer than trees.", "visual": "shark", "emoji": "🦈"},
+      {"text": "The earliest known sharks lived more than 400 million years ago.", "visual": "shark swimming", "emoji": "🦴"},
+      {"text": "The first trees didn't show up until roughly 385 million years ago, during a time called the Devonian.", "visual": "forest", "emoji": "🌲"},
+      {"text": "That means sharks swam the oceans before there were any forests on land.", "visual": "deep ocean", "emoji": "🌊"},
+      {"text": "They have survived several mass extinctions, including the one that ended the dinosaurs.", "visual": "dinosaur", "emoji": "🦖"},
+      {"text": "Some species, like the Greenland shark, can live for hundreds of years.", "visual": "arctic ocean", "emoji": "🧊"},
+      {"text": "Sharks are true survivors.", "visual": "shark underwater", "emoji": "💪"},
+      {"text": "Follow for more ocean facts.", "visual": "ocean waves", "emoji": "✨"}
+    ]
+  },
+  {
+    "id": "baby-bones", "topic": "Human skeleton", "wiki_title": "Human skeleton",
+    "label": "300 BONES", "title": "Babies have more bones than adults 👶",
+    "description": "You were born with more bones than you have now. Here's where they went.",
+    "tags": ["human body", "bones", "skeleton", "biology", "science facts", "anatomy", "fun facts", "did you know"],
+    "sentences": [
+      {"text": "Babies are born with more bones than adults.", "visual": "baby", "emoji": "👶"},
+      {"text": "A newborn has roughly 270 to 300 bones, while an adult has about 206.", "visual": "skeleton", "emoji": "🦴"},
+      {"text": "As we grow, many of those bones slowly fuse together.", "visual": "child growing", "emoji": "📈"},
+      {"text": "Your skull, for example, starts as several plates with soft gaps between them.", "visual": "baby sleeping", "emoji": "🧠"},
+      {"text": "Those soft spots help a baby's head squeeze through birth and leave room for the brain to grow.", "visual": "newborn", "emoji": "🍼"},
+      {"text": "Your tailbone is also several small bones fused into one.", "visual": "x ray", "emoji": "🩻"},
+      {"text": "Follow for more facts about the human body.", "visual": "human body", "emoji": "✨"}
+    ]
+  }
+]

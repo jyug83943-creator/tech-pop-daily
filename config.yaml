@@ -1,0 +1,109 @@
+# ─────────────────────────────────────────────────────────────
+#  Tech Pop Daily – automated Shorts + Reels engine
+#  (original Mind Pop Facts config is saved in _original/)
+# ─────────────────────────────────────────────────────────────
+
+channel:
+  name: "Tech Pop Daily"
+  handle: "@TechPopDaily"
+  contact_email: "jyug83943@gmail.com"   # Wikipedia asks bots to include one
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  min_words: 70
+  max_words: 120
+
+voice:
+  engine: edge
+  kokoro_voice: am_michael     # try: af_heart, af_bella, am_fenrir, bm_george, bf_emma
+  edge_voice: en-US-AndrewMultilingualNeural
+  speed: 1.1
+  sentence_gap: 0.12
+
+music:
+  volume: 0.14
+
+upload:                         # YouTube settings
+  privacy: public               # set to private for the first day while you check quality
+  category_id: "28"             # 28 = Science & Technology
+  made_for_kids: false
+  contains_synthetic_media: true   # AI voice + AI-written script: disclose it (safer for monetisation)
+  language: en
+  extra_hashtags: ["#shorts", "#tech", "#ai", "#gadgets", "#technology"]
+
+instagram:
+  enabled: true                 # needs IG_USER_ID + IG_ACCESS_TOKEN secrets (see README)
+  graph_version: "v23.0"        # bump if Meta retires this version
+  share_to_feed: true
+  max_hashtags: 12
+
+gemini:
+  models: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]
+
+# ── Where facts come from ──
+# kind: news  -> a fresh article from the RSS feeds below (new launches, AI news, rumours)
+# kind: wiki  -> an evergreen Wikipedia article (history, how things work, companies, public figures)
+sources:
+  news_max_age_hours: 72
+  rss:
+    - https://www.theverge.com/rss/index.xml
+    - https://feeds.arstechnica.com/arstechnica/index
+    - https://www.gsmarena.com/rss-news-reviews.php3
+    - https://techcrunch.com/feed/
+    - https://www.tomshardware.com/feeds/all
+    - https://www.androidauthority.com/feed/
+    - https://9to5mac.com/feed/
+
+categories:
+  - { name: "new smartphones and mobile launches", kind: news }
+  - { name: "AI tools and AI news", kind: news }
+  - { name: "laptops and PCs", kind: news }
+  - { name: "RAM, SSDs, GPUs and PC hardware", kind: news }
+  - { name: "AI and the jobs market", kind: news }
+  - { name: "5G, 6G and mobile networks", kind: news }
+  - { name: "upcoming tech and rumours", kind: news, rumour: true }
+  - { name: "software, apps and operating systems", kind: news }
+  - { name: "tech company news (information only, not investment advice)", kind: news, finance: true }
+  - { name: "how a piece of tech works (chips, memory, batteries, networks)", kind: wiki }
+  - { name: "tech company and product history", kind: wiki }
+  - { name: "famous tech founders and public figures, career facts only", kind: wiki, people: true }
+  - { name: "celebrities and tech: sourced career and business facts only", kind: wiki, people: true }
+  - { name: "space tech, robots and EVs", kind: news }
+
+formats:
+  - name: "breaking tech"
+    brief: "Open with the news in one punchy line, explain why it matters to a normal person, end with what to watch next."
+  - name: "three things you didn't know"
+    brief: "Give three surprising facts about the subject, each in one or two sentences, saving the most shocking for last."
+  - name: "numbers that break your brain"
+    brief: "Build the script around one or two striking numbers from the source and make them feel real with comparisons."
+  - name: "should you care"
+    brief: "Explain what this means for an everyday phone, laptop or job and who should pay attention."
+  - name: "the twist"
+    brief: "Start with something that sounds normal, then reveal the surprising twist the source supports."
+
+# ── Affiliate monetisation (Amazon Associates India search links) ──
+affiliate:
+  enabled: true                    # link is added automatically once a tag exists (does nothing without one)
+  amazon_in_tag: "YOUR-TAG-21"     # <- your Associates tag (e.g. yourname-21), or set the AMAZON_IN_TAG secret instead
+  # When the video is not about one specific product, a category match falls back to a generic search.
+  # key = text found in the category name, value = Amazon search words
+  category_keywords:
+    "smartphones": "smartphone"
+    "laptops and PCs": "laptop"
+    "RAM, SSDs, GPUs": "ssd"
+    "5G, 6G": "5g smartphone"
+  disclosure: "Affiliate link: I may earn a commission if you buy, at no extra cost to you."
+
+# ── Visual sources, tried in this order for every scene ──
+visuals:
+  order: ["pexels_video", "pexels_photo", "unsplash", "commons", "wiki_article"]
+  # keys: PEXELS_API_KEY, UNSPLASH_ACCESS_KEY (optional). Wikimedia Commons needs none.
+
+# When the online writer fails, post a hand-written evergreen tech fact (true) or skip the slot.
+fallback:
+  enabled: true
+  file: "assets/fallback_tech.json"
+  max_category_tries: 3

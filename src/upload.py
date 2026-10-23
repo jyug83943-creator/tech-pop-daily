@@ -1,0 +1,166 @@
+"""Uploads the finished Short to YouTube with the official Data API (free quota)."""
+import os
+import random
+import time
+from urllib.parse import quote_plus
+
+import requests
+
+from .common import log
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+
+
+def credentials_present() -> bool:
+    return all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+
+
+def _clean(text: str, limit: int) -> str:
+    text = text.replace("<", "").replace(">", "")
+    return text[:limit].strip()
+
+
+def affiliate_link(script: dict, cfg: dict):
+    aff = cfg.get("affiliate", {})
+    # env var (GitHub secret) wins so the tag never has to be committed
+    tag = (os.environ.get("AMAZON_IN_TAG") or aff.get("amazon_in_tag") or "").strip()
+    if not (aff.get("enabled") and tag and not tag.startswith("YOUR-")):
+        return None
+    # exact product if the writer found one, else a generic search for the category
+    query = (script.get("product") or "").strip()
+    if not query:
+        category = script.get("category", "")
+        query = next((kw for name, kw in (aff.get("category_keywords") or {}).items()
+                      if name.lower() in category.lower()), "")
+    if not query:
+        return None
+    return f"https://www.amazon.in/s?k={quote_plus(query)}&tag={tag}"
+
+
+def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
+    title = script["title"].strip()
+    if "#shorts" not in title.lower() and len(title) <= 90:
+        title = f"{title} #shorts"
+    lines = [script.get("description", "").strip(), ""]
+    link = affiliate_link(script, cfg)
+    if link:
+        lines += [f"Check the price: {link}", cfg["affiliate"].get("disclosure", "Affiliate link."), ""]
+    if script.get("source_url"):
+        lines.append(f"Source: {script.get('source_name', 'Wikipedia')} – {script.get('topic', '')} ({script['source_url']})")
+    clean_credits = sorted(set(c for c in credits if c))
+    if clean_credits:
+        lines.append("Photo/video credits: " + "; ".join(clean_credits)[:700])
+    if script.get("category", "").startswith("tech company news"):
+        lines.append("Information only. This is not financial advice.")
+    lines.append("This video uses an AI-generated voice.")
+    lines.append(f"New tech every day on {cfg['channel']['handle']} – subscribe so you don't miss one!")
+    lines.append("")
+    tags_ht = [f"#{t.replace(' ', '')}" for t in script.get("tags", [])[:3]]
+    lines.append(" ".join(cfg["upload"].get("extra_hashtags", []) + tags_ht))
+    desc = "\n".join(lines)
+    tags, total = [], 0
+    for t in script.get("tags", []) + ["tech", "technology", "shorts", "tech news", "gadgets"]:
+        t = t.strip().replace("<", "").replace(">", "")
+        if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 1 < 480:
+            tags.append(t)
+            total += len(t) + 1
+    # Instagram caption (links are not clickable there -> "link in bio")
+    ig_tags = " ".join((cfg["upload"].get("extra_hashtags", []) + tags_ht))
+    ig_lines = [script["title"].strip(), "", script.get("description", "").strip(), ""]
+    if link:
+        ig_lines += ["Link in bio for the price. " + cfg["affiliate"].get("disclosure", ""), ""]
+    ig_lines += [f"Follow {cfg['channel']['handle']} for daily tech updates.", "", ig_tags]
+    return {"title": _clean(title, 100), "description": _clean(desc, 4900), "tags": tags,
+            "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link}
+
+
+def upload_video(path, meta: dict, cfg: dict) -> str:
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials(
+        None,
+        refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["YT_CLIENT_ID"].strip(),
+        client_secret=os.environ["YT_CLIENT_SECRET"].strip(),
+        scopes=SCOPES,
+    )
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    up = cfg["upload"]
+    body = {
+        "snippet": {
+            "title": meta["title"],
+            "description": meta["description"],
+            "tags": meta["tags"],
+            "categoryId": str(up.get("category_id", "27")),
+            "defaultLanguage": up.get("language", "en"),
+            "defaultAudioLanguage": up.get("language", "en"),
+        },
+        "status": {
+            "privacyStatus": up.get("privacy", "public"),
+            "selfDeclaredMadeForKids": bool(up.get("made_for_kids", False)),
+            "containsSyntheticMedia": bool(up.get("contains_synthetic_media", False)),
+            "embeddable": True,
+        },
+    }
+    media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp, retries = None, 0
+    while resp is None:
+        try:
+            status, resp = req.next_chunk()
+            if status:
+                log(f"  uploaded {int(status.progress() * 100)}%")
+        except HttpError as e:
+            if e.resp.status in (500, 502, 503, 504) and retries < 6:
+                retries += 1
+                wait = 2 ** retries + random.random()
+                log(f"  YouTube busy ({e.resp.status}), retrying in {wait:.0f}s")
+                time.sleep(wait)
+                continue
+            raise
+    return resp["id"]
+
+
+# ───────────────────────── Instagram Reels (Graph API, resumable upload) ─────────────────────────
+def instagram_present() -> bool:
+    return all(os.environ.get(k, "").strip() for k in ("IG_USER_ID", "IG_ACCESS_TOKEN"))
+
+
+def upload_instagram(path, meta: dict, cfg: dict) -> str:
+    ver = cfg.get("instagram", {}).get("graph_version", "v23.0")
+    uid = os.environ["IG_USER_ID"].strip()
+    tok = os.environ["IG_ACCESS_TOKEN"].strip()
+    base = f"https://graph.facebook.com/{ver}"
+    size = os.path.getsize(path)
+    r = requests.post(f"{base}/{uid}/media", timeout=60, data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": meta["ig_caption"],
+        "share_to_feed": str(bool(cfg.get("instagram", {}).get("share_to_feed", True))).lower(),
+        "access_token": tok})
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram container failed: {r.text[:300]}")
+    j = r.json()
+    cid = j["id"]
+    uri = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{ver}/{cid}"
+    with open(path, "rb") as f:
+        ru = requests.post(uri, data=f, timeout=600, headers={
+            "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)})
+    if ru.status_code != 200:
+        raise RuntimeError(f"Instagram file upload failed: {ru.text[:300]}")
+    for _ in range(40):
+        st = requests.get(f"{base}/{cid}", timeout=30, params={"fields": "status_code,status", "access_token": tok}).json()
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {st}")
+        time.sleep(6)
+    else:
+        raise RuntimeError("Instagram processing timed out")
+    pub = requests.post(f"{base}/{uid}/media_publish", timeout=60, data={"creation_id": cid, "access_token": tok})
+    if pub.status_code != 200:
+        raise RuntimeError(f"Instagram publish failed: {pub.text[:300]}")
+    return pub.json()["id"]

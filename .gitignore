@@ -1,0 +1,9 @@
+out/
+models/
+.runtime/
+__pycache__/
+*.pyc
+*.part
+client_secret.json
+.env
+queue/

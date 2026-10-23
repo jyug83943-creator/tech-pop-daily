@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────
+#  Mind Pop Facts – automated YouTube Shorts engine settings
+#  Edit this file to change the channel, voice, look or topics.
+# ─────────────────────────────────────────────────────────────
+
+channel:
+  name: "Mind Pop Facts"
+  handle: "@MindPopFacts"
+  # Wikipedia asks bots to include a contact address in their User-Agent. Put your email here.
+  contact_email: "your-email@example.com"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  min_words: 75          # ~30 seconds of speech
+  max_words: 125         # ~50 seconds of speech
+
+voice:
+  engine: kokoro         # kokoro = free open-source voice that runs inside GitHub (default)
+                         # edge   = free Microsoft Edge online voices (needs their servers to be up)
+  kokoro_voice: af_heart # try: af_heart, af_bella, am_michael, am_fenrir, bm_george, bf_emma
+  edge_voice: en-US-AndrewMultilingualNeural
+  speed: 1.08            # 1.0 = normal, 1.1 = a bit faster (Shorts like energy)
+  sentence_gap: 0.14     # seconds of silence between sentences
+
+music:
+  volume: 0.16           # background music level under the voice (0.0 – 0.4)
+  # Put your own .mp3/.wav tracks in assets/music/ (e.g. from the free YouTube Audio
+  # Library) and one is picked at random. If the folder is empty, the engine
+  # composes a fresh, copyright-free track for every video.
+
+upload:
+  privacy: public        # public | unlisted | private
+  category_id: "27"      # 27 = Education
+  made_for_kids: false
+  # Tells YouTube the video has realistic altered/synthetic media. A neutral
+  # AI narrator over stock footage usually does not need it; set true if you prefer.
+  contains_synthetic_media: false
+  language: en
+  extra_hashtags: ["#shorts", "#facts", "#didyouknow"]
+
+gemini:
+  # Tried in order. The first one that works on your free key is used.
+  models: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]
+
+# The engine rotates through these so the channel covers "everything".
+categories:
+  - "animals with bizarre abilities"
+  - "ocean and deep-sea life"
+  - "space, planets and stars"
+  - "the human body"
+  - "ancient civilizations"
+  - "food and drink history"
+  - "inventions and accidental discoveries"
+  - "countries, cities and geography"
+  - "words, languages and alphabets"
+  - "insects and spiders"
+  - "dinosaurs and prehistoric life"
+  - "physics and everyday science"
+  - "weather and natural phenomena"
+  - "famous buildings and engineering"
+  - "plants, trees and fungi"
+  - "money, coins and trade history"
+  - "sports history"
+  - "music, art and famous artworks"
+  - "the brain and psychology"
+  - "chemistry and the elements"
+  - "ships, trains, planes and transport"
+  - "archaeology and lost places"
+  - "birds"
+  - "toys, games and pop-culture history"
+  - "mathematics and numbers"
+  - "volcanoes, caves and rocks"
+
+# Video formats the writer rotates through (variety keeps the channel feeling hand-made).
+formats:
+  - name: "single fact deep-dive"
+    brief: "Open with one jaw-dropping fact, then explain HOW or WHY it is true, with one vivid everyday comparison."
+  - name: "three quick facts"
+    brief: "Give three surprising facts about the subject, each in one or two sentences, saving the most shocking for last."
+  - name: "the twist"
+    brief: "Start with something that sounds normal, then reveal the surprising twist the source supports."
+  - name: "numbers that break your brain"
+    brief: "Build the script around one or two striking numbers (size, age, speed, count) from the source and make them feel real with comparisons."

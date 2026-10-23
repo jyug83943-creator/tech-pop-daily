@@ -1,0 +1,332 @@
+[
+ {
+  "id": "first-sms",
+  "topic": "Short Message Service",
+  "wiki_title": "SMS",
+  "label": "FIRST EVER TEXT",
+  "title": "The first text message ever sent was just 2 words 📱",
+  "description": "On December 3, 1992 the very first SMS was sent. It was a simple holiday greeting.",
+  "tags": [
+   "sms",
+   "text message",
+   "tech history",
+   "mobile phones",
+   "tech facts",
+   "vodafone"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "The first text message ever sent was only two words long.",
+    "visual": "smartphone message",
+    "emoji": "📱"
+   },
+   {
+    "text": "It was sent on December 3, 1992, by a British engineer named Neil Papworth.",
+    "visual": "vintage mobile phone",
+    "emoji": "📅"
+   },
+   {
+    "text": "The message read Merry Christmas.",
+    "visual": "christmas lights",
+    "emoji": "🎄"
+   },
+   {
+    "text": "He typed it on a computer and sent it to a colleague's mobile phone.",
+    "visual": "person typing computer",
+    "emoji": "💻"
+   },
+   {
+    "text": "That phone had no keyboard, so the receiver could not even reply.",
+    "visual": "old mobile phone",
+    "emoji": "😮"
+   },
+   {
+    "text": "Today, billions of texts are sent around the world every single day.",
+    "visual": "phone notifications",
+    "emoji": "🌍"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "first-mouse",
+  "topic": "Computer mouse",
+  "wiki_title": "Computer mouse",
+  "label": "FIRST COMPUTER MOUSE",
+  "title": "The first computer mouse was made of wood 🖱️",
+  "description": "Before plastic mice, there was a wooden box with two wheels.",
+  "tags": [
+   "computer mouse",
+   "tech history",
+   "douglas engelbart",
+   "pc hardware",
+   "tech facts"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "The first computer mouse was a small block of wood.",
+    "visual": "wooden desk",
+    "emoji": "🖱️"
+   },
+   {
+    "text": "Engineer Douglas Engelbart and his team built it in the early 1960s.",
+    "visual": "vintage computer lab",
+    "emoji": "🧪"
+   },
+   {
+    "text": "It had two metal wheels underneath that tracked movement.",
+    "visual": "computer mouse close up",
+    "emoji": "⚙️"
+   },
+   {
+    "text": "A cord came out of the back, and it looked like a tail.",
+    "visual": "cable wire",
+    "emoji": "🐭"
+   },
+   {
+    "text": "That tail is why people started calling it a mouse.",
+    "visual": "computer mouse",
+    "emoji": "😄"
+   },
+   {
+    "text": "Engelbart showed it off to the world in a famous demo in 1968.",
+    "visual": "conference stage",
+    "emoji": "🎤"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "first-website",
+  "topic": "History of the World Wide Web",
+  "wiki_title": "World Wide Web",
+  "label": "FIRST WEBSITE",
+  "title": "The very first website is older than you think 🌐",
+  "description": "The first website went live at CERN, and it explained the web itself.",
+  "tags": [
+   "first website",
+   "world wide web",
+   "tim berners-lee",
+   "internet history",
+   "tech facts",
+   "cern"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "The first website ever made went online at CERN, in Switzerland.",
+    "visual": "laboratory science",
+    "emoji": "🌐"
+   },
+   {
+    "text": "It was built by Tim Berners-Lee, a British computer scientist.",
+    "visual": "computer programmer",
+    "emoji": "👨‍💻"
+   },
+   {
+    "text": "It launched in 1991, and it had no pictures at all.",
+    "visual": "computer screen text",
+    "emoji": "📄"
+   },
+   {
+    "text": "The page simply explained what the World Wide Web was.",
+    "visual": "website browser",
+    "emoji": "💡"
+   },
+   {
+    "text": "In 1993, CERN made the web technology free for everyone to use.",
+    "visual": "global network",
+    "emoji": "🎁"
+   },
+   {
+    "text": "That free decision helped the web grow into what you scroll today.",
+    "visual": "scrolling phone",
+    "emoji": "🚀"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "apollo-computer",
+  "topic": "Apollo Guidance Computer",
+  "wiki_title": "Apollo Guidance Computer",
+  "label": "APOLLO COMPUTER",
+  "title": "The computer that landed on the Moon had 4KB of RAM 🚀",
+  "description": "Your phone is millions of times more powerful than the Apollo guidance computer.",
+  "tags": [
+   "apollo",
+   "moon landing",
+   "computer history",
+   "ram",
+   "tech facts",
+   "nasa"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "The computer that guided Apollo to the Moon had about four kilobytes of RAM.",
+    "visual": "moon surface",
+    "emoji": "🚀"
+   },
+   {
+    "text": "That's roughly two thousand words of working memory.",
+    "visual": "computer chip",
+    "emoji": "🧠"
+   },
+   {
+    "text": "Its program memory held about seventy two kilobytes, woven by hand as wires.",
+    "visual": "circuit board close up",
+    "emoji": "🧵"
+   },
+   {
+    "text": "The whole machine weighed around thirty two kilograms.",
+    "visual": "spacecraft",
+    "emoji": "⚖️"
+   },
+   {
+    "text": "A single photo on your phone is bigger than all of its memory combined.",
+    "visual": "smartphone camera",
+    "emoji": "📸"
+   },
+   {
+    "text": "Yet it helped humans land on another world.",
+    "visual": "astronaut",
+    "emoji": "🌕"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "google-backrub",
+  "topic": "Google",
+  "wiki_title": "Google",
+  "label": "GOOGLE'S FIRST NAME",
+  "title": "Google was almost called something else 🔍",
+  "description": "Google's first name was BackRub, and the final name is a math joke.",
+  "tags": [
+   "google",
+   "backrub",
+   "tech history",
+   "startups",
+   "larry page",
+   "sergey brin",
+   "tech facts"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "Google was originally called BackRub.",
+    "visual": "search engine laptop",
+    "emoji": "🔍"
+   },
+   {
+    "text": "Two Stanford students, Larry Page and Sergey Brin, started it in the 1990s.",
+    "visual": "university campus",
+    "emoji": "🎓"
+   },
+   {
+    "text": "The name BackRub came from how it analyzed links pointing back to pages.",
+    "visual": "website links",
+    "emoji": "🔗"
+   },
+   {
+    "text": "They later renamed it Google, a play on the word googol.",
+    "visual": "mathematics numbers",
+    "emoji": "🔢"
+   },
+   {
+    "text": "A googol is the number one followed by one hundred zeros.",
+    "visual": "numbers digital",
+    "emoji": "💯"
+   },
+   {
+    "text": "Google was founded as a company in 1998.",
+    "visual": "office startup",
+    "emoji": "🏢"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ },
+ {
+  "id": "first-iphone",
+  "topic": "IPhone (1st generation)",
+  "wiki_title": "IPhone (1st generation)",
+  "label": "ORIGINAL IPHONE",
+  "title": "The first iPhone had no App Store 📲",
+  "description": "The original iPhone changed phones forever, but it launched without apps you could download.",
+  "tags": [
+   "iphone",
+   "apple",
+   "steve jobs",
+   "smartphone history",
+   "app store",
+   "tech facts"
+  ],
+  "product": "",
+  "sentences": [
+   {
+    "text": "The very first iPhone had no App Store.",
+    "visual": "iphone close up",
+    "emoji": "📲"
+   },
+   {
+    "text": "Steve Jobs revealed it on January 9, 2007.",
+    "visual": "technology conference",
+    "emoji": "🎤"
+   },
+   {
+    "text": "It went on sale in the United States on June 29, 2007.",
+    "visual": "phone store",
+    "emoji": "🛍️"
+   },
+   {
+    "text": "The cheapest model had four gigabytes of storage and cost four hundred ninety nine dollars.",
+    "visual": "smartphone hand",
+    "emoji": "💵"
+   },
+   {
+    "text": "You could only use the apps Apple built in.",
+    "visual": "phone apps screen",
+    "emoji": "🧩"
+   },
+   {
+    "text": "The App Store opened a year later, in July 2008.",
+    "visual": "app store",
+    "emoji": "📥"
+   },
+   {
+    "text": "Follow for daily tech updates and facts.",
+    "visual": "technology abstract",
+    "emoji": "🔔"
+   }
+  ],
+  "source_name": "Wikipedia"
+ }
+]
