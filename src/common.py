@@ -70,6 +70,9 @@ def slugify(text: str, maxlen: int = 40) -> str:
 
 def run(cmd, cwd=None, quiet=True):
     """Run a command; raise with the tail of stderr if it fails."""
+    if cmd and cmd[0] == "ffmpeg":
+        from imageio_ffmpeg import get_ffmpeg_exe
+        cmd = [get_ffmpeg_exe(), *cmd[1:]]
     p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if p.returncode != 0:
         sys.stderr.write(p.stderr[-4000:])
@@ -80,11 +83,13 @@ def run(cmd, cwd=None, quiet=True):
 
 
 def ffprobe_duration(path) -> float:
-    p = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=nw=1:nk=1", str(path)])
     try:
-        return float(p.stdout.strip())
-    except ValueError:
+        from imageio_ffmpeg import read_frames
+        frames = read_frames(str(path), pix_fmt="rgb24")
+        meta = next(frames)
+        frames.close()
+        return float(meta.get("duration") or 0.0)
+    except Exception:  # noqa: BLE001
         return 0.0
 
 

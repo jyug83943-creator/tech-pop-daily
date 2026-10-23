@@ -16,12 +16,14 @@ X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv
 
 
 def _probe_size(path):
-    p = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-             "-of", "csv=p=0:s=x", str(path)])
     try:
-        w, h = p.stdout.strip().split("\n")[0].split("x")
+        from imageio_ffmpeg import read_frames
+        frames = read_frames(str(path), pix_fmt="rgb24")
+        meta = next(frames)
+        frames.close()
+        w, h = meta["size"]
         return int(w), int(h)
-    except ValueError:
+    except Exception:  # noqa: BLE001
         return 1080, 1920
 
 

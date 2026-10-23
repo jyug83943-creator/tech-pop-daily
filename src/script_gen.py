@@ -29,7 +29,7 @@ BANNED = re.compile(r"\b(kill(ed|ing)?|murder|suicide|massacre|genocide|rape|ter
 
 # ───────────────────────────── Gemini ─────────────────────────────
 def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) -> dict:
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    key = os.environ.get("GEMINI_API_KEY", "").strip().lstrip("\ufeff")
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
     body = {

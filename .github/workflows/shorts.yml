@@ -32,9 +32,6 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Verify bundled FFmpeg
-        run: ffmpeg -version | head -1
-
       - name: Install Python packages
         run: pip install -r requirements.txt
 
