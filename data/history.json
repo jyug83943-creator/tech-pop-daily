@@ -50,6 +50,16 @@
    "ig_id": null,
    "source_url": "https://en.wikipedia.org/wiki/Tim_Cook",
    "upload_error": "('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})"
+  },
+  {
+   "date": "2026-10-24 08:12",
+   "topic": "Xbox’s first chief operating officer is out after just a few months",
+   "title": "Why Did Xbox Just Lose Its Top Executive? 🎮 #shorts",
+   "origin": "gemini",
+   "file": "20261024_080611_xbox-s-first-chief-operating-officer-is.mp4",
+   "video_id": "QmaxsPOydjc",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/news/1018037/xbox-chief-operating-officer-helen-chiang-departure"
   }
  ],
  "recent_clip_ids": [
@@ -75,6 +85,14 @@
   "cm160356982",
   "cm61610948",
   "cm69553418",
-  "cm84423998"
+  "cm84423998",
+  "cm101171368",
+  "cm109526254",
+  "cm115356481",
+  "cm17168362",
+  "cm38535070",
+  "cm44331948",
+  "cm47672018",
+  "cm79418709"
  ]
 }
