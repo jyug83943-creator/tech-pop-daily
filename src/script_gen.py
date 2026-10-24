@@ -9,6 +9,7 @@ Flow (online):
 If anything fails, a hand-checked fact from assets/fallback_facts.json is used instead.
 """
 import json
+import hashlib
 import os
 import random
 import re
@@ -181,6 +182,77 @@ def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> 
     return problems
 
 
+def creative_direction(article_title: str, fmt_name: str) -> dict:
+    """Stable creative brief: different subjects get different story mechanics."""
+    seed = int(hashlib.sha256(f"{article_title}|{fmt_name}".encode()).hexdigest()[:12], 16)
+    rng = random.Random(seed)
+    return {
+        "hook": rng.choice([
+            "a counterintuitive truth", "a specific unanswered question", "a surprising result first",
+            "a two-line mini mystery", "a sharp then-versus-now contrast", "an unexpected number",
+        ]),
+        "arc": rng.choice([
+            "mystery → clue → reveal → why it matters", "result → cause → twist → implication",
+            "old belief → correction → proof → audience choice", "tiny timeline → turning point → present-day payoff",
+            "ordinary setup → escalating details → unexpected final fact",
+        ]),
+        "cta": rng.choice([
+            "ask viewers to choose between two specific options", "ask for one-word predictions",
+            "ask whether the result is impressive or worrying", "invite a follow for the next related discovery",
+            "invite a like only if the reveal genuinely surprised them",
+        ]),
+        "visual_rhythm": rng.choice([
+            "macro detail, wide context, human reaction, product detail",
+            "archive-like image, modern comparison, close-up mechanism, scale shot",
+            "person using tech, interface detail, physical component, real-world consequence",
+        ]),
+    }
+
+
+def quality_score(script: dict) -> tuple[int, list[str]]:
+    """Score retention/originality signals without making unsupported factual judgments."""
+    sents = script.get("sentences", [])
+    if not sents:
+        return 0, ["missing sentences"]
+    score, misses = 35, []
+    hook = sents[0].get("text", "")
+    hook_n = len(hook.split())
+    if 5 <= hook_n <= 12:
+        score += 12
+    else:
+        misses.append("make the hook 5-12 words")
+    if not re.match(r"(?i)^(did you know|imagine|in today|hey|hello|welcome)", hook):
+        score += 8
+    else:
+        misses.append("replace the generic opening")
+    lengths = [len(x.get("text", "").split()) for x in sents]
+    if max(lengths) - min(lengths) >= 6 and len(set(lengths)) >= 4:
+        score += 10
+    else:
+        misses.append("vary sentence rhythm more")
+    visuals = [_norm(x.get("visual", "")) for x in sents if x.get("visual")]
+    if visuals and len(set(visuals)) / len(visuals) >= 0.8:
+        score += 12
+    else:
+        misses.append("use distinct literal visual searches for each beat")
+    ending = sents[-1].get("text", "").lower()
+    if "?" in ending or re.search(r"\b(comment|follow|like|choose|which|would you|your pick|prediction)\b", ending):
+        score += 10
+    else:
+        misses.append("end with one easy topic-specific interaction")
+    title_n = len(script.get("title", ""))
+    if 24 <= title_n <= 60:
+        score += 7
+    else:
+        misses.append("make the title 24-60 characters")
+    label_n = len(script.get("label", ""))
+    if 5 <= label_n <= 22:
+        score += 6
+    else:
+        misses.append("make the label short and meaningful")
+    return min(score, 100), misses
+
+
 # ───────────────────────────── Online writer ─────────────────────────────
 CANDIDATE_SCHEMA = {
     "type": "OBJECT",
@@ -253,7 +325,7 @@ Return exact article titles as they appear on English Wikipedia."""
     return data.get("candidates", [])
 
 
-def _write_from_article(cfg, article, category, fmt, teaser, feedback=""):
+def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback=""):
     src_name = article.get('source_name') or 'Wikipedia'
     extra = []
     if category.get('rumour'):
@@ -272,6 +344,11 @@ def _write_from_article(cfg, article, category, fmt, teaser, feedback=""):
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
 Angle to look for: {teaser}
 Format: {fmt['name']} — {fmt['brief']}
+Creative direction for THIS video:
+- Hook device: {direction['hook']}
+- Story arc: {direction['arc']}
+- Interaction: {direction['cta']}
+- Suggested visual rhythm: {direction['visual_rhythm']}
 
 Writing rules:
 - {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
@@ -281,7 +358,7 @@ Writing rules:
 - End with exactly ONE topic-specific interaction: ask a very easy opinion/prediction/choice for comments, OR naturally invite a like, OR invite viewers to follow for the next tech story. Rotate these goals; never bundle "like, comment and subscribe" together and never use a generic engagement question.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
 - For every sentence also give:
-  "visual": a 1-3 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone close up", "circuit board", "data center", "person typing laptop"). No abstract words. {vis_rule}
+  "visual": a 2-5 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone camera close up", "technician holding circuit board", "server aisle blue lights"). No abstract words. Every sentence must use a different subject, scale, angle, or action. {vis_rule}
   "emoji": one emoji that fits the sentence.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
 - "title": a curiosity-driven YouTube title, max 60 characters, honest (no fake claims), may include one emoji.
@@ -308,9 +385,12 @@ def _finish(s, art, category, fmt, source_label):
 
 def _try_write(cfg, art, category, fmt, teaser):
     feedback = ""
-    for attempt in range(2):
+    direction = creative_direction(art["title"], fmt["name"])
+    best = None
+    best_score = -1
+    for attempt in range(3):
         try:
-            s = _write_from_article(cfg, art, category, fmt, teaser, feedback)
+            s = _write_from_article(cfg, art, category, fmt, teaser, direction, feedback)
         except RuntimeError as e:
             log(f"  {e}")
             return None
@@ -322,10 +402,23 @@ def _try_write(cfg, art, category, fmt, teaser):
             for x in s["sentences"] if clean_sentence(x.get("text", ""))
         ]
         problems = validate_script(s, cfg, art["text"])
-        if not problems:
+        score, creative_misses = quality_score(s)
+        if not problems and score > best_score:
+            best, best_score = s, score
+        if not problems and score >= 88:
+            s["quality_score"] = score
+            log(f"  Creative quality: {score}/100")
             return s
         log(f"  Rejected draft: {'; '.join(problems)}")
-        feedback = "\nYOUR PREVIOUS DRAFT WAS REJECTED because: " + "; ".join(problems) + ". Fix that.\n"
+        all_feedback = problems + creative_misses
+        if not problems:
+            log(f"  Draft quality {score}/100; requesting a stronger version")
+        feedback = "\nIMPROVE THE NEXT DRAFT: " + "; ".join(all_feedback) + ". Preserve source accuracy.\n"
+    if best is not None and best_score >= 72:
+        best["quality_score"] = best_score
+        log(f"  Creative quality: {best_score}/100 (best verified draft)")
+        return best
+    log(f"  No draft passed the creative quality gate (best {best_score}/100)")
     return None
 
 

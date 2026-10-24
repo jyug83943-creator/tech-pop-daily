@@ -90,7 +90,7 @@ def main():
     # 7. upload
     entry = {"date": time.strftime("%Y-%m-%d %H:%M"), "topic": script["topic"], "title": meta["title"],
              "origin": script["origin"], "file": out_path.name, "video_id": None, "ig_id": None,
-             "source_url": script.get("source_url", "")}
+             "source_url": script.get("source_url", ""), "quality_score": script.get("quality_score")}
     entry["creative_id"] = creative_id
     if args.queue:
         entry["queued"] = True

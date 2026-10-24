@@ -65,7 +65,15 @@ def render_scene(media, dur, idx, workdir, style_seed=0):
     d = f"{dur:.3f}"
     rng = random.Random(style_seed + idx * 1009)
     fade_out = max(0.0, dur - 0.14)
-    scene_fade = f",fade=t=in:st=0:d=0.12,fade=t=out:st={fade_out:.3f}:d=0.14"
+    # Mix smooth transitions with retention-friendly hard cuts. A full video no
+    # longer feels like one repeated slideshow transition.
+    transition = (style_seed + idx) % 4
+    if transition == 0:
+        scene_fade = ""  # hard cut / pattern interrupt
+    elif transition == 1:
+        scene_fade = f",fade=t=in:st=0:d=0.08"
+    else:
+        scene_fade = f",fade=t=in:st=0:d=0.12,fade=t=out:st={fade_out:.3f}:d=0.14"
     if media["kind"] == "video":
         src = media["path"]
         clip_dur = ffprobe_duration(src)

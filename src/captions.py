@@ -50,6 +50,8 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0):
         ("Poppins Black", 96, "&H00FF66E8", 6, 7),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
+    label_y = [250, 300, 225, 285][theme % 4]
+    handle_y = [400, 445, 375, 425][theme % 4]
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -61,7 +63,7 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,{outline},{shadow},5,50,50,0,1
-Style: Label,Anton,94,{BLACK},{BLACK},{YELLOW},&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,40,40,0,1
+Style: Label,Anton,94,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
 
 [Events]
@@ -72,9 +74,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if label:
         lab = label.upper().replace("{", "").replace("}", "")
         lines.append(f"Dialogue: 2,{_ass_time(0)},{end_all},Label,,0,0,0,,"
-                     f"{{\\pos(540,250)\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
+                     f"{{\\pos(540,{label_y})\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
     if handle:
-        lines.append(f"Dialogue: 1,{_ass_time(0)},{end_all},Handle,,0,0,0,,{{\\pos(540,400)}}{handle}")
+        lines.append(f"Dialogue: 1,{_ass_time(0)},{end_all},Handle,,0,0,0,,{{\\pos(540,{handle_y})}}{handle}")
 
     groups = _groups(words)
     for gi, g in enumerate(groups):
@@ -99,7 +101,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if est > 950:
                 anim += f"\\fs{int(100 * 950 / est)}"
             if wi == 0:
-                anim += "\\fscx82\\fscy82\\t(0,90,\\fscx108\\fscy108)\\t(90,170,\\fscx100\\fscy100)"
+                entrances = [
+                    "\\fscx82\\fscy82\\t(0,90,\\fscx108\\fscy108)\\t(90,170,\\fscx100\\fscy100)",
+                    "\\frz-3\\fscx88\\fscy88\\t(0,130,\\frz0\\fscx100\\fscy100)",
+                    "\\fsp8\\fscx94\\t(0,150,\\fsp1\\fscx100)",
+                    "\\fscx112\\fscy112\\t(0,120,\\fscx100\\fscy100)",
+                ]
+                anim += entrances[theme % len(entrances)]
             lines.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{{\\an5\\pos(540,{cap_y}){anim}}}{text}")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(lines) + "\n")
