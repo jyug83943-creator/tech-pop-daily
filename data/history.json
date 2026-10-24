@@ -91,6 +91,18 @@
    "ig_id": null,
    "source_url": "https://www.theverge.com/report/1018131/apple-macbook-touchscreen-stylus-pencil-lenovo-laptop-analysis",
    "creative_id": 3
+  },
+  {
+   "date": "2026-10-24 18:53",
+   "topic": "Pennsylvania will require labels on AI-generated ads",
+   "title": "Why AI Ads Are Getting Warning Labels 🏷️ #shorts",
+   "origin": "gemini",
+   "file": "20261024_184920_pennsylvania-will-require-labels-on-ai-g.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act",
+   "quality_score": 90,
+   "creative_id": 8
   }
  ],
  "recent_clip_ids": [
@@ -146,9 +158,18 @@
   "cm23100390",
   "cm30343877",
   "cm76129755",
-  "cm8749753"
+  "cm8749753",
+  "cm116757439",
+  "cm15097703",
+  "cm156085925",
+  "cm194466873",
+  "cm49978352",
+  "cm50979400",
+  "cm69217854",
+  "cm97284877"
  ],
  "recent_creatives": [
-  3
+  3,
+  8
  ]
 }
