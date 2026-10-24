@@ -39,6 +39,17 @@
    "video_id": null,
    "ig_id": null,
    "source_url": "https://www.theverge.com/tech/1017914/popcorn-time-piracy-botnet-avoided"
+  },
+  {
+   "date": "2026-10-24 03:39",
+   "topic": "Tim Cook",
+   "title": "How Tim Cook Almost Missed Apple 🍏 #shorts",
+   "origin": "gemini",
+   "file": "20261024_033338_tim-cook.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Tim_Cook",
+   "upload_error": "('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})"
   }
  ],
  "recent_clip_ids": [
@@ -56,6 +67,14 @@
   "cm148230783",
   "cm196292995",
   "cm62049414",
-  "cm91647666"
+  "cm91647666",
+  "cm110582355",
+  "cm115769182",
+  "cm138165897",
+  "cm1394334",
+  "cm160356982",
+  "cm61610948",
+  "cm69553418",
+  "cm84423998"
  ]
 }
