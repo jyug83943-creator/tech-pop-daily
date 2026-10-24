@@ -83,6 +83,14 @@ formats:
     brief: "Explain what this means for an everyday phone, laptop or job and who should pay attention."
   - name: "the twist"
     brief: "Start with something that sounds normal, then reveal the surprising twist the source supports."
+  - name: "myth versus reality"
+    brief: "Open with a common misconception, correct it immediately from the source, then explain the surprising reality."
+  - name: "tiny timeline"
+    brief: "Tell the story as a very fast beginning-middle-now timeline, with a new revelation at each step."
+  - name: "hidden reason"
+    brief: "Lead with a strange result, hold back the cause briefly, then reveal and explain the source-supported reason."
+  - name: "then versus now"
+    brief: "Contrast the subject's earlier version with what changed later, using only comparisons supported by the source."
 
 # ── Affiliate monetisation (Amazon Associates India search links) ──
 affiliate:

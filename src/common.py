@@ -46,6 +46,7 @@ def load_history() -> dict:
         h = {}
     h.setdefault("videos", [])
     h.setdefault("recent_clip_ids", [])
+    h.setdefault("recent_creatives", [])
     return h
 
 
@@ -53,6 +54,7 @@ def save_history(h: dict) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     h["videos"] = h["videos"][-3000:]
     h["recent_clip_ids"] = h["recent_clip_ids"][-600:]
+    h["recent_creatives"] = h["recent_creatives"][-24:]
     tmp = HISTORY_FILE.with_suffix(".tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(h, f, indent=1, ensure_ascii=False)

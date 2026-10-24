@@ -275,9 +275,10 @@ Format: {fmt['name']} — {fmt['brief']}
 
 Writing rules:
 - {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
-- Sentence 1 is the hook: a jaw-dropping statement or question that stops the scroll in 2 seconds. Do not start with "Did you know".
-- Then the payoff: explain how or why, with one vivid comparison to everyday things.
-- Final sentence: a short, natural sign-off that invites people to follow for daily tech updates (vary the wording).
+- Sentence 1 is a specific 5-12 word curiosity hook that stops the scroll in 2 seconds. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
+- Do not reveal every key detail in the hook. Deliver the first payoff by sentence 3, then add one source-supported twist, contrast, or escalation around 60 percent of the script.
+- Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
+- End with exactly ONE topic-specific interaction: ask a very easy opinion/prediction/choice for comments, OR naturally invite a like, OR invite viewers to follow for the next tech story. Rotate these goals; never bundle "like, comment and subscribe" together and never use a generic engagement question.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
 - For every sentence also give:
   "visual": a 1-3 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone close up", "circuit board", "data center", "person typing laptop"). No abstract words. {vis_rule}

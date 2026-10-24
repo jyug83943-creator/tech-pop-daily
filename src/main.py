@@ -35,6 +35,15 @@ def main():
     history = load_history()
     stamp = time.strftime("%Y%m%d_%H%M%S")
     seed = int(time.time())
+    recent_creatives = history.get("recent_creatives", [])[-8:]
+    creative_id = seed % 24
+    while creative_id in recent_creatives:
+        creative_id = (creative_id + 1) % 24
+    template_id = creative_id % 6
+    caption_theme = (creative_id // 6) % 4
+    caption_y = [1110, 1230, 1010, 1320, 1160, 1260][template_id]
+    history.setdefault("recent_creatives", []).append(creative_id)
+    log(f"Creative package: template {template_id + 1}, caption theme {caption_theme + 1}")
     OUT.mkdir(exist_ok=True)
     work = OUT / f"work_{stamp}"
     work.mkdir(parents=True, exist_ok=True)
@@ -57,14 +66,15 @@ def main():
     # 3. visuals
     log("Finding visuals…")
     durs = render.scene_durations(voice, total)
-    scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline)
+    scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
+                                  visual_seed=seed, template_id=template_id)
 
     # 4. music
     track = music.get_music(total, work, seed)
 
     # 5. captions
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
-                             total, work / "captions.ass")
+                             total, work / "captions.ass", cap_y=caption_y, theme=caption_theme)
 
     # 6. render
     dest = QUEUE if args.queue else OUT
@@ -81,6 +91,7 @@ def main():
     entry = {"date": time.strftime("%Y-%m-%d %H:%M"), "topic": script["topic"], "title": meta["title"],
              "origin": script["origin"], "file": out_path.name, "video_id": None, "ig_id": None,
              "source_url": script.get("source_url", "")}
+    entry["creative_id"] = creative_id
     if args.queue:
         entry["queued"] = True
     want_upload = not args.no_upload and os.environ.get("UPLOAD", "true").lower() != "false"

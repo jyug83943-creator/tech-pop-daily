@@ -120,19 +120,38 @@ def wiki_images(title, cfg, workdir, limit=8):
     return out
 
 
-def compose_still(img_path, out_path):
-    """Portrait frame: blurred, darkened copy as backdrop + the photo with rounded corners."""
+def compose_still(img_path, out_path, style=0):
+    """Build one of six materially different portrait compositions."""
     im = Image.open(img_path).convert("RGB")
     bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(38))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), (10, 6, 25)), 0.45)
-    fg = ImageOps.contain(im, (W - 150, int(H * 0.50)), Image.LANCZOS)
+    tints = [(10, 6, 25), (3, 22, 30), (30, 8, 8), (9, 28, 17), (28, 18, 3), (18, 7, 30)]
+    bg = Image.blend(bg, Image.new("RGB", (W, H), tints[style % 6]), 0.48)
+    if style % 6 == 1:  # cinematic full bleed
+        full = ImageOps.fit(im, (W, H), Image.LANCZOS)
+        shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(shade)
+        sd.rectangle((0, 0, W, 470), fill=(0, 0, 0, 125))
+        sd.rectangle((0, 1180, W, H), fill=(0, 0, 0, 145))
+        out = full.convert("RGBA"); out.alpha_composite(shade)
+        out.convert("RGB").save(out_path, quality=94); return out_path
+    if style % 6 == 2:  # tall editorial panel
+        fg = ImageOps.fit(im, (760, 1180), Image.LANCZOS)
+    elif style % 6 == 3:  # wide documentary frame
+        fg = ImageOps.fit(im, (W - 80, 680), Image.LANCZOS)
+    elif style % 6 == 4:  # compact floating card
+        fg = ImageOps.contain(im, (760, 760), Image.LANCZOS)
+    else:
+        fg = ImageOps.contain(im, (W - 150, int(H * 0.50)), Image.LANCZOS)
     mask = Image.new("L", fg.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, fg.size[0] - 1, fg.size[1] - 1], radius=42, fill=255)
     shadow = Image.new("RGBA", (fg.size[0] + 120, fg.size[1] + 120), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([60, 70, fg.size[0] + 60, fg.size[1] + 70], radius=48, fill=(0, 0, 0, 170))
     shadow = shadow.filter(ImageFilter.GaussianBlur(28))
     x = (W - fg.size[0]) // 2
-    y = int(H * 0.40) - fg.size[1] // 2
+    if style % 6 == 2:
+        x = 80 if style % 2 == 0 else W - fg.size[0] - 80
+    y_positions = [int(H * 0.40), int(H * 0.50), int(H * 0.47), int(H * 0.42), int(H * 0.46), int(H * 0.38)]
+    y = y_positions[style % 6] - fg.size[1] // 2
     canvas = bg.convert("RGBA")
     canvas.alpha_composite(shadow, (x - 60, y - 60))
     canvas.paste(fg, (x, y), mask)
@@ -155,7 +174,7 @@ def _save_photo(url, path, headers=None):
     return path
 
 
-def pexels_photo(queries, workdir, idx, key, used_ids):
+def pexels_photo(queries, workdir, idx, key, used_ids, style=0):
     for q in queries:
         q = (q or "").strip()
         if not q:
@@ -178,12 +197,12 @@ def pexels_photo(queries, workdir, idx, key, used_ids):
             except Exception:  # noqa: BLE001
                 continue
             used_ids.add(pid)
-            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg"), "id": pid,
+            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
                     "query": q, "credit": ph.get("photographer", "")}
     return None
 
 
-def unsplash_photo(queries, workdir, idx, key, used_ids):
+def unsplash_photo(queries, workdir, idx, key, used_ids, style=0):
     for q in queries:
         q = (q or "").strip()
         if not q:
@@ -207,12 +226,12 @@ def unsplash_photo(queries, workdir, idx, key, used_ids):
             except Exception:  # noqa: BLE001
                 continue
             used_ids.add(pid)
-            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg"), "id": pid,
+            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
                     "query": q, "credit": ph.get("user", {}).get("name", "") + " / Unsplash"}
     return None
 
 
-def commons_photo(queries, cfg, workdir, idx, used_ids):
+def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
     """Free-licence photos (CC / public domain) from Wikimedia Commons, with attribution text."""
     for q in queries:
         q = (q or "").strip()
@@ -250,13 +269,13 @@ def commons_photo(queries, cfg, workdir, idx, used_ids):
                 continue
             artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value") or "").strip()[:60]
             used_ids.add(pid)
-            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg"), "id": pid,
+            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
                     "query": q, "credit": f"{artist or 'Unknown'} / Wikimedia Commons ({lic})"}
     return None
 
 
 # ───────────────────────── Orchestration ─────────────────────────
-def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False):
+def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visual_seed=0, template_id=0):
     pex_key = os.environ.get("PEXELS_API_KEY", "").strip()
     uns_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     order = cfg.get("visuals", {}).get("order", ["pexels_video", "pexels_photo", "unsplash", "commons", "wiki_article"])
@@ -268,6 +287,7 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False):
     label_words = " ".join(script.get("label", "").lower().split()[:2])
     for i, (s, d) in enumerate(zip(script["sentences"], scene_durs)):
         media = None
+        scene_style = (template_id + i + visual_seed % 3) % 6
         q = s.get("visual", "")
         queries = [q, " ".join(q.split()[:2]), script.get("wiki_title", ""), label_words]
         providers = list(order)
@@ -278,17 +298,18 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False):
             if prov == "pexels_video" and pex_key:
                 media = pexels_clip(queries, d, used | this_video, workdir, i, pex_key)
             elif prov == "pexels_photo" and pex_key:
-                media = pexels_photo(queries, workdir, i, pex_key, used | this_video)
+                media = pexels_photo(queries, workdir, i, pex_key, used | this_video, scene_style)
             elif prov == "unsplash" and uns_key:
-                media = unsplash_photo(queries, workdir, i, uns_key, used | this_video)
+                media = unsplash_photo(queries, workdir, i, uns_key, used | this_video, scene_style)
             elif prov == "commons":
-                media = commons_photo(queries, cfg, workdir, i, used | this_video)
+                media = commons_photo(queries, cfg, workdir, i, used | this_video, scene_style)
             elif prov == "wiki_article":
                 if wiki_pool is None:
                     wiki_pool = wiki_images(script.get("wiki_title") or script.get("topic"), cfg, workdir)
                     random.shuffle(wiki_pool)
                 if wiki_pool:
-                    media = {"kind": "image", "path": compose_still(wiki_pool[i % len(wiki_pool)], workdir / f"still_{i}.jpg")}
+                    media = {"kind": "image", "path": compose_still(
+                        wiki_pool[i % len(wiki_pool)], workdir / f"still_{i}.jpg", scene_style)}
             if media:
                 if media.get("id"):
                     this_video.add(media["id"])

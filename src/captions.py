@@ -42,7 +42,14 @@ def _groups(words, max_words=3, max_chars=14):
     return groups
 
 
-def build_ass(words, label, handle, duration, out_path, cap_y=1150):
+def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0):
+    themes = [
+        ("Poppins Black", 100, YELLOW, 8, 5),
+        ("Anton", 108, "&H004CFF6B", 7, 3),
+        ("Poppins ExtraBold", 92, "&H00FF9A35", 9, 6),
+        ("Poppins Black", 96, "&H00FF66E8", 6, 7),
+    ]
+    font, font_size, accent, outline, shadow = themes[theme % len(themes)]
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -53,7 +60,7 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Poppins Black,100,{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,8,5,5,50,50,0,1
+Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,{outline},{shadow},5,50,50,0,1
 Style: Label,Anton,94,{BLACK},{BLACK},{YELLOW},&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
 
@@ -83,7 +90,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
             parts = []
             for wj, x in enumerate(g):
-                col = YELLOW if wj == wi else WHITE
+                col = accent if wj == wi else WHITE
                 parts.append(f"{{\\c{col}}}{x['disp']}")
             text = " ".join(parts)
             anim = ""
