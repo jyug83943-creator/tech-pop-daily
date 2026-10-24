@@ -214,7 +214,7 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
     sents = script.get("sentences", [])
     if not sents:
         return 0, ["missing sentences"]
-    score, misses = 35, []
+    score, misses = 27, []
     hook = sents[0].get("text", "")
     hook_n = len(hook.split())
     if 5 <= hook_n <= 12:
@@ -235,6 +235,11 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
         score += 12
     else:
         misses.append("use distinct literal visual searches for each beat")
+    callouts = [x.get("onscreen", "").strip() for x in sents if x.get("onscreen", "").strip()]
+    if 2 <= len(callouts) <= 3 and all(2 <= len(x.split()) <= 5 and len(x) <= 32 for x in callouts):
+        score += 8
+    else:
+        misses.append("use exactly 2-3 concise knowledge callouts")
     ending = sents[-1].get("text", "").lower()
     if "?" in ending or re.search(r"\b(comment|follow|like|choose|which|would you|your pick|prediction)\b", ending):
         score += 10
@@ -286,8 +291,9 @@ SCRIPT_SCHEMA = {
                     "text": {"type": "STRING"},
                     "visual": {"type": "STRING"},
                     "emoji": {"type": "STRING"},
+                    "onscreen": {"type": "STRING"},
                 },
-                "required": ["text", "visual", "emoji"],
+                "required": ["text", "visual", "emoji", "onscreen"],
             },
         },
         "claims": {
@@ -360,6 +366,7 @@ Writing rules:
 - For every sentence also give:
   "visual": a 2-5 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone camera close up", "technician holding circuit board", "server aisle blue lights"). No abstract words. Every sentence must use a different subject, scale, angle, or action. {vis_rule}
   "emoji": one emoji that fits the sentence.
+  "onscreen": usually an empty string. For EXACTLY 2 or 3 of the strongest sentences, provide a 2-5 word knowledge card (max 32 characters) containing its key number, contrast, mechanism, or takeaway. It must add learning value, not repeat the headline.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
 - "title": a curiosity-driven YouTube title, max 60 characters, honest (no fake claims), may include one emoji.
 - "description": two short sentences teasing the fact.
@@ -398,7 +405,8 @@ def _try_write(cfg, art, category, fmt, teaser):
             log("  Writer said the article is not surprising enough")
             return None
         s["sentences"] = [
-            {"text": clean_sentence(x["text"]), "visual": x.get("visual", ""), "emoji": x.get("emoji", "")}
+            {"text": clean_sentence(x["text"]), "visual": x.get("visual", ""), "emoji": x.get("emoji", ""),
+             "onscreen": clean_sentence(x.get("onscreen", ""))[:32]}
             for x in s["sentences"] if clean_sentence(x.get("text", ""))
         ]
         problems = validate_script(s, cfg, art["text"])

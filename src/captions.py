@@ -42,7 +42,8 @@ def _groups(words, max_words=3, max_chars=14):
     return groups
 
 
-def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0):
+def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0,
+              sentence_timings=None, script_sentences=None):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -65,6 +66,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,{outline},{shadow},5,50,50,0,1
 Style: Label,Anton,94,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
+Style: Fact,Poppins ExtraBold,54,{WHITE},{WHITE},{accent},&HCC000000,0,0,0,0,100,100,1,0,3,14,2,8,70,70,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -77,6 +79,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"{{\\pos(540,{label_y})\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
     if handle:
         lines.append(f"Dialogue: 1,{_ass_time(0)},{end_all},Handle,,0,0,0,,{{\\pos(540,{handle_y})}}{handle}")
+
+    # Two or three editorial knowledge cards create visual hierarchy beyond
+    # captions and leave the viewer with memorable facts/numbers.
+    cards = 0
+    for timing, sentence in zip(sentence_timings or [], script_sentences or []):
+        card = sentence.get("onscreen", "").strip().upper()
+        if not card or cards >= 3:
+            continue
+        card = card.replace("{", "").replace("}", "").replace("\\", "")[:32]
+        start = float(timing.get("start", 0)) + 0.12
+        end = min(float(timing.get("end", start + 1.8)), start + 2.1)
+        if end - start < 0.45:
+            continue
+        x = 540 if cards % 2 == 0 else (500 if theme % 2 else 580)
+        y = [650, 720, 610, 690][theme % 4] + cards * 34
+        anim = "\\fad(100,140)\\fscx84\\fscy84\\t(0,140,\\fscx100\\fscy100)"
+        lines.append(f"Dialogue: 3,{_ass_time(start)},{_ass_time(end)},Fact,,0,0,0,,"
+                     f"{{\\an5\\pos({x},{y}){anim}}}{card}")
+        cards += 1
 
     groups = _groups(words)
     for gi, g in enumerate(groups):

@@ -74,7 +74,8 @@ def main():
 
     # 5. captions
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
-                             total, work / "captions.ass", cap_y=caption_y, theme=caption_theme)
+                             total, work / "captions.ass", cap_y=caption_y, theme=caption_theme,
+                             sentence_timings=voice["sentences"], script_sentences=script["sentences"])
 
     # 6. render
     dest = QUEUE if args.queue else OUT
