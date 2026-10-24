@@ -103,6 +103,18 @@
    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act",
    "quality_score": 90,
    "creative_id": 8
+  },
+  {
+   "date": "2026-10-24 19:30",
+   "topic": "What to expect from Apple’s ‘Pro and tell’ event",
+   "title": "Apple's Weirdest Launch Yet 💻 #shorts",
+   "origin": "gemini",
+   "file": "20261024_192644_what-to-expect-from-apple-s-pro-and-tell.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1018169/what-to-expect-apple-pro-and-tell-event-touchscreen-macbook-pro",
+   "quality_score": 100,
+   "creative_id": 20
   }
  ],
  "recent_clip_ids": [
@@ -166,10 +178,19 @@
   "cm49978352",
   "cm50979400",
   "cm69217854",
-  "cm97284877"
+  "cm97284877",
+  "cm129297292",
+  "cm137209675",
+  "cm181312121",
+  "cm201673189",
+  "cm45343386",
+  "cm61739475",
+  "cm6663190",
+  "cm70688877"
  ],
  "recent_creatives": [
   3,
-  8
+  8,
+  20
  ]
 }
