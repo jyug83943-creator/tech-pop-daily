@@ -139,6 +139,18 @@
    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai",
    "quality_score": 90,
    "creative_id": 23
+  },
+  {
+   "date": "2026-10-25 15:04",
+   "topic": "r/opensource just banned AI, non-English speakers and more",
+   "title": "Why This Huge Subreddit Just Banned AI 🚫 #shorts",
+   "origin": "gemini",
+   "file": "20261025_150017_r-opensource-just-banned-ai-non-english.mp4",
+   "video_id": "SVZoBeBchIE",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018217/reddit-opensource-ai-ban",
+   "quality_score": 92,
+   "creative_id": 18
   }
  ],
  "recent_clip_ids": [
@@ -226,13 +238,22 @@
   "cm31398334",
   "cm44812503",
   "cm6432800",
-  "cm97318230"
+  "cm97318230",
+  "cm140024333",
+  "cm152367408",
+  "cm157927623",
+  "cm17976040",
+  "cm26495185",
+  "cm70774007",
+  "cm87838380",
+  "cm98894659"
  ],
  "recent_creatives": [
   3,
   8,
   20,
   17,
-  23
+  23,
+  18
  ]
 }
