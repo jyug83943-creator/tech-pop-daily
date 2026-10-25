@@ -115,6 +115,18 @@
    "source_url": "https://www.theverge.com/tech/1018169/what-to-expect-apple-pro-and-tell-event-touchscreen-macbook-pro",
    "quality_score": 100,
    "creative_id": 20
+  },
+  {
+   "date": "2026-10-25 03:38",
+   "topic": "Beats (brand)",
+   "title": "How Beats Became Apple's Largest Acquisition 🎧 #shorts",
+   "origin": "gemini",
+   "file": "20261025_033417_beats-brand.mp4",
+   "video_id": "zTuB1EKJnxQ",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Beats_(brand)",
+   "quality_score": 90,
+   "creative_id": 17
   }
  ],
  "recent_clip_ids": [
@@ -186,11 +198,20 @@
   "cm45343386",
   "cm61739475",
   "cm6663190",
-  "cm70688877"
+  "cm70688877",
+  "cm164210399",
+  "cm171644275",
+  "cm190621256",
+  "cm3152932",
+  "cm4199186",
+  "cm61756855",
+  "cm78985341",
+  "cm82101354"
  ],
  "recent_creatives": [
   3,
   8,
-  20
+  20,
+  17
  ]
 }
