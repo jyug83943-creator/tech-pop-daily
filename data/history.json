@@ -127,6 +127,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Beats_(brand)",
    "quality_score": 90,
    "creative_id": 17
+  },
+  {
+   "date": "2026-10-25 08:35",
+   "topic": "Blue Planet III is keeping the rough edges in the age of AI",
+   "title": "Why Blue Planet III Is Keeping Flawed Footage 🌊 #shorts",
+   "origin": "gemini",
+   "file": "20261025_082735_blue-planet-iii-is-keeping-the-rough-edg.mp4",
+   "video_id": "4kvSLxaIUcg",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai",
+   "quality_score": 90,
+   "creative_id": 23
   }
  ],
  "recent_clip_ids": [
@@ -206,12 +218,21 @@
   "cm4199186",
   "cm61756855",
   "cm78985341",
-  "cm82101354"
+  "cm82101354",
+  "cm103438316",
+  "cm108003961",
+  "cm194107432",
+  "cm24804456",
+  "cm31398334",
+  "cm44812503",
+  "cm6432800",
+  "cm97318230"
  ],
  "recent_creatives": [
   3,
   8,
   20,
-  17
+  17,
+  23
  ]
 }
