@@ -175,6 +175,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Apple_I",
    "quality_score": 100,
    "creative_id": 19
+  },
+  {
+   "date": "2026-10-26 15:57",
+   "topic": "T-Mobile’s new plans include swappable subscription perks",
+   "title": "T-Mobile's Plans Let You Swap Streaming Perks! 📱 #shorts",
+   "origin": "gemini",
+   "file": "20261026_155107_t-mobile-s-new-plans-include-swappable-s.mp4",
+   "video_id": "xWvUnUFYFOA",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1018624/t-mobile-mix-plans-streaming-picks",
+   "quality_score": 90,
+   "creative_id": 21
   }
  ],
  "recent_clip_ids": [
@@ -285,7 +297,15 @@
   "cm156691242",
   "cm175993004",
   "cm193321277",
-  "cm97468441"
+  "cm97468441",
+  "cm105263978",
+  "cm177585124",
+  "cm188057842",
+  "cm33608439",
+  "cm45178397",
+  "cm6754519",
+  "cm82032801",
+  "cm89260150"
  ],
  "recent_creatives": [
   3,
@@ -295,6 +315,7 @@
   23,
   18,
   4,
-  19
+  19,
+  21
  ]
 }
