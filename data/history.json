@@ -163,6 +163,18 @@
    "source_url": "https://www.theverge.com/tech/1018233/ifixit-iphone-duo-teardown-repairability-hinge",
    "quality_score": 90,
    "creative_id": 4
+  },
+  {
+   "date": "2026-10-26 08:59",
+   "topic": "Apple I",
+   "title": "Why Did The First Apple Cost $666.66? 🍏 #shorts",
+   "origin": "gemini",
+   "file": "20261026_084353_apple-i.mp4",
+   "video_id": "Gt5m3QG0kYw",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Apple_I",
+   "quality_score": 100,
+   "creative_id": 19
   }
  ],
  "recent_clip_ids": [
@@ -266,7 +278,14 @@
   "cm24541220",
   "cm33826599",
   "cm51921740",
-  "cm82860295"
+  "cm82860295",
+  "cm104793500",
+  "cm117846364",
+  "cm14610549",
+  "cm156691242",
+  "cm175993004",
+  "cm193321277",
+  "cm97468441"
  ],
  "recent_creatives": [
   3,
@@ -275,6 +294,7 @@
   17,
   23,
   18,
-  4
+  4,
+  19
  ]
 }
