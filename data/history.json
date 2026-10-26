@@ -151,6 +151,18 @@
    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1018217/reddit-opensource-ai-ban",
    "quality_score": 92,
    "creative_id": 18
+  },
+  {
+   "date": "2026-10-26 03:41",
+   "topic": "iFixit&#8217;s look inside the iPhone Duo may explain those broken screens and hinges",
+   "title": "Why The New iPhone Duo Breaks So Easily 📱 #shorts",
+   "origin": "gemini",
+   "file": "20261026_033715_ifixit-8217-s-look-inside-the-iphone-duo.mp4",
+   "video_id": "EX6fvEaGfr8",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1018233/ifixit-iphone-duo-teardown-repairability-hinge",
+   "quality_score": 90,
+   "creative_id": 4
   }
  ],
  "recent_clip_ids": [
@@ -246,7 +258,15 @@
   "cm26495185",
   "cm70774007",
   "cm87838380",
-  "cm98894659"
+  "cm98894659",
+  "cm101052786",
+  "cm126446193",
+  "cm139061955",
+  "cm201186168",
+  "cm24541220",
+  "cm33826599",
+  "cm51921740",
+  "cm82860295"
  ],
  "recent_creatives": [
   3,
@@ -254,6 +274,7 @@
   20,
   17,
   23,
-  18
+  18,
+  4
  ]
 }
