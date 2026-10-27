@@ -199,6 +199,18 @@
    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1019143/openai-eth-kaseya-science-math-physics",
    "quality_score": 90,
    "creative_id": 16
+  },
+  {
+   "date": "2026-10-27 08:56",
+   "topic": "Samsung’s Switch 2-ready MicroSD Express card is on sale for less than $50",
+   "title": "Nintendo Switch Two Memory Card Drops Below Fifty Dollars! 🎮 #shorts",
+   "origin": "gemini",
+   "file": "20261027_083921_samsung-s-switch-2-ready-microsd-express.mp4",
+   "video_id": "BDXYJjY-9p0",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/gadgets/1018962/samsung-p9-256gb-microsd-express-card-switch-2-deal-sale",
+   "quality_score": 100,
+   "creative_id": 9
   }
  ],
  "recent_clip_ids": [
@@ -325,7 +337,14 @@
   "cm180519973",
   "cm193756511",
   "cm196082338",
-  "cm24050248"
+  "cm24050248",
+  "cm147771073",
+  "cm148481318",
+  "cm198049059",
+  "cm26365914",
+  "cm32219642",
+  "cm91167671",
+  "cm97867915"
  ],
  "recent_creatives": [
   3,
@@ -337,6 +356,7 @@
   4,
   19,
   21,
-  16
+  16,
+  9
  ]
 }
