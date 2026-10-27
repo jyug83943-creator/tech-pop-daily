@@ -187,6 +187,18 @@
    "source_url": "https://www.theverge.com/tech/1018624/t-mobile-mix-plans-streaming-picks",
    "quality_score": 90,
    "creative_id": 21
+  },
+  {
+   "date": "2026-10-27 03:58",
+   "topic": "OpenAI announces three big science discoveries and a new way to work with academics",
+   "title": "OpenAI Just Claimed Three Major Science Breakthroughs 🧠 #shorts",
+   "origin": "gemini",
+   "file": "20261027_033704_openai-announces-three-big-science-disco.mp4",
+   "video_id": "NSzayWdim9Q",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1019143/openai-eth-kaseya-science-math-physics",
+   "quality_score": 90,
+   "creative_id": 16
   }
  ],
  "recent_clip_ids": [
@@ -305,7 +317,15 @@
   "cm45178397",
   "cm6754519",
   "cm82032801",
-  "cm89260150"
+  "cm89260150",
+  "cm115984312",
+  "cm135618301",
+  "cm175108590",
+  "cm175696662",
+  "cm180519973",
+  "cm193756511",
+  "cm196082338",
+  "cm24050248"
  ],
  "recent_creatives": [
   3,
@@ -316,6 +336,7 @@
   18,
   4,
   19,
-  21
+  21,
+  16
  ]
 }
