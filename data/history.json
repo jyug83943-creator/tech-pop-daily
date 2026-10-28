@@ -223,6 +223,18 @@
    "source_url": "https://www.theverge.com/gadgets/1019274/anduril-qualcomm-bluechip-laptops-american-made-military",
    "quality_score": 90,
    "creative_id": 22
+  },
+  {
+   "date": "2026-10-28 03:51",
+   "topic": "Here’s why the iPhone Duo’s hinge could be cracking the screen",
+   "title": "Why Is The iPhone Duo Hinge Cracking Screens? #shorts",
+   "origin": "gemini",
+   "file": "20261028_034535_here-s-why-the-iphone-duo-s-hinge-could.mp4",
+   "video_id": "5XMHek4Ntfk",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1020145/iphone-duo-crackgate-broken-screen-hinge",
+   "quality_score": 90,
+   "creative_id": 0
   }
  ],
  "recent_clip_ids": [
@@ -365,7 +377,9 @@
   "cm33654634",
   "cm42013817",
   "cm4940538",
-  "cm8198998"
+  "cm8198998",
+  "cm67319377",
+  "cm91104687"
  ],
  "recent_creatives": [
   3,
@@ -379,6 +393,7 @@
   21,
   16,
   9,
-  22
+  22,
+  0
  ]
 }
