@@ -247,6 +247,18 @@
    "source_url": "https://www.theverge.com/science/1019879/elon-musk-starlink-ukraine-terms-of-service",
    "quality_score": 90,
    "creative_id": 5
+  },
+  {
+   "date": "2026-10-28 15:32",
+   "topic": "A hidden ocean change near Antarctica could have global consequences",
+   "title": "Hidden Ocean Change Near Antarctica Has Global Consequences 🌊 #shorts",
+   "origin": "gemini",
+   "file": "20261028_152422_a-hidden-ocean-change-near-antarctica-co.mp4",
+   "video_id": "WeiSPhsOqnM",
+   "ig_id": null,
+   "source_url": "https://arstechnica.com/science/2026/10/antarctic-sea-ice-loss-could-reshape-weather-far-beyond-the-pole/",
+   "quality_score": 93,
+   "creative_id": 23
   }
  ],
  "recent_clip_ids": [
@@ -399,7 +411,14 @@
   "cm186069726",
   "cm2126859",
   "cm61994353",
-  "cm73648999"
+  "cm73648999",
+  "cm116942164",
+  "cm130842385",
+  "cm140821626",
+  "cm171444237",
+  "cm26190478",
+  "cm33633602",
+  "cm4286917"
  ],
  "recent_creatives": [
   3,
@@ -415,6 +434,7 @@
   9,
   22,
   0,
-  5
+  5,
+  23
  ]
 }
