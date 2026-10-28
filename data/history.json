@@ -235,6 +235,18 @@
    "source_url": "https://www.theverge.com/tech/1020145/iphone-duo-crackgate-broken-screen-hinge",
    "quality_score": 90,
    "creative_id": 0
+  },
+  {
+   "date": "2026-10-28 08:54",
+   "topic": "Elon Musk says Ukraine&#8217;s military violated Starlink&#8217;s terms of service",
+   "title": "Why Starlink Cut Ukraine's Speeds 🛰️ #shorts",
+   "origin": "gemini",
+   "file": "20261028_084917_elon-musk-says-ukraine-8217-s-military-v.mp4",
+   "video_id": "PyMRxPnscs0",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/science/1019879/elon-musk-starlink-ukraine-terms-of-service",
+   "quality_score": 90,
+   "creative_id": 5
   }
  ],
  "recent_clip_ids": [
@@ -379,7 +391,15 @@
   "cm4940538",
   "cm8198998",
   "cm67319377",
-  "cm91104687"
+  "cm91104687",
+  "cm109475510",
+  "cm116549846",
+  "cm177257978",
+  "cm177732774",
+  "cm186069726",
+  "cm2126859",
+  "cm61994353",
+  "cm73648999"
  ],
  "recent_creatives": [
   3,
@@ -394,6 +414,7 @@
   16,
   9,
   22,
-  0
+  0,
+  5
  ]
 }
