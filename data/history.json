@@ -271,6 +271,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Jan_Koum",
    "quality_score": 100,
    "creative_id": 20
+  },
+  {
+   "date": "2026-10-29 08:55",
+   "topic": "Anduril now says its BlueChip laptop will meet Buy American standards at launch",
+   "title": "An All-American Laptop Is Actually Coming 💻 #shorts",
+   "origin": "gemini",
+   "file": "20261029_085026_anduril-now-says-its-bluechip-laptop-wil.mp4",
+   "video_id": "H1z1Q4t_CUQ",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/policy/1021554/anduril-bluechip-65-percent-domestic-buy-american",
+   "quality_score": 90,
+   "creative_id": 2
   }
  ],
  "recent_clip_ids": [
@@ -438,7 +450,15 @@
   "cm159589851",
   "cm30400139",
   "cm33974180",
-  "cm49146498"
+  "cm49146498",
+  "cm105767960",
+  "cm108127192",
+  "cm115941286",
+  "cm135209899",
+  "cm181576664",
+  "cm3685995",
+  "cm46650206",
+  "cm61684324"
  ],
  "recent_creatives": [
   3,
@@ -456,6 +476,7 @@
   0,
   5,
   23,
-  20
+  20,
+  2
  ]
 }
