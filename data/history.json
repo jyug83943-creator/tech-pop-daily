@@ -283,6 +283,18 @@
    "source_url": "https://www.theverge.com/policy/1021554/anduril-bluechip-65-percent-domestic-buy-american",
    "quality_score": 90,
    "creative_id": 2
+  },
+  {
+   "date": "2026-10-29 15:39",
+   "topic": "DoorDash is acquiring Instacart for $17 billion",
+   "title": "Why DoorDash Just Bought Instacart For $17 Billion 🛒 #shorts",
+   "origin": "gemini",
+   "file": "20261029_152544_doordash-is-acquiring-instacart-for-17-b.mp4",
+   "video_id": "z0DearfkkJM",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/business/1021981/doordash-instacart-acquisition-announcement",
+   "quality_score": 76,
+   "creative_id": 8
   }
  ],
  "recent_clip_ids": [
@@ -458,7 +470,14 @@
   "cm181576664",
   "cm3685995",
   "cm46650206",
-  "cm61684324"
+  "cm61684324",
+  "cm100922548",
+  "cm113839708",
+  "cm118482495",
+  "cm144680335",
+  "cm146190887",
+  "cm159743438",
+  "cm99950"
  ],
  "recent_creatives": [
   3,
@@ -477,6 +496,7 @@
   5,
   23,
   20,
-  2
+  2,
+  8
  ]
 }
