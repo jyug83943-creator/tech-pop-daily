@@ -259,6 +259,18 @@
    "source_url": "https://arstechnica.com/science/2026/10/antarctic-sea-ice-loss-could-reshape-weather-far-beyond-the-pole/",
    "quality_score": 93,
    "creative_id": 23
+  },
+  {
+   "date": "2026-10-29 03:55",
+   "topic": "Jan Koum",
+   "title": "Facebook Rejected Him. Then Paid Him $19 Billion 💰 #shorts",
+   "origin": "gemini",
+   "file": "20261029_034820_jan-koum.mp4",
+   "video_id": "LByhRoawAAc",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Jan_Koum",
+   "quality_score": 100,
+   "creative_id": 20
   }
  ],
  "recent_clip_ids": [
@@ -418,7 +430,15 @@
   "cm171444237",
   "cm26190478",
   "cm33633602",
-  "cm4286917"
+  "cm4286917",
+  "cm13204523",
+  "cm133554706",
+  "cm144406670",
+  "cm153482192",
+  "cm159589851",
+  "cm30400139",
+  "cm33974180",
+  "cm49146498"
  ],
  "recent_creatives": [
   3,
@@ -435,6 +455,7 @@
   22,
   0,
   5,
-  23
+  23,
+  20
  ]
 }
