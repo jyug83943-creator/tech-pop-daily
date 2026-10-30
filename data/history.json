@@ -295,6 +295,18 @@
    "source_url": "https://www.theverge.com/business/1021981/doordash-instacart-acquisition-announcement",
    "quality_score": 76,
    "creative_id": 8
+  },
+  {
+   "date": "2026-10-30 04:06",
+   "topic": "Flash memory",
+   "title": "The 100 Cycle Trap Inside Flash Drives 💾 #shorts",
+   "origin": "gemini",
+   "file": "20261030_034905_flash-memory.mp4",
+   "video_id": "7EZTg4jEyGs",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Flash_memory",
+   "quality_score": 90,
+   "creative_id": 17
   }
  ],
  "recent_clip_ids": [
@@ -477,7 +489,14 @@
   "cm144680335",
   "cm146190887",
   "cm159743438",
-  "cm99950"
+  "cm99950",
+  "cm104658932",
+  "cm113243911",
+  "cm136090032",
+  "cm164899624",
+  "cm177828236",
+  "cm26575836",
+  "cm36500633"
  ],
  "recent_creatives": [
   3,
@@ -497,6 +516,7 @@
   23,
   20,
   2,
-  8
+  8,
+  17
  ]
 }
