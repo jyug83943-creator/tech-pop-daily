@@ -319,6 +319,18 @@
    "source_url": "https://www.theverge.com/streaming/1022934/curry-barker-obsession-horror-short-youtube-mama-bear",
    "quality_score": 90,
    "creative_id": 11
+  },
+  {
+   "date": "2026-10-30 15:45",
+   "topic": "Lithium-ion battery",
+   "title": "Three Surprising Facts About Lithium-Ion Batteries 🔋 #shorts",
+   "origin": "gemini",
+   "file": "20261030_152430_lithium-ion-battery.mp4",
+   "video_id": "QGvlvNZmV0k",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+   "quality_score": 90,
+   "creative_id": 6
   }
  ],
  "recent_clip_ids": [
@@ -516,7 +528,14 @@
   "cm196361916",
   "cm23534547",
   "cm30957927",
-  "cm50582938"
+  "cm50582938",
+  "cm130819492",
+  "cm154843683",
+  "cm17044376",
+  "cm17099135",
+  "cm188894167",
+  "cm2405182",
+  "cm9823175"
  ],
  "recent_creatives": [
   3,
@@ -538,6 +557,7 @@
   2,
   8,
   17,
-  11
+  11,
+  6
  ]
 }
