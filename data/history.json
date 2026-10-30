@@ -307,6 +307,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Flash_memory",
    "quality_score": 90,
    "creative_id": 17
+  },
+  {
+   "date": "2026-10-30 08:54",
+   "topic": "The director of Obsession put a new horror short on YouTube",
+   "title": "Why Windows Just Funded A Viral Horror Short 🎬 #shorts",
+   "origin": "gemini",
+   "file": "20261030_085035_the-director-of-obsession-put-a-new-horr.mp4",
+   "video_id": "p2PCUiWRb0Q",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/streaming/1022934/curry-barker-obsession-horror-short-youtube-mama-bear",
+   "quality_score": 90,
+   "creative_id": 11
   }
  ],
  "recent_clip_ids": [
@@ -496,7 +508,15 @@
   "cm164899624",
   "cm177828236",
   "cm26575836",
-  "cm36500633"
+  "cm36500633",
+  "cm116999035",
+  "cm133669396",
+  "cm146668030",
+  "cm190955611",
+  "cm196361916",
+  "cm23534547",
+  "cm30957927",
+  "cm50582938"
  ],
  "recent_creatives": [
   3,
@@ -517,6 +537,7 @@
   20,
   2,
   8,
-  17
+  17,
+  11
  ]
 }
