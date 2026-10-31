@@ -355,6 +355,18 @@
    "source_url": "https://www.theverge.com/tech/1023763/openai-google-microsoft-ai-scraping-standard-opt-out",
    "quality_score": 100,
    "creative_id": 13
+  },
+  {
+   "date": "2026-10-31 15:13",
+   "topic": "Deepsea Challenger",
+   "title": "Who Engineered the Deepest Ocean Dive? 🌊 #shorts",
+   "origin": "gemini",
+   "file": "20261031_150817_deepsea-challenger.mp4",
+   "video_id": "lJKYaoNbY7c",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
+   "quality_score": 90,
+   "creative_id": 18
   }
  ],
  "recent_clip_ids": [
@@ -576,7 +588,16 @@
   "cm47525745",
   "cm56797336",
   "cm76270608",
-  "cm88114957"
+  "cm88114957",
+  "cm114419704",
+  "cm153522021",
+  "cm168307808",
+  "cm17917467",
+  "cm20481550",
+  "cm48712474",
+  "cm51971710",
+  "cm59034446",
+  "cm90031391"
  ],
  "recent_creatives": [
   3,
@@ -601,6 +622,7 @@
   11,
   6,
   21,
-  13
+  13,
+  18
  ]
 }
