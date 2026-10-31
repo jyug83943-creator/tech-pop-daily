@@ -343,6 +343,18 @@
    "source_url": "https://www.theverge.com/tech/1023974/apple-intelligence-china-ios-27-3",
    "quality_score": 90,
    "creative_id": 21
+  },
+  {
+   "date": "2026-10-31 08:45",
+   "topic": "The biggest names in AI are backing a new way to opt out of scraping",
+   "title": "Can 1 Code Line Block AI Giants? 🛑 #shorts",
+   "origin": "gemini",
+   "file": "20261031_084149_the-biggest-names-in-ai-are-backing-a-ne.mp4",
+   "video_id": "R0xWCmabO0A",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1023763/openai-google-microsoft-ai-scraping-standard-opt-out",
+   "quality_score": 100,
+   "creative_id": 13
   }
  ],
  "recent_clip_ids": [
@@ -555,7 +567,16 @@
   "cm199940410",
   "cm2965793",
   "cm5899500",
-  "cm61014556"
+  "cm61014556",
+  "cm112971299",
+  "cm154120789",
+  "cm16128341",
+  "cm200194878",
+  "cm21146810",
+  "cm47525745",
+  "cm56797336",
+  "cm76270608",
+  "cm88114957"
  ],
  "recent_creatives": [
   3,
@@ -579,6 +600,7 @@
   17,
   11,
   6,
-  21
+  21,
+  13
  ]
 }
