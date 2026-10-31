@@ -331,6 +331,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
    "quality_score": 90,
    "creative_id": 6
+  },
+  {
+   "date": "2026-10-31 03:54",
+   "topic": "Apple Intelligence is finally coming to China with iOS 27.3",
+   "title": "Apple Intelligence Is Finally Coming To China! 📱 #shorts",
+   "origin": "gemini",
+   "file": "20261031_034532_apple-intelligence-is-finally-coming-to.mp4",
+   "video_id": "t_Ep1AXQIYw",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1023974/apple-intelligence-china-ios-27-3",
+   "quality_score": 90,
+   "creative_id": 21
   }
  ],
  "recent_clip_ids": [
@@ -535,7 +547,15 @@
   "cm17099135",
   "cm188894167",
   "cm2405182",
-  "cm9823175"
+  "cm9823175",
+  "cm172973602",
+  "cm17306",
+  "cm184907066",
+  "cm186234749",
+  "cm199940410",
+  "cm2965793",
+  "cm5899500",
+  "cm61014556"
  ],
  "recent_creatives": [
   3,
@@ -558,6 +578,7 @@
   8,
   17,
   11,
-  6
+  6,
+  21
  ]
 }
