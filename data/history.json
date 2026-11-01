@@ -379,6 +379,18 @@
    "source_url": "https://en.wikipedia.org/wiki/SMS",
    "quality_score": 90,
    "creative_id": 3
+  },
+  {
+   "date": "2026-11-01 08:48",
+   "topic": "Get in the spirit with these horrors from YouTube",
+   "title": "Why This 1983 Cannibal Film Went Viral Online 🎃 #shorts",
+   "origin": "gemini",
+   "file": "20261101_084537_get-in-the-spirit-with-these-horrors-fro.mp4",
+   "video_id": "aI0kEG5RZtc",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/entertainment/1024096/halloween-spirit-youtube-horror",
+   "quality_score": 90,
+   "creative_id": 1
   }
  ],
  "recent_clip_ids": [
@@ -615,10 +627,16 @@
   "cm196777512",
   "cm2738140",
   "cm38934153",
-  "cm5990354"
+  "cm5990354",
+  "cm128265589",
+  "cm174683909",
+  "cm181035153",
+  "cm19113725",
+  "cm48922093",
+  "cm73154590",
+  "cm756581"
  ],
  "recent_creatives": [
-  8,
   20,
   17,
   23,
@@ -641,6 +659,7 @@
   21,
   13,
   18,
-  3
+  3,
+  1
  ]
 }
