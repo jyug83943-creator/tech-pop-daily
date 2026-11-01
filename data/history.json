@@ -391,6 +391,18 @@
    "source_url": "https://www.theverge.com/entertainment/1024096/halloween-spirit-youtube-horror",
    "quality_score": 90,
    "creative_id": 1
+  },
+  {
+   "date": "2026-11-01 15:31",
+   "topic": "Seabirds racing home over the ocean can get jet-lagged",
+   "title": "Why Racing Seabirds Get Jet Lag 🐦 #shorts",
+   "origin": "gemini",
+   "file": "20261101_150954_seabirds-racing-home-over-the-ocean-can.mp4",
+   "video_id": "oWqgi-STr1s",
+   "ig_id": null,
+   "source_url": "https://arstechnica.com/science/2026/10/seabirds-racing-home-over-the-ocean-can-get-jet-lagged/",
+   "quality_score": 90,
+   "creative_id": 19
   }
  ],
  "recent_clip_ids": [
@@ -634,10 +646,18 @@
   "cm19113725",
   "cm48922093",
   "cm73154590",
-  "cm756581"
+  "cm756581",
+  "cm135575514",
+  "cm153588905",
+  "cm158184113",
+  "cm169578648",
+  "cm179195529",
+  "cm199577904",
+  "cm240839",
+  "cm733208",
+  "cm90022458"
  ],
  "recent_creatives": [
-  20,
   17,
   23,
   18,
@@ -660,6 +680,7 @@
   13,
   18,
   3,
-  1
+  1,
+  19
  ]
 }
