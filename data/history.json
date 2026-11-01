@@ -367,6 +367,18 @@
    "source_url": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
    "quality_score": 90,
    "creative_id": 18
+  },
+  {
+   "date": "2026-11-01 04:05",
+   "topic": "SMS",
+   "title": "Why Is An SMS Text Limit Exactly 160 Characters? 📱 #shorts",
+   "origin": "gemini",
+   "file": "20261101_035202_sms.mp4",
+   "video_id": "g_WVIFW43AQ",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/SMS",
+   "quality_score": 90,
+   "creative_id": 3
   }
  ],
  "recent_clip_ids": [
@@ -597,10 +609,15 @@
   "cm48712474",
   "cm51971710",
   "cm59034446",
-  "cm90031391"
+  "cm90031391",
+  "cm115909780",
+  "cm194283005",
+  "cm196777512",
+  "cm2738140",
+  "cm38934153",
+  "cm5990354"
  ],
  "recent_creatives": [
-  3,
   8,
   20,
   17,
@@ -623,6 +640,7 @@
   6,
   21,
   13,
-  18
+  18,
+  3
  ]
 }
