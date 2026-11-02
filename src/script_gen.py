@@ -156,8 +156,8 @@ def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> 
     if not lo <= words <= hi:
         problems.append(f"needs {lo}-{hi} words, got {words}")
     for s in sents:
-        if len(s["text"].split()) > 26:
-            problems.append("a sentence is too long")
+        if len(s["text"].split()) > 10:
+            problems.append("a sentence exceeds 10 words and may hold one visual too long")
             break
     full = " ".join(s["text"] for s in sents) + " " + script.get("title", "")
     if BANNED.search(full):
@@ -399,7 +399,7 @@ Creative direction for THIS video:
 - Suggested visual rhythm: {direction['visual_rhythm']}
 
 Writing rules:
-- {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
+- {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-10 words. Spoken English, simple words, energetic, curious, friendly. Split any longer thought into two visual beats.
 - Sentence 1 is a specific 5-7 word curiosity hook that stops the scroll in about 3 seconds at the actual voice speed. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
 - The first visual must show the concrete contradiction immediately: old versus modern hardware, an unusual mechanism, or the object whose origin is being questioned. Do not begin with generic typing, server-room, or smartphone filler when a more specific subject is available.
 - Do not reveal every key detail in the hook. Deliver only a partial payoff by sentence 3, build with source-supported clues or escalation, and place the core reveal in the final 20 percent of the script.
