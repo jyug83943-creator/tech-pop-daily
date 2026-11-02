@@ -45,13 +45,13 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) 
     for model in cfg["gemini"]["models"]:
         if model in _MISSING_MODELS:
             continue
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=120,
+                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=(15, 45),
                                   headers={"x-goog-api-key": key})
             except requests.RequestException as e:
                 last = f"{model}: {e}"
-                time.sleep(4 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
                 continue
             if r.status_code in (404,) or (r.status_code == 400 and "not found" in r.text.lower()):
                 last = f"{model}: model not available"
@@ -59,7 +59,7 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) 
                 break  # try next model
             if r.status_code == 429 or r.status_code >= 500:
                 last = f"{model}: HTTP {r.status_code}"
-                time.sleep(10 * (attempt + 1))
+                time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code != 200:
                 last = f"{model}: HTTP {r.status_code} {r.text[:300]}"

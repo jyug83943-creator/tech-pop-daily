@@ -54,7 +54,9 @@ instagram:
   max_hashtags: 12
 
 gemini:
-  models: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]
+  # Verified against the models available to this API key on 2026-11-02.
+  # Stable fallbacks prevent one unavailable preview model from stalling a run.
+  models: ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
 
 # ── Where facts come from ──
 # kind: news  -> a fresh article from the RSS feeds below (new launches, AI news, rumours)
