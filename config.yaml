@@ -12,10 +12,10 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  # At the measured ~3 words/second this targets roughly 22-29 seconds and
-  # avoids the weaker 30-45 second middle zone.
-  min_words: 65
-  max_words: 88
+  # GitHub's Kokoro voice measured ~2.2 words/second. The writer's inner
+  # margin therefore targets 56-64 words: roughly 25-29 seconds.
+  min_words: 52
+  max_words: 68
 
 # Editorial direction based on the channel's strongest early performers.
 content_strategy:

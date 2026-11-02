@@ -236,10 +236,10 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
     score, misses = 27, []
     hook = sents[0].get("text", "")
     hook_n = len(hook.split())
-    if 5 <= hook_n <= 12:
+    if 5 <= hook_n <= 7:
         score += 12
     else:
-        misses.append("make the hook 5-12 words")
+        misses.append("make the hook 5-7 words")
     if not re.match(r"(?i)^(did you know|imagine|in today|hey|hello|welcome)", hook):
         score += 8
     else:
@@ -400,7 +400,7 @@ Creative direction for THIS video:
 
 Writing rules:
 - {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
-- Sentence 1 is a specific 5-12 word curiosity hook that stops the scroll in 2 seconds. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
+- Sentence 1 is a specific 5-7 word curiosity hook that stops the scroll in about 3 seconds at the actual voice speed. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
 - The first visual must show the concrete contradiction immediately: old versus modern hardware, an unusual mechanism, or the object whose origin is being questioned. Do not begin with generic typing, server-room, or smartphone filler when a more specific subject is available.
 - Do not reveal every key detail in the hook. Deliver only a partial payoff by sentence 3, build with source-supported clues or escalation, and place the core reveal in the final 20 percent of the script.
 - Make the ending loop smoothly back into sentence 1 whenever it can sound natural: the final thought should set up, complete, or reframe the opening so a replay feels continuous. Never force a confusing loop or repeat the hook word-for-word.

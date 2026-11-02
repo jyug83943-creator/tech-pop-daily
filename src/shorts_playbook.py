@@ -12,7 +12,7 @@ import re
 
 # ── Numbers from the playbook ──
 TITLE_MIN, TITLE_MAX = 20, 40          # visible title ~40 chars, optimal 20-40 / 4-6 words
-HOOK_WORDS = (5, 12)                   # hook must land in the first 1-3 seconds
+HOOK_WORDS = (5, 7)                    # measured Kokoro pace: lands near 1-3 seconds
 HOOK_MAX_SECONDS = 3.0
 SCENE_MAX_SECONDS = 3.5                # visual change at least every ~3 seconds
 HASHTAGS_MAX, HASHTAG_CHARS_MAX = 5, 60

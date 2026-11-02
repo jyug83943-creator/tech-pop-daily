@@ -32,6 +32,7 @@ def main():
         # news goes stale while it waits in the queue; the fallback bank would repeat itself
         cfg["categories"] = [c for c in cfg["categories"] if script_gen.cat_info(c).get("kind") == "wiki"]
         args.no_upload = True
+    requested_upload = not args.no_upload and os.environ.get("UPLOAD", "true").lower() != "false"
     history = load_history()
     stamp = time.strftime("%Y%m%d_%H%M%S")
     seed = int(time.time())
@@ -71,6 +72,9 @@ def main():
         + (f" - {'; '.join(check['risks'])}" if check["risks"] else ""))
     for note in check["notes"]:
         log(f"  tip: {note}")
+    quality_blocked = check["status"] != "PASS"
+    if quality_blocked and requested_upload:
+        log("Upload blocked by Shorts quality gate; rendering an artifact for review only.")
     scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
                                   visual_seed=seed, template_id=template_id)
 
@@ -105,9 +109,10 @@ def main():
     entry["seconds"] = check["seconds"]
     entry["category"] = script.get("category", "")
     entry["format"] = script.get("format", "")
+    entry["upload_blocked"] = quality_blocked
     if args.queue:
         entry["queued"] = True
-    want_upload = not args.no_upload and os.environ.get("UPLOAD", "true").lower() != "false"
+    want_upload = requested_upload and not quality_blocked
     failed = False
     if want_upload:
         if not upload.credentials_present():
