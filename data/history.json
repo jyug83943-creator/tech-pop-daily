@@ -403,6 +403,18 @@
    "source_url": "https://arstechnica.com/science/2026/10/seabirds-racing-home-over-the-ocean-can-get-jet-lagged/",
    "quality_score": 90,
    "creative_id": 19
+  },
+  {
+   "date": "2026-11-02 04:04",
+   "topic": "Flock keeps ignoring requests to cancel its contracts",
+   "title": "Cities Canceled These Cameras But Flock Reinstalled Them 📹 #shorts",
+   "origin": "gemini",
+   "file": "20261102_035704_flock-keeps-ignoring-requests-to-cancel.mp4",
+   "video_id": "DfhwPcn6spk",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/tech/1024232/flock-ignoring-cancel-contracts",
+   "quality_score": 90,
+   "creative_id": 16
   }
  ],
  "recent_clip_ids": [
@@ -655,10 +667,17 @@
   "cm199577904",
   "cm240839",
   "cm733208",
-  "cm90022458"
+  "cm90022458",
+  "cm146377197",
+  "cm184601545",
+  "cm191315141",
+  "cm2111144",
+  "cm23372733",
+  "cm27644641",
+  "cm4400612",
+  "cm5748478"
  ],
  "recent_creatives": [
-  17,
   23,
   18,
   4,
@@ -681,6 +700,7 @@
   18,
   3,
   1,
-  19
+  19,
+  16
  ]
 }
