@@ -96,8 +96,9 @@ def post(count: int) -> None:
                     entry["ig_error"] = str(e)[:300]
         if ok:
             POSTED.mkdir(exist_ok=True)
-            for f in (path, path.with_suffix(".json")):
-                shutil.move(str(f), POSTED / f.name)
+            for f in (path, path.with_suffix(".json"), path.with_suffix(".jpg")):
+                if f.exists():
+                    shutil.move(str(f), POSTED / f.name)
             posted += 1
         else:
             st["fails"][path.name] = st["fails"].get(path.name, 0) + 1

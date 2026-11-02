@@ -6,6 +6,7 @@ from urllib.parse import quote_plus
 
 import requests
 
+from . import shorts_playbook
 from .common import log
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
@@ -38,9 +39,7 @@ def affiliate_link(script: dict, cfg: dict):
 
 
 def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
-    title = script["title"].strip()
-    if "#shorts" not in title.lower() and len(title) <= 90:
-        title = f"{title} #shorts"
+    title = shorts_playbook.clean_title(script["title"])
     lines = [script.get("description", "").strip(), ""]
     link = affiliate_link(script, cfg)
     if link:
@@ -50,13 +49,13 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
     clean_credits = sorted(set(c for c in credits if c))
     if clean_credits:
         lines.append("Photo/video credits: " + "; ".join(clean_credits)[:700])
-    if script.get("category", "").startswith("tech company news"):
+    if script.get("finance"):
         lines.append("Information only. This is not financial advice.")
     lines.append("This video uses an AI-generated voice.")
     lines.append(f"New tech every day on {cfg['channel']['handle']} – subscribe so you don't miss one!")
     lines.append("")
     tags_ht = [f"#{t.replace(' ', '')}" for t in script.get("tags", [])[:3]]
-    lines.append(" ".join(cfg["upload"].get("extra_hashtags", []) + tags_ht))
+    lines.append(shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", [])))
     desc = "\n".join(lines)
     tags, total = [], 0
     for t in script.get("tags", []) + ["tech", "technology", "shorts", "tech news", "gadgets"]:
@@ -71,7 +70,8 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
         ig_lines += ["Link in bio for the price. " + cfg["affiliate"].get("disclosure", ""), ""]
     ig_lines += [f"Follow {cfg['channel']['handle']} for daily tech updates.", "", ig_tags]
     return {"title": _clean(title, 100), "description": _clean(desc, 4900), "tags": tags,
-            "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link}
+            "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link,
+            "pinned_comment": shorts_playbook.pinned_comment(script)}
 
 
 def upload_video(path, meta: dict, cfg: dict) -> str:

@@ -1,0 +1,18 @@
+{
+  "_note": "Calendar hooks for planner.py. 'anniversary' dates are widely documented but must be re-checked in the source article before a video goes out (the engine only uses what the fetched article says). 'industry' entries have no fixed day, so they only add a monthly note. Black Friday and Cyber Monday are computed in planner.py.",
+  "events": [
+    {"month": 7,  "day": 20, "kind": "anniversary", "name": "Apollo 11 Moon landing (1969)", "topic": "Apollo Guidance Computer"},
+    {"month": 10, "day": 29, "kind": "anniversary", "name": "First ARPANET message (1969)", "topic": "ARPANET"},
+    {"month": 11, "day": 20, "kind": "anniversary", "name": "Windows 1.0 release (1985)", "topic": "Windows 1.0"},
+    {"month": 12, "day": 3,  "kind": "anniversary", "name": "First SMS sent (1992)", "topic": "Short Message Service"},
+    {"month": 1,  "day": 9,  "kind": "anniversary", "name": "iPhone unveiled (2007)", "topic": "iPhone (1st generation)"},
+    {"month": 9,  "day": 4,  "kind": "anniversary", "name": "Google incorporated (1998)", "topic": "Google"},
+    {"month": 1,  "day": 0,  "kind": "industry", "name": "CES (early January, Las Vegas): phone, PC and AI-gadget launches", "topic": ""},
+    {"month": 2,  "day": 0,  "kind": "industry", "name": "Mobile World Congress (late Feb / early Mar, Barcelona): phone and 5G news", "topic": ""},
+    {"month": 5,  "day": 0,  "kind": "industry", "name": "Google I/O and Computex season (May-June): AI and PC hardware news", "topic": ""},
+    {"month": 6,  "day": 0,  "kind": "industry", "name": "Apple WWDC (June): OS and software news", "topic": ""},
+    {"month": 9,  "day": 0,  "kind": "industry", "name": "iPhone launch season (September): phone news peaks", "topic": ""},
+    {"month": 10, "day": 0,  "kind": "industry", "name": "India festive-season sales (around Diwali, dates vary): phone and laptop deal interest", "topic": ""},
+    {"month": 11, "day": 0,  "kind": "industry", "name": "Indian festive-season and Black Friday deals: buyer-guide interest, affiliate window", "topic": ""}
+  ]
+}

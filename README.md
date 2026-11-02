@@ -32,6 +32,14 @@ Original Mind Pop Facts files are saved in `_original/`.
 - YouTube "synthetic media" flag is on and the description says the voice is AI.
 - Only free-licence photos (Pexels, Unsplash, Commons CC/PD) – no Google Images scraping.
 
+## Offline tools (no internet, no keys)
+```bash
+python -m src.planner      # 30-day calendar + idea table -> data/plan/
+python -m src.review       # audit config, history and rendered videos -> data/plan/audit.md
+```
+Add topic ideas in `assets/idea_bank.json` (research leads only; the engine still takes facts from the fetched article).
+Inside Claude Code the same tools are wrapped by the `/techpop` skill (`.claude/skills/techpop/`).
+
 ## Run locally
 ```bash
 pip install -r requirements.txt

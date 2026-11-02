@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, music, render, script_gen, tts, upload, visuals
+from . import captions, music, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -36,11 +36,11 @@ def main():
     stamp = time.strftime("%Y%m%d_%H%M%S")
     seed = int(time.time())
     recent_creatives = history.get("recent_creatives", [])[-8:]
-    creative_id = seed % 24
+    creative_id = seed % 36
     while creative_id in recent_creatives:
-        creative_id = (creative_id + 1) % 24
+        creative_id = (creative_id + 1) % 36
     template_id = creative_id % 6
-    caption_theme = (creative_id // 6) % 4
+    caption_theme = (creative_id // 6) % 6
     caption_y = [1110, 1230, 1010, 1320, 1160, 1260][template_id]
     history.setdefault("recent_creatives", []).append(creative_id)
     log(f"Creative package: template {template_id + 1}, caption theme {caption_theme + 1}")
@@ -66,6 +66,11 @@ def main():
     # 3. visuals
     log("Finding visuals…")
     durs = render.scene_durations(voice, total)
+    check = shorts_playbook.predict(script, durs, total)
+    log(f"Shorts check: {check['status']} ({check['seconds']}s, {check['length_zone']})"
+        + (f" - {'; '.join(check['risks'])}" if check["risks"] else ""))
+    for note in check["notes"]:
+        log(f"  tip: {note}")
     scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
                                   visual_seed=seed, template_id=template_id)
 
@@ -81,11 +86,14 @@ def main():
     dest = QUEUE if args.queue else OUT
     dest.mkdir(exist_ok=True)
     out_path = dest / f"{stamp}_{slugify(script['topic'])}.mp4"
-    render.render_video(scenes, durs, voice, track, ass, total, cfg, work, out_path, style_seed=seed)
+    render.render_video(scenes, durs, voice, track, ass, total, cfg, work, out_path,
+                        style_seed=seed, template_id=template_id)
     log(f"Video ready: {out_path.name} ({out_path.stat().st_size / 1e6:.1f} MB, {total:.1f}s)")
+    cover = render.extract_cover(out_path, at=min(1.5, total / 2))
 
     credits = [m.get("credit", "") for m in scenes if m["kind"] in ("video", "image")]
     meta = upload.build_metadata(script, cfg, credits)
+    meta["cover"] = cover.name if cover else None
     (dest / f"{out_path.stem}.json").write_text(json.dumps({"meta": meta, "script": script}, indent=1, ensure_ascii=False))
 
     # 7. upload
@@ -93,6 +101,10 @@ def main():
              "origin": script["origin"], "file": out_path.name, "video_id": None, "ig_id": None,
              "source_url": script.get("source_url", ""), "quality_score": script.get("quality_score")}
     entry["creative_id"] = creative_id
+    entry["shorts_check"] = check["status"]
+    entry["seconds"] = check["seconds"]
+    entry["category"] = script.get("category", "")
+    entry["format"] = script.get("format", "")
     if args.queue:
         entry["queued"] = True
     want_upload = not args.no_upload and os.environ.get("UPLOAD", "true").lower() != "false"

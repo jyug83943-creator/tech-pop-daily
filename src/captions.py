@@ -49,10 +49,12 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0,
         ("Anton", 108, "&H004CFF6B", 7, 3),
         ("Poppins ExtraBold", 92, "&H00FF9A35", 9, 6),
         ("Poppins Black", 96, "&H00FF66E8", 6, 7),
+        ("Anton", 112, "&H0000A5FF", 10, 1),
+        ("Poppins ExtraBold", 88, "&H00FFFFFF", 4, 0),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
-    label_y = [250, 300, 225, 285][theme % 4]
-    handle_y = [400, 445, 375, 425][theme % 4]
+    label_y = [250, 300, 225, 285, 350, 190][theme % len(themes)]
+    handle_y = [400, 445, 375, 425, 500, 335][theme % len(themes)]
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -93,7 +95,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if end - start < 0.45:
             continue
         x = 540 if cards % 2 == 0 else (500 if theme % 2 else 580)
-        y = [650, 720, 610, 690][theme % 4] + cards * 34
+        y = [650, 720, 610, 690, 770, 580][theme % len(themes)] + cards * 34
         anim = "\\fad(100,140)\\fscx84\\fscy84\\t(0,140,\\fscx100\\fscy100)"
         lines.append(f"Dialogue: 3,{_ass_time(start)},{_ass_time(end)},Fact,,0,0,0,,"
                      f"{{\\an5\\pos({x},{y}){anim}}}{card}")

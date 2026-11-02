@@ -60,14 +60,20 @@ def emoji_png(emoji, out_path, size=470):
     return out_path
 
 
-def render_scene(media, dur, idx, workdir, style_seed=0):
+def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
     out = workdir / f"scene_{idx:02d}.mp4"
     d = f"{dur:.3f}"
     rng = random.Random(style_seed + idx * 1009)
     fade_out = max(0.0, dur - 0.14)
     # Mix smooth transitions with retention-friendly hard cuts. A full video no
     # longer feels like one repeated slideshow transition.
-    transition = (style_seed + idx) % 4
+    # Each template gets its own editing rhythm: punchy cuts, soft fades,
+    # alternating beats, or a mixed editorial cadence.
+    transition = (template_id * 2 + idx) % 4
+    if template_id == 0:
+        transition = 0
+    elif template_id == 1:
+        transition = 2
     if transition == 0:
         scene_fade = ""  # hard cut / pattern interrupt
     elif transition == 1:
@@ -80,7 +86,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0):
         w, h = _probe_size(src)
         pre = []
         if clip_dur > dur + 1.0:
-            pre = ["-ss", f"{random.uniform(0, min(clip_dur - dur - 0.5, 8)):.2f}"]
+            pre = ["-ss", f"{rng.uniform(0, min(clip_dur - dur - 0.5, 8)):.2f}"]
         if w / max(h, 1) > 0.75:  # landscape clip: blurred backdrop + full clip in the middle
             vf = (f"[0:v]fps={FPS},split[a][b];"
                   f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:3,eq=brightness=-0.12[bg];"
@@ -88,7 +94,15 @@ def render_scene(media, dur, idx, workdir, style_seed=0):
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
                    "-filter_complex", vf, "-map", "[v]", "-an", *X264, str(out)]
         else:
-            vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+            # Some packages use a subtle animated handheld/push movement while
+            # others stay locked like clean documentary footage.
+            if template_id in (0, 4):
+                crop = (f"scale={int(W * 1.10)}:{int(H * 1.10)}:force_original_aspect_ratio=increase:flags=lanczos,"
+                        f"crop={W}:{H}:x='(in_w-out_w)*(0.5+0.32*sin(n/43))':"
+                        f"y='(in_h-out_h)*(0.5+0.22*cos(n/57))'")
+            else:
+                crop = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+            vf = (f"{crop},"
                   f"fps={FPS},eq=saturation={rng.uniform(1.03, 1.16):.2f}:contrast=1.04"
                   f"{scene_fade},setsar=1,format=yuv420p")
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
@@ -137,9 +151,11 @@ def scene_durations(tts: dict, total: float):
     return [max(0.4, e - s) for s, e in zip(starts, ends)]
 
 
-def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path, style_seed=0):
+def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path,
+                 style_seed=0, template_id=0):
     log("Rendering scenes…")
-    parts = [render_scene(m, d, i, workdir, style_seed) for i, (m, d) in enumerate(zip(scenes, scene_durs))]
+    parts = [render_scene(m, d, i, workdir, style_seed, template_id)
+             for i, (m, d) in enumerate(zip(scenes, scene_durs))]
     lst = workdir / "scenes.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
     base = workdir / "base.mp4"
@@ -153,10 +169,23 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     # FFmpeg filter arguments treat the colon in a Windows drive letter as an
     # option separator, even when the value is quoted.
     fonts_dir = str(FONTS).replace("\\", "/").replace(":", r"\:")
+    grades = [
+        "eq=contrast=1.12:saturation=1.18:brightness=-0.03,unsharp=5:5:0.65",  # punchy creator
+        "eq=contrast=1.04:saturation=0.88:brightness=0.01,vignette=PI/5",       # cinematic editorial
+        "eq=contrast=1.08:saturation=1.05,colorbalance=rs=.06:gs=.02:bs=-.04,drawbox=x=24:y=24:w=iw-48:h=ih-48:c=white@0.22:t=4",  # warm archive
+        "hue=s=0,eq=contrast=1.25:brightness=-0.04,vignette=PI/4",              # monochrome documentary
+        "eq=contrast=1.10:saturation=1.32,colorbalance=rs=.04:bs=.05,unsharp=7:7:0.8,drawgrid=w=180:h=180:t=1:c=white@0.035",  # neon tech
+        "eq=contrast=0.98:saturation=0.72:brightness=0.03,drawbox=x=38:y=38:w=iw-76:h=ih-76:c=white@0.35:t=6",  # soft minimal
+    ]
+    bar_colors = ["0xFFE600", "0x4CFF6B", "0xFF9A35", "0xFFFFFF", "0xFF66E8", "0x56D9FF"]
+    logo_x = ["(W-w)/2", "70", "W-w-70", "(W-w)/2", "70", "W-w-70"][template_id % 6]
+    logo_y = ["610", "520", "520", "690", "600", "450"][template_id % 6]
+    logo_width = [360, 280, 310, 390, 300, 250][template_id % 6]
+    grade = grades[template_id % len(grades)]
     fc = (
-        f"[0:v]eq=contrast=1.05:saturation=1.12:brightness=-0.02[v0];"
-        f"[4:v]scale=330:-1,format=rgba,fade=t=in:st={t_end:.2f}:d=0.3:alpha=1[bm];"
-        f"[v0][bm]overlay=x=(W-w)/2:y=610:enable='gte(t,{t_end:.2f})':shortest=1[v0b];"
+        f"[0:v]{grade}[v0];"
+        f"[4:v]scale={logo_width}:-1,format=rgba,fade=t=in:st={t_end:.2f}:d=0.3:alpha=1[bm];"
+        f"[v0][bm]overlay=x={logo_x}:y={logo_y}:enable='gte(t,{t_end:.2f})':shortest=1[v0b];"
         f"[v0b]subtitles={ass_path.name}:fontsdir='{fonts_dir}'[v1];"
         f"[3:v]format=rgba[bar];"
         f"[v1][bar]overlay=x='-w+w*t/{T}':y=0:shortest=1,format=yuv420p[v];"
@@ -169,10 +198,26 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     )
     run(["ffmpeg", "-y", "-v", "error",
          "-i", base.name, "-i", str(tts["wav"]), *music_in,
-         "-f", "lavfi", "-i", f"color=c=0xFFE600:s={W}x10:r={FPS}",
+         "-f", "lavfi", "-i", f"color=c={bar_colors[template_id % 6]}:s={W}x10:r={FPS}",
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", T,
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
          str(out_path)], cwd=workdir)
     return out_path
+
+
+def extract_cover(video_path, at: float = 1.5):
+    """Still of the first beat (label, first caption, hook picture) as <video>.jpg.
+
+    Shorts show an auto frame in the feed; a custom image only appears on the channel page and in search,
+    and an Instagram Reel can use it as the cover. Offline, best effort: returns None if ffmpeg fails.
+    """
+    cover = video_path.with_suffix(".jpg")
+    try:
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at:.2f}", "-i", str(video_path),
+             "-frames:v", "1", "-q:v", "2", str(cover)])
+    except Exception as e:  # noqa: BLE001
+        log(f"  cover frame skipped: {e}")
+        return None
+    return cover if cover.exists() else None

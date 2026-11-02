@@ -1,0 +1,39 @@
+# Tech Pop Daily – project notes for Claude
+
+Automated tech-news and tech-history YouTube Shorts + Instagram Reels engine (see README.md).
+Pipeline: `src/main.py` → script_gen → tts → visuals → music → captions → render → upload.
+
+## YouTube skill (`/youtube`)
+
+The `claude-youtube` skill (AgriciDaniel/claude-youtube) is installed in `.claude/skills/youtube/`.
+Full upstream clone: `vendor/claude-youtube/` (gitignored; `git pull` there to update, then re-copy
+`vendor/claude-youtube/skills/claude-youtube/*` into `.claude/skills/youtube/`).
+
+Channel context for the skill's context-gathering step (do not ask the user again):
+- Niche: AI-voiced tech news, gadget launches, rumours and tech-history facts, vertical Shorts only, 3 per day
+- Format type: Shorts-first channel (`templates/shorts-first-channel.md`)
+- Size tier: New (< 1K subscribers) – confirm in YouTube Studio before tier-specific advice
+- Goal: Growth first, then YouTube Partner Program monetisation
+- Handle: @TechPopDaily
+- Hard limits: source-backed facts only, no invented quotes, no financial advice, AI-voice disclosure stays on
+
+Useful commands here: `/youtube hook`, `/youtube shorts`, `/youtube ideate`, `/youtube seo`,
+`/youtube analyze`, `/youtube calendar`, `/youtube audit`.
+Execution scripts (`.claude/skills/youtube/execution/`) need `YOUTUBE_API_KEY` or
+`~/.claude/youtube-credentials.json`; analytics needs OAuth with the Analytics scope, which the
+upload refresh token does not have.
+
+## Where the skill's rules are applied in code
+
+`src/shorts_playbook.py` holds the numbers from the Shorts playbook, retention guide and SEO playbook:
+- `script_gen.py`: hook mechanism (5 types from the hook sub-skill) and Shorts rules go into the writer prompt; title length feeds `quality_score`
+- `upload.py`: title without `#shorts`, 1–5 hashtags within 60 characters, `pinned_comment` saved in the output JSON
+- `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
+
+## Offline tools (no network, no API keys)
+
+Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube skill) routes to:
+- `python -m src.planner`: 30-day calendar + idea table in `data/plan/` (rotation comes from `script_gen.pick_category_and_format`; times from the workflow cron; events from `assets/tech_events.json`)
+- `python -m src.review`: static audit of config, history, `out/` and `queue/` into `data/plan/audit.md`
+- `assets/idea_bank.json` (via `src/ideas.py`): Wikipedia titles with an angle; shown to the writer as unused leads and assigned to evergreen calendar slots. Leads, never facts.
+- Gotcha: `main.py` writes `data/history.json` even with `--no-upload`, so test renders shift the category rotation.

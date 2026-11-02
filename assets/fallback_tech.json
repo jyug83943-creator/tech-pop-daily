@@ -4,7 +4,7 @@
   "topic": "Short Message Service",
   "wiki_title": "SMS",
   "label": "FIRST EVER TEXT",
-  "title": "The first text message ever sent was just 2 words 📱",
+  "title": "First Text Message: Just 2 Words 📱",
   "description": "On December 3, 1992 the very first SMS was sent. It was a simple holiday greeting.",
   "tags": [
    "sms",
@@ -59,7 +59,7 @@
   "topic": "Computer mouse",
   "wiki_title": "Computer mouse",
   "label": "FIRST COMPUTER MOUSE",
-  "title": "The first computer mouse was made of wood 🖱️",
+  "title": "First Computer Mouse Was Wooden 🖱️",
   "description": "Before plastic mice, there was a wooden box with two wheels.",
   "tags": [
    "computer mouse",
@@ -113,7 +113,7 @@
   "topic": "History of the World Wide Web",
   "wiki_title": "World Wide Web",
   "label": "FIRST WEBSITE",
-  "title": "The very first website is older than you think 🌐",
+  "title": "First Website Is Older Than You Think 🌐",
   "description": "The first website went live at CERN, and it explained the web itself.",
   "tags": [
    "first website",
@@ -168,8 +168,8 @@
   "topic": "Apollo Guidance Computer",
   "wiki_title": "Apollo Guidance Computer",
   "label": "APOLLO COMPUTER",
-  "title": "The computer that landed on the Moon had 4KB of RAM 🚀",
-  "description": "Your phone is millions of times more powerful than the Apollo guidance computer.",
+  "title": "The 4KB Computer That Flew Apollo 🚀",
+  "description": "Apollo's guidance computer used about 4KB of erasable memory and kept critical guidance tasks running.",
   "tags": [
    "apollo",
    "moon landing",
@@ -181,39 +181,44 @@
   "product": "",
   "sentences": [
    {
-    "text": "The computer that guided Apollo to the Moon had about four kilobytes of RAM.",
-    "visual": "moon surface",
+    "text": "Four kilobytes of RAM helped guide Apollo to the Moon.",
+    "visual": "Apollo computer panel",
     "emoji": "🚀"
    },
    {
-    "text": "That's roughly two thousand words of working memory.",
-    "visual": "computer chip",
+    "text": "That was 2,048 words of erasable working memory.",
+    "visual": "vintage memory board",
     "emoji": "🧠"
    },
    {
-    "text": "Its program memory held about seventy two kilobytes, woven by hand as wires.",
-    "visual": "circuit board close up",
+    "text": "Its fixed program memory stored nearly 37,000 words.",
+    "visual": "core memory closeup",
     "emoji": "🧵"
    },
    {
-    "text": "The whole machine weighed around thirty two kilograms.",
-    "visual": "spacecraft",
+    "text": "Engineers encoded that software in core rope memory.",
+    "visual": "woven computer memory",
+    "emoji": "🧵"
+   },
+   {
+    "text": "The computer weighed about 32 kilograms.",
+    "visual": "Apollo computer hardware",
     "emoji": "⚖️"
    },
    {
-    "text": "A single photo on your phone is bigger than all of its memory combined.",
-    "visual": "smartphone camera",
-    "emoji": "📸"
+    "text": "During Apollo 11, it issued overload alarms.",
+    "visual": "Apollo mission control",
+    "emoji": "⚠️"
    },
    {
-    "text": "Yet it helped humans land on another world.",
-    "visual": "astronaut",
+    "text": "Its priority system kept critical guidance tasks running.",
+    "visual": "astronaut lunar module",
     "emoji": "🌕"
    },
    {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
+    "text": "Would you trust four kilobytes on a Moon landing?",
+    "visual": "Moon landing cockpit",
+    "emoji": "🤔"
    }
   ],
   "source_name": "Wikipedia"
@@ -223,7 +228,7 @@
   "topic": "Google",
   "wiki_title": "Google",
   "label": "GOOGLE'S FIRST NAME",
-  "title": "Google was almost called something else 🔍",
+  "title": "Google's Original Name Was BackRub 🔍",
   "description": "Google's first name was BackRub, and the final name is a math joke.",
   "tags": [
    "google",

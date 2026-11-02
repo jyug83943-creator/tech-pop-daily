@@ -12,8 +12,22 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  min_words: 70
-  max_words: 120
+  # At the measured ~3 words/second this targets roughly 22-29 seconds and
+  # avoids the weaker 30-45 second middle zone.
+  min_words: 65
+  max_words: 88
+
+# Editorial direction based on the channel's strongest early performers.
+content_strategy:
+  priority_angles:
+    - "surprising origin stories behind everyday computing hardware"
+    - "old or forgotten technology still used inside modern systems"
+    - "early internet, messaging and software decisions with unexpected consequences"
+    - "popular tech-origin myths tested against documented history"
+  research_leads:
+    - "Investigate the real history of QWERTY without claiming it was designed to slow typists unless the source proves that."
+    - "Investigate why modern data centres still use magnetic tape, accurately distinguishing current tape systems from Cold War hardware."
+    - "Investigate documented quirks or costly consequences connected to the earliest web browsers; reject the angle if no reliable source supports it."
 
 voice:
   engine: kokoro
@@ -59,15 +73,18 @@ sources:
 categories:
   - { name: "new smartphones and mobile launches", kind: news }
   - { name: "AI tools and AI news", kind: news }
-  - { name: "laptops and PCs", kind: news }
-  - { name: "RAM, SSDs, GPUs and PC hardware", kind: news }
-  - { name: "AI and the jobs market", kind: news }
-  - { name: "5G, 6G and mobile networks", kind: news }
+  - { name: "surprising laptop and PC design history", kind: wiki, origins: true }
+  - { name: "how RAM, SSDs, GPUs and PC hardware work", kind: wiki }
+  - { name: "documented history of automation and computing jobs", kind: wiki }
+  - { name: "how mobile networks evolved from 1G to 6G", kind: wiki, origins: true }
   - { name: "upcoming tech and rumours", kind: news, rumour: true }
-  - { name: "software, apps and operating systems", kind: news }
-  - { name: "tech company news (information only, not investment advice)", kind: news, finance: true }
+  - { name: "surprising software, app and operating-system origins", kind: wiki, origins: true }
+  - { name: "tech company and product decisions (information only, not investment advice)", kind: wiki, finance: true }
   - { name: "how a piece of tech works (chips, memory, batteries, networks)", kind: wiki }
   - { name: "tech company and product history", kind: wiki }
+  - { name: "surprising origins of keyboards, mice, screens and everyday computer hardware", kind: wiki, origins: true }
+  - { name: "old technology still powering modern computers and data centres", kind: wiki, origins: true }
+  - { name: "early internet, browsers, email and messaging history", kind: wiki, origins: true }
   - { name: "famous tech founders and public figures, career facts only", kind: wiki, people: true }
   - { name: "celebrities and tech: sourced career and business facts only", kind: wiki, people: true }
   - { name: "space tech, robots and EVs", kind: news }
@@ -91,10 +108,12 @@ formats:
     brief: "Lead with a strange result, hold back the cause briefly, then reveal and explain the source-supported reason."
   - name: "then versus now"
     brief: "Contrast the subject's earlier version with what changed later, using only comparisons supported by the source."
+  - name: "surprising tech origin"
+    brief: "Show a familiar modern technology, trace one strange documented origin, and save the strongest source-supported connection for the end."
 
 # ── Affiliate monetisation (Amazon Associates India search links) ──
 affiliate:
-  enabled: true                    # link is added automatically once a tag exists (does nothing without one)
+  enabled: false                   # enable only after replacing the placeholder Associates tag below
   amazon_in_tag: "YOUR-TAG-21"     # <- your Associates tag (e.g. yourname-21), or set the AMAZON_IN_TAG secret instead
   # When the video is not about one specific product, a category match falls back to a generic search.
   # key = text found in the category name, value = Amazon search words

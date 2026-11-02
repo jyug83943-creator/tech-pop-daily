@@ -17,7 +17,7 @@ import time
 
 import requests
 
-from . import news
+from . import ideas, news, shorts_playbook
 from .common import ASSETS, ROOT, log, user_agent
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -134,15 +134,9 @@ def evidence_ok(quote: str, source_norm: str) -> bool:
     q = _norm(quote)
     if len(q) < 12:
         return False
-    if q in source_norm:
-        return True
-    # tolerate small differences: require 85% of 5-word shingles to appear
-    words = q.split()
-    if len(words) < 6:
-        return False
-    shingles = [" ".join(words[i:i + 5]) for i in range(len(words) - 4)]
-    hits = sum(1 for sh in shingles if sh in source_norm)
-    return hits / len(shingles) >= 0.85
+    # Evidence must be a contiguous source fragment. Normalization only ignores
+    # typography and punctuation; it does not permit paraphrased "quotes".
+    return q in source_norm
 
 
 def clean_sentence(s: str) -> str:
@@ -177,7 +171,7 @@ def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> 
         else:
             src = _norm(source_text)
             ok = sum(1 for c in claims if evidence_ok(c.get("evidence", ""), src))
-            if ok / len(claims) < 0.8:
+            if ok != len(claims):
                 problems.append(f"only {ok}/{len(claims)} claims backed by the article")
     return problems
 
@@ -186,16 +180,40 @@ def creative_direction(article_title: str, fmt_name: str) -> dict:
     """Stable creative brief: different subjects get different story mechanics."""
     seed = int(hashlib.sha256(f"{article_title}|{fmt_name}".encode()).hexdigest()[:12], 16)
     rng = random.Random(seed)
-    return {
-        "hook": rng.choice([
-            "a counterintuitive truth", "a specific unanswered question", "a surprising result first",
-            "a two-line mini mystery", "a sharp then-versus-now contrast", "an unexpected number",
-        ]),
-        "arc": rng.choice([
-            "mystery → clue → reveal → why it matters", "result → cause → twist → implication",
-            "old belief → correction → proof → audience choice", "tiny timeline → turning point → present-day payoff",
-            "ordinary setup → escalating details → unexpected final fact",
-        ]),
+    flows = [
+        {"name": "cold-open mystery", "hook": "show the strange object or result before naming it",
+         "arc": "unexplained image → two clues → false assumption removed → late identity reveal",
+         "pacing": "short-short-long beats, then a one-line reveal", "voice": "curious investigator"},
+        {"name": "reverse timeline", "hook": "open in the present with an old technology still at work",
+         "arc": "modern result → step backward → origin moment → return to today",
+         "pacing": "fast opening, measured history, sharp present-day payoff", "voice": "confident documentarian"},
+        {"name": "myth trial", "hook": "state the familiar belief as a question, not a fact",
+         "arc": "popular claim → source evidence → complication → precise verdict",
+         "pacing": "rapid claim, slower evidence, decisive ending", "voice": "fair-minded fact checker"},
+        {"name": "object biography", "hook": "introduce one physical object through its strangest feature",
+         "arc": "object close-up → original problem → design choice → modern legacy",
+         "pacing": "steady discovery with one visual change per sentence", "voice": "enthusiastic museum guide"},
+        {"name": "cause withheld", "hook": "lead with a surprising documented outcome",
+         "arc": "outcome → failed guesses → mechanism → cause revealed near the end",
+         "pacing": "escalating clues with increasingly shorter lines", "voice": "playful puzzle setter"},
+        {"name": "number ladder", "hook": "open with the smallest or strangest verified number",
+         "arc": "number → concrete scale → larger consequence → strongest number last",
+         "pacing": "crisp numerical beats separated by plain-language context", "voice": "excited explainer"},
+        {"name": "split-screen contrast", "hook": "put the old and modern versions side by side immediately",
+         "arc": "then versus now → one similarity → key difference → surprising surviving link",
+         "pacing": "alternating old/new beats with a pause before the connection", "voice": "visual storyteller"},
+        {"name": "chain reaction", "hook": "begin with the final consequence without exaggerating it",
+         "arc": "consequence → decision → technical constraint → origin of the chain",
+         "pacing": "each sentence reveals one earlier link", "voice": "precise dramatic narrator"},
+        {"name": "three doors", "hook": "offer three plausible explanations visually",
+         "arc": "three possibilities → eliminate one → eliminate another → sourced answer",
+         "pacing": "quick options followed by a clean reveal", "voice": "interactive host"},
+        {"name": "mini documentary", "hook": "open on a specific date, place, or prototype",
+         "arc": "scene setting → problem → breakthrough → overlooked consequence",
+         "pacing": "cinematic opening, brisk middle, reflective final beat", "voice": "compact documentary narrator"},
+    ]
+    flow = dict(rng.choice(flows))
+    flow.update({
         "cta": rng.choice([
             "ask viewers to choose between two specific options", "ask for one-word predictions",
             "ask whether the result is impressive or worrying", "invite a follow for the next related discovery",
@@ -206,7 +224,8 @@ def creative_direction(article_title: str, fmt_name: str) -> dict:
             "archive-like image, modern comparison, close-up mechanism, scale shot",
             "person using tech, interface detail, physical component, real-world consequence",
         ]),
-    }
+    })
+    return flow
 
 
 def quality_score(script: dict) -> tuple[int, list[str]]:
@@ -245,11 +264,10 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
         score += 10
     else:
         misses.append("end with one easy topic-specific interaction")
-    title_n = len(script.get("title", ""))
-    if 24 <= title_n <= 60:
+    if shorts_playbook.title_ok(script.get("title", "")):
         score += 7
     else:
-        misses.append("make the title 24-60 characters")
+        misses.append(f"make the title {shorts_playbook.TITLE_MIN}-{shorts_playbook.TITLE_MAX} characters with the keyword first")
     label_n = len(script.get("label", ""))
     if 5 <= label_n <= 22:
         score += 6
@@ -318,6 +336,19 @@ def _candidates(cfg, category, history):
     who = ("- Living public figures are allowed, but ONLY for documented career, business or technology facts. "
            "No health, family, relationships, scandal, rumours or controversy.\n") if people else \
           "- Avoid living people.\n"
+    strategy = cfg.get("content_strategy", {})
+    angles = strategy.get("priority_angles", []) if category.get("origins") else []
+    leads = strategy.get("research_leads", []) if category.get("origins") else []
+    strategy_text = ""
+    if angles:
+        strategy_text += "\nPrioritize these proven audience angles:\n" + "\n".join(f"- {x}" for x in angles)
+    if leads:
+        strategy_text += "\nTreat these only as research leads, not facts:\n" + "\n".join(f"- {x}" for x in leads)
+    bank = ideas.leads_for(category["name"], set(used), n=4, seed=len(history["videos"]))
+    if bank:
+        strategy_text += ("\nUnused article ideas for this category. Research leads only: pick one only if its article "
+                          "supports the angle, otherwise ignore it:\n"
+                          + "\n".join(f"- {b['article']}: {b['angle']}" for b in bank))
     prompt = f"""You are the head writer of "{cfg['channel']['name']}", a YouTube Shorts / Instagram Reels channel about technology, AI, gadgets and the people behind them.
 
 Category for the next video: {category['name']}
@@ -325,6 +356,10 @@ Category for the next video: {category['name']}
 Suggest 10 different, specific English Wikipedia article titles. Each article must contain one genuinely surprising, verifiable fact that a general audience would love and share.
 - Prefer concrete subjects (one company, device, chip, protocol, invention, person's career) over broad topics.
 {who}- Avoid violence, tragedies, politics, religion, medical advice and anything commonly mistaken as true.
+- Prefer a subject with a strong physical before-and-after visual: an old device, mechanism, storage medium, interface, or prototype beside its modern descendant.
+- Never assume a popular origin story is true. Prefer an article that can correct a myth when the evidence is disputed.
+- Reject sensational angles that depend on an unsupported cause, motive, price tag, superlative, or historical connection.
+{strategy_text}
 - Do NOT suggest any of these already covered titles: {json.dumps(used)}
 Return exact article titles as they appear on English Wikipedia."""
     data = gemini_json(prompt, CANDIDATE_SCHEMA, cfg, temperature=1.0)
@@ -345,21 +380,33 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
     extra_rules = chr(10).join(extra)
     vis_rule = 'People and company names ARE allowed in visual queries (they are searched on Wikimedia Commons).' if category.get('people') else 'No names of people in visual queries.'
     lo, hi = cfg["video"]["min_words"], cfg["video"]["max_words"]
-    target_lo, target_hi = lo + 10, hi - 15
+    # Leave a small validation margin without allowing narrow configurations
+    # to produce an inverted target such as 80-75 words.
+    margin = min(5, max(0, (hi - lo - 8) // 2))
+    target_lo, target_hi = lo + margin, hi - margin
+    hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}")
     prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
 Angle to look for: {teaser}
 Format: {fmt['name']} — {fmt['brief']}
 Creative direction for THIS video:
+- Flow identity: {direction['name']}
 - Hook device: {direction['hook']}
 - Story arc: {direction['arc']}
+- Pacing: {direction['pacing']}
+- Narrator mode: {direction['voice']}
 - Interaction: {direction['cta']}
 - Suggested visual rhythm: {direction['visual_rhythm']}
 
 Writing rules:
 - {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-18 words. Spoken English, simple words, energetic, curious, friendly.
 - Sentence 1 is a specific 5-12 word curiosity hook that stops the scroll in 2 seconds. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
-- Do not reveal every key detail in the hook. Deliver the first payoff by sentence 3, then add one source-supported twist, contrast, or escalation around 60 percent of the script.
+- The first visual must show the concrete contradiction immediately: old versus modern hardware, an unusual mechanism, or the object whose origin is being questioned. Do not begin with generic typing, server-room, or smartphone filler when a more specific subject is available.
+- Do not reveal every key detail in the hook. Deliver only a partial payoff by sentence 3, build with source-supported clues or escalation, and place the core reveal in the final 20 percent of the script.
+- Make the ending loop smoothly back into sentence 1 whenever it can sound natural: the final thought should set up, complete, or reframe the opening so a replay feels continuous. Never force a confusing loop or repeat the hook word-for-word.
+- Make every sentence earn its place: hook, clue, escalation, reveal, consequence, or interaction. Remove throat-clearing, repeated facts, vague hype, and filler transitions.
+- Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
+- Follow this video's assigned flow identity instead of defaulting to the same hook-explanation-summary formula. Let sentence lengths, transitions, and visual scale reflect its assigned pacing and narrator mode.
 - Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
 - End with exactly ONE topic-specific interaction: ask a very easy opinion/prediction/choice for comments, OR naturally invite a like, OR invite viewers to follow for the next tech story. Rotate these goals; never bundle "like, comment and subscribe" together and never use a generic engagement question.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
@@ -368,16 +415,16 @@ Writing rules:
   "emoji": one emoji that fits the sentence.
   "onscreen": usually an empty string. For EXACTLY 2 or 3 of the strongest sentences, provide a 2-5 word knowledge card (max 32 characters) containing its key number, contrast, mechanism, or takeaway. It must add learning value, not repeat the headline.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
-- "title": a curiosity-driven YouTube title, max 60 characters, honest (no fake claims), may include one emoji.
-- "description": two short sentences teasing the fact.
+{shorts_playbook.prompt_block(hook)}
 - "tags": 8-12 lowercase search tags.
 {extra_rules}
-- "claims": list EVERY factual claim in the script; for each give "evidence" = an exact sentence fragment copied word-for-word from the SOURCE that proves it (at least 8 words).
+- Accuracy is more important than drama. Preserve exact dates, names, quantities, chronology and qualifiers. Never invent motives, causal links, dollar values, consequences, superlatives, or connections between separate source facts. If the source is uncertain or disputed, say so plainly.
+- "claims": list EVERY factual assertion in the narration and title, including implied comparisons and causal claims. Split compound assertions into separate claims. For each, give "evidence" = one contiguous sentence fragment copied word-for-word from the SOURCE that directly proves it (at least 8 words). Do not paraphrase evidence.
 - If the SOURCE has nothing surprising enough, set "usable" to false.
 {feedback}
 SOURCE:
 \"\"\"{article['text']}\"\"\""""
-    return gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.8)
+    return gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.65)
 
 
 def _finish(s, art, category, fmt, source_label):
@@ -386,6 +433,7 @@ def _finish(s, art, category, fmt, source_label):
         "source_url": art["url"], "source_name": source_label,
         "category": category["name"], "format": fmt["name"], "origin": "gemini",
         "people": bool(category.get("people")),
+        "finance": bool(category.get("finance")),
     })
     return s
 
