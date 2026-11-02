@@ -431,6 +431,23 @@
    "seconds": 37.4,
    "category": "surprising software, app and operating-system origins",
    "format": "myth versus reality"
+  },
+  {
+   "date": "2026-11-02 09:22",
+   "topic": "Masayoshi Son",
+   "title": "Masayoshi Son Sold First Tech Venture",
+   "origin": "gemini",
+   "file": "20261102_091819_masayoshi-son.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+   "quality_score": 100,
+   "creative_id": 20,
+   "shorts_check": "WARN",
+   "seconds": 25.7,
+   "category": "famous tech founders and public figures, career facts only",
+   "format": "numbers that break your brain",
+   "upload_blocked": true
   }
  ],
  "recent_clip_ids": [
@@ -699,10 +716,16 @@
   "cm49810046",
   "cm53628720",
   "cm62646423",
-  "cm74147026"
+  "cm74147026",
+  "cm198343032",
+  "cm32105923",
+  "cm35682571",
+  "cm61043245",
+  "cm77522704",
+  "cm79643548",
+  "cm9471254"
  ],
  "recent_creatives": [
-  18,
   4,
   19,
   21,
@@ -725,6 +748,7 @@
   1,
   19,
   16,
-  26
+  26,
+  20
  ]
 }
