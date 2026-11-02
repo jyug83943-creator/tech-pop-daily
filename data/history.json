@@ -465,6 +465,23 @@
    "category": "upcoming tech and rumours",
    "format": "surprising tech origin",
    "upload_blocked": false
+  },
+  {
+   "date": "2026-11-02 15:30",
+   "topic": "Could data center backlash flip Florida?",
+   "title": "Florida Election Data Center Battle",
+   "origin": "gemini",
+   "file": "20261102_152741_could-data-center-backlash-flip-florida.mp4",
+   "video_id": "nFa9y4dgYWk",
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/policy/1024357/florida-governors-race-donalds-jolly-data-centers",
+   "quality_score": 90,
+   "creative_id": 5,
+   "shorts_check": "PASS",
+   "seconds": 24.3,
+   "category": "new smartphones and mobile launches",
+   "format": "tiny timeline",
+   "upload_blocked": false
   }
  ],
  "recent_clip_ids": [
@@ -749,10 +766,17 @@
   "cm158122976",
   "cm18168673",
   "cm4934248",
-  "cm58399943"
+  "cm58399943",
+  "cm114519285",
+  "cm180481433",
+  "cm194403077",
+  "cm200194743",
+  "cm25379354",
+  "cm3981027",
+  "cm54737769",
+  "cm58810998"
  ],
  "recent_creatives": [
-  19,
   21,
   16,
   9,
@@ -775,6 +799,7 @@
   16,
   26,
   20,
-  31
+  31,
+  5
  ]
 }
