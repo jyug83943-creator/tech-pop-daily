@@ -415,6 +415,22 @@
    "source_url": "https://www.theverge.com/tech/1024232/flock-ignoring-cancel-contracts",
    "quality_score": 90,
    "creative_id": 16
+  },
+  {
+   "date": "2026-11-02 09:14",
+   "topic": "86-DOS",
+   "title": "MS-DOS Origin: The 1981 Deal",
+   "origin": "gemini",
+   "file": "20261102_091114_86-dos.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/86-DOS",
+   "quality_score": 90,
+   "creative_id": 26,
+   "shorts_check": "WARN",
+   "seconds": 37.4,
+   "category": "surprising software, app and operating-system origins",
+   "format": "myth versus reality"
   }
  ],
  "recent_clip_ids": [
@@ -675,10 +691,17 @@
   "cm23372733",
   "cm27644641",
   "cm4400612",
-  "cm5748478"
+  "cm5748478",
+  "cm104578668",
+  "cm121913282",
+  "cm157746490",
+  "cm24990771",
+  "cm49810046",
+  "cm53628720",
+  "cm62646423",
+  "cm74147026"
  ],
  "recent_creatives": [
-  23,
   18,
   4,
   19,
@@ -701,6 +724,7 @@
   3,
   1,
   19,
-  16
+  16,
+  26
  ]
 }
