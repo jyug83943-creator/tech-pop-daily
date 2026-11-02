@@ -448,6 +448,23 @@
    "category": "famous tech founders and public figures, career facts only",
    "format": "numbers that break your brain",
    "upload_blocked": true
+  },
+  {
+   "date": "2026-11-02 09:28",
+   "topic": "NASA hopes the commercial space industry can help save Hubble",
+   "title": "NASA Seeks Private Help For Hubble",
+   "origin": "gemini",
+   "file": "20261102_092431_nasa-hopes-the-commercial-space-industry.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://www.theverge.com/science/1024239/nasa-commercial-space-save-hubble",
+   "quality_score": 90,
+   "creative_id": 31,
+   "shorts_check": "PASS",
+   "seconds": 21.4,
+   "category": "upcoming tech and rumours",
+   "format": "surprising tech origin",
+   "upload_blocked": false
   }
  ],
  "recent_clip_ids": [
@@ -723,10 +740,18 @@
   "cm61043245",
   "cm77522704",
   "cm79643548",
-  "cm9471254"
+  "cm9471254",
+  "cm10433480",
+  "cm146006006",
+  "cm147971222",
+  "cm149705407",
+  "cm15008297",
+  "cm158122976",
+  "cm18168673",
+  "cm4934248",
+  "cm58399943"
  ],
  "recent_creatives": [
-  4,
   19,
   21,
   16,
@@ -749,6 +774,7 @@
   19,
   16,
   26,
-  20
+  20,
+  31
  ]
 }
