@@ -48,27 +48,35 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
         lines.append(f"Source: {script.get('source_name', 'Wikipedia')} – {script.get('topic', '')} ({script['source_url']})")
     clean_credits = sorted(set(c for c in credits if c))
     if clean_credits:
-        lines.append("Photo/video credits: " + "; ".join(clean_credits)[:700])
+        lines.append("Photo/video credits: " + "; ".join(clean_credits))
     if script.get("finance"):
         lines.append("Information only. This is not financial advice.")
     lines.append("This video uses an AI-generated voice.")
-    lines.append(f"New tech every day on {cfg['channel']['handle']} – subscribe so you don't miss one!")
+    strategy = cfg.get("content_strategy", {})
+    lines.append(strategy.get("subscribe_message", "Subscribe for more technology stories.")
+                 + f" {cfg['channel']['handle']}")
     lines.append("")
-    tags_ht = [f"#{t.replace(' ', '')}" for t in script.get("tags", [])[:3]]
     lines.append(shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", [])))
     desc = "\n".join(lines)
     tags, total = [], 0
-    for t in script.get("tags", []) + ["tech", "technology", "shorts", "tech news", "gadgets"]:
+    for t in script.get("tags", []) + ["technology", "tech history", "shorts"]:
         t = t.strip().replace("<", "").replace(">", "")
         if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 1 < 480:
             tags.append(t)
             total += len(t) + 1
     # Instagram caption (links are not clickable there -> "link in bio")
-    ig_tags = " ".join((cfg["upload"].get("extra_hashtags", []) + tags_ht))
+    ig_tags = shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", []))
     ig_lines = [script["title"].strip(), "", script.get("description", "").strip(), ""]
     if link:
         ig_lines += ["Link in bio for the price. " + cfg["affiliate"].get("disclosure", ""), ""]
-    ig_lines += [f"Follow {cfg['channel']['handle']} for daily tech updates.", "", ig_tags]
+    # Preserve the same source and licence trail on Instagram.
+    if script.get("source_url"):
+        ig_lines += [f"Source: {script['source_url']}"]
+    if clean_credits:
+        ig_lines += ["Photo/video credits: " + "; ".join(clean_credits)[:700]]
+    ig_lines += ["This video uses an AI-generated voice.",
+                 strategy.get("follow_message", "Follow for more technology stories.")
+                 + f" {cfg['channel']['handle']}", "", ig_tags]
     return {"title": _clean(title, 100), "description": _clean(desc, 4900), "tags": tags,
             "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link,
             "pinned_comment": shorts_playbook.pinned_comment(script)}

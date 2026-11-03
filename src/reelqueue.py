@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-from . import upload
-from .common import QUEUE, ROOT, load_config, load_history, log, save_history
+from . import shorts_playbook, upload, visuals
+from .common import QUEUE, ROOT, ffprobe_duration, load_config, load_history, log, save_history
 
 POSTED = QUEUE / "posted"
 STATE = QUEUE / "state.json"
@@ -37,6 +37,22 @@ def waiting() -> list:
     """Waiting videos, oldest first (file names start with a timestamp)."""
     st = _state()
     return [p for p in sorted(QUEUE.glob("*.mp4")) if st["fails"].get(p.name, 0) < MAX_FAILS]
+
+
+def review_for_posting(info, cfg, duration):
+    """Recheck queued files using current rules, including older queue entries."""
+    script = info.get("script", {})
+    risks = shorts_playbook.predict(script, info.get("scene_durations", []), duration)["risks"]
+    if duration <= 0:
+        risks.append("video duration could not be read")
+    if not shorts_playbook.title_ok(info.get("meta", {}).get("title", "")):
+        risks.append("upload title needs review")
+    media = info.get("media", [])
+    if not media or len(media) != len(script.get("sentences", [])):
+        risks.append("missing complete visual source review")
+    else:
+        risks.extend(visuals.assess_visuals(media, cfg)["risks"])
+    return risks
 
 
 def make(target: int) -> None:
@@ -64,36 +80,53 @@ def post(count: int) -> None:
     st = _state()
     posted = 0
     for path in waiting()[:count]:
-        info = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-        meta = info["meta"]
+        try:
+            info = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+            meta = info["meta"]
+        except (OSError, ValueError, KeyError) as exc:
+            log(f"Needs review: {path.name}: {exc}")
+            st["fails"][path.name] = MAX_FAILS
+            continue
+        risks = review_for_posting(info, cfg, ffprobe_duration(path))
+        if risks:
+            log(f"Needs review: {path.name}: {'; '.join(risks)}")
+            st["fails"][path.name] = MAX_FAILS
+            continue
         entry = next((v for v in history["videos"] if v.get("file") == path.name), None)
-        ok = False
-        if upload.credentials_present():
+        if entry is None:
+            entry = {"file": path.name, "topic": info["script"].get("topic", ""), "title": meta["title"],
+                     "date": time.strftime("%Y-%m-%d %H:%M"), "origin": info["script"].get("origin", "queued")}
+            history["videos"].append(entry)
+        youtube_needed = upload.credentials_present()
+        instagram_needed = cfg.get("instagram", {}).get("enabled") and upload.instagram_present()
+        if youtube_needed and not entry.get("video_id"):
             log(f"YouTube: {meta['title']}")
             try:
                 vid = upload.upload_video(path, meta, cfg)
                 log(f"Published: https://youtube.com/shorts/{vid}")
                 if entry:
                     entry["video_id"] = vid
-                ok = True
+                    save_history(history)  # persist before attempting another platform
             except Exception as e:  # noqa: BLE001
                 log(f"YouTube upload failed: {e}")
                 if entry:
                     entry["upload_error"] = str(e)[:300]
-        else:
+        elif not youtube_needed:
             log("YouTube secrets missing – nothing uploaded.")
-        if cfg.get("instagram", {}).get("enabled") and upload.instagram_present():
+        if instagram_needed and not entry.get("ig_id"):
             log("Instagram Reels…")
             try:
                 ig = upload.upload_instagram(path, meta, cfg)
                 log(f"Instagram Reel published (id {ig})")
                 if entry:
                     entry["ig_id"] = ig
-                ok = True
+                    save_history(history)
             except Exception as e:  # noqa: BLE001
                 log(f"Instagram upload failed: {e}")
                 if entry:
                     entry["ig_error"] = str(e)[:300]
+        ok = bool(youtube_needed or instagram_needed) and (
+            (not youtube_needed or entry.get("video_id")) and (not instagram_needed or entry.get("ig_id")))
         if ok:
             POSTED.mkdir(exist_ok=True)
             for f in (path, path.with_suffix(".json"), path.with_suffix(".jpg")):

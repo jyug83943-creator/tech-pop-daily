@@ -51,7 +51,7 @@ def prompt_block(hook: dict) -> str:
         "picture, so a visual change lands at least every 3 seconds; the strongest line comes last; the final line should make "
         "a replay feel natural. Never open with a greeting or the channel name.\n"
         f"- \"title\": {TITLE_MIN}-{TITLE_MAX} characters (4-6 words), main keyword in the first words, honest, no hashtags. "
-        "Only the first 40 characters show on a phone.\n"
+        "Keep the main promise readable in compact mobile previews.\n"
         f"- \"description\": two short sentences teasing the fact. Only the first {DESC_LEAD_CHARS} characters preview, so put the "
         "main keyword and the hook promise in the first sentence."
     )
@@ -59,7 +59,7 @@ def prompt_block(hook: dict) -> str:
 
 # ── Scoring ──
 def title_ok(title: str) -> bool:
-    return TITLE_MIN <= len(title.strip()) <= TITLE_MAX + 2
+    return TITLE_MIN <= len(title.strip()) <= TITLE_MAX
 
 
 def hook_ok(hook: str) -> bool:
@@ -76,11 +76,11 @@ def _content_words(text: str) -> set[str]:
 
 
 def length_zone(total: float) -> str:
-    """Playbook length bands: ~13s completes best, 50-60s earns most per view, 30-45s is the dead zone."""
+    """Descriptive duration bands, never a prediction of reach or revenue."""
     if total <= 18:
         return "punchy"
     if 30 <= total <= 45:
-        return "dead zone"
+        return "medium"
     if 48 <= total <= 60:
         return "long"
     return "mid"
@@ -125,8 +125,8 @@ def predict(script: dict, durs: list[float], total: float) -> dict:
         fixes.append("tighten the title so it is not cut off on phones")
     notes = []
     zone = length_zone(total)
-    if zone == "dead zone":
-        notes.append("30-45s is the playbook's dead zone; aim for ~15s punchy or 48-60s when the story has the material")
+    if zone == "medium":
+        notes.append("compare this length against the channel's own retention; duration alone does not predict reach")
     if not loop_echo(script):
         notes.append("closing line does not echo the hook, so a replay will not feel seamless")
     if not keyword_in_lead(script):

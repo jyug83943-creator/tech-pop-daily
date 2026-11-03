@@ -16,6 +16,24 @@ from .common import log, user_agent
 
 _NS = {"atom": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/1.0/modules/content/"}
 
+# A tech publication also publishes films, wildlife and shopping roundups.
+# Publisher identity alone never establishes relevance to this channel.
+_TECH = re.compile(r"\b(ai|artificial intelligence|software|hardware|computer|computing|"
+                   r"smartphone|iphone|android|processor|gpu|cpu|semiconductor|browser|"
+                   r"cybersecurity|robot|robotics|telecom|satellite|operating system|"
+                   r"memory|data cent(?:er|re)|ssd|laptop|encryption|chip|chips)\b", re.I)
+
+
+def relevant_headline(title: str, category: dict | None = None) -> bool:
+    if not _TECH.search(title):
+        return False
+    name = (category or {}).get("name", "").lower()
+    if "smartphone" in name or "mobile launch" in name:
+        return bool(re.search(r"\b(iphone|phone|smartphone|android|galaxy|pixel)\b", title, re.I))
+    if "ai tools" in name or "ai news" in name:
+        return bool(re.search(r"\b(ai|artificial intelligence|chatgpt|gemini|claude|llm)\b", title, re.I))
+    return True
+
 
 def _parse_date(s: str):
     s = (s or "").strip()
@@ -63,7 +81,7 @@ def article_text(url: str, cfg: dict) -> str:
     return "\n".join(paras)
 
 
-def fresh_articles(cfg: dict, used_urls: set, used_titles: set, limit: int = 12) -> list[dict]:
+def fresh_articles(cfg: dict, used_urls: set, used_titles: set, limit: int = 12, category=None) -> list[dict]:
     """Newest-first list of unused headlines from all feeds (round-robin so one site doesn't dominate)."""
     max_age = float(cfg["sources"].get("news_max_age_hours", 72)) * 3600
     now = time.time()
@@ -75,7 +93,8 @@ def fresh_articles(cfg: dict, used_urls: set, used_titles: set, limit: int = 12)
             log(f"  feed failed {urlparse(url).netloc}: {e}")
             continue
         items = [i for i in items if i["url"] not in used_urls and i["title"].lower() not in used_titles
-                 and (i["ts"] is None or now - i["ts"] <= max_age)]
+                 and i["ts"] is not None and -300 <= now - i["ts"] <= max_age
+                 and relevant_headline(i["title"], category)]
         items.sort(key=lambda i: -(i["ts"] or 0))
         for i in items:
             i["site"] = urlparse(i["url"]).netloc.replace("www.", "")

@@ -42,7 +42,7 @@ def _groups(words, max_words=3, max_chars=14):
     return groups
 
 
-def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0,
+def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
               sentence_timings=None, script_sentences=None):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
@@ -53,8 +53,7 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1150, theme=0,
         ("Poppins ExtraBold", 88, "&H00FFFFFF", 4, 0),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
-    label_y = [250, 300, 225, 285, 350, 190][theme % len(themes)]
-    handle_y = [400, 445, 375, 425, 500, 335][theme % len(themes)]
+    label_y, handle_y = 200, 315
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -66,9 +65,9 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,{outline},{shadow},5,50,50,0,1
-Style: Label,Anton,94,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,40,40,0,1
+Style: Label,Anton,66,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,18,0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
-Style: Fact,Poppins ExtraBold,54,{WHITE},{WHITE},{accent},&HCC000000,0,0,0,0,100,100,1,0,3,14,2,8,70,70,0,1
+Style: Fact,Poppins ExtraBold,54,{BLACK},{BLACK},{accent},&HCC000000,0,0,0,0,100,100,1,0,3,14,0,8,70,70,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -94,8 +93,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         end = min(float(timing.get("end", start + 1.8)), start + 2.1)
         if end - start < 0.45:
             continue
-        x = 540 if cards % 2 == 0 else (500 if theme % 2 else 580)
-        y = [650, 720, 610, 690, 770, 580][theme % len(themes)] + cards * 34
+        x, y = 540, 420
         anim = "\\fad(100,140)\\fscx84\\fscy84\\t(0,140,\\fscx100\\fscy100)"
         lines.append(f"Dialogue: 3,{_ass_time(start)},{_ass_time(end)},Fact,,0,0,0,,"
                      f"{{\\an5\\pos({x},{y}){anim}}}{card}")

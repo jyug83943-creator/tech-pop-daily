@@ -1,0 +1,152 @@
+"""Render a researched edit with explicit web assets and frame-accurate clip in-points.
+
+python -m src.storyboard assets/apollo_storyboard.json --download-only
+python -m src.storyboard assets/apollo_storyboard.json --render-only
+This command creates review artifacts only; it never publishes or changes rotation history.
+"""
+import argparse
+import html
+import json
+import re
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from . import captions, music, render, shorts_playbook, tts, upload, visuals
+from .common import OUT, load_config, log, slugify, user_agent
+
+
+def download_assets(plan, work, cfg):
+    records = {}
+    for name, asset in plan["assets"].items():
+        suffix = ".mp4" if asset["kind"] == "video" else ".jpg"
+        target = work / f"source_{name}{suffix}"
+        url = asset.get("url")
+        page = asset["source_url"]
+        credit = asset.get("credit", "")
+        license_name = asset.get("license", "")
+        if asset.get("nasa_id"):
+            r = requests.get("https://images-api.nasa.gov/asset/" + asset["nasa_id"], timeout=30)
+            r.raise_for_status()
+            urls = [x["href"].replace("http://", "https://") for x in r.json()["collection"]["items"]]
+            url = next(u for u in urls if u.endswith("~medium.mp4"))
+        elif asset.get("commons_file"):
+            r = requests.get(visuals.COMMONS_API, timeout=30, headers={"User-Agent": user_agent(cfg)},
+                             params={"action": "query", "format": "json", "formatversion": 2,
+                                     "titles": "File:" + asset["commons_file"], "prop": "imageinfo",
+                                     "iiprop": "url|extmetadata", "iiurlwidth": 1600})
+            r.raise_for_status()
+            info = r.json()["query"]["pages"][0]["imageinfo"][0]
+            metadata = info["extmetadata"]
+            license_name = metadata.get("LicenseShortName", {}).get("value", "")
+            if not visuals._OK_LICENSE.match(license_name):
+                raise ValueError(f"Unapproved image license: {name}: {license_name}")
+            artist = html.unescape(re.sub(r"<[^>]+>", "", metadata.get("Artist", {}).get("value", "NASA")))
+            credit = f"{artist.strip()} / Wikimedia Commons ({license_name})"
+            url = info.get("thumburl") or info["url"]
+        if not credit or not license_name:
+            raise ValueError(f"Missing credit or license: {name}")
+        if not target.exists() or target.stat().st_size == 0:
+            log(f"Downloading {name}")
+            pending = target.with_suffix(target.suffix + ".part")
+            visuals._download(url, pending, headers={"User-Agent": user_agent(cfg)}, max_mb=200)
+            pending.replace(target)
+        if asset["kind"] == "image":
+            with Image.open(target) as im:
+                im.verify()
+        elif render.ffprobe_duration(target) <= 0:
+            raise ValueError(f"Invalid footage: {target}")
+        records[name] = dict(asset, path=str(target), url=url, source_url=page,
+                             credit=credit, license=license_name)
+    (work / "sources.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
+    return records
+
+
+def produce(plan, records, work, cfg):
+    script = plan["script"]
+    sentences = script["sentences"]
+    voice_file = work / "voice_timings.json"
+    if voice_file.exists():
+        voice = json.loads(voice_file.read_text(encoding="utf-8"))
+        voice["wav"] = Path(voice["wav"])
+        if [s["text"] for s in voice["sentences"]] != [s["text"] for s in sentences]:
+            raise ValueError("Narration changed; use a new storyboard name to regenerate voice")
+    else:
+        log("Recording the new narration")
+        voice = tts.synthesize([s["text"] for s in sentences], cfg, work)
+        voice_file.write_text(json.dumps(voice, default=str, indent=2), encoding="utf-8")
+    total = voice["duration"] + 0.3
+    durs = render.scene_durations(voice, total)
+    scenes = []
+    for i, (sentence, dur) in enumerate(zip(sentences, durs)):
+        source = records[sentence["asset"]]
+        media = dict(source, path=Path(source["path"]))
+        if media["kind"] == "image":
+            with Image.open(media["path"]) as original:
+                original = original.convert("RGB")
+                bg = ImageOps.fit(original, (1080, 1920)).filter(ImageFilter.GaussianBlur(40))
+                bg = Image.blend(bg, Image.new("RGB", bg.size, (5, 12, 22)), 0.65)
+                foreground = ImageOps.contain(original, (980, 740), Image.Resampling.LANCZOS)
+                mask = Image.new("L", foreground.size)
+                ImageDraw.Draw(mask).rounded_rectangle((0, 0, foreground.width - 1, foreground.height - 1),
+                                                      radius=24, fill=255)
+                bg.paste(foreground, ((1080 - foreground.width) // 2, 830 - foreground.height // 2), mask)
+                media["path"] = work / f"still_{i}.jpg"
+                bg.save(media["path"], quality=95)
+        else:
+            media["start"] = sentence.get("start", 0)
+            if media["start"] + dur > render.ffprobe_duration(media["path"]):
+                raise ValueError(f"Clip {i} exceeds available footage")
+        scenes.append(media)
+    check = shorts_playbook.predict(script, durs, total)
+    log(f"Edit check: {check['status']}; {total:.1f}s; {len(scenes)} shots")
+    track = music.get_music(total, work, 196911)
+    ass = captions.build_ass(voice["words"], script["label"], cfg["channel"]["handle"], total,
+                              work / "captions.ass", cap_y=1380, theme=0,
+                              sentence_timings=voice["sentences"], script_sentences=sentences)
+    # Keep the archival image unobstructed, with a compact header above it.
+    content = ass.read_text(encoding="utf-8").replace("Style: Label,Anton,94,", "Style: Label,Anton,66,")
+    content = content.replace("pos(540,250)", "pos(540,200)").replace("pos(540,400)", "pos(540,315)")
+    content = content.replace("pos(540,650)", "pos(540,450)").replace("pos(580,684)", "pos(580,450)")
+    content = content.replace("pos(540,718)", "pos(540,450)")
+    content = content.replace("Style: Fact,Poppins ExtraBold,54,&H00FFFFFF", "Style: Fact,Poppins ExtraBold,54,&H00000000")
+    position = 0.0
+    for scene, dur in zip(scenes, durs):
+        credit = "NASA ARCHIVE / APOLLO 11, 1969" if scene["kind"] == "video" else "NASA / WIKIMEDIA COMMONS"
+        content += (f"Dialogue: 1,{captions._ass_time(position)},{captions._ass_time(position + dur)},"
+                    f"Handle,,0,0,0,,{{\\an5\\pos(540,1210)\\fs25}}{credit}\n")
+        position += dur
+    ass.write_text(content, encoding="utf-8")
+    output = OUT / f"{slugify(plan['name'])}.mp4"
+    render.render_video(scenes, durs, voice, track, ass, total, cfg, work, output,
+                        style_seed=196911, template_id=0, show_end_logo=False)
+    cover = render.extract_cover(output, 1.4)
+    credits = list(dict.fromkeys(s["credit"] + " — " + s["source_url"] for s in scenes))
+    meta = upload.build_metadata(script, cfg, credits)
+    meta["cover"] = str(cover)
+    artifact = {"meta": meta, "script": script, "sources": records, "check": check,
+                "shots": [{"asset": s["asset"], "seconds": d} for s, d in zip(sentences, durs)]}
+    output.with_suffix(".json").write_text(json.dumps(artifact, indent=2, ensure_ascii=False), encoding="utf-8")
+    log(f"Ready for review: {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("storyboard", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--download-only", action="store_true")
+    mode.add_argument("--render-only", action="store_true")
+    args = parser.parse_args()
+    plan = json.loads(args.storyboard.read_text(encoding="utf-8"))
+    cfg = load_config()
+    work = OUT / ("work_" + slugify(plan["name"]))
+    work.mkdir(parents=True, exist_ok=True)
+    records = (json.loads((work / "sources.json").read_text(encoding="utf-8")) if args.render_only
+               else download_assets(plan, work, cfg))
+    if not args.download_only:
+        produce(plan, records, work, cfg)
+
+
+if __name__ == "__main__":
+    main()

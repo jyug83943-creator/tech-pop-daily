@@ -17,8 +17,13 @@ video:
   min_words: 52
   max_words: 68
 
-# Editorial direction based on the channel's strongest early performers.
+# Editorial direction to test against measured channel performance.
 content_strategy:
+  series: "the hidden history of everyday tech"
+  subscribe_message: "Subscribe for the hidden history of everyday tech."
+  follow_message: "Follow for the hidden history of everyday tech."
+  minimum_quality_score: 80
+  formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin"]
   priority_angles:
     - "surprising origin stories behind everyday computing hardware"
     - "old or forgotten technology still used inside modern systems"
@@ -45,7 +50,7 @@ upload:                         # YouTube settings
   made_for_kids: false
   contains_synthetic_media: true   # AI voice + AI-written script: disclose it (safer for monetisation)
   language: en
-  extra_hashtags: ["#shorts", "#tech", "#ai", "#gadgets", "#technology"]
+  extra_hashtags: ["#shorts", "#techhistory"]
 
 instagram:
   enabled: true                 # needs IG_USER_ID + IG_ACCESS_TOKEN secrets (see README)
@@ -73,23 +78,13 @@ sources:
     - https://9to5mac.com/feed/
 
 categories:
-  - { name: "new smartphones and mobile launches", kind: news }
-  - { name: "AI tools and AI news", kind: news }
   - { name: "surprising laptop and PC design history", kind: wiki, origins: true }
-  - { name: "how RAM, SSDs, GPUs and PC hardware work", kind: wiki }
-  - { name: "documented history of automation and computing jobs", kind: wiki }
+  - { name: "origins of RAM, SSDs, GPUs and PC hardware", kind: wiki, origins: true }
   - { name: "how mobile networks evolved from 1G to 6G", kind: wiki, origins: true }
-  - { name: "upcoming tech and rumours", kind: news, rumour: true }
   - { name: "surprising software, app and operating-system origins", kind: wiki, origins: true }
-  - { name: "tech company and product decisions (information only, not investment advice)", kind: wiki, finance: true }
-  - { name: "how a piece of tech works (chips, memory, batteries, networks)", kind: wiki }
-  - { name: "tech company and product history", kind: wiki }
   - { name: "surprising origins of keyboards, mice, screens and everyday computer hardware", kind: wiki, origins: true }
   - { name: "old technology still powering modern computers and data centres", kind: wiki, origins: true }
   - { name: "early internet, browsers, email and messaging history", kind: wiki, origins: true }
-  - { name: "famous tech founders and public figures, career facts only", kind: wiki, people: true }
-  - { name: "celebrities and tech: sourced career and business facts only", kind: wiki, people: true }
-  - { name: "space tech, robots and EVs", kind: news }
 
 formats:
   - name: "breaking tech"
@@ -128,11 +123,16 @@ affiliate:
 
 # ── Visual sources, tried in this order for every scene ──
 visuals:
-  order: ["pexels_video", "pexels_photo", "unsplash", "commons", "wiki_article"]
+  order: ["commons_video", "commons", "pexels_video", "pexels_photo", "unsplash", "wiki_article"]
+  documentary_layout: true
+  min_real_media_ratio: 0.85
+  min_unique_media_ratio: 0.70
+  show_end_logo: false
   # keys: PEXELS_API_KEY, UNSPLASH_ACCESS_KEY (optional). Wikimedia Commons needs none.
 
 # When the online writer fails, post a hand-written evergreen tech fact (true) or skip the slot.
 fallback:
   enabled: true
+  allow_repeats: false
   file: "assets/fallback_tech.json"
   max_category_tries: 3

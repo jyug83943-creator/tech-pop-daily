@@ -1,337 +1,398 @@
 [
- {
-  "id": "first-sms",
-  "topic": "Short Message Service",
-  "wiki_title": "SMS",
-  "label": "FIRST EVER TEXT",
-  "title": "First Text Message: Just 2 Words 📱",
-  "description": "On December 3, 1992 the very first SMS was sent. It was a simple holiday greeting.",
-  "tags": [
-   "sms",
-   "text message",
-   "tech history",
-   "mobile phones",
-   "tech facts",
-   "vodafone"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "The first text message ever sent was only two words long.",
-    "visual": "smartphone message",
-    "emoji": "📱"
-   },
-   {
-    "text": "It was sent on December 3, 1992, by a British engineer named Neil Papworth.",
-    "visual": "vintage mobile phone",
-    "emoji": "📅"
-   },
-   {
-    "text": "The message read Merry Christmas.",
-    "visual": "christmas lights",
-    "emoji": "🎄"
-   },
-   {
-    "text": "He typed it on a computer and sent it to a colleague's mobile phone.",
-    "visual": "person typing computer",
-    "emoji": "💻"
-   },
-   {
-    "text": "That phone had no keyboard, so the receiver could not even reply.",
-    "visual": "old mobile phone",
-    "emoji": "😮"
-   },
-   {
-    "text": "Today, billions of texts are sent around the world every single day.",
-    "visual": "phone notifications",
-    "emoji": "🌍"
-   },
-   {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
-   }
-  ],
-  "source_name": "Wikipedia"
- },
- {
-  "id": "first-mouse",
-  "topic": "Computer mouse",
-  "wiki_title": "Computer mouse",
-  "label": "FIRST COMPUTER MOUSE",
-  "title": "First Computer Mouse Was Wooden 🖱️",
-  "description": "Before plastic mice, there was a wooden box with two wheels.",
-  "tags": [
-   "computer mouse",
-   "tech history",
-   "douglas engelbart",
-   "pc hardware",
-   "tech facts"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "The first computer mouse was a small block of wood.",
-    "visual": "wooden desk",
-    "emoji": "🖱️"
-   },
-   {
-    "text": "Engineer Douglas Engelbart and his team built it in the early 1960s.",
-    "visual": "vintage computer lab",
-    "emoji": "🧪"
-   },
-   {
-    "text": "It had two metal wheels underneath that tracked movement.",
-    "visual": "computer mouse close up",
-    "emoji": "⚙️"
-   },
-   {
-    "text": "A cord came out of the back, and it looked like a tail.",
-    "visual": "cable wire",
-    "emoji": "🐭"
-   },
-   {
-    "text": "That tail is why people started calling it a mouse.",
-    "visual": "computer mouse",
-    "emoji": "😄"
-   },
-   {
-    "text": "Engelbart showed it off to the world in a famous demo in 1968.",
-    "visual": "conference stage",
-    "emoji": "🎤"
-   },
-   {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
-   }
-  ],
-  "source_name": "Wikipedia"
- },
- {
-  "id": "first-website",
-  "topic": "History of the World Wide Web",
-  "wiki_title": "World Wide Web",
-  "label": "FIRST WEBSITE",
-  "title": "First Website Is Older Than You Think 🌐",
-  "description": "The first website went live at CERN, and it explained the web itself.",
-  "tags": [
-   "first website",
-   "world wide web",
-   "tim berners-lee",
-   "internet history",
-   "tech facts",
-   "cern"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "The first website ever made went online at CERN, in Switzerland.",
-    "visual": "laboratory science",
-    "emoji": "🌐"
-   },
-   {
-    "text": "It was built by Tim Berners-Lee, a British computer scientist.",
-    "visual": "computer programmer",
-    "emoji": "👨‍💻"
-   },
-   {
-    "text": "It launched in 1991, and it had no pictures at all.",
-    "visual": "computer screen text",
-    "emoji": "📄"
-   },
-   {
-    "text": "The page simply explained what the World Wide Web was.",
-    "visual": "website browser",
-    "emoji": "💡"
-   },
-   {
-    "text": "In 1993, CERN made the web technology free for everyone to use.",
-    "visual": "global network",
-    "emoji": "🎁"
-   },
-   {
-    "text": "That free decision helped the web grow into what you scroll today.",
-    "visual": "scrolling phone",
-    "emoji": "🚀"
-   },
-   {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
-   }
-  ],
-  "source_name": "Wikipedia"
- },
- {
-  "id": "apollo-computer",
-  "topic": "Apollo Guidance Computer",
-  "wiki_title": "Apollo Guidance Computer",
-  "label": "APOLLO COMPUTER",
-  "title": "The 4KB Computer That Flew Apollo 🚀",
-  "description": "Apollo's guidance computer used about 4KB of erasable memory and kept critical guidance tasks running.",
-  "tags": [
-   "apollo",
-   "moon landing",
-   "computer history",
-   "ram",
-   "tech facts",
-   "nasa"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "Four kilobytes of RAM helped guide Apollo to the Moon.",
-    "visual": "Apollo computer panel",
-    "emoji": "🚀"
-   },
-   {
-    "text": "That was 2,048 words of erasable working memory.",
-    "visual": "vintage memory board",
-    "emoji": "🧠"
-   },
-   {
-    "text": "Its fixed program memory stored nearly 37,000 words.",
-    "visual": "core memory closeup",
-    "emoji": "🧵"
-   },
-   {
-    "text": "Engineers encoded that software in core rope memory.",
-    "visual": "woven computer memory",
-    "emoji": "🧵"
-   },
-   {
-    "text": "The computer weighed about 32 kilograms.",
-    "visual": "Apollo computer hardware",
-    "emoji": "⚖️"
-   },
-   {
-    "text": "During Apollo 11, it issued overload alarms.",
-    "visual": "Apollo mission control",
-    "emoji": "⚠️"
-   },
-   {
-    "text": "Its priority system kept critical guidance tasks running.",
-    "visual": "astronaut lunar module",
-    "emoji": "🌕"
-   },
-   {
-    "text": "Would you trust four kilobytes on a Moon landing?",
-    "visual": "Moon landing cockpit",
-    "emoji": "🤔"
-   }
-  ],
-  "source_name": "Wikipedia"
- },
- {
-  "id": "google-backrub",
-  "topic": "Google",
-  "wiki_title": "Google",
-  "label": "GOOGLE'S FIRST NAME",
-  "title": "Google's Original Name Was BackRub 🔍",
-  "description": "Google's first name was BackRub, and the final name is a math joke.",
-  "tags": [
-   "google",
-   "backrub",
-   "tech history",
-   "startups",
-   "larry page",
-   "sergey brin",
-   "tech facts"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "Google was originally called BackRub.",
-    "visual": "search engine laptop",
-    "emoji": "🔍"
-   },
-   {
-    "text": "Two Stanford students, Larry Page and Sergey Brin, started it in the 1990s.",
-    "visual": "university campus",
-    "emoji": "🎓"
-   },
-   {
-    "text": "The name BackRub came from how it analyzed links pointing back to pages.",
-    "visual": "website links",
-    "emoji": "🔗"
-   },
-   {
-    "text": "They later renamed it Google, a play on the word googol.",
-    "visual": "mathematics numbers",
-    "emoji": "🔢"
-   },
-   {
-    "text": "A googol is the number one followed by one hundred zeros.",
-    "visual": "numbers digital",
-    "emoji": "💯"
-   },
-   {
-    "text": "Google was founded as a company in 1998.",
-    "visual": "office startup",
-    "emoji": "🏢"
-   },
-   {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
-   }
-  ],
-  "source_name": "Wikipedia"
- },
- {
-  "id": "first-iphone",
-  "topic": "IPhone (1st generation)",
-  "wiki_title": "IPhone (1st generation)",
-  "label": "ORIGINAL IPHONE",
-  "title": "The first iPhone had no App Store 📲",
-  "description": "The original iPhone changed phones forever, but it launched without apps you could download.",
-  "tags": [
-   "iphone",
-   "apple",
-   "steve jobs",
-   "smartphone history",
-   "app store",
-   "tech facts"
-  ],
-  "product": "",
-  "sentences": [
-   {
-    "text": "The very first iPhone had no App Store.",
-    "visual": "iphone close up",
-    "emoji": "📲"
-   },
-   {
-    "text": "Steve Jobs revealed it on January 9, 2007.",
-    "visual": "technology conference",
-    "emoji": "🎤"
-   },
-   {
-    "text": "It went on sale in the United States on June 29, 2007.",
-    "visual": "phone store",
-    "emoji": "🛍️"
-   },
-   {
-    "text": "The cheapest model had four gigabytes of storage and cost four hundred ninety nine dollars.",
-    "visual": "smartphone hand",
-    "emoji": "💵"
-   },
-   {
-    "text": "You could only use the apps Apple built in.",
-    "visual": "phone apps screen",
-    "emoji": "🧩"
-   },
-   {
-    "text": "The App Store opened a year later, in July 2008.",
-    "visual": "app store",
-    "emoji": "📥"
-   },
-   {
-    "text": "Follow for daily tech updates and facts.",
-    "visual": "technology abstract",
-    "emoji": "🔔"
-   }
-  ],
-  "source_name": "Wikipedia"
- }
+  {
+    "id": "first-sms",
+    "topic": "Short Message Service",
+    "wiki_title": "SMS",
+    "label": "FIRST EVER TEXT",
+    "title": "The First Text Was Just Two Words",
+    "description": "On December 3, 1992 the very first SMS was sent. It was a simple holiday greeting.",
+    "tags": [
+      "sms",
+      "text message",
+      "tech history",
+      "mobile phones",
+      "tech facts",
+      "vodafone"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "The first text was just two words.",
+        "visual": "vintage SMS mobile phone",
+        "onscreen": "THE FIRST SMS",
+        "emoji": ""
+      },
+      {
+        "text": "Engineer Neil Papworth sent it in December 1992.",
+        "visual": "Neil Papworth first SMS",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "The date was December 3, 1992.",
+        "visual": "Vodafone early mobile phone",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "He typed the message on a computer.",
+        "visual": "1992 personal computer keyboard",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "It reached Richard Jarvis on a mobile phone.",
+        "visual": "Orbitel 901 mobile phone",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "The message said Merry Christmas, not a technical test.",
+        "visual": "first SMS Merry Christmas",
+        "onscreen": "MERRY CHRISTMAS",
+        "emoji": ""
+      },
+      {
+        "text": "Jarvis couldn't text back from that phone.",
+        "visual": "Orbitel 901 handset",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "One computer. One phone. Two words that made history.",
+        "visual": "early mobile SMS message",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/SMS"
+  },
+  {
+    "id": "first-mouse",
+    "topic": "Computer mouse",
+    "wiki_title": "Computer mouse",
+    "label": "FIRST COMPUTER MOUSE",
+    "title": "Your Computer Mouse Started as Wood",
+    "description": "The first computer mouse was a wooden box with two metal wheels. Douglas Engelbart demonstrated it publicly in 1968.",
+    "tags": [
+      "computer mouse",
+      "tech history",
+      "douglas engelbart",
+      "pc hardware",
+      "tech facts"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "Your computer mouse began as wood.",
+        "visual": "Engelbart wooden computer mouse",
+        "onscreen": "A WOODEN COMPUTER MOUSE",
+        "emoji": ""
+      },
+      {
+        "text": "Douglas Engelbart's team developed it in the early 1960s.",
+        "visual": "Engelbart computer mouse prototype",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Inside were two metal wheels, mounted at right angles.",
+        "visual": "Engelbart mouse underside wheels",
+        "onscreen": "TWO METAL WHEELS",
+        "emoji": ""
+      },
+      {
+        "text": "Moving the wooden box turned those wheels.",
+        "visual": "wooden computer mouse prototype",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "That movement controlled a pointer on the computer screen.",
+        "visual": "1968 NLS computer display",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Engelbart demonstrated the mouse publicly in 1968.",
+        "visual": "1968 mother of all demos",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Follow for more surprising stories behind everyday tech.",
+        "visual": "vintage modern computer mouse",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Computer_mouse"
+  },
+  {
+    "id": "first-website",
+    "topic": "History of the World Wide Web",
+    "wiki_title": "World Wide Web",
+    "label": "FIRST WEBSITE",
+    "title": "The First Website Explained the Web",
+    "description": "The first website went live at CERN, and it explained the web itself.",
+    "tags": [
+      "first website",
+      "world wide web",
+      "tim berners-lee",
+      "internet history",
+      "tech facts",
+      "cern"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "The first website explained the web.",
+        "visual": "CERN first website NeXT",
+        "onscreen": "THE FIRST WEBSITE",
+        "emoji": ""
+      },
+      {
+        "text": "Tim Berners-Lee created it at CERN in Switzerland.",
+        "visual": "CERN Tim Berners Lee computer",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "It went online in 1991, with text instead of pictures.",
+        "visual": "1991 first website text",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "The page explained how the World Wide Web worked.",
+        "visual": "CERN World Wide Web page",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "In 1993, CERN made the web technology freely available.",
+        "visual": "CERN World Wide Web 1993",
+        "onscreen": "ROYALTY FREE WEB",
+        "emoji": ""
+      },
+      {
+        "text": "Others could use it without paying CERN royalties.",
+        "visual": "early World Wide Web browser",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Follow for the hidden history of everyday tech.",
+        "visual": "NeXT computer first web server",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  },
+  {
+    "id": "apollo-computer",
+    "topic": "Apollo Guidance Computer",
+    "wiki_title": "Apollo Guidance Computer",
+    "label": "APOLLO COMPUTER",
+    "title": "How Apollo Landed With About 4KB RAM",
+    "description": "Apollo's guidance computer used about 4KB of erasable memory and kept critical guidance tasks running.",
+    "tags": [
+      "apollo",
+      "moon landing",
+      "computer history",
+      "ram",
+      "tech facts",
+      "nasa"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "About four kilobytes. One Moon landing.",
+        "visual": "Apollo 11 Saturn V launch",
+        "onscreen": "ABOUT 4 KB WORKING MEMORY",
+        "emoji": ""
+      },
+      {
+        "text": "This guidance computer had 2,048 words of working memory.",
+        "visual": "Apollo guidance computer hardware",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Its fixed program memory stored nearly 37,000 words.",
+        "visual": "Apollo guidance computer memory",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Engineers encoded that software in core rope memory.",
+        "visual": "Apollo core rope memory",
+        "onscreen": "SOFTWARE WIRED INTO MEMORY",
+        "emoji": ""
+      },
+      {
+        "text": "During Apollo 11's descent, the computer issued overload alarms.",
+        "visual": "Apollo lunar module DSKY panel",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Its priority system kept critical guidance tasks running.",
+        "visual": "Apollo lunar module computer",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Tiny memory. Smart priorities. One historic Moon landing.",
+        "visual": "Apollo 11 Moon surface",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+  },
+  {
+    "id": "google-backrub",
+    "topic": "Google",
+    "wiki_title": "Google",
+    "label": "GOOGLE'S FIRST NAME",
+    "title": "Google Was Originally Called BackRub",
+    "description": "Google was originally called BackRub. Its later name played on googol, a mathematical term.",
+    "tags": [
+      "google",
+      "backrub",
+      "tech history",
+      "startups",
+      "larry page",
+      "sergey brin",
+      "tech facts"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "Google's first name sounded nothing like search.",
+        "visual": "BackRub Stanford search engine",
+        "onscreen": "GOOGLE BEFORE GOOGLE",
+        "emoji": ""
+      },
+      {
+        "text": "Larry Page and Sergey Brin called their project BackRub.",
+        "visual": "Stanford BackRub search engine",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "It analyzed links pointing back to other web pages.",
+        "visual": "early Google backlinks search",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Later, they renamed the search engine Google.",
+        "visual": "1998 Google search homepage",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "The name played on the mathematical term googol.",
+        "visual": "Google original search homepage",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "That's one followed by a hundred zeros.",
+        "visual": "googol mathematical number",
+        "onscreen": "ONE HUNDRED ZEROS",
+        "emoji": ""
+      },
+      {
+        "text": "The company itself was founded in 1998.",
+        "visual": "Google 1998 garage",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Big name, bigger number. Follow for more tech origins.",
+        "visual": "Google early computer servers",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Google"
+  },
+  {
+    "id": "first-iphone",
+    "topic": "IPhone (1st generation)",
+    "wiki_title": "IPhone (1st generation)",
+    "label": "ORIGINAL IPHONE",
+    "title": "The First iPhone Had No App Store",
+    "description": "The first iPhone arrived in 2007 without an App Store. Apple's app marketplace opened in July 2008.",
+    "tags": [
+      "iphone",
+      "apple",
+      "steve jobs",
+      "smartphone history",
+      "app store",
+      "tech facts"
+    ],
+    "product": "",
+    "sentences": [
+      {
+        "text": "The first iPhone launched without this.",
+        "visual": "original 2007 Apple iPhone",
+        "onscreen": "THE ORIGINAL IPHONE",
+        "emoji": ""
+      },
+      {
+        "text": "Steve Jobs unveiled it on January 9, 2007.",
+        "visual": "Steve Jobs 2007 iPhone keynote",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "It reached American stores that June.",
+        "visual": "original iPhone 2007 launch",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "The cheapest model offered four gigabytes of storage.",
+        "visual": "original iPhone 4GB rear",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "But there was no App Store to download from.",
+        "visual": "original iPhone 2007 home screen",
+        "onscreen": "NO APP STORE",
+        "emoji": ""
+      },
+      {
+        "text": "Apple's App Store opened later, in July 2008.",
+        "visual": "iPhone App Store 2008",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "That familiar app marketplace wasn't part of the original.",
+        "visual": "original first generation iPhone",
+        "onscreen": "",
+        "emoji": ""
+      },
+      {
+        "text": "Follow for more surprising stories behind everyday tech.",
+        "visual": "first generation modern iPhone",
+        "onscreen": "",
+        "emoji": ""
+      }
+    ],
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/IPhone_%281st_generation%29"
+  }
 ]

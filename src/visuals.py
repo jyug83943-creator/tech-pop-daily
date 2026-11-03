@@ -1,11 +1,6 @@
-"""Finds a visual for every sentence.
-
-Priority per scene:
-  1. Pexels portrait stock video (free API key, free licence, no attribution required)
-  2. Images from the Wikipedia article (shown with a blurred backdrop + slow zoom)
-  3. Animated brand gradient with a big emoji (always works, even offline)
-"""
+"""Subject-specific archival footage and credited photos, with stock fallbacks."""
 import os
+import html
 import random
 import re
 
@@ -20,15 +15,22 @@ W, H = 1080, 1920
 
 
 def _download(url, path, headers=None, max_mb=80):
-    with requests.get(url, stream=True, timeout=60, headers=headers or {}) as r:
-        r.raise_for_status()
-        size = 0
-        with open(path, "wb") as f:
-            for chunk in r.iter_content(1 << 16):
-                size += len(chunk)
-                if size > max_mb * 1024 * 1024:
-                    raise RuntimeError("file too large")
-                f.write(chunk)
+    from pathlib import Path
+    path = Path(path)
+    pending = path.with_suffix(path.suffix + ".part")
+    try:
+        with requests.get(url, stream=True, timeout=60, headers=headers or {}) as r:
+            r.raise_for_status()
+            size = 0
+            with pending.open("wb") as f:
+                for chunk in r.iter_content(1 << 16):
+                    size += len(chunk)
+                    if size > max_mb * 1024 * 1024:
+                        raise RuntimeError("file too large")
+                    f.write(chunk)
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
     return path
 
 
@@ -80,7 +82,9 @@ def pexels_clip(queries, need_dur, used_ids, workdir, idx, key):
                 log(f"  download failed: {e}")
                 continue
             used_ids.add(v["id"])
-            return {"kind": "video", "path": path, "id": v["id"], "query": q, "credit": v.get("user", {}).get("name", "")}
+            return {"kind": "video", "path": path, "id": v["id"], "query": q,
+                    "source_url": v.get("url", ""), "license": "Pexels License", "provider": "pexels",
+                    "credit": f"{v.get('user', {}).get('name', 'Pexels')} / Pexels ({v.get('url', '')})"}
     return None
 
 
@@ -91,7 +95,7 @@ def wiki_images(title, cfg, workdir, limit=8):
     try:
         r = requests.get(WIKI_API, timeout=30, headers={"User-Agent": user_agent(cfg)}, params={
             "action": "query", "format": "json", "formatversion": 2, "generator": "images",
-            "titles": title, "gimlimit": 40, "prop": "imageinfo", "iiprop": "url|mime|size", "iiurlwidth": 1280,
+            "titles": title, "gimlimit": 40, "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280,
         })
         r.raise_for_status()
         pages = r.json().get("query", {}).get("pages", [])
@@ -103,6 +107,10 @@ def wiki_images(title, cfg, workdir, limit=8):
     for p in pages:
         name = p.get("title", "").lower()
         info = (p.get("imageinfo") or [{}])[0]
+        metadata = info.get("extmetadata", {})
+        license_name = metadata.get("LicenseShortName", {}).get("value", "")
+        if not allowed_license(license_name):
+            continue
         if info.get("mime") not in ("image/jpeg", "image/png") or any(b in name for b in bad):
             continue
         if info.get("width", 0) < 500 or info.get("height", 0) < 400:
@@ -112,7 +120,11 @@ def wiki_images(title, cfg, workdir, limit=8):
         try:
             _download(url, path, headers={"User-Agent": user_agent(cfg)}, max_mb=15)
             Image.open(path).verify()
-            out.append(path)
+            artist = html.unescape(re.sub(r"<[^>]+>", "", metadata.get("Artist", {}).get("value", ""))).strip()
+            source_url = info.get("descriptionurl", "")
+            out.append({"path": path, "id": f"wiki{p.get('pageid')}", "kind": "image",
+                        "source_url": source_url, "license": license_name, "provider": "wikipedia",
+                        "credit": f"{artist or 'Wikimedia'} ({license_name}; {source_url})"})
         except Exception:  # noqa: BLE001
             continue
         if len(out) >= limit:
@@ -123,6 +135,15 @@ def wiki_images(title, cfg, workdir, limit=8):
 def compose_still(img_path, out_path, style=0):
     """Build one of six materially different portrait compositions."""
     im = Image.open(img_path).convert("RGB")
+    if style == -1:  # consistent safe areas, with the complete historical object visible
+        bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+        bg = Image.blend(bg, Image.new("RGB", (W, H), (5, 12, 22)), 0.65)
+        fg = ImageOps.contain(im, (980, 740), Image.LANCZOS)
+        mask = Image.new("L", fg.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, fg.width - 1, fg.height - 1), radius=24, fill=255)
+        bg.paste(fg, ((W - fg.width) // 2, 830 - fg.height // 2), mask)
+        bg.save(out_path, quality=95)
+        return out_path
     bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(38))
     tints = [(10, 6, 25), (3, 22, 30), (30, 8, 8), (9, 28, 17), (28, 18, 3), (18, 7, 30)]
     bg = Image.blend(bg, Image.new("RGB", (W, H), tints[style % 6]), 0.48)
@@ -164,6 +185,45 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 _OK_LICENSE = re.compile(r"^(cc0|cc[- ]by(?:[- ]sa)?|public domain|pd|attribution)", re.I)
 
 
+def allowed_license(name):
+    return bool(_OK_LICENSE.match(name)) and not re.search(r"(?:^|[-\s])(nc|nd)(?:$|[-\s])", name, re.I)
+
+
+def commons_video(queries, cfg, workdir, idx, used_ids):
+    """Subject-specific archival clips; no API key needed."""
+    from .common import ffprobe_duration
+    for query in queries[:2]:
+        if not query:
+            continue
+        try:
+            r = requests.get(COMMONS_API, timeout=25, headers={"User-Agent": user_agent(cfg)}, params={
+                "action": "query", "format": "json", "formatversion": 2, "generator": "search",
+                "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6, "gsrlimit": 5,
+                "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata"})
+            r.raise_for_status()
+            for page in sorted(r.json().get("query", {}).get("pages", []), key=lambda p: p.get("index", 99)):
+                info = (page.get("imageinfo") or [{}])[0]
+                metadata = info.get("extmetadata", {})
+                license_name = metadata.get("LicenseShortName", {}).get("value", "")
+                pid = f"cm{page.get('pageid')}"
+                if (pid in used_ids or not info.get("mime", "").startswith("video/")
+                        or not allowed_license(license_name) or info.get("size", 0) > 80 * 1024 * 1024):
+                    continue
+                # FFmpeg probes by content, regardless of the downloaded suffix.
+                target = workdir / f"archive_{idx}.webm"
+                _download(info["url"], target, headers={"User-Agent": user_agent(cfg)})
+                if ffprobe_duration(target) <= 0:
+                    continue
+                artist = html.unescape(re.sub(r"<[^>]+>", "", metadata.get("Artist", {}).get("value", ""))).strip()
+                source_url = info.get("descriptionurl", "")
+                return {"kind": "video", "path": target, "id": pid, "query": query,
+                        "provider": "commons", "source_url": source_url, "license": license_name,
+                        "credit": f"{artist or 'Wikimedia Commons'} ({license_name}; {source_url})"}
+        except (requests.RequestException, RuntimeError, KeyError, ValueError) as exc:
+            log(f"  Archival video search failed for '{query}': {exc}")
+    return None
+
+
 def _save_photo(url, path, headers=None):
     _download(url, path, headers=headers, max_mb=15)
     im = Image.open(path)
@@ -198,7 +258,8 @@ def pexels_photo(queries, workdir, idx, key, used_ids, style=0):
                 continue
             used_ids.add(pid)
             return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
-                    "query": q, "credit": ph.get("photographer", "")}
+                    "query": q, "provider": "pexels", "source_url": ph.get("url", ""), "license": "Pexels License",
+                    "credit": f"{ph.get('photographer', 'Pexels')} / Pexels ({ph.get('url', '')})"}
     return None
 
 
@@ -227,7 +288,9 @@ def unsplash_photo(queries, workdir, idx, key, used_ids, style=0):
                 continue
             used_ids.add(pid)
             return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
-                    "query": q, "credit": ph.get("user", {}).get("name", "") + " / Unsplash"}
+                    "query": q, "provider": "unsplash", "source_url": ph.get("links", {}).get("html", ""),
+                    "license": "Unsplash License",
+                    "credit": ph.get("user", {}).get("name", "") + " / Unsplash (" + ph.get("links", {}).get("html", "") + ")"}
     return None
 
 
@@ -253,7 +316,7 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
             meta = info.get("extmetadata", {})
             lic = (meta.get("LicenseShortName", {}).get("value") or "")
             name = p.get("title", "").lower()
-            if info.get("mime") not in ("image/jpeg", "image/png") or not _OK_LICENSE.match(lic):
+            if info.get("mime") not in ("image/jpeg", "image/png") or not allowed_license(lic):
                 continue
             if "nc" in lic.lower().split() or "-nc" in lic.lower() or "nd" in lic.lower().split():
                 continue
@@ -270,7 +333,8 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
             artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value") or "").strip()[:60]
             used_ids.add(pid)
             return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
-                    "query": q, "credit": f"{artist or 'Unknown'} / Wikimedia Commons ({lic})"}
+                    "query": q, "provider": "commons", "source_url": info.get("descriptionurl", ""), "license": lic,
+                    "credit": f"{html.unescape(artist) or 'Wikimedia Commons'} ({lic}; {info.get('descriptionurl', '')})"}
     return None
 
 
@@ -284,18 +348,26 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
     scenes = []
     wiki_pool = None
     people = bool(script.get("people"))
-    label_words = " ".join(script.get("label", "").lower().split()[:2])
     for i, (s, d) in enumerate(zip(script["sentences"], scene_durs)):
         media = None
-        scene_style = (template_id + i + visual_seed % 3) % 6
+        scene_style = -1 if cfg.get("visuals", {}).get("documentary_layout") else (template_id + i + visual_seed % 3) % 6
         q = s.get("visual", "")
-        queries = [q, " ".join(q.split()[:2]), script.get("wiki_title", ""), label_words]
+        # Shortening to two words turned "wooden computer mouse" into a wood
+        # search. Retain the literal object and article identity.
+        queries = list(dict.fromkeys(x for x in (q, script.get("wiki_title") or script.get("topic")) if x))
         providers = list(order)
+        # Alternate motion and documentary detail; do not force every beat into
+        # a stock video just because that provider happens to be first.
+        if i % 2 and "commons" in providers:
+            providers.remove("commons")
+            providers.insert(0, "commons")
         if people and "commons" in providers:      # celebs / founders: real photos first
             providers.remove("commons")
             providers.insert(0, "commons")
         for prov in providers if not offline else []:
-            if prov == "pexels_video" and pex_key:
+            if prov == "commons_video":
+                media = commons_video(queries, cfg, workdir, i, used | this_video)
+            elif prov == "pexels_video" and pex_key:
                 media = pexels_clip(queries, d, used | this_video, workdir, i, pex_key)
             elif prov == "pexels_photo" and pex_key:
                 media = pexels_photo(queries, workdir, i, pex_key, used | this_video, scene_style)
@@ -306,10 +378,12 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
             elif prov == "wiki_article":
                 if wiki_pool is None:
                     wiki_pool = wiki_images(script.get("wiki_title") or script.get("topic"), cfg, workdir)
-                    random.shuffle(wiki_pool)
+                    random.Random(visual_seed).shuffle(wiki_pool)
                 if wiki_pool:
-                    media = {"kind": "image", "path": compose_still(
-                        wiki_pool[i % len(wiki_pool)], workdir / f"still_{i}.jpg", scene_style)}
+                    candidates = [m for m in wiki_pool if m["id"] not in this_video]
+                    if candidates:
+                        chosen = candidates[0]
+                        media = dict(chosen, path=compose_still(chosen["path"], workdir / f"still_{i}.jpg", scene_style))
             if media:
                 if media.get("id"):
                     this_video.add(media["id"])
@@ -317,12 +391,31 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
         if media is None and not offline:
             prev = [m for m in scenes if m["kind"] in ("video", "image")]
             if prev:
-                media = dict(random.choice(prev), query="reused", credit="")
+                media = dict(random.Random(visual_seed + i).choice(prev), query="reused", reused=True)
         if media is None:
             media = {"kind": "emoji", "emoji": s.get("emoji") or "✨"}
         log(f"  scene {i + 1}: {media['kind']}" + (f" ({media.get('query')})" if media.get("query") else ""))
         scenes.append(media)
     if scenes and scenes[-1]["kind"] == "emoji":
         scenes[-1] = {"kind": "blank"}
-    history["recent_clip_ids"] = list(history.get("recent_clip_ids", [])) + sorted(this_video)
+    history["recent_clip_ids"] = list(history.get("recent_clip_ids", [])) + sorted(this_video, key=str)
     return scenes
+
+
+def assess_visuals(scenes, cfg):
+    """Review actual fetched media before publishing; animation is not evidence."""
+    count = len(scenes)
+    real = [m for m in scenes if m.get("kind") in ("video", "image")]
+    unique = {str(m.get("source_url") or m.get("id") or m.get("path")) for m in real}
+    ratio = len(real) / count if count else 0
+    unique_ratio = len(unique) / count if count else 0
+    settings = cfg.get("visuals", {})
+    risks = []
+    if ratio < settings.get("min_real_media_ratio", 0.85):
+        risks.append("too many scenes lack real photos or footage")
+    if unique_ratio < settings.get("min_unique_media_ratio", 0.70):
+        risks.append("too many scenes repeat the same visual")
+    if any(not m.get("credit") or not m.get("license") or not m.get("source_url") for m in real):
+        risks.append("some media lack a source, license or credit")
+    return {"status": "PASS" if not risks else "WARN", "risks": risks,
+            "real_media_ratio": round(ratio, 3), "unique_media_ratio": round(unique_ratio, 3)}

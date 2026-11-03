@@ -186,7 +186,8 @@ def _edge_sentences(sentences, cfg, workdir):
         mp3_path = workdir / f"edge_{i}.mp3"
         mp3_path.write_bytes(mp3)
         wav_path = workdir / f"edge_{i}.wav"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3_path), "-ac", "1", "-ar", str(SR), str(wav_path)], check=True)
+        from .common import run
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3_path), "-ac", "1", "-ar", str(SR), str(wav_path)])
         x, _ = sf.read(wav_path, dtype="float32")
         # trim leading silence but keep boundary offsets consistent
         hop = SR // 100

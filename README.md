@@ -48,3 +48,20 @@ python -m src.main --no-upload
 python -m src.main --offline --fact-id first-iphone --no-upload
 ```
 (Needs Python 3.10+ and ffmpeg.)
+
+## Researched edits with real archival footage
+
+The Apollo edit uses NASA launch and Moon footage plus actual guidance-computer,
+DSKY and core-rope-memory photographs. Its storyboard records the source pages,
+licenses and exact clip in-points; the downloaded sources and voice timings stay
+in `out/work_apollo-real-footage-edit/` for review.
+
+```bash
+python -m src.storyboard assets/apollo_storyboard.json --download-only
+python -m src.storyboard assets/apollo_storyboard.json --render-only
+```
+
+Output: `out/apollo-real-footage-edit.mp4`, its cover, and a JSON containing source
+credits and shot durations. This render command never uploads or changes posting
+history. Use a new storyboard name when changing narration so cached audio cannot
+be mistaken for the new script.

@@ -3,7 +3,7 @@ name: Post a Short
 on:
   schedule:
     # 3 videos a day (times are UTC). India time = UTC + 5:30
-    - cron: "7 3 * * *"     # 08:37 IST  (morning news)
+    - cron: "7 3 * * *"     # 08:37 IST
     - cron: "7 8 * * *"     # 13:37 IST
     - cron: "37 14 * * *"   # 20:07 IST  (evening prime time)
   workflow_dispatch:
@@ -51,6 +51,9 @@ jobs:
           path: models
           key: kokoro-v1.0-int8
 
+      - name: Check topic, script, media and queue regressions
+        run: python -m unittest discover -s tests -v
+
       - name: Download offline voice fallback
         run: |
           for attempt in 1 2 3; do
@@ -95,6 +98,7 @@ jobs:
           path: |
             out/*.mp4
             out/*.json
+            out/*.jpg
           retention-days: 7
           if-no-files-found: ignore
 

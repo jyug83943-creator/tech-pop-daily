@@ -107,6 +107,11 @@ def pick_category_and_format(cfg: dict, history: dict, offset: int = 0):
     n = len(history["videos"]) + offset
     cats = [cat_info(c) for c in cfg["categories"]]
     fmts = cfg["formats"]
+    enabled = cfg.get("content_strategy", {}).get("formats")
+    if enabled:
+        fmts = [f for f in fmts if f["name"] in enabled]
+    if not cats or not fmts:
+        raise ValueError("At least one active category and format are required")
     rng = random.Random(n // len(cats))
     order = cats[:]
     rng.shuffle(order)
@@ -159,6 +164,10 @@ def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> 
         if len(s["text"].split()) > 10:
             problems.append("a sentence exceeds 10 words and may hold one visual too long")
             break
+    if sents and not shorts_playbook.hook_ok(sents[0].get("text", "")):
+        problems.append("hook must contain 5-7 words")
+    if not shorts_playbook.title_ok(script.get("title", "")):
+        problems.append("title must contain 20-40 characters")
     full = " ".join(s["text"] for s in sents) + " " + script.get("title", "")
     if BANNED.search(full):
         problems.append("sensitive wording")
@@ -260,10 +269,10 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
     else:
         misses.append("use exactly 2-3 concise knowledge callouts")
     ending = sents[-1].get("text", "").lower()
-    if "?" in ending or re.search(r"\b(comment|follow|like|choose|which|would you|your pick|prediction)\b", ending):
+    if shorts_playbook.loop_echo(script) or re.search(r"\b(follow|subscribe)\b", ending):
         score += 10
     else:
-        misses.append("end with one easy topic-specific interaction")
+        misses.append("end with a natural callback or one relevant follow invitation")
     if shorts_playbook.title_ok(script.get("title", "")):
         score += 7
     else:
@@ -341,7 +350,7 @@ def _candidates(cfg, category, history):
     leads = strategy.get("research_leads", []) if category.get("origins") else []
     strategy_text = ""
     if angles:
-        strategy_text += "\nPrioritize these proven audience angles:\n" + "\n".join(f"- {x}" for x in angles)
+        strategy_text += "\nPrioritize these editorial angles (not verified performance winners):\n" + "\n".join(f"- {x}" for x in angles)
     if leads:
         strategy_text += "\nTreat these only as research leads, not facts:\n" + "\n".join(f"- {x}" for x in leads)
     bank = ideas.leads_for(category["name"], set(used), n=4, seed=len(history["videos"]))
@@ -349,7 +358,7 @@ def _candidates(cfg, category, history):
         strategy_text += ("\nUnused article ideas for this category. Research leads only: pick one only if its article "
                           "supports the angle, otherwise ignore it:\n"
                           + "\n".join(f"- {b['article']}: {b['angle']}" for b in bank))
-    prompt = f"""You are the head writer of "{cfg['channel']['name']}", a YouTube Shorts / Instagram Reels channel about technology, AI, gadgets and the people behind them.
+    prompt = f"""You are the head writer of "{cfg['channel']['name']}", a YouTube Shorts / Instagram Reels series about {strategy.get('series', 'technology history')}.
 
 Category for the next video: {category['name']}
 
@@ -385,8 +394,10 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
     margin = min(5, max(0, (hi - lo - 8) // 2))
     target_lo, target_hi = lo + margin, hi - margin
     hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}")
+    series = cfg.get("content_strategy", {}).get("series", "technology history")
     prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
+Series promise: {series}. A viewer should know what related discovery subscribing will bring.
 Angle to look for: {teaser}
 Format: {fmt['name']} — {fmt['brief']}
 Creative direction for THIS video:
@@ -408,10 +419,10 @@ Writing rules:
 - Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
 - Follow this video's assigned flow identity instead of defaulting to the same hook-explanation-summary formula. Let sentence lengths, transitions, and visual scale reflect its assigned pacing and narrator mode.
 - Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
-- End with exactly ONE topic-specific interaction: ask a very easy opinion/prediction/choice for comments, OR naturally invite a like, OR invite viewers to follow for the next tech story. Rotate these goals; never bundle "like, comment and subscribe" together and never use a generic engagement question.
+- Deliver the promised answer before the ending. Use at most one short invitation to follow for another related discovery; it must fit the series promise and never replace the payoff. A natural loop is also a valid ending. Do not ask for likes, predictions or comments merely to inflate interaction.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
 - For every sentence also give:
-  "visual": a 2-5 word stock-footage search query for something literally filmable that matches the sentence (e.g. "smartphone camera close up", "technician holding circuit board", "server aisle blue lights"). No abstract words. Every sentence must use a different subject, scale, angle, or action. {vis_rule}
+  "visual": a 2-6 word literal archival-media query naming the actual device or mechanism (e.g. "Engelbart wooden computer mouse", "Apollo guidance computer core rope"). Prefer relevant historical photos over generic stock footage. Keep the specific subject name in each query. {vis_rule}
   "emoji": one emoji that fits the sentence.
   "onscreen": usually an empty string. For EXACTLY 2 or 3 of the strongest sentences, provide a 2-5 word knowledge card (max 32 characters) containing its key number, contrast, mechanism, or takeaway. It must add learning value, not repeat the headline.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
@@ -461,7 +472,7 @@ def _try_write(cfg, art, category, fmt, teaser):
         score, creative_misses = quality_score(s)
         if not problems and score > best_score:
             best, best_score = s, score
-        if not problems and score >= 88:
+        if not problems and score >= max(88, int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80))):
             s["quality_score"] = score
             log(f"  Creative quality: {score}/100")
             return s
@@ -470,7 +481,7 @@ def _try_write(cfg, art, category, fmt, teaser):
         if not problems:
             log(f"  Draft quality {score}/100; requesting a stronger version")
         feedback = "\nIMPROVE THE NEXT DRAFT: " + "; ".join(all_feedback) + ". Preserve source accuracy.\n"
-    if best is not None and best_score >= 72:
+    if best is not None and best_score >= int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80)):
         best["quality_score"] = best_score
         log(f"  Creative quality: {best_score}/100 (best verified draft)")
         return best
@@ -484,7 +495,7 @@ def online_script_for(cfg, history, offset):
     used = used_topics(history)
     tried = 0
     if category.get("kind") == "news":
-        items = news.fresh_articles(cfg, used_urls(history), used)
+        items = news.fresh_articles(cfg, used_urls(history), used, category=category)
         log(f"  {len(items)} fresh headlines found")
         for it in items:
             art = news.load_article(it, cfg)
@@ -549,6 +560,8 @@ def fallback_script(cfg: dict, history: dict, fact_id: str | None = None) -> dic
         used = used_topics(history)
         fresh = [b for b in bank if b["topic"].lower() not in used]
         if not fresh:
+            if not fb.get("allow_repeats", False):
+                raise RuntimeError("Fallback bank exhausted; skipping a repeat. Add a researched topic or restore the online writer.")
             order = {v.get("topic", "").lower(): i for i, v in enumerate(history["videos"])}
             fresh = sorted(bank, key=lambda b: order.get(b["topic"].lower(), -1))[:5]
         pick = random.choice(fresh)

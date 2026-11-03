@@ -85,7 +85,9 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         clip_dur = ffprobe_duration(src)
         w, h = _probe_size(src)
         pre = []
-        if clip_dur > dur + 1.0:
+        if media.get("start") is not None:
+            pre = ["-ss", f"{max(0.0, float(media['start'])):.2f}"]
+        elif clip_dur > dur + 1.0:
             pre = ["-ss", f"{rng.uniform(0, min(clip_dur - dur - 0.5, 8)):.2f}"]
         if w / max(h, 1) > 0.75:  # landscape clip: blurred backdrop + full clip in the middle
             vf = (f"[0:v]fps={FPS},split[a][b];"
@@ -152,7 +154,7 @@ def scene_durations(tts: dict, total: float):
 
 
 def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path,
-                 style_seed=0, template_id=0):
+                 style_seed=0, template_id=0, show_end_logo=True):
     log("Rendering scenes…")
     parts = [render_scene(m, d, i, workdir, style_seed, template_id)
              for i, (m, d) in enumerate(zip(scenes, scene_durs))]
@@ -181,11 +183,13 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     logo_x = ["(W-w)/2", "70", "W-w-70", "(W-w)/2", "70", "W-w-70"][template_id % 6]
     logo_y = ["610", "520", "520", "690", "600", "450"][template_id % 6]
     logo_width = [360, 280, 310, 390, 300, 250][template_id % 6]
-    grade = grades[template_id % len(grades)]
+    grade = ("eq=contrast=1.04:saturation=1.02"
+             if cfg.get("visuals", {}).get("documentary_layout") else grades[template_id % len(grades)])
+    logo_enable = f"gte(t,{t_end:.2f})" if show_end_logo else "0"
     fc = (
         f"[0:v]{grade}[v0];"
         f"[4:v]scale={logo_width}:-1,format=rgba,fade=t=in:st={t_end:.2f}:d=0.3:alpha=1[bm];"
-        f"[v0][bm]overlay=x={logo_x}:y={logo_y}:enable='gte(t,{t_end:.2f})':shortest=1[v0b];"
+        f"[v0][bm]overlay=x={logo_x}:y={logo_y}:enable='{logo_enable}':shortest=1[v0b];"
         f"[v0b]subtitles={ass_path.name}:fontsdir='{fonts_dir}'[v1];"
         f"[3:v]format=rgba[bar];"
         f"[v1][bar]overlay=x='-w+w*t/{T}':y=0:shortest=1,format=yuv420p[v];"

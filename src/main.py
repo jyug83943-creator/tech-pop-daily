@@ -42,7 +42,7 @@ def main():
         creative_id = (creative_id + 1) % 36
     template_id = creative_id % 6
     caption_theme = (creative_id // 6) % 6
-    caption_y = [1110, 1230, 1010, 1320, 1160, 1260][template_id]
+    caption_y = 1380
     history.setdefault("recent_creatives", []).append(creative_id)
     log(f"Creative package: template {template_id + 1}, caption theme {caption_theme + 1}")
     OUT.mkdir(exist_ok=True)
@@ -61,6 +61,7 @@ def main():
     # 2. voice
     log("Recording voiceover…")
     voice = tts.synthesize(sentences, cfg, work)
+    (work / "voice_timings.json").write_text(json.dumps(voice, default=str, indent=1), encoding="utf-8")
     total = voice["duration"] + 0.45
     log(f"Voice length: {voice['duration']:.1f}s")
 
@@ -77,6 +78,10 @@ def main():
         log("Upload blocked by Shorts quality gate; rendering an artifact for review only.")
     scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
                                   visual_seed=seed, template_id=template_id)
+    visual_check = visuals.assess_visuals(scenes, cfg)
+    quality_blocked = quality_blocked or visual_check["status"] != "PASS"
+    log(f"Visual check: {visual_check['status']}"
+        + (f" - {'; '.join(visual_check['risks'])}" if visual_check["risks"] else ""))
 
     # 4. music
     track = music.get_music(total, work, seed)
@@ -91,14 +96,27 @@ def main():
     dest.mkdir(exist_ok=True)
     out_path = dest / f"{stamp}_{slugify(script['topic'])}.mp4"
     render.render_video(scenes, durs, voice, track, ass, total, cfg, work, out_path,
-                        style_seed=seed, template_id=template_id)
+                        style_seed=seed, template_id=template_id,
+                        show_end_logo=cfg.get("visuals", {}).get("show_end_logo", False))
     log(f"Video ready: {out_path.name} ({out_path.stat().st_size / 1e6:.1f} MB, {total:.1f}s)")
     cover = render.extract_cover(out_path, at=min(1.5, total / 2))
 
     credits = [m.get("credit", "") for m in scenes if m["kind"] in ("video", "image")]
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = cover.name if cover else None
-    (dest / f"{out_path.stem}.json").write_text(json.dumps({"meta": meta, "script": script}, indent=1, ensure_ascii=False))
+    artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
+                "scene_durations": durs, "seconds": total,
+                "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes]}
+    (dest / f"{out_path.stem}.json").write_text(json.dumps(artifact, indent=1, ensure_ascii=False), encoding="utf-8")
+    # A rejected queue item belongs with review artifacts, not in the posting queue.
+    if args.queue and quality_blocked:
+        for file in (out_path, out_path.with_suffix(".json"), out_path.with_suffix(".jpg")):
+            if file.exists():
+                shutil.move(str(file), OUT / file.name)
+        log("Quality checks need review; video saved in out/ instead of the posting queue.")
+        if not args.keep_work:
+            shutil.rmtree(work, ignore_errors=True)
+        return
 
     # 7. upload
     entry = {"date": time.strftime("%Y-%m-%d %H:%M"), "topic": script["topic"], "title": meta["title"],
@@ -110,6 +128,7 @@ def main():
     entry["category"] = script.get("category", "")
     entry["format"] = script.get("format", "")
     entry["upload_blocked"] = quality_blocked
+    entry["visual_check"] = visual_check["status"]
     if args.queue:
         entry["queued"] = True
     want_upload = requested_upload and not quality_blocked
@@ -139,8 +158,10 @@ def main():
         elif cfg.get("instagram", {}).get("enabled"):
             log("Instagram secrets missing – skipping Instagram.")
 
-    history["videos"].append(entry)
-    save_history(history)
+    # Preview renders must not rotate the live calendar or mark a topic used.
+    if requested_upload or args.queue:
+        history["videos"].append(entry)
+        save_history(history)
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     if failed:
