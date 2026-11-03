@@ -115,7 +115,7 @@ class PipelineRegressionTests(unittest.TestCase):
         history = {"videos": [], "recent_clip_ids": [], "recent_creatives": []}
         voice = {"duration": 21, "words": [], "sentences": [{"start": i * 3, "end": (i+1) * 3}
                                                                         for i in range(len(fact["sentences"]))]}
-        with tempfile.TemporaryDirectory(dir=ROOT / ".runtime") as folder:
+        with tempfile.TemporaryDirectory() as folder:
             dest = Path(folder)
             def fake_render(*args, **kwargs):
                 args[8].write_bytes(b"review artifact")
@@ -140,7 +140,7 @@ class PipelineRegressionTests(unittest.TestCase):
                 "media": [{"kind": "image", "source_url": f"https://example.com/{i}",
                            "license": "Public domain", "credit": "Archive"} for i in range(7)]}
         history = {"videos": [], "recent_clip_ids": [], "recent_creatives": []}
-        with tempfile.TemporaryDirectory(dir=ROOT / ".runtime") as folder:
+        with tempfile.TemporaryDirectory() as folder:
             queue = Path(folder)
             video = queue / "test.mp4"
             video.write_bytes(b"test")
