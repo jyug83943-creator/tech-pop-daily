@@ -530,6 +530,24 @@
    "visual_check": "PASS",
    "seconds": 22.17,
    "video_id": "HEhFqwvJGRg"
+  },
+  {
+   "date": "2026-11-03 15:31",
+   "topic": "Dynamic random-access memory",
+   "title": "Why Your RAM Never Forgets",
+   "origin": "gemini",
+   "file": "20261103_151715_dynamic-random-access-memory.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+   "quality_score": 90,
+   "creative_id": 27,
+   "shorts_check": "PASS",
+   "seconds": 23.7,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "surprising tech origin",
+   "upload_blocked": true,
+   "visual_check": "WARN"
   }
  ],
  "recent_clip_ids": [
@@ -840,10 +858,13 @@
   "cm67475454",
   "cm69064780",
   "cm72669901",
-  "cm944582"
+  "cm944582",
+  "cm192516481",
+  "cm192517172",
+  "cm99170980",
+  "wikiNone"
  ],
  "recent_creatives": [
-  9,
   22,
   0,
   5,
@@ -866,6 +887,7 @@
   31,
   5,
   11,
-  9
+  9,
+  27
  ]
 }
