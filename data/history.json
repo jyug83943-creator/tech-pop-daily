@@ -482,6 +482,23 @@
    "category": "new smartphones and mobile launches",
    "format": "tiny timeline",
    "upload_blocked": false
+  },
+  {
+   "date": "2026-11-03 03:57",
+   "topic": "NeXT Computer",
+   "title": "NeXT Computer Created the First Web",
+   "origin": "gemini",
+   "file": "20261103_035335_next-computer.mp4",
+   "video_id": "rLbejioUmss",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/NeXT_Computer",
+   "quality_score": 80,
+   "creative_id": 11,
+   "shorts_check": "PASS",
+   "seconds": 24.5,
+   "category": "tech company and product decisions (information only, not investment advice)",
+   "format": "should you care",
+   "upload_blocked": false
   }
  ],
  "recent_clip_ids": [
@@ -774,10 +791,19 @@
   "cm25379354",
   "cm3981027",
   "cm54737769",
-  "cm58810998"
+  "cm58810998",
+  "cm11813733",
+  "cm143824796",
+  "cm156372441",
+  "cm165778181",
+  "cm200617224",
+  "cm30488317",
+  "cm36077597",
+  "cm36088145",
+  "cm61684334",
+  "cm83405340"
  ],
  "recent_creatives": [
-  21,
   16,
   9,
   22,
@@ -800,6 +826,7 @@
   26,
   20,
   31,
-  5
+  5,
+  11
  ]
 }
