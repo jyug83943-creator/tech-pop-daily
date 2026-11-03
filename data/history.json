@@ -516,6 +516,20 @@
    "category": "how RAM, SSDs, GPUs and PC hardware work",
    "format": "breaking tech",
    "upload_blocked": false
+  },
+  {
+   "date": "2026-11-03 17:48",
+   "file": "apollo-real-footage-edit.mp4",
+   "topic": "Apollo Guidance Computer",
+   "title": "How Apollo Landed With About 4KB RAM",
+   "origin": "researched archival edit",
+   "source_url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-fm.html",
+   "category": "tech history",
+   "format": "hidden reason",
+   "shorts_check": "PASS",
+   "visual_check": "PASS",
+   "seconds": 22.17,
+   "video_id": "HEhFqwvJGRg"
   }
  ],
  "recent_clip_ids": [

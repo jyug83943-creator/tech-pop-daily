@@ -70,6 +70,15 @@ class PipelineRegressionTests(unittest.TestCase):
         for license_name in ("Public domain", "CC BY-SA 4.0", "CC BY 3.0", "CC0"):
             self.assertTrue(visuals.allowed_license(license_name), license_name)
 
+    def test_search_hits_must_describe_the_actual_object(self):
+        self.assertFalse(visuals.media_matches("Computer mouse", "File:Pet mice mini.webm", "My pet mice"))
+        self.assertFalse(visuals.media_matches("Computer mouse", "File:Mouse.webm", "A rodent on a desk"))
+        self.assertFalse(visuals.media_matches("Apollo core rope memory", "File:Woven rope.jpg", "A rope"))
+        self.assertTrue(visuals.media_matches("Engelbart wooden computer mouse",
+                                            "File:The original computer mouse.jpg", "Douglas Engelbart"))
+        self.assertTrue(visuals.media_matches("Apollo core rope memory", "File:AGC rope.jpg",
+                                            "Apollo guidance computer core rope memory"))
+
     def test_queue_cannot_bypass_visual_or_title_review(self):
         fact = self.bank[1]
         media = [{"kind": "image", "source_url": f"https://example.com/{i}",
@@ -80,6 +89,8 @@ class PipelineRegressionTests(unittest.TestCase):
         self.assertIn("missing complete visual source review", reelqueue.review_for_posting(info, self.cfg, 21))
         info["meta"]["title"] = "x"
         self.assertIn("upload title needs review", reelqueue.review_for_posting(info, self.cfg, 21))
+        info["quality_checks"] = {"visuals": {"status": "WARN", "risks": ["irrelevant footage"]}}
+        self.assertIn("irrelevant footage", reelqueue.review_for_posting(info, self.cfg, 21))
 
     def test_metadata_keeps_series_and_credits_on_both_platforms(self):
         meta = upload.build_metadata(self.bank[1], self.cfg, ["NASA (Public domain; https://example.com/archive)"])

@@ -1,17 +1,17 @@
-# Tech Pop Daily – automated tech news Shorts + Reels engine
+# Tech Pop Daily – hidden history of everyday tech
 
-Posts **3 videos a day** to **YouTube Shorts and Instagram Reels**, free, on GitHub's servers (your PC can stay off).
+Creates source-backed technology-history Shorts for YouTube and Instagram. The existing schedule has three slots a day; quality checks can skip a slot. GitHub Actions runs independently of your PC.
 Original Mind Pop Facts files are saved in `_original/`.
 
 ## What each run does
-1. Picks a category (phones, AI news, laptops, RAM/GPU, AI jobs, 5G, rumours, software, company news, tech history, founders/celebs…) and a video format.
+1. Picks a focused tech-history category and matching story format: everyday hardware, early software, networks, storage or the internet.
 2. **News categories:** reads the latest headlines from The Verge, Ars Technica, GSMArena, TechCrunch, Tom's Hardware, Android Authority, 9to5Mac, opens the article and uses only facts from it.
    **Evergreen categories:** uses a Wikipedia article.
 3. Gemini writes the script; code checks that every claim has a quote that really appears in the source. Rumours are labelled as rumours; stock topics are information only.
 4. Kokoro AI voice, word-by-word captions, background music.
-5. Pictures for every sentence: Pexels video → Pexels photos → Unsplash → Wikimedia Commons (free-licence celeb/company photos) → Wikipedia images. Credits go in the description.
+5. Looks for subject-specific Wikimedia archival clips and photos, then Pexels, Unsplash and article images. Results must match the requested object; licenses, credits, coverage and repeated visuals are checked. Documentary layouts preserve the full device and leave safe areas for text.
 6. Uploads to YouTube (description with source, credits, AI-voice note, affiliate link) and Instagram Reels (caption, "link in bio" for affiliate).
-7. If everything fails, a hand-checked evergreen tech fact (`assets/fallback_tech.json`) is used so the slot is not empty.
+7. If the writer fails, an unused researched evergreen script from `assets/fallback_tech.json` can be used. An exhausted bank skips the slot instead of automatically repeating a fact.
 
 ## Setup
 1. **Keys → GitHub repo secrets** (Settings → Secrets and variables → Actions):
@@ -35,7 +35,9 @@ Original Mind Pop Facts files are saved in `_original/`.
 ## Offline tools (no internet, no keys)
 ```bash
 python -m src.planner      # 30-day calendar + idea table -> data/plan/
-python -m src.review       # audit config, history and rendered videos -> data/plan/audit.md
+python -m src.review       # static audit -> data/plan/audit.md
+python -m src.performance  # measurement sheet + report -> data/performance/
+python -m unittest discover -s tests -v
 ```
 Add topic ideas in `assets/idea_bank.json` (research leads only; the engine still takes facts from the fetched article).
 Inside Claude Code the same tools are wrapped by the `/techpop` skill (`.claude/skills/techpop/`).
@@ -48,6 +50,28 @@ python -m src.main --no-upload
 python -m src.main --offline --fact-id first-iphone --no-upload
 ```
 (Needs Python 3.10+ and ffmpeg.)
+
+Preview renders do not alter posting history or topic rotation. Queue renders
+must pass script and media checks before they enter the posting queue. Queued
+uploads recheck the file and preserve each platform's successful upload ID so a
+partial failure does not repost to that platform on retry.
+
+Fill `data/performance/metrics.csv` from YouTube Studio to compare videos at 48
+hours and seven days. The report uses engaged views and subscribers gained, keeps
+unmeasured values unknown and compares snapshots at matching ages. No title,
+duration or posting time guarantees views.
+
+To publish a specific reviewed file without generating another video:
+
+```bash
+python -m src.publish_artifact out/apollo-real-footage-edit.json --check-only
+python -m src.publish_artifact out/apollo-real-footage-edit.json
+```
+
+The publishing command checks the artifact and saves successful platform IDs in
+history; rerunning the same file does not repost to an already successful platform.
+Channel About copy in `branding/channel_about.txt` matches the series. Applying
+that copy to the live channel is a separate action.
 
 ## Researched edits with real archival footage
 

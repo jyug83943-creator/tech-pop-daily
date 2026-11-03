@@ -36,4 +36,8 @@ Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube 
 - `python -m src.planner`: 30-day calendar + idea table in `data/plan/` (rotation comes from `script_gen.pick_category_and_format`; times from the workflow cron; events from `assets/tech_events.json`)
 - `python -m src.review`: static audit of config, history, `out/` and `queue/` into `data/plan/audit.md`
 - `assets/idea_bank.json` (via `src/ideas.py`): Wikipedia titles with an angle; shown to the writer as unused leads and assigned to evergreen calendar slots. Leads, never facts.
-- Gotcha: `main.py` writes `data/history.json` even with `--no-upload`, so test renders shift the category rotation.
+- Preview renders (`--no-upload` or `UPLOAD=false`) do not write posting history. Queue production still records topics.
+- Default categories and formats focus on the hidden history of everyday tech. Validate topic performance using actual measurements.
+- `python -m src.performance` prepares 48-hour and 7-day measurement rows for published IDs; blank metrics remain unknown.
+- Main and queue posting both check media coverage, uniqueness and source credits. Recorded failed reviews block publishing.
+- Run `python -m unittest discover -s tests -v` before changing topic, media or upload retry behavior.

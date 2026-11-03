@@ -43,6 +43,9 @@ def review_for_posting(info, cfg, duration):
     """Recheck queued files using current rules, including older queue entries."""
     script = info.get("script", {})
     risks = shorts_playbook.predict(script, info.get("scene_durations", []), duration)["risks"]
+    for check in info.get("quality_checks", {}).values():
+        if check.get("status") != "PASS":
+            risks.extend(check.get("risks") or ["recorded quality review has not passed"])
     if duration <= 0:
         risks.append("video duration could not be read")
     if not shorts_playbook.title_ok(info.get("meta", {}).get("title", "")):

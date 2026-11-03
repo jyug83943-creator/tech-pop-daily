@@ -14,6 +14,25 @@ WIKI_API = "https://en.wikipedia.org/w/api.php"
 W, H = 1080, 1920
 
 
+def media_matches(query, title, description=""):
+    """Check the asset's own description, not search-engine ranking alone."""
+    ignored = {"the", "and", "with", "for", "from", "close", "closeup", "portrait",
+               "vintage", "original", "early", "modern", "old", "circa", "prototype"}
+    def tokens(text):
+        words = set(re.findall(r"[a-z0-9]+", html.unescape(re.sub(r"<[^>]+>", " ", text)).lower()))
+        if "mice" in words:
+            words.add("mouse")
+        return {w for w in words if len(w) >= 3 and w not in ignored}
+    wanted = tokens(query)
+    actual = tokens(title + " " + description)
+    if not wanted:
+        return False
+    if {"computer", "mouse"} <= wanted and actual & {"pet", "pets", "rodent", "rodents"}:
+        return False
+    needed = min(len(wanted), max(2, (len(wanted) + 1) // 2))
+    return len(wanted & actual) >= needed
+
+
 def _download(url, path, headers=None, max_mb=80):
     from pathlib import Path
     path = Path(path)
@@ -72,6 +91,8 @@ def pexels_clip(queries, need_dur, used_ids, workdir, idx, key):
         cands = [v for v in vids if v["id"] not in used_ids]
         cands.sort(key=lambda v: (v.get("height", 0) <= v.get("width", 1), v.get("duration", 0) < need_dur))
         for v in cands[:6]:
+            if not media_matches(q, v.get("url", "").replace("-", " ")):
+                continue
             f = _best_file(v)
             if not f:
                 continue
@@ -206,6 +227,9 @@ def commons_video(queries, cfg, workdir, idx, used_ids):
                 metadata = info.get("extmetadata", {})
                 license_name = metadata.get("LicenseShortName", {}).get("value", "")
                 pid = f"cm{page.get('pageid')}"
+                if not media_matches(query, page.get("title", ""),
+                                     metadata.get("ImageDescription", {}).get("value", "")):
+                    continue
                 if (pid in used_ids or not info.get("mime", "").startswith("video/")
                         or not allowed_license(license_name) or info.get("size", 0) > 80 * 1024 * 1024):
                     continue
@@ -248,6 +272,8 @@ def pexels_photo(queries, workdir, idx, key, used_ids, style=0):
             log(f"  Pexels photo search failed for '{q}': {e}")
             continue
         for ph in photos:
+            if not media_matches(q, ph.get("alt", ""), ph.get("url", "").replace("-", " ")):
+                continue
             pid = f"pxp{ph['id']}"
             if pid in used_ids:
                 continue
@@ -278,6 +304,8 @@ def unsplash_photo(queries, workdir, idx, key, used_ids, style=0):
             log(f"  Unsplash failed for '{q}': {e}")
             continue
         for ph in photos:
+            if not media_matches(q, ph.get("alt_description") or "", ph.get("description") or ""):
+                continue
             pid = f"un{ph['id']}"
             if pid in used_ids:
                 continue
@@ -316,6 +344,8 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
             meta = info.get("extmetadata", {})
             lic = (meta.get("LicenseShortName", {}).get("value") or "")
             name = p.get("title", "").lower()
+            if not media_matches(q, name, meta.get("ImageDescription", {}).get("value", "")):
+                continue
             if info.get("mime") not in ("image/jpeg", "image/png") or not allowed_license(lic):
                 continue
             if "nc" in lic.lower().split() or "-nc" in lic.lower() or "nd" in lic.lower().split():
