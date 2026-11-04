@@ -584,6 +584,24 @@
    "format": "the twist",
    "upload_blocked": true,
    "visual_check": "WARN"
+  },
+  {
+   "date": "2026-11-04 15:31",
+   "topic": "Liquid-crystal display",
+   "title": "LCD Tech Started In Carrots",
+   "origin": "gemini",
+   "file": "20261104_152506_liquid-crystal-display.mp4",
+   "video_id": "bB0OJ5JEN9Y",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Liquid-crystal_display",
+   "quality_score": 80,
+   "creative_id": 30,
+   "shorts_check": "PASS",
+   "seconds": 28.9,
+   "category": "surprising laptop and PC design history",
+   "format": "myth versus reality",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -909,10 +927,17 @@
   "cm84867198",
   "cm19282525",
   "cm38929722",
-  "wikiNone"
+  "wikiNone",
+  "cm112840434",
+  "cm178909900",
+  "cm20442528",
+  "cm2896827",
+  "cm35548430",
+  "cm7373485",
+  "cm7373486",
+  "cm7399928"
  ],
  "recent_creatives": [
-  5,
   23,
   20,
   2,
@@ -935,6 +960,7 @@
   9,
   27,
   21,
-  1
+  1,
+  30
  ]
 }
