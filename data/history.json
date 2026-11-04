@@ -548,6 +548,24 @@
    "format": "surprising tech origin",
    "upload_blocked": true,
    "visual_check": "WARN"
+  },
+  {
+   "date": "2026-11-04 03:56",
+   "topic": "Cathode ray tube",
+   "title": "Cathode Ray Tube Hidden History",
+   "origin": "gemini",
+   "file": "20261104_035345_cathode-ray-tube.mp4",
+   "video_id": "tZgJ0k6QpZE",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cathode_ray_tube",
+   "quality_score": 80,
+   "creative_id": 21,
+   "shorts_check": "PASS",
+   "seconds": 27.1,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "surprising tech origin",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -862,10 +880,17 @@
   "cm192516481",
   "cm192517172",
   "cm99170980",
-  "wikiNone"
+  "wikiNone",
+  "cm191619555",
+  "cm66321588",
+  "cm70744754",
+  "cm73373119",
+  "cm84658671",
+  "cm84867192",
+  "cm84867195",
+  "cm84867198"
  ],
  "recent_creatives": [
-  22,
   0,
   5,
   23,
@@ -888,6 +913,7 @@
   5,
   11,
   9,
-  27
+  27,
+  21
  ]
 }
