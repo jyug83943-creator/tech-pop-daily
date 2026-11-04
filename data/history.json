@@ -566,6 +566,24 @@
    "format": "surprising tech origin",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-04 08:58",
+   "topic": "UUCP",
+   "title": "Before the Web: Early Email History",
+   "origin": "gemini",
+   "file": "20261104_085437_uucp.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/UUCP",
+   "quality_score": 90,
+   "creative_id": 1,
+   "shorts_check": "WARN",
+   "seconds": 29.0,
+   "category": "surprising software, app and operating-system origins",
+   "format": "the twist",
+   "upload_blocked": true,
+   "visual_check": "WARN"
   }
  ],
  "recent_clip_ids": [
@@ -888,10 +906,12 @@
   "cm84658671",
   "cm84867192",
   "cm84867195",
-  "cm84867198"
+  "cm84867198",
+  "cm19282525",
+  "cm38929722",
+  "wikiNone"
  ],
  "recent_creatives": [
-  0,
   5,
   23,
   20,
@@ -914,6 +934,7 @@
   11,
   9,
   27,
-  21
+  21,
+  1
  ]
 }
