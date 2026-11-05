@@ -146,6 +146,11 @@ def instagram_present() -> bool:
     return all(os.environ.get(k, "").strip() for k in ("IG_USER_ID", "IG_ACCESS_TOKEN"))
 
 
+def instagram_missing() -> list[str]:
+    """Credential names only; safe to print without exposing secret values."""
+    return [k for k in ("IG_USER_ID", "IG_ACCESS_TOKEN") if not os.environ.get(k, "").strip()]
+
+
 def upload_instagram(path, meta: dict, cfg: dict) -> str:
     ver = cfg.get("instagram", {}).get("graph_version", "v23.0")
     uid = os.environ["IG_USER_ID"].strip()

@@ -76,6 +76,22 @@ jobs:
           done
           exit "$missing"
 
+      - name: Check Instagram Reels credentials
+        if: github.event_name == 'schedule' || inputs.upload
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          missing=()
+          [ -z "$IG_USER_ID" ] && missing+=(IG_USER_ID)
+          [ -z "$IG_ACCESS_TOKEN" ] && missing+=(IG_ACCESS_TOKEN)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::warning title=Instagram Reels disabled::Missing GitHub Actions secrets: ${missing[*]}"
+            echo "Instagram will be skipped; YouTube will continue. Add both secrets under Settings > Secrets and variables > Actions."
+          else
+            echo "Instagram Reels credentials are configured."
+          fi
+
       - name: Make (and upload) one Short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -165,7 +165,7 @@ def main():
                 log(f"Instagram upload failed: {e}")
                 failed = True
         elif cfg.get("instagram", {}).get("enabled"):
-            log("Instagram secrets missing – skipping Instagram.")
+            log(f"Instagram secrets missing ({', '.join(upload.instagram_missing())}) – skipping Instagram.")
 
     # Preview renders must not rotate the live calendar or mark a topic used.
     if requested_upload or args.queue:
