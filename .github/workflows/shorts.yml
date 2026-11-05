@@ -112,7 +112,13 @@ jobs:
           if git diff --cached --quiet; then echo "No history change to save"; exit 0; fi
           git commit -m "Log new Short [skip ci]"
           for attempt in 1 2 3 4 5; do
-            if git pull --rebase -q && git push -q; then exit 0; fi
+            # Be explicit because actions/checkout may leave HEAD detached.
+            # Rebase only our bot commit, then update main without force-pushing.
+            if git fetch -q origin main \
+               && git rebase -q origin/main \
+               && git push -q origin HEAD:main; then
+              exit 0
+            fi
             echo "History sync attempt $attempt failed; retrying..."
             git rebase --abort 2>/dev/null || true
             sleep $((attempt * 5))
