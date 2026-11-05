@@ -43,12 +43,13 @@ voice:
     - {name: "British storyteller", voice: bm_george, pitch_semitones: -1.0, speed: 1.02}
   edge_voice: en-US-AndrewMultilingualNeural
   speed: 1.02
+  hook_speed_boost: 1.10
   sentence_gap: 0.10
   clause_gap: 0.06
 
 engagement:
   humor: true
-  end_overlay: "LIKE  /  COMMENT  /  SHARE  /  SUBSCRIBE"
+  end_overlay: "FOLLOW FOR MORE HIDDEN TECH HISTORY"
   overlay_seconds: 2.2
 
 episodes:

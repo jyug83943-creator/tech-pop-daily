@@ -113,7 +113,7 @@ def build_series(cfg, history):
         script = script_gen._finish(draft, article, category, fmt, "Wikipedia")
         suffix = f" | P{index+1}"
         script["title"] = (script["title"] + suffix if len(script["title"] + suffix) <= 40
-                           else base["label"].title() + f" Part {index+1}")
+                           else base["label"].title() + f" Origins Part {index+1}")
         script["label"] = base["label"][:16] + f" {index+1}/{count}"
         script["episode"] = {"series_id": identity, "part": index+1, "total_parts": count,
                              "gap_days": gap, "next_topic": briefs[index+1]["angle"] if index+1 < count else ""}
@@ -163,5 +163,12 @@ def mark_published(script, video_id=None, ig_id=None, now=None):
     part = active["parts"][episode["part"] - 1]
     if not part.get("published_at"):
         part["published_at"] = (now or dt.datetime.now(UTC)).isoformat()
-    part["video_url"] = f"https://youtube.com/shorts/{video_id}" if video_id else f"Instagram Reel {ig_id}"
+    if video_id:
+        part["youtube_url"] = f"https://youtube.com/shorts/{video_id}"
+        part["video_url"] = part["youtube_url"]
+    if ig_id:
+        part["instagram_id"] = ig_id
+        # A clickable YouTube URL is the preferred previous-part link. Keep an
+        # Instagram marker only when that is the sole published platform.
+        part.setdefault("video_url", f"Instagram Reel {ig_id}")
     save_state(state)

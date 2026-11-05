@@ -72,6 +72,7 @@ def main():
     # 3. visuals
     log("Finding visuals…")
     durs = render.scene_durations(voice, total)
+    script["description"] = shorts_playbook.ensure_keyword_lead(script)
     check = shorts_playbook.predict(script, durs, total)
     log(f"Shorts check: {check['status']} ({check['seconds']}s, {check['length_zone']})"
         + (f" - {'; '.join(check['risks'])}" if check["risks"] else ""))
@@ -94,7 +95,8 @@ def main():
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
                              total, work / "captions.ass", cap_y=caption_y, theme=caption_theme,
                              sentence_timings=voice["sentences"], script_sentences=script["sentences"],
-                             end_overlay=cfg.get("engagement", {}).get("end_overlay", ""))
+                             end_overlay=cfg.get("engagement", {}).get("end_overlay", ""),
+                             overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
 
     # 6. render
     dest = QUEUE if args.queue else OUT

@@ -101,6 +101,15 @@ def keyword_in_lead(script: dict, description: str | None = None) -> bool:
     return not words or words[0].lower() in lead
 
 
+def ensure_keyword_lead(script: dict) -> str:
+    """Description whose first 125 characters contain the title keyword (prefixes the clean title if missing)."""
+    desc = script.get("description", "").strip()
+    if keyword_in_lead(script, desc):
+        return desc
+    title = clean_title(script.get("title", ""))
+    return f"{title}. {desc}".strip() if title else desc
+
+
 def predict(script: dict, durs: list[float], total: float) -> dict:
     """Pre-upload check against the 'Viewed vs Swiped Away' drivers.
 

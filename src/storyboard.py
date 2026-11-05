@@ -65,6 +65,11 @@ def download_assets(plan, work, cfg):
 
 def produce(plan, records, work, cfg):
     script = plan["script"]
+    if plan.get("voice_profile"):
+        cfg = dict(cfg, voice=dict(cfg["voice"]))
+        cfg["voice"]["profiles"] = [p for p in cfg["voice"].get("profiles", []) if p["name"] == plan["voice_profile"]]
+        if not cfg["voice"]["profiles"]:
+            raise ValueError("Unknown requested voice profile")
     cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
     sentences = script["sentences"]
     voice_file = work / "voice_timings.json"
@@ -106,7 +111,8 @@ def produce(plan, records, work, cfg):
     ass = captions.build_ass(voice["words"], script["label"], cfg["channel"]["handle"], total,
                               work / "captions.ass", cap_y=1380, theme=0,
                               sentence_timings=voice["sentences"], script_sentences=sentences,
-                              end_overlay=cfg.get("engagement", {}).get("end_overlay", ""))
+                              end_overlay=cfg.get("engagement", {}).get("end_overlay", ""),
+                              overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
     # Keep the archival image unobstructed, with a compact header above it.
     content = ass.read_text(encoding="utf-8").replace("Style: Label,Anton,94,", "Style: Label,Anton,66,")
     content = content.replace("pos(540,250)", "pos(540,200)").replace("pos(540,400)", "pos(540,315)")

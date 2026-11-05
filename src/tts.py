@@ -144,11 +144,14 @@ def _kokoro_sentences(sentences, cfg):
     speed = float(vc.get("speed", 1.05))
     pause = np.zeros(int(float(vc.get("clause_gap", 0.06)) * SR), dtype=np.float32)
     chunks, timings = [], []
-    for s in sentences:
+    # The hook must land inside ~3s on slow voices; boost only sentence 1 (config: voice.hook_speed_boost).
+    hook_boost = float(vc.get("hook_speed_boost", 1.1))
+    for si, s in enumerate(sentences):
         pieces, words, t = [], [], 0.0
+        s_speed = speed * hook_boost if si == 0 else speed
         for ci, toks in enumerate(clauses(s.split())):
             text = " ".join(x for x in toks if re.search(r"\w", x))
-            samples, sr = k.create(spoken(text), voice=voice, speed=speed, lang=lang)
+            samples, sr = k.create(spoken(text), voice=voice, speed=s_speed, lang=lang)
             assert sr == SR, sr
             a = _trim(np.asarray(samples, dtype=np.float32), sr)
             if ci:

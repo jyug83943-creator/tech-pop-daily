@@ -53,6 +53,15 @@ class EpisodeTests(unittest.TestCase):
             episodes.mark_published(script, video_id="first", now=self.now + dt.timedelta(days=1))
         self.assertEqual(self.state["active"]["parts"][0]["published_at"], self.now.isoformat())
 
+    def test_instagram_publish_does_not_overwrite_youtube_previous_part_url(self):
+        script = self.state["active"]["parts"][0]["script"]
+        with patch.object(episodes, "load_state", return_value=self.state), patch.object(episodes, "save_state"):
+            episodes.mark_published(script, video_id="youtube-one", now=self.now)
+            episodes.mark_published(script, ig_id="instagram-one", now=self.now)
+        part = self.state["active"]["parts"][0]
+        self.assertEqual(part["video_url"], "https://youtube.com/shorts/youtube-one")
+        self.assertEqual(part["instagram_id"], "instagram-one")
+
     def test_regular_reels_continue_between_parts(self):
         self.state["active"]["parts"][0]["published_at"] = dt.datetime.now(UTC).isoformat()
         with (patch.object(episodes, "load_state", return_value=self.state),
@@ -74,11 +83,18 @@ class EpisodeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "captions.ass"
             captions.build_ass([], "TECH HISTORY", "@TechPopDaily", 20, target,
-                               end_overlay="LIKE / COMMENT / SHARE / SUBSCRIBE")
+                               end_overlay="FOLLOW FOR MORE HIDDEN TECH HISTORY")
             text = target.read_text(encoding="utf-8")
-            self.assertIn("LIKE / COMMENT / SHARE / SUBSCRIBE", text)
+            self.assertIn("FOLLOW FOR MORE HIDDEN TECH HISTORY", text)
             self.assertIn("pos(540,1570)", text)
             self.assertIn("0:00:17.80", text)
+
+    def test_cta_overlay_honours_configured_duration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "captions.ass"
+            captions.build_ass([], "TECH HISTORY", "@TechPopDaily", 20, target,
+                               end_overlay="FOLLOW FOR MORE", overlay_seconds=1.25)
+            self.assertIn("0:00:18.75", target.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -430,7 +430,7 @@ Writing rules:
 - Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
 - Follow this video's assigned flow identity instead of defaulting to the same hook-explanation-summary formula. Let sentence lengths, transitions, and visual scale reflect its assigned pacing and narrator mode.
 - Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
-- Deliver the promised answer before the ending. Use one short, natural invitation to subscribe or follow for the related discovery. A quick on-screen like/comment/share/subscribe strip is added by the editor, so do not recite a long list of commands. Mark the invitation kind=cta and factual sentences kind=fact. Never tease another part unless the episode brief explicitly provides it.
+- Deliver the promised answer before the ending. Use one short, natural invitation to subscribe or follow for the related discovery. A compact niche-specific follow strip is added by the editor, so never recite a list of commands. Mark the invitation kind=cta and factual sentences kind=fact. Never tease another part unless the episode brief explicitly provides it.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
 - For every sentence also give:
   "visual": a 2-6 word literal archival-media query naming the actual device or mechanism (e.g. "Engelbart wooden computer mouse", "Apollo guidance computer core rope"). Prefer relevant historical photos over generic stock footage. Keep the specific subject name in each query. {vis_rule}
@@ -483,7 +483,9 @@ def _try_write(cfg, art, category, fmt, teaser):
         score, creative_misses = quality_score(s)
         if not problems and score > best_score:
             best, best_score = s, score
-        if not problems and score >= max(88, int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80))):
+        # First two drafts must also close the loop (replay-friendly ending); the last draft accepts the best.
+        loop_ok = attempt == 2 or not any("callback" in m for m in creative_misses)
+        if not problems and loop_ok and score >= max(88, int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80))):
             s["quality_score"] = score
             log(f"  Creative quality: {score}/100")
             return s
