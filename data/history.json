@@ -620,6 +620,24 @@
    "format": "tiny timeline",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-05 08:59",
+   "topic": "Favicon",
+   "title": "Favicon History: How Icons Tracked You",
+   "origin": "gemini",
+   "file": "20261105_085631_favicon.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Favicon",
+   "quality_score": 90,
+   "creative_id": 7,
+   "shorts_check": "PASS",
+   "seconds": 30.8,
+   "category": "early internet, browsers, email and messaging history",
+   "format": "hidden reason",
+   "upload_blocked": true,
+   "visual_check": "WARN"
   }
  ],
  "recent_clip_ids": [
@@ -959,10 +977,11 @@
   "cm110070059",
   "cm137147768",
   "cm93638520",
-  "wikiNone"
+  "wikiNone",
+  "cm122418820",
+  "cm38360554"
  ],
  "recent_creatives": [
-  20,
   2,
   8,
   17,
@@ -985,6 +1004,7 @@
   21,
   1,
   30,
-  14
+  14,
+  7
  ]
 }
