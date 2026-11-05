@@ -87,6 +87,8 @@ def main():
     quality_blocked = quality_blocked or visual_check["status"] != "PASS"
     log(f"Visual check: {visual_check['status']}"
         + (f" - {'; '.join(visual_check['risks'])}" if visual_check["risks"] else ""))
+    if visual_check["status"] != "PASS" and requested_upload:
+        log("YouTube/Instagram upload blocked by visual quality gate; artifact will be saved for review.")
 
     # 4. music
     track = music.get_music(total, work, seed)
