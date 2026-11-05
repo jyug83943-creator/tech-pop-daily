@@ -602,6 +602,24 @@
    "format": "myth versus reality",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-05 03:59",
+   "topic": "D-subminiature",
+   "title": "VGA Connector Origin Revealed",
+   "origin": "gemini",
+   "file": "20261105_035638_d-subminiature.mp4",
+   "video_id": "IT9yxgDLC7Q",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/D-subminiature",
+   "quality_score": 90,
+   "creative_id": 14,
+   "shorts_check": "PASS",
+   "seconds": 25.5,
+   "category": "surprising origins of keyboards, mice, screens and everyday computer hardware",
+   "format": "tiny timeline",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -935,10 +953,15 @@
   "cm35548430",
   "cm7373485",
   "cm7373486",
-  "cm7399928"
+  "cm7399928",
+  "cm110070054",
+  "cm110070057",
+  "cm110070059",
+  "cm137147768",
+  "cm93638520",
+  "wikiNone"
  ],
  "recent_creatives": [
-  23,
   20,
   2,
   8,
@@ -961,6 +984,7 @@
   27,
   21,
   1,
-  30
+  30,
+  14
  ]
 }
