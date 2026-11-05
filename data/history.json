@@ -638,6 +638,24 @@
    "format": "hidden reason",
    "upload_blocked": true,
    "visual_check": "WARN"
+  },
+  {
+   "date": "2026-11-05 15:34",
+   "topic": "SCSI",
+   "title": "SCSI Commands Power Modern Storage",
+   "origin": "gemini",
+   "file": "20261105_152847_scsi.mp4",
+   "video_id": "1kA8MSYXPUo",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/SCSI",
+   "quality_score": 90,
+   "creative_id": 35,
+   "shorts_check": "PASS",
+   "seconds": 26.1,
+   "category": "old technology still powering modern computers and data centres",
+   "format": "then versus now",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -979,10 +997,16 @@
   "cm93638520",
   "wikiNone",
   "cm122418820",
-  "cm38360554"
+  "cm38360554",
+  "cm143092530",
+  "cm1504068",
+  "cm1522126",
+  "cm66291274",
+  "cm71181580",
+  "cm749756",
+  "cm79000335"
  ],
  "recent_creatives": [
-  2,
   8,
   17,
   11,
@@ -1005,6 +1029,7 @@
   1,
   30,
   14,
-  7
+  7,
+  35
  ]
 }
