@@ -108,6 +108,7 @@ jobs:
           git config user.name "mindpop-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.json
+          if [ -f data/episodes.json ]; then git add data/episodes.json; fi
           if git diff --cached --quiet; then echo "No history change to save"; exit 0; fi
           git commit -m "Log new Short [skip ci]"
           for attempt in 1 2 3 4 5; do

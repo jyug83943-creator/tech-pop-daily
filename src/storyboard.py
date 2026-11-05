@@ -65,6 +65,7 @@ def download_assets(plan, work, cfg):
 
 def produce(plan, records, work, cfg):
     script = plan["script"]
+    cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
     sentences = script["sentences"]
     voice_file = work / "voice_timings.json"
     if voice_file.exists():
@@ -104,7 +105,8 @@ def produce(plan, records, work, cfg):
     track = music.get_music(total, work, 196911)
     ass = captions.build_ass(voice["words"], script["label"], cfg["channel"]["handle"], total,
                               work / "captions.ass", cap_y=1380, theme=0,
-                              sentence_timings=voice["sentences"], script_sentences=sentences)
+                              sentence_timings=voice["sentences"], script_sentences=sentences,
+                              end_overlay=cfg.get("engagement", {}).get("end_overlay", ""))
     # Keep the archival image unobstructed, with a compact header above it.
     content = ass.read_text(encoding="utf-8").replace("Style: Label,Anton,94,", "Style: Label,Anton,66,")
     content = content.replace("pos(540,250)", "pos(540,200)").replace("pos(540,400)", "pos(540,315)")
@@ -126,6 +128,7 @@ def produce(plan, records, work, cfg):
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = str(cover)
     artifact = {"meta": meta, "script": script, "sources": records, "check": check,
+                "voice_profile": voice.get("voice_profile"),
                 "shots": [{"asset": s["asset"], "seconds": d} for s, d in zip(sentences, durs)]}
     output.with_suffix(".json").write_text(json.dumps(artifact, indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"Ready for review: {output}")

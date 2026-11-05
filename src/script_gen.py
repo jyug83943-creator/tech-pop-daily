@@ -125,7 +125,7 @@ def used_urls(history: dict):
 
 
 def used_topics(history: dict):
-    return {v.get("topic", "").lower() for v in history["videos"] if v.get("topic")}
+    return {v.get("topic", "").split(" — Part ")[0].lower() for v in history["videos"] if v.get("topic")}
 
 
 # ───────────────────────────── Validation ─────────────────────────────
@@ -168,6 +168,9 @@ def validate_script(script: dict, cfg: dict, source_text: str | None = None) -> 
         problems.append("hook must contain 5-7 words")
     if not shorts_playbook.title_ok(script.get("title", "")):
         problems.append("title must contain 20-40 characters")
+    if cfg.get("engagement", {}).get("humor", False):
+        if sum(s.get("kind") == "humor" for s in sents) != 1:
+            problems.append("include exactly one brief topic-specific humor sentence")
     full = " ".join(s["text"] for s in sents) + " " + script.get("title", "")
     if BANNED.search(full):
         problems.append("sensitive wording")
@@ -319,8 +322,9 @@ SCRIPT_SCHEMA = {
                     "visual": {"type": "STRING"},
                     "emoji": {"type": "STRING"},
                     "onscreen": {"type": "STRING"},
+                    "kind": {"type": "STRING", "enum": ["fact", "humor", "cta"]},
                 },
-                "required": ["text", "visual", "emoji", "onscreen"],
+                "required": ["text", "visual", "emoji", "onscreen", "kind"],
             },
         },
         "claims": {
@@ -395,9 +399,16 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
     target_lo, target_hi = lo + margin, hi - margin
     hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}")
     series = cfg.get("content_strategy", {}).get("series", "technology history")
+    humor_rule = ("Include exactly one short, original, topic-specific joke or playful aside. "
+                  "Mark that sentence kind=humor. Prefer wordplay or an obviously subjective reaction. "
+                  "Never invent a quote, comparison, number, event, motive or product capability for a joke. "
+                  "Keep the joke inside the word budget and let the narration sound like a relaxed storyteller."
+                  if cfg.get("engagement", {}).get("humor", True) else "")
     prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
 Series promise: {series}. A viewer should know what related discovery subscribing will bring.
+Tone: deep-voiced, conversational, curious and lightly witty. Use natural contractions and punctuation.
+{humor_rule}
 Angle to look for: {teaser}
 Format: {fmt['name']} — {fmt['brief']}
 Creative direction for THIS video:
@@ -419,7 +430,7 @@ Writing rules:
 - Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
 - Follow this video's assigned flow identity instead of defaulting to the same hook-explanation-summary formula. Let sentence lengths, transitions, and visual scale reflect its assigned pacing and narrator mode.
 - Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
-- Deliver the promised answer before the ending. Use at most one short invitation to follow for another related discovery; it must fit the series promise and never replace the payoff. A natural loop is also a valid ending. Do not ask for likes, predictions or comments merely to inflate interaction.
+- Deliver the promised answer before the ending. Use one short, natural invitation to subscribe or follow for the related discovery. A quick on-screen like/comment/share/subscribe strip is added by the editor, so do not recite a long list of commands. Mark the invitation kind=cta and factual sentences kind=fact. Never tease another part unless the episode brief explicitly provides it.
 - No lists, emojis, hashtags, URLs, brackets or abbreviations inside the sentences. Write numbers as digits or words the way a narrator would say them.
 - For every sentence also give:
   "visual": a 2-6 word literal archival-media query naming the actual device or mechanism (e.g. "Engelbart wooden computer mouse", "Apollo guidance computer core rope"). Prefer relevant historical photos over generic stock footage. Keep the specific subject name in each query. {vis_rule}
@@ -465,7 +476,7 @@ def _try_write(cfg, art, category, fmt, teaser):
             return None
         s["sentences"] = [
             {"text": clean_sentence(x["text"]), "visual": x.get("visual", ""), "emoji": x.get("emoji", ""),
-             "onscreen": clean_sentence(x.get("onscreen", ""))[:32]}
+             "onscreen": clean_sentence(x.get("onscreen", ""))[:32], "kind": x.get("kind", "fact")}
             for x in s["sentences"] if clean_sentence(x.get("text", ""))
         ]
         problems = validate_script(s, cfg, art["text"])

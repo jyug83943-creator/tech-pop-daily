@@ -5,6 +5,8 @@ Engines
   edge   – free Microsoft Edge online voices (exact word timings, needs their servers).
 """
 import asyncio
+import copy
+import hashlib
 import re
 from functools import lru_cache
 
@@ -140,7 +142,7 @@ def _kokoro_sentences(sentences, cfg):
     voice = vc.get("kokoro_voice", "af_heart")
     lang = "en-gb" if voice.startswith("b") else "en-us"
     speed = float(vc.get("speed", 1.05))
-    pause = np.zeros(int(0.09 * SR), dtype=np.float32)
+    pause = np.zeros(int(float(vc.get("clause_gap", 0.06)) * SR), dtype=np.float32)
     chunks, timings = [], []
     for s in sentences:
         pieces, words, t = [], [], 0.0
@@ -201,6 +203,20 @@ def _edge_sentences(sentences, cfg, workdir):
 
 
 # ───────────────────────── Public ─────────────────────────
+def select_profile(cfg, identity):
+    """Stable per story/series; one narrator throughout a reel and its parts."""
+    result = copy.deepcopy(cfg)
+    profiles = cfg["voice"].get("profiles", [])
+    if profiles:
+        index = int(hashlib.sha256(identity.encode("utf-8")).hexdigest()[:8], 16) % len(profiles)
+        profile = profiles[index]
+        result["voice"].update(kokoro_voice=profile["voice"],
+                               speed=profile.get("speed", cfg["voice"].get("speed", 1.02)),
+                               pitch_semitones=profile.get("pitch_semitones", 0),
+                               profile_name=profile["name"])
+    return result
+
+
 def synthesize(sentences: list[str], cfg: dict, workdir) -> dict:
     engine = cfg["voice"].get("engine", "kokoro")
     gap = float(cfg["voice"].get("sentence_gap", 0.14))
@@ -242,4 +258,22 @@ def synthesize(sentences: list[str], cfg: dict, workdir) -> dict:
     audio = (audio / peak * 0.89).astype(np.float32)
     path = workdir / "voice.wav"
     sf.write(path, audio, SR)
-    return {"wav": path, "duration": len(audio) / SR, "sentences": sent_info, "words": words}
+    semitones = max(-4.0, min(2.0, float(cfg["voice"].get("pitch_semitones", 0))))
+    if semitones:
+        from .common import run
+        ratio = 2 ** (semitones / 12)
+        deep = workdir / "voice_deep.wav"
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-af",
+             f"asetrate={int(SR * ratio)},aresample={SR},atempo={1 / ratio:.6f}",
+             "-ar", str(SR), str(deep)])
+        altered, _ = sf.read(deep, dtype="float32")
+        # Align every timestamp with the exact processed sample count.
+        scale = len(altered) / len(audio)
+        for item in sent_info + words:
+            item["start"] *= scale
+            item["end"] *= scale
+        audio = altered
+        sf.write(path, audio, SR)
+    return {"wav": path, "duration": len(audio) / SR, "sentences": sent_info, "words": words,
+            "voice_profile": cfg["voice"].get("profile_name", cfg["voice"].get("kokoro_voice")),
+            "pitch_semitones": semitones}

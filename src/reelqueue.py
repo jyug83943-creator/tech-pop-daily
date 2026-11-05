@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-from . import shorts_playbook, upload, visuals
+from . import episodes, shorts_playbook, upload, visuals
 from .common import QUEUE, ROOT, ffprobe_duration, load_config, load_history, log, save_history
 
 POSTED = QUEUE / "posted"
@@ -43,6 +43,7 @@ def review_for_posting(info, cfg, duration):
     """Recheck queued files using current rules, including older queue entries."""
     script = info.get("script", {})
     risks = shorts_playbook.predict(script, info.get("scene_durations", []), duration)["risks"]
+    risks.extend(episodes.release_risks(script))
     for check in info.get("quality_checks", {}).values():
         if check.get("status") != "PASS":
             risks.extend(check.get("risks") or ["recorded quality review has not passed"])
@@ -110,6 +111,7 @@ def post(count: int) -> None:
                 if entry:
                     entry["video_id"] = vid
                     save_history(history)  # persist before attempting another platform
+                    episodes.mark_published(info["script"], video_id=vid)
             except Exception as e:  # noqa: BLE001
                 log(f"YouTube upload failed: {e}")
                 if entry:
@@ -124,6 +126,7 @@ def post(count: int) -> None:
                 if entry:
                     entry["ig_id"] = ig
                     save_history(history)
+                    episodes.mark_published(info["script"], ig_id=ig)
             except Exception as e:  # noqa: BLE001
                 log(f"Instagram upload failed: {e}")
                 if entry:

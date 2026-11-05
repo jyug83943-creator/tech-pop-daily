@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import reelqueue, upload
+from . import episodes, reelqueue, upload
 from .common import ffprobe_duration, load_config, load_history, log, save_history
 
 
@@ -54,11 +54,13 @@ def main():
             raise
         entry.pop("upload_error", None)
         save_history(history)
+        episodes.mark_published(info["script"], video_id=entry["video_id"])
         log(f"Published: https://youtube.com/shorts/{entry['video_id']}")
     if cfg.get("instagram", {}).get("enabled") and upload.instagram_present():
         if not entry.get("ig_id"):
             entry["ig_id"] = upload.upload_instagram(video, info["meta"], cfg)
             save_history(history)
+            episodes.mark_published(info["script"], ig_id=entry["ig_id"])
         log(f"Instagram Reel published: {entry['ig_id']}")
     elif cfg.get("instagram", {}).get("enabled"):
         log("Instagram not posted: credentials are not configured.")

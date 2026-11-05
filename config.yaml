@@ -36,10 +36,27 @@ content_strategy:
 
 voice:
   engine: kokoro
-  kokoro_voice: am_michael     # try: af_heart, af_bella, am_fenrir, bm_george, bf_emma
+  kokoro_voice: am_fenrir
+  profiles:
+    - {name: "deep cinematic", voice: am_fenrir, pitch_semitones: -2.0, speed: 1.02}
+    - {name: "warm baritone", voice: am_michael, pitch_semitones: -1.5, speed: 1.03}
+    - {name: "British storyteller", voice: bm_george, pitch_semitones: -1.0, speed: 1.02}
   edge_voice: en-US-AndrewMultilingualNeural
-  speed: 1.1
-  sentence_gap: 0.12
+  speed: 1.02
+  sentence_gap: 0.10
+  clause_gap: 0.06
+
+engagement:
+  humor: true
+  end_overlay: "LIKE  /  COMMENT  /  SHARE  /  SUBSCRIBE"
+  overlay_seconds: 2.2
+
+episodes:
+  enabled: true
+  parts: 2
+  gap_days: 2
+  # Other Shorts can continue while a series waits for its next part.
+  standalone_between_parts: true
 
 music:
   volume: 0.14

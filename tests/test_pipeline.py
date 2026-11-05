@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src import captions, main, news, performance, reelqueue, script_gen, shorts_playbook, upload, visuals
+from src import captions, episodes, main, news, performance, reelqueue, script_gen, shorts_playbook, tts, upload, visuals
 from src.common import ROOT, load_config
 
 
@@ -122,6 +122,7 @@ class PipelineRegressionTests(unittest.TestCase):
             with (patch("sys.argv", ["main", "--no-upload"]), patch.object(main, "OUT", dest),
                   patch.object(main, "load_history", return_value=history), patch.object(main, "save_history") as save,
                   patch.object(main.script_gen, "get_script", return_value=fact),
+                  patch.object(main.episodes, "prepare_script", return_value=fact),
                   patch.object(main.tts, "synthesize", return_value=voice),
                   patch.object(main.visuals, "plan_visuals", return_value=[{"kind": "emoji"}] * 7),
                   patch.object(main.music, "get_music", return_value={}),
@@ -136,9 +137,9 @@ class PipelineRegressionTests(unittest.TestCase):
 
     def test_partial_platform_failure_does_not_upload_youtube_twice(self):
         fact = self.bank[1]
-        info = {"script": fact, "meta": {"title": fact["title"]}, "scene_durations": [3] * 7,
+        info = {"script": fact, "meta": {"title": fact["title"]}, "scene_durations": [3] * len(fact["sentences"]),
                 "media": [{"kind": "image", "source_url": f"https://example.com/{i}",
-                           "license": "Public domain", "credit": "Archive"} for i in range(7)]}
+                           "license": "Public domain", "credit": "Archive"} for i in range(len(fact["sentences"]))]}
         history = {"videos": [], "recent_clip_ids": [], "recent_creatives": []}
         with tempfile.TemporaryDirectory() as folder:
             queue = Path(folder)

@@ -43,7 +43,7 @@ def _groups(words, max_words=3, max_chars=14):
 
 
 def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
-              sentence_timings=None, script_sentences=None):
+              sentence_timings=None, script_sentences=None, end_overlay=""):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -73,6 +73,10 @@ Style: Fact,Poppins ExtraBold,54,{BLACK},{BLACK},{accent},&HCC000000,0,0,0,0,100
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
+    if end_overlay:
+        text = end_overlay.replace("{", "").replace("}", "").replace("\\", "")[:75]
+        lines.append(f"Dialogue: 4,{_ass_time(max(0, duration - 2.2))},{_ass_time(duration)},Handle,,0,0,0,,"
+                     f"{{\\an5\\pos(540,1570)\\fs32\\c&H00FFFFFF\\bord3\\shad1\\fad(120,180)}}{text}")
     end_all = _ass_time(duration)
     if label:
         lab = label.upper().replace("{", "").replace("}", "")

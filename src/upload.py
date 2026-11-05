@@ -41,6 +41,14 @@ def affiliate_link(script: dict, cfg: dict):
 def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
     title = shorts_playbook.clean_title(script["title"])
     lines = [script.get("description", "").strip(), ""]
+    episode = script.get("episode", {})
+    if episode:
+        lines += [f"Part {episode['part']} of {episode['total_parts']}."]
+        if episode.get("previous_url"):
+            lines += [f"Previous part: {episode['previous_url']}"]
+        if episode.get("next_topic"):
+            lines += [f"Next part: {episode['next_topic']} — planned {episode['gap_days']} days after this part."]
+        lines.append("")
     link = affiliate_link(script, cfg)
     if link:
         lines += [f"Check the price: {link}", cfg["affiliate"].get("disclosure", "Affiliate link."), ""]

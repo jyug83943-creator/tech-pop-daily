@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, music, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, episodes, music, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -53,12 +53,16 @@ def main():
     log("Writing script…")
     if args.queue and not args.offline:
         script = script_gen.online_script(cfg, history)
+    elif not args.offline and not args.fact_id:
+        script = episodes.prepare_script(cfg, history, persist=requested_upload)
     else:
         script = script_gen.get_script(cfg, history, offline=args.offline, fact_id=args.fact_id)
     log(f"Topic: {script['topic']} ({script['origin']}) – {script['title']}")
     sentences = [s["text"] for s in script["sentences"]]
 
     # 2. voice
+    cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
+    log(f"Narrator: {cfg['voice'].get('profile_name', cfg['voice']['kokoro_voice'])}")
     log("Recording voiceover…")
     voice = tts.synthesize(sentences, cfg, work)
     (work / "voice_timings.json").write_text(json.dumps(voice, default=str, indent=1), encoding="utf-8")
@@ -89,7 +93,8 @@ def main():
     # 5. captions
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
                              total, work / "captions.ass", cap_y=caption_y, theme=caption_theme,
-                             sentence_timings=voice["sentences"], script_sentences=script["sentences"])
+                             sentence_timings=voice["sentences"], script_sentences=script["sentences"],
+                             end_overlay=cfg.get("engagement", {}).get("end_overlay", ""))
 
     # 6. render
     dest = QUEUE if args.queue else OUT
@@ -105,7 +110,7 @@ def main():
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = cover.name if cover else None
     artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
-                "scene_durations": durs, "seconds": total,
+                "scene_durations": durs, "seconds": total, "voice_profile": voice.get("voice_profile"),
                 "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes]}
     (dest / f"{out_path.stem}.json").write_text(json.dumps(artifact, indent=1, ensure_ascii=False), encoding="utf-8")
     # A rejected queue item belongs with review artifacts, not in the posting queue.
@@ -129,6 +134,8 @@ def main():
     entry["format"] = script.get("format", "")
     entry["upload_blocked"] = quality_blocked
     entry["visual_check"] = visual_check["status"]
+    if script.get("episode"):
+        entry["episode"] = script["episode"]
     if args.queue:
         entry["queued"] = True
     want_upload = requested_upload and not quality_blocked
@@ -162,6 +169,7 @@ def main():
     if requested_upload or args.queue:
         history["videos"].append(entry)
         save_history(history)
+        episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     if failed:
