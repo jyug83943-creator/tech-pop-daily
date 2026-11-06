@@ -699,6 +699,24 @@
     "gap_days": 2,
     "next_topic": "The time-saving design philosophy behind placing the nub on the home row"
    }
+  },
+  {
+   "date": "2026-11-06 15:20",
+   "topic": "Trackball",
+   "title": "Trackball History: The Radar Secret",
+   "origin": "gemini",
+   "file": "20261106_151715_trackball.mp4",
+   "video_id": "waqVTirb-4Y",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Trackball",
+   "quality_score": 90,
+   "creative_id": 27,
+   "shorts_check": "PASS",
+   "seconds": 28.3,
+   "category": "surprising laptop and PC design history",
+   "format": "myth versus reality",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1062,10 +1080,17 @@
   "cm64658203",
   "cm64658225",
   "cm64658231",
-  "cm8283419"
+  "cm8283419",
+  "cm112060399",
+  "cm119714706",
+  "cm131530816",
+  "cm145596061",
+  "cm20842155",
+  "cm41296961",
+  "cm81494660",
+  "cm94305595"
  ],
  "recent_creatives": [
-  11,
   6,
   21,
   13,
@@ -1088,6 +1113,7 @@
   7,
   35,
   13,
-  6
+  6,
+  27
  ]
 }
