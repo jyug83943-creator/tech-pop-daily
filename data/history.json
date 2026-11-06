@@ -656,6 +656,24 @@
    "format": "then versus now",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-06 03:57",
+   "topic": "IRC",
+   "title": "The Hidden History of IRC",
+   "origin": "gemini",
+   "file": "20261106_035413_irc.mp4",
+   "video_id": "8slyoB6Zw-c",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/IRC",
+   "quality_score": 90,
+   "creative_id": 13,
+   "shorts_check": "PASS",
+   "seconds": 25.1,
+   "category": "early internet, browsers, email and messaging history",
+   "format": "surprising tech origin",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1004,10 +1022,15 @@
   "cm66291274",
   "cm71181580",
   "cm749756",
-  "cm79000335"
+  "cm79000335",
+  "cm115569417",
+  "cm141772551",
+  "cm17123438",
+  "cm196013619",
+  "cm83899490",
+  "wikiNone"
  ],
  "recent_creatives": [
-  8,
   17,
   11,
   6,
@@ -1030,6 +1053,7 @@
   30,
   14,
   7,
-  35
+  35,
+  13
  ]
 }
