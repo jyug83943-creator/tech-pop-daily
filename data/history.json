@@ -674,6 +674,31 @@
    "format": "surprising tech origin",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-06 08:58",
+   "topic": "Pointing stick — Part 1",
+   "title": "Keyboard Red Nub Origins Part 1",
+   "origin": "gemini",
+   "file": "20261106_085406_pointing-stick-part-1.mp4",
+   "video_id": "K9SG3UCBvOQ",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Pointing_stick",
+   "quality_score": 90,
+   "creative_id": 6,
+   "shorts_check": "PASS",
+   "seconds": 27.4,
+   "category": "hidden tech history multipart",
+   "format": "multipart mini documentary",
+   "upload_blocked": false,
+   "visual_check": "PASS",
+   "episode": {
+    "series_id": "cc1e5cea370126e2",
+    "part": 1,
+    "total_parts": 2,
+    "gap_days": 2,
+    "next_topic": "The time-saving design philosophy behind placing the nub on the home row"
+   }
   }
  ],
  "recent_clip_ids": [
@@ -1028,10 +1053,18 @@
   "cm17123438",
   "cm196013619",
   "cm83899490",
-  "wikiNone"
+  "wikiNone",
+  "cm12086980",
+  "cm49010218",
+  "cm49114060",
+  "cm49525161",
+  "cm63035040",
+  "cm64658203",
+  "cm64658225",
+  "cm64658231",
+  "cm8283419"
  ],
  "recent_creatives": [
-  17,
   11,
   6,
   21,
@@ -1054,6 +1087,7 @@
   14,
   7,
   35,
-  13
+  13,
+  6
  ]
 }

@@ -1,0 +1,256 @@
+{
+  "active": {
+    "series_id": "cc1e5cea370126e2",
+    "topic": "Pointing stick",
+    "gap_days": 2,
+    "parts": [
+      {
+        "script": {
+          "usable": true,
+          "label": "KEYBOARD RED NUB 1/2",
+          "title": "Keyboard Red Nub Origins Part 1",
+          "sentences": [
+            {
+              "text": "This tiny keyboard button barely moves.",
+              "visual": "Laptop keyboard pointing stick close up",
+              "emoji": "🕹️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Yet pushing it glides your cursor.",
+              "visual": "IBM ThinkPad trackpoint rubber cap",
+              "emoji": "🖱️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "It senses force instead of movement.",
+              "visual": "Isometric computer pointing device mechanism",
+              "emoji": "🔍",
+              "onscreen": "Isometric Force Sensor",
+              "kind": "fact"
+            },
+            {
+              "text": "Two pairs of strain gauges measure pressure.",
+              "visual": "Resistive strain gauge sensor circuit",
+              "emoji": "⚡",
+              "onscreen": "Resistive Strain Gauges",
+              "kind": "fact"
+            },
+            {
+              "text": "Operating systems turn pressure into velocity.",
+              "visual": "Computer screen mouse pointer movement",
+              "emoji": "⚙️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "So pushing harder causes faster pointer movement.",
+              "visual": "ThinkPad keyboard rubber nub close up",
+              "emoji": "📈",
+              "onscreen": "Force Scaling Velocity",
+              "kind": "fact"
+            },
+            {
+              "text": "Finally, laptop tech rewards your impatience!",
+              "visual": "ThinkPad laptop red pointing stick keyboard",
+              "emoji": "😤",
+              "onscreen": "",
+              "kind": "humor"
+            },
+            {
+              "text": "Like this video if that surprised you.",
+              "visual": "Laptop keyboard trackpoint close up view",
+              "emoji": "👍",
+              "onscreen": "",
+              "kind": "cta"
+            },
+            {
+              "text": "Follow for part two in two days.",
+              "visual": "Vintage laptop keyboard home row keys",
+              "emoji": "🔔",
+              "onscreen": "",
+              "kind": "cta"
+            }
+          ],
+          "claims": [
+            {
+              "claim": "The pointing stick reacts to sustained force or strain rather than gross movement as an isometric device.",
+              "evidence": "Unlike other pointing devices, it reacts to sustained force or strain rather than to gross movement, so it is called an \"isometric\" pointing device."
+            },
+            {
+              "claim": "The pointing stick senses applied force by using two pairs of resistive strain gauges.",
+              "evidence": "The pointing stick senses applied force by using two pairs of resistive strain gauges."
+            },
+            {
+              "claim": "Operating system software translates manipulation of the pointing stick into screen pointer movement.",
+              "evidence": "Like other pointing devices such as mice, touchpads or trackballs, operating system software translates manipulation of the device into movements of the pointer on the computer screen."
+            },
+            {
+              "claim": "The velocity of the pointer depends on applied force so increasing pressure causes faster movement.",
+              "evidence": "The velocity of the pointer depends on the applied force so increasing pressure causes faster movement."
+            }
+          ],
+          "description": "Learn how pointing sticks convert pressure into cursor speed without moving. Part two arrives in two days.",
+          "tags": [
+            "pointing stick",
+            "trackpoint",
+            "thinkpad",
+            "keyboard tech",
+            "laptop design",
+            "strain gauge",
+            "isometric device",
+            "computer history",
+            "tech facts",
+            "tech pop daily"
+          ],
+          "product": "",
+          "quality_score": 90,
+          "topic": "Pointing stick — Part 1",
+          "wiki_title": "Pointing stick",
+          "source_url": "https://en.wikipedia.org/wiki/Pointing_stick",
+          "source_name": "Wikipedia",
+          "category": "hidden tech history multipart",
+          "format": "multipart mini documentary",
+          "origin": "gemini",
+          "people": false,
+          "finance": false,
+          "episode": {
+            "series_id": "cc1e5cea370126e2",
+            "part": 1,
+            "total_parts": 2,
+            "gap_days": 2,
+            "next_topic": "The time-saving design philosophy behind placing the nub on the home row"
+          }
+        },
+        "published_at": "2026-11-06T08:58:34.881312+00:00",
+        "video_url": "https://youtube.com/shorts/K9SG3UCBvOQ",
+        "youtube_url": "https://youtube.com/shorts/K9SG3UCBvOQ"
+      },
+      {
+        "script": {
+          "usable": true,
+          "label": "KEYBOARD RED NUB 2/2",
+          "title": "Pointing Stick Hidden Origin Story | P2",
+          "sentences": [
+            {
+              "text": "In 1984, researchers timed hand movements.",
+              "visual": "vintage computer keyboard mouse setup",
+              "emoji": "⏱️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Moving to mice wasted 0.75 seconds.",
+              "visual": "computer mouse hand movement test",
+              "emoji": "🖱️",
+              "onscreen": "0.75 SECONDS TO MOUSE",
+              "kind": "fact"
+            },
+            {
+              "text": "Shifting back took another three quarters of a second.",
+              "visual": "typist keyboard to mouse transition",
+              "emoji": "⌛",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Talk about a high-stakes race against time!",
+              "visual": "stopwatch measuring typist speed test",
+              "emoji": "🏃",
+              "onscreen": "",
+              "kind": "humor"
+            },
+            {
+              "text": "Engineer Ted Selker created a clever built-in solution.",
+              "visual": "pointing stick prototype mechanism design",
+              "emoji": "💡",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "He placed a tiny pointing stick between keys.",
+              "visual": "pointing stick red rubber cap keyboard",
+              "emoji": "🔴",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Hands never left the keyboard home row.",
+              "visual": "qwerty keyboard home row keys closeup",
+              "emoji": "⌨️",
+              "onscreen": "HOME ROW INTEGRATION",
+              "kind": "fact"
+            },
+            {
+              "text": "Like if surprised, and subscribe for tech origins!",
+              "visual": "ibm thinkpad laptop keyboard pointing stick",
+              "emoji": "🔔",
+              "onscreen": "",
+              "kind": "cta"
+            }
+          ],
+          "claims": [
+            {
+              "claim": "In 1984, Ted Selker worked on a pointing stick.",
+              "evidence": "In 1984, Ted Selker, a researcher at PARC, worked on a pointing stick based on a study showing that it takes a typist 0.75 seconds to shift from the keyboard to the mouse, and comparable time to shift back."
+            },
+            {
+              "claim": "It takes a typist 0.75 seconds to shift from the keyboard to the mouse.",
+              "evidence": "In 1984, Ted Selker, a researcher at PARC, worked on a pointing stick based on a study showing that it takes a typist 0.75 seconds to shift from the keyboard to the mouse, and comparable time to shift back."
+            },
+            {
+              "claim": "Shifting back from the mouse to the keyboard takes a comparable time of 0.75 seconds.",
+              "evidence": "In 1984, Ted Selker, a researcher at PARC, worked on a pointing stick based on a study showing that it takes a typist 0.75 seconds to shift from the keyboard to the mouse, and comparable time to shift back."
+            },
+            {
+              "claim": "Ted Selker created a device design to minimize the time spent shifting between keyboard and mouse.",
+              "evidence": "Selker built a model of a device that would minimize this time."
+            },
+            {
+              "claim": "The pointing stick is mounted centrally on a keyboard between keys.",
+              "evidence": "A pointing stick (or trackpoint, also referred to generically as a nub) is a small analog stick used as a pointing device typically mounted centrally in a computer keyboard."
+            },
+            {
+              "claim": "The pointing stick allows manipulating the pointer without removing hands from the home row.",
+              "evidence": "The pointing stick is positioned such that the hands do not need to be removed from the home row to manipulate the mouse pointer."
+            }
+          ],
+          "description": "Pointing stick designs solved a major time waste for computer typists in 1984. Subscribe to learn more hidden tech origins.",
+          "tags": [
+            "pointing stick",
+            "trackpoint",
+            "thinkpad",
+            "tech history",
+            "keyboard design",
+            "computer mouse",
+            "ibm thinkpad",
+            "ted selker",
+            "retro tech"
+          ],
+          "product": "IBM ThinkPad 700",
+          "quality_score": 90,
+          "topic": "Pointing stick — Part 2",
+          "wiki_title": "Pointing stick",
+          "source_url": "https://en.wikipedia.org/wiki/Pointing_stick",
+          "source_name": "Wikipedia",
+          "category": "hidden tech history multipart",
+          "format": "multipart mini documentary",
+          "origin": "gemini",
+          "people": false,
+          "finance": false,
+          "episode": {
+            "series_id": "cc1e5cea370126e2",
+            "part": 2,
+            "total_parts": 2,
+            "gap_days": 2,
+            "next_topic": ""
+          }
+        },
+        "published_at": null,
+        "video_url": null
+      }
+    ]
+  }
+}
