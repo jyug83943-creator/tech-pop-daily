@@ -735,6 +735,24 @@
    "format": "tiny timeline",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-07 08:51",
+   "topic": "Core rope memory",
+   "title": "Core Rope Memory Woven by Hand",
+   "origin": "gemini",
+   "file": "20261107_084807_core-rope-memory.mp4",
+   "video_id": "EDuRmGxR7lw",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Core_rope_memory",
+   "quality_score": 90,
+   "creative_id": 8,
+   "shorts_check": "PASS",
+   "seconds": 23.2,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "hidden reason",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1111,10 +1129,16 @@
   "cm148217510",
   "cm159428050",
   "cm7721839",
+  "wikiNone",
+  "cm1121016",
+  "cm12185109",
+  "cm141024890",
+  "cm19550812",
+  "cm82248546",
+  "cm83033991",
   "wikiNone"
  ],
  "recent_creatives": [
-  21,
   13,
   18,
   3,
@@ -1137,6 +1161,7 @@
   13,
   6,
   27,
-  16
+  16,
+  8
  ]
 }
