@@ -753,6 +753,24 @@
    "format": "hidden reason",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-07 15:18",
+   "topic": "DynaTAC",
+   "title": "Motorola DynaTAC 1983 First Cell Phone",
+   "origin": "gemini",
+   "file": "20261107_151450_dynatac.mp4",
+   "video_id": "uOo1J9bHuqU",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/DynaTAC",
+   "quality_score": 90,
+   "creative_id": 26,
+   "shorts_check": "PASS",
+   "seconds": 24.1,
+   "category": "how mobile networks evolved from 1G to 6G",
+   "format": "then versus now",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1136,10 +1154,15 @@
   "cm19550812",
   "cm82248546",
   "cm83033991",
+  "wikiNone",
+  "cm114437178",
+  "cm156113365",
+  "cm2205234",
+  "cm68500279",
+  "cm70750182",
   "wikiNone"
  ],
  "recent_creatives": [
-  13,
   18,
   3,
   1,
@@ -1162,6 +1185,7 @@
   6,
   27,
   16,
-  8
+  8,
+  26
  ]
 }
