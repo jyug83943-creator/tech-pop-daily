@@ -717,6 +717,24 @@
    "format": "myth versus reality",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-07 03:54",
+   "topic": "CP/M",
+   "title": "The Hidden Operating System Origin",
+   "origin": "gemini",
+   "file": "20261107_035040_cp-m.mp4",
+   "video_id": "AcGecyveAII",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/CP/M",
+   "quality_score": 90,
+   "creative_id": 16,
+   "shorts_check": "PASS",
+   "seconds": 22.8,
+   "category": "surprising software, app and operating-system origins",
+   "format": "tiny timeline",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1088,10 +1106,14 @@
   "cm20842155",
   "cm41296961",
   "cm81494660",
-  "cm94305595"
+  "cm94305595",
+  "cm10955887",
+  "cm148217510",
+  "cm159428050",
+  "cm7721839",
+  "wikiNone"
  ],
  "recent_creatives": [
-  6,
   21,
   13,
   18,
@@ -1114,6 +1136,7 @@
   35,
   13,
   6,
-  27
+  27,
+  16
  ]
 }
