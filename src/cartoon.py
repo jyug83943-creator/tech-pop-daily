@@ -4,6 +4,7 @@ python -m src.cartoon out/work_apollo-brag-preview --stills
 python -m src.cartoon out/work_apollo-brag-preview
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -11,20 +12,29 @@ import subprocess
 from pathlib import Path
 
 from .common import ASSETS, ROOT, log, run
+from .creative import cartoon_settings, configure
 
 KIT = ASSETS / "cartoon-kit"
 
 
-def frame_spec(voice, total):
+def source_signature():
+    digest = hashlib.sha256()
+    for name in ("tech/main.js", "tech/index.html", "tech/render.mjs", "engine/motion.js",
+                 "engine/roman.js", "engine/paint.js", "runtime/lib/toon.ts", "runtime/lib/three.module.js"):
+        digest.update((KIT / name).read_bytes())
+    return digest.hexdigest()
+
+
+def frame_spec(voice, total, options=None):
     boundaries = [0] + [max(0, round((s["start"] - 0.06) * 30)) for s in voice["sentences"][1:]]
     end = round(total * 30)
     if not boundaries or end <= boundaries[-1]:
         raise ValueError("Cartoon timing must fit the narration")
-    return {"frames": end, "fps": 30,
+    return {"frames": end, "fps": 30, "cartoon": options if options is not None else cartoon_settings(),
             "shots": [{"a": a, "b": b} for a, b in zip(boundaries, boundaries[1:] + [end])]}
 
 
-def prepare(voice, total, work):
+def prepare(voice, total, work, options=None):
     web = Path(work) / "cartoon_web"
     web.mkdir(parents=True, exist_ok=True)
     (web / "lib").mkdir(exist_ok=True)
@@ -40,7 +50,7 @@ def prepare(voice, total, work):
              "fs.writeFileSync(process.argv[2],m.stripTypeScriptTypes(fs.readFileSync(process.argv[1],'utf8'),{mode:'transform'})"
              "+'\\n'+fs.readFileSync(process.argv[3],'utf8'));")
     run([node, "-e", strip, str(KIT / "runtime/lib/toon.ts"), str(web / "toon.js"), str(KIT / "engine/roman.js")])
-    spec = frame_spec(voice, total)
+    spec = frame_spec(voice, total, options)
     (web / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
     return web, spec
 
@@ -55,8 +65,24 @@ def _environment():
     return env
 
 
-def render(voice, total, work, stills_only=False):
-    web, spec = prepare(voice, total, work)
+def render(voice, total, work, stills_only=False, options=None):
+    overlay = Path(work) / "cartoon-overlay.mov"
+    cached_spec = Path(work) / "cartoon_web/spec.json"
+    cached_engine = Path(work) / "cartoon_web/main.js"
+    cache_file = Path(work) / "cartoon-cache.json"
+    try:
+        cache = json.loads(cache_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    signature = source_signature()
+    if (not stills_only and overlay.exists() and cached_spec.exists() and cached_engine.exists()
+            and json.loads(cached_spec.read_text(encoding="utf-8")) == frame_spec(voice, total, options)
+            and cached_engine.read_bytes() == (KIT / "tech/main.js").read_bytes()
+            and cache.get("source_signature") == signature
+            and cache.get("frame_spec") == frame_spec(voice, total, options)):
+        log("Using the matching rendered cartoon animation")
+        return overlay
+    web, spec = prepare(voice, total, work, options)
     frames = Path(work) / ("cartoon_stills" if stills_only else "cartoon_frames")
     frames.mkdir(exist_ok=True)
     if stills_only:
@@ -70,7 +96,7 @@ def render(voice, total, work, stills_only=False):
     if result.returncode:
         raise RuntimeError("Cartoon rendering failed; check Node, Playwright and Chromium")
     if stills_only:
-        from PIL import Image, ImageDraw
+        from PIL import Image
         sheet = Image.new("RGB", (270 * min(3, len(selected)), 480 * ((len(selected) + 2) // 3)), "#14243c")
         for i, f in enumerate(selected):
             with Image.open(frames / f"f{f:04d}.png") as image:
@@ -79,9 +105,11 @@ def render(voice, total, work, stills_only=False):
         target = Path(work) / "cartoon-look.jpg"
         sheet.save(target, quality=92)
         return target
-    overlay = Path(work) / "cartoon-overlay.mov"
     run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", str(frames / "f%04d.png"),
          "-frames:v", str(spec["frames"]), "-c:v", "qtrle", "-pix_fmt", "argb", str(overlay)])
+    pending = cache_file.with_suffix(".tmp")
+    pending.write_text(json.dumps({"source_signature": signature, "frame_spec": spec}), encoding="utf-8")
+    pending.replace(cache_file)
     return overlay
 
 
@@ -89,9 +117,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--stills", action="store_true")
+    parser.add_argument("--preset", choices=("kinetic-tech", "cinematic-tech", "playful-tech"))
+    parser.add_argument("--prop", choices=("auto", "chip", "mouse", "network", "screen"))
+    parser.add_argument("--topic", default="")
     args = parser.parse_args()
     voice = json.loads((args.work / "voice_timings.json").read_text(encoding="utf-8"))
-    log(str(render(voice, voice["duration"] + 0.3, args.work, args.stills)))
+    from .common import load_config
+    cfg = load_config()
+    if args.preset:
+        cfg.setdefault("creative", {})["preset"] = args.preset
+    if args.prop:
+        cfg.setdefault("cartoon", {})["prop"] = args.prop
+    options = cartoon_settings(configure(cfg), {"topic": args.topic})
+    log(str(render(voice, voice["duration"] + 0.3, args.work, args.stills, options)))
 
 
 if __name__ == "__main__":

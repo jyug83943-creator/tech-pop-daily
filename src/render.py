@@ -73,6 +73,8 @@ def direct_scenes(scenes, cfg):
         media = dict(source)
         if settings.get("documentary_layout") and media["kind"] in ("image", "video"):
             media["preserve_frame"] = True
+        if settings.get("fullscreen") and media["kind"] in ("image", "video"):
+            media.update(fullscreen=True, preserve_frame=False)
         media.setdefault("transition", "fade-in" if animated and i > 0 and i % 3 == 0 else "cut")
         if media["kind"] == "image":
             media.setdefault("motion", ("push" if i % 2 == 0 else "pull") if animated else "hold")
@@ -113,42 +115,53 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         raise ValueError(f"Unsupported scene effect: {media['effect']}")
     scene_effect = effects[media.get("effect", "none")]
     if media["kind"] == "video":
+        from .creative import crop_position
+        focus_x, focus_y = crop_position(media.get("crop_position", (.5, .5)))
         src = media["path"]
         clip_dur = ffprobe_duration(src)
         w, h = _probe_size(src)
+        # Archive reels can contain held frames. A small continuous push keeps
+        # these beats alive without cropping the object out of its safe card.
+        archive_motion = ""
+        if media.get("preserve_frame") or media.get("fullscreen"):
+            frames = max(1, round(dur * FPS))
+            archive_motion = (f",scale={W * 2}:{H * 2}:flags=lanczos,"
+                              f"zoompan=z='1+0.04*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+                              f":d=1:s={W}x{H}:fps={FPS}")
         pre = []
         if media.get("start") is not None:
             pre = ["-ss", f"{max(0.0, float(media['start'])):.2f}"]
         elif clip_dur > dur + 1.0:
             pre = ["-ss", f"{rng.uniform(0, min(clip_dur - dur - 0.5, 8)):.2f}"]
-        if w / max(h, 1) > 0.75 or media.get("preserve_frame"):
+        if (w / max(h, 1) > 0.75 or media.get("preserve_frame")) and not media.get("fullscreen"):
             foreground = ("scale=980:700:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"
                           if media.get("preserve_frame") else f"scale={W}:-2:flags=lanczos")
             foreground_y = "880-h/2" if media.get("preserve_frame") else "(H-h)/2-120"
             vf = (f"[0:v]fps={FPS},split[a][b];"
                   f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:3,eq=brightness=-0.12[bg];"
-                  f"[b]{foreground}[fg];[bg][fg]overlay=(W-w)/2:{foreground_y},setpts=PTS-STARTPTS{scene_effect}{scene_fade},setsar=1,format=yuv420p[v]")
+                  f"[b]{foreground}[fg];[bg][fg]overlay=(W-w)/2:{foreground_y},setpts=PTS-STARTPTS{archive_motion}{scene_effect}{scene_fade},setsar=1,format=yuv420p[v]")
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
                    "-filter_complex", vf, "-map", "[v]", "-an", *X264, str(out)]
         else:
             # Some packages use a subtle animated handheld/push movement while
             # others stay locked like clean documentary footage.
-            if template_id in (0, 4) and not media.get("preserve_frame"):
+            if template_id in (0, 4) and not media.get("preserve_frame") and not media.get("fullscreen"):
                 crop = (f"scale={int(W * 1.10)}:{int(H * 1.10)}:force_original_aspect_ratio=increase:flags=lanczos,"
                         f"crop={W}:{H}:x='(in_w-out_w)*(0.5+0.32*sin(n/43))':"
                         f"y='(in_h-out_h)*(0.5+0.22*cos(n/57))'")
             else:
-                crop = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+                crop = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+                        f"crop={W}:{H}:x='(in_w-out_w)*{focus_x}':y='(in_h-out_h)*{focus_y}'")
             vf = (f"{crop},"
                   f"fps={FPS},eq=saturation={rng.uniform(1.03, 1.16):.2f}:contrast=1.04"
-                  f",setpts=PTS-STARTPTS{scene_effect}{scene_fade},setsar=1,format=yuv420p")
+                  f",setpts=PTS-STARTPTS{archive_motion}{scene_effect}{scene_fade},setsar=1,format=yuv420p")
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
                    "-vf", vf, "-an", *X264, str(out)]
     elif media["kind"] == "image":
         frames = max(1, round(dur * FPS))
         # Prepared documentary cards already reserve room for the entire object.
         # A large camera push crops their edges back off the screen.
-        zoom_amount = 0.025 if media.get("preserve_frame") else rng.uniform(0.08, 0.15)
+        zoom_amount = 0.04 if media.get("fullscreen") else 0.025 if media.get("preserve_frame") else rng.uniform(0.08, 0.15)
         rate = zoom_amount / max(frames, 1)
         zoom_in = rng.choice([True, True, False])
         z = f"min(1+{rate:.6f}*on,1+{zoom_amount:.3f})" if zoom_in else f"max(1+{zoom_amount:.3f}-{rate:.6f}*on,1)"
@@ -206,6 +219,9 @@ def scene_durations(tts: dict, total: float):
 
 def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path,
                  style_seed=0, template_id=0, show_end_logo=True):
+    from . import creative
+    cfg = creative.configure(cfg)
+    cfg["cartoon"].update(creative.cartoon_settings(cfg))
     if not scenes or len(scenes) != len(scene_durs):
         raise ValueError("Every scene must have a duration")
     if any(not math.isfinite(d) or d <= 0 for d in scene_durs):
@@ -222,6 +238,16 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", base.name], cwd=workdir)
 
     log("Mixing voice, music and captions…")
+    cartoon_enabled = cfg.get("cartoon", {}).get("enabled", False)
+    cartoon_input = []
+    cartoon_filter = "[v0b]null[vbase];"
+    voice_path = tts["wav"]
+    if cartoon_enabled:
+        from . import cartoon, cartoon_audio
+        overlay = cartoon.render(tts, total, workdir, options=cfg.get("cartoon", {}))
+        cartoon_input = ["-i", str(overlay)]
+        cartoon_filter = "[v0b][5:v]overlay=0:0:eof_action=repeat:format=auto[vbase];"
+        voice_path, mix_gain, _ = cartoon_audio.build_mix(tts, music, total, workdir)
     vol = float(cfg["music"].get("volume", 0.16))
     music_in = ["-i", str(music["path"])] if music.get("generated") else ["-stream_loop", "-1", "-i", str(music["path"])]
     T = f"{total:.3f}"
@@ -248,9 +274,11 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
         f"[0:v]{grade}[v0];"
         f"[4:v]scale={logo_width}:-1,format=rgba,fade=t=in:st={t_end:.2f}:d=0.3:alpha=1[bm];"
         f"[v0][bm]overlay=x={logo_x}:y={logo_y}:enable='{logo_enable}':shortest=1[v0b];"
-        f"[v0b]subtitles={ass_path.name}:fontsdir='{fonts_dir}'[v1];"
+        f"{cartoon_filter}[vbase]subtitles={ass_path.name}:fontsdir='{fonts_dir}'[v1];"
         f"[3:v]format=rgba[bar];"
         f"[v1][bar]overlay=x='-w+w*t/{T}':y=0:shortest=1,format=yuv420p[v];"
+    )
+    audio_fc = (
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,asplit=2[vo][key];"
         f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol:.3f},"
         f"afade=t=out:st={max(0.0, total - 1.5):.2f}:d=1.5[mu];"
@@ -258,10 +286,15 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
         f"[vo][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,"
         f"aresample=48000[a]"
     )
+    if cartoon_enabled:
+        audio_fc = (f"[1:a]volume={mix_gain:.6f},alimiter=limit=0.75:level=false:latency=true,"
+                    "aresample=48000[a]")
+    fc += audio_fc
     run(["ffmpeg", "-y", "-v", "error",
-         "-i", base.name, "-i", str(tts["wav"]), *music_in,
+         "-i", base.name, "-i", str(voice_path), *music_in,
          "-f", "lavfi", "-i", f"color=c={bar_colors[template_id % 6]}:s={W}x10:r={FPS}",
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
+         *cartoon_input,
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", T,
          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",

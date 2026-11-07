@@ -153,10 +153,21 @@ def wiki_images(title, cfg, workdir, limit=8):
     return out
 
 
-def compose_still(img_path, out_path, style=0):
+def compose_still(img_path, out_path, style=0, crop_position=(.5, .5)):
     """Build one of six materially different portrait compositions."""
     if style is None:
         return img_path  # a media-library fetch retains the original source image
+    if style == -2:
+        from .creative import crop_position as checked_position
+        with Image.open(img_path) as source:
+            im = ImageOps.fit(source.convert("RGB"), (W, H), Image.Resampling.LANCZOS,
+                              centering=checked_position(crop_position))
+        shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(shade)
+        draw.rectangle((0, 0, W, 500), fill=(3, 10, 20, 90))
+        draw.rectangle((0, 1240, W, H), fill=(3, 10, 20, 115))
+        Image.alpha_composite(im.convert("RGBA"), shade).convert("RGB").save(out_path, quality=95)
+        return out_path
     im = Image.open(img_path).convert("RGB")
     if style == -1:  # consistent safe areas, with the complete historical object visible
         bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
@@ -382,7 +393,8 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
     people = bool(script.get("people"))
     for i, (s, d) in enumerate(zip(script["sentences"], scene_durs)):
         media = None
-        scene_style = -1 if cfg.get("visuals", {}).get("documentary_layout") else (template_id + i + visual_seed % 3) % 6
+        scene_style = (-2 if cfg.get("visuals", {}).get("fullscreen") else
+                       -1 if cfg.get("visuals", {}).get("documentary_layout") else (template_id + i + visual_seed % 3) % 6)
         q = s.get("visual", "")
         # Shortening to two words turned "wooden computer mouse" into a wood
         # search. Retain the literal object and article identity.

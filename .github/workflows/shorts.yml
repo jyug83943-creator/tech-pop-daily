@@ -31,6 +31,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install cartoon rendering browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -115,6 +124,7 @@ jobs:
             out/*.mp4
             out/*.json
             out/*.jpg
+            out/*.md
           retention-days: 7
           if-no-files-found: ignore
 

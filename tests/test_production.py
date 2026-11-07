@@ -111,6 +111,20 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(report["status"], "WARN")
         self.assertEqual(report["full_decode"], "FAIL")
 
+    def test_frozen_and_black_spans_block_an_otherwise_valid_master(self):
+        def frames(*args):
+            yield {"size": (1080, 1920), "fps": 30, "duration": 5, "audio_codec": "aac"}
+        measurement = SimpleNamespace(stderr=("freeze_start: 1.2\nblack_start: 3.0 black_end: 3.4\n"
+                                              + json.dumps({"input_i": "-14", "input_tp": "-1.5"})))
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / "stalled.mp4"
+            video.write_bytes(b"mock")
+            with patch.object(production_review, "read_frames", frames), patch.object(production_review, "run", return_value=measurement):
+                report = production_review.validate_master(video, load_config(), 5)
+        self.assertEqual(report["status"], "WARN")
+        self.assertEqual(report["visual_continuity"]["freeze_start_seconds"], [1.2])
+        self.assertEqual(report["visual_continuity"]["black_gap_start_seconds"], [3.0])
+
     def test_archival_artifact_and_preview_samples_keep_first_and_last_beats(self):
         info = {"script": {"sentences": [{"text": "Hook"}, {"text": "Reveal"}]},
                 "sources": {"a": {"kind": "video", "source_url": "https://example.com/source"}},

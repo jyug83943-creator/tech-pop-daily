@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import episodes, reelqueue, upload
+from . import episodes, production_review, reelqueue, upload
 from .common import ffprobe_duration, load_config, load_history, log, save_history
 
 
@@ -25,6 +25,8 @@ def main():
     info = normalize_artifact(json.loads(path.read_text(encoding="utf-8")))
     cfg = load_config()
     problems = reelqueue.review_for_posting(info, cfg, ffprobe_duration(video))
+    if cfg.get("review", {}).get("enforce_creative_package"):
+        problems.extend(production_review.review_current_master(video, info))
     if problems:
         raise SystemExit("Needs review: " + "; ".join(problems))
     log(f"Ready: {info['meta']['title']} ({cfg['upload']['privacy']})")

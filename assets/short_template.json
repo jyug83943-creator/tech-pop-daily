@@ -1,0 +1,22 @@
+{
+  "name": "short-template",
+  "status": "draft: add researched sources, assets and narration before rendering",
+  "creative": {
+    "preset": "kinetic-tech",
+    "cartoon": {
+      "prop": "auto"
+    }
+  },
+  "assets": {},
+  "script": {
+    "topic": "Your researched tech topic",
+    "title": "",
+    "label": "",
+    "description": "",
+    "tags": [],
+    "origin": "researched archival edit",
+    "source_name": "",
+    "source_url": "",
+    "sentences": []
+  }
+}

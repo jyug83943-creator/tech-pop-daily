@@ -29,7 +29,7 @@ These controls are implemented in `src/render.py` and consumed by `src/storyboar
 
 ## Choose a recipe
 
-**Crisp archive:** hard cuts throughout; hold the key evidence; gently push toward a physical detail, then pull back for context. Keep the original object whole. A brighter caption highlight can provide the energetic beat without shaking the frame.
+**Crisp archive:** use hard cuts for evidence and purposeful fades for changes in time; gently push toward a physical detail, then pull back for context. The current default fills the 9:16 screen, so choose a crop that retains the meaningful feature. Use the storyboard's `crop_position` when a centered crop would lose it. A brighter caption highlight can provide the energetic beat without shaking the frame.
 
 **Mystery / reveal:** opening source detail, two evidence cuts, then one deliberate pull back. Keep the answer out of the opening card if the script actually withholds it. Use a dip only for a clear change in time or location.
 

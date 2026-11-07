@@ -15,7 +15,7 @@ TITLE_MIN, TITLE_MAX = 20, 40          # visible title ~40 chars, optimal 20-40 
 HOOK_WORDS = (5, 7)                    # measured Kokoro pace: lands near 1-3 seconds
 HOOK_MAX_SECONDS = 3.0
 SCENE_MAX_SECONDS = 3.5                # visual change at least every ~3 seconds
-HASHTAGS_MAX, HASHTAG_CHARS_MAX = 5, 60
+HASHTAGS_MAX, HASHTAG_CHARS_MAX = 3, 60
 DESC_LEAD_CHARS = 125                  # only the first 125 chars show in previews
 SWEET_SPOT_SECONDS = (15, 60)
 SHORTS_RPM = (0.01, 0.07)              # USD per 1,000 engaged views; finance niches up to ~0.30
@@ -52,6 +52,10 @@ def prompt_block(hook: dict) -> str:
         "a replay feel natural. Never open with a greeting or the channel name.\n"
         f"- \"title\": {TITLE_MIN}-{TITLE_MAX} characters (4-6 words), main keyword in the first words, honest, no hashtags. "
         "Keep the main promise readable in compact mobile previews.\n"
+        "- Prefer a concrete, source-backed title in the 30-40 character overlap when natural. "
+        "The first frame should show the subject already in action; no fade or introductory logo. "
+        "Deliver a specific final payoff, and connect it naturally to the opening. "
+        "Use a relevant question instead of a generic like-and-subscribe line when a question fits.\n"
         f"- \"description\": two short sentences teasing the fact. Only the first {DESC_LEAD_CHARS} characters preview, so put the "
         "main keyword and the hook promise in the first sentence."
     )

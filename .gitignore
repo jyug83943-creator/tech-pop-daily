@@ -8,6 +8,7 @@ client_secret.json
 .env
 queue/
 data/media/
+node_modules/
 
 # upstream clone of AgriciDaniel/claude-youtube (installed copy lives in .claude/skills/youtube)
 vendor/

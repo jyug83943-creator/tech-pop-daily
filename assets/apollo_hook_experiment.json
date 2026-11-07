@@ -1,0 +1,16 @@
+{
+  "status": "planned drafts; not published or measured",
+  "topic": "Apollo Guidance Computer",
+  "source_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-fm.html",
+  "test_variable": "opening hook",
+  "controls": ["title", "archival sources", "narrator", "caption style", "animation style", "story after the hook"],
+  "snapshots_hours": [48, 168],
+  "metrics": ["engaged_views", "stayed_to_watch_percent", "average_percentage_viewed", "subscribers_gained", "retention_drop_second"],
+  "variants": [
+    {"id": "A", "hook": "About four kilobytes. One Moon landing.", "status": "baseline preview rendered"},
+    {"id": "B", "hook": "Apollo reached the Moon with kilobytes.", "status": "draft idea"},
+    {"id": "C", "hook": "This tiny computer guided a landing.", "status": "draft idea"},
+    {"id": "D", "hook": "Overload alarms. The landing still happened.", "status": "draft idea"}
+  ],
+  "notes": "Verify each draft against its source before production. Match six-word hook timing as closely as natural speech permits without retiming narration. Record duration differences as possible confounders. Never infer a winning variant without measurements."
+}

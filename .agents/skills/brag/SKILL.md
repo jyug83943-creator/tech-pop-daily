@@ -5,7 +5,7 @@ description: Direct, animate, render and polish Tech Pop Daily Shorts in this pr
 
 # Brag: Tech Pop video craft
 
-Make a source-backed technology story feel deliberate: clear focal subjects, readable type, motivated cuts and measured sound. Work from the repository root.
+Make a source-backed technology story feel deliberate: clear focal subjects, readable type, motivated cuts and measured sound. Work from the repository root. The user's latest direction requires full-screen animated visuals and the complete creative package in every new render.
 
 ## Project context
 
@@ -18,11 +18,15 @@ Make a source-backed technology story feel deliberate: clear focal subjects, rea
 
 Resolve the story from supplied material and project context. Ask only for missing choices that materially affect the video. Choose one visual direction for each film. A useful default is crisp documentary: navy, white and yellow, one hero object, subtle push/pull, clean cuts, voice-led timing.
 
-The user wants animation, transitions and effects in every new video. Keep `visuals.animated_edit` enabled unless they request a static treatment. This automatically gives images push/pull motion, adds a fade rhythm, focus effects and a brief reveal accent; animated captions, cards and the progress bar complete the package. Explicit per-shot choices override defaults.
+Keep `visuals.fullscreen`, `visuals.animated_edit`, `cartoon.enabled` and `review.enforce_creative_package` enabled unless the user changes that request. Full-screen source imagery fills 9:16 without stretching; crop intentionally and keep the meaningful evidence visible. Push/pull and camera movement, fade rhythm, focus/impact effects, cartoon animation, captions and sound are shared defaults. Explicit per-shot choices override the shot defaults; the reviewer still checks the complete video package.
+
+Reuse `src/creative.py` and `assets/creative_presets.json`. `python -m src.creative presets` lists the three styles. `python -m src.creative init assets/my-short.json --topic "Computer mouse" --preset playful-tech` creates a draft without overwriting another plan or inventing narration. Use [reusable-production.md](references/reusable-production.md) for overrides, topic props and review evidence.
 
 Write beats with narration, visual/source, on-screen emphasis, camera intent, transition and effect. Distinguish footage showing the actual event from an illustrative shot. A late reveal should pay off the opening rather than introduce an unrelated CTA.
 
 For actual controls, supported shot fields and production examples, read [motion-and-transitions.md](references/motion-and-transitions.md). For the external catalog and selected primary guidance, read [sources.md](references/sources.md) when evaluating another tool.
+
+The supplied [cartoon-audio-short](../cartoon-audio-short/SKILL.md) is integrated and enabled: real archival imagery stays visible alongside animated characters and 3D props, followed by captions. Use it for the cartoon engine and voice-preserving sound mix. Read [growth-workflow.md](references/growth-workflow.md) when applying the user's Shorts growth articles or planning measured experiments.
 
 ## Build and review
 

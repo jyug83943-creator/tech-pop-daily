@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-from . import episodes, shorts_playbook, upload, visuals
+from . import episodes, production_review, shorts_playbook, upload, visuals
 from .common import QUEUE, ROOT, ffprobe_duration, load_config, load_history, log, save_history
 
 POSTED = QUEUE / "posted"
@@ -56,7 +56,11 @@ def review_for_posting(info, cfg, duration):
         risks.append("missing complete visual source review")
     else:
         risks.extend(visuals.assess_visuals(media, cfg)["risks"])
-    return risks
+    if cfg.get("review", {}).get("enforce_creative_package"):
+        risks.extend(production_review.review_production(dict(info, seconds=duration), cfg)["risks"])
+        if info.get("quality_checks", {}).get("master", {}).get("status") != "PASS":
+            risks.append("missing completed master review")
+    return list(dict.fromkeys(risks))
 
 
 def make(target: int) -> None:
@@ -92,6 +96,8 @@ def post(count: int) -> None:
             st["fails"][path.name] = MAX_FAILS
             continue
         risks = review_for_posting(info, cfg, ffprobe_duration(path))
+        if cfg.get("review", {}).get("enforce_creative_package"):
+            risks.extend(production_review.review_current_master(path, info))
         if risks:
             log(f"Needs review: {path.name}: {'; '.join(risks)}")
             st["fails"][path.name] = MAX_FAILS

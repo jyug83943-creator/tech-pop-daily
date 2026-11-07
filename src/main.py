@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, creative, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -27,7 +27,7 @@ def main():
                     help="evergreen topics only, no fallback facts, save into queue/ for later upload")
     args = ap.parse_args()
 
-    cfg = load_config()
+    cfg = creative.configure(load_config())
     if args.queue:
         # news goes stale while it waits in the queue; the fallback bank would repeat itself
         cfg["categories"] = [c for c in cfg["categories"] if script_gen.cat_info(c).get("kind") == "wiki"]
@@ -61,6 +61,7 @@ def main():
         script = script_gen.get_script(cfg, history, offline=args.offline, fact_id=args.fact_id)
     log(f"Topic: {script['topic']} ({script['origin']}) – {script['title']}")
     sentences = [s["text"] for s in script["sentences"]]
+    cfg["cartoon"].update(creative.cartoon_settings(cfg, script))
 
     # 2. voice
     cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
@@ -100,7 +101,7 @@ def main():
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
                              total, work / "captions.ass", cap_y=caption_y, theme=caption_theme,
                              sentence_timings=voice["sentences"], script_sentences=script["sentences"],
-                             end_overlay=cfg.get("engagement", {}).get("end_overlay", ""),
+                             end_overlay=("" if cfg.get("cartoon", {}).get("enabled") else cfg.get("engagement", {}).get("end_overlay", "")),
                              overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
 
     # 6. render
@@ -117,9 +118,10 @@ def main():
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = cover.name if cover else None
     artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
+                "production": creative.production_record(cfg, script),
                 "scene_durations": durs, "seconds": total, "voice_profile": voice.get("voice_profile"),
                 "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes]}
-    master_check = production_review.build_review(out_path, artifact, cfg)
+    master_check = production_review.build_review(out_path, artifact, cfg, work)
     artifact["quality_checks"]["master"] = master_check
     quality_blocked = quality_blocked or master_check["status"] != "PASS"
     (dest / f"{out_path.stem}.json").write_text(json.dumps(artifact, indent=1, ensure_ascii=False), encoding="utf-8")

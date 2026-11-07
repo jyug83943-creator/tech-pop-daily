@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import tempfile
 import unittest
@@ -13,6 +14,16 @@ class PipelineRegressionTests(unittest.TestCase):
     def setUp(self):
         self.cfg = load_config()
         self.bank = json.loads((ROOT / "assets/fallback_tech.json").read_text(encoding="utf-8"))
+
+    def with_production_review(self, info):
+        info["seconds"] = 21
+        info["production"] = {"fullscreen": True, "animated_edit": True, "cartoon": True, "sound_effects": True}
+        info["production_evidence"] = {"caption_events": 12, "cartoon_seconds": 21,
+                                       "sound_levels": {"sfx_to_voice_db": -12, "voice_retimed": False, "ducking": False}}
+        info["quality_checks"] = {"master": {"status": "PASS", "risks": [], "sha256": hashlib.sha256(b"test").hexdigest()}}
+        for media in info.get("media", []):
+            media.update(fullscreen=True, transition="cut", effect="focus")
+        return info
 
     def test_actual_off_topic_headlines_are_rejected(self):
         for title in ("Why Racing Seabirds Get Jet Lag", "Get in the spirit with these horrors from YouTube",
@@ -84,6 +95,7 @@ class PipelineRegressionTests(unittest.TestCase):
         media = [{"kind": "image", "source_url": f"https://example.com/{i}",
                   "license": "Public domain", "credit": "Archive"} for i in range(len(fact["sentences"]))]
         info = {"script": fact, "meta": {"title": fact["title"]}, "media": media, "scene_durations": [3] * len(media)}
+        self.with_production_review(info)
         self.assertEqual(reelqueue.review_for_posting(info, self.cfg, 21), [])
         info["media"] = []
         self.assertIn("missing complete visual source review", reelqueue.review_for_posting(info, self.cfg, 21))
@@ -141,6 +153,7 @@ class PipelineRegressionTests(unittest.TestCase):
         info = {"script": fact, "meta": {"title": fact["title"]}, "scene_durations": [3] * len(fact["sentences"]),
                 "media": [{"kind": "image", "source_url": f"https://example.com/{i}",
                            "license": "Public domain", "credit": "Archive"} for i in range(len(fact["sentences"]))]}
+        self.with_production_review(info)
         history = {"videos": [], "recent_clip_ids": [], "recent_creatives": []}
         with tempfile.TemporaryDirectory() as folder:
             queue = Path(folder)

@@ -1,5 +1,43 @@
 # Tech Pop Daily – hidden history of everyday tech
 
+Every new render uses the shared creative package by default: full-screen 9:16
+imagery, animated host/props, captions, image/camera motion, transitions, visual
+effects and narration-timed sound. Both the normal pipeline and storyboards use
+the same presets and review gate.
+
+```bash
+python -m src.main --no-upload --keep-work
+python -m src.creative presets
+python -m src.creative init assets/my-short.json --topic "Computer mouse" --preset playful-tech
+```
+
+The starter is a safe draft: fill its source records, assets and narration before
+rendering. For a complete reusable example, see `assets/apollo_fullscreen_storyboard.json`.
+Style settings live in `assets/creative_presets.json`; project defaults are in
+`config.yaml`, with optional per-storyboard `creative` overrides. Props select
+automatically from the topic (chip, mouse, network or screen).
+
+`visuals.fullscreen` fills the portrait canvas by cropping without stretching.
+Explicit storyboards can set `crop_position: [0.7, 0.5]` on a sentence to favor
+the right side of a source; values run from 0 (left/top) to 1 (right/bottom).
+Inspect important historical details after cropping.
+
+Automatic review reads the rendered cartoon track, caption events and measured
+sound-level record, checks the full MP4 for freezes/black gaps/audio problems,
+and reviews script/visual source coverage. Missing required features or failed
+master checks block direct and queued publishing, including older artifacts
+that lack production evidence. Each render retains `.validation.json`,
+`.review.md` and `.contact.jpg`. Factual interpretation, crop quality and caption
+readability still need visual/editorial review.
+Review also saves a file fingerprint; replacing the MP4 invalidates its publishing
+review. Running the review command refreshes the saved artifact report.
+
+```bash
+python -m src.storyboard assets/apollo_fullscreen_storyboard.json --render-only
+python -m src.production_review out/apollo-fullscreen-master.json
+python -m src.publish_artifact out/apollo-fullscreen-master.json --check-only
+```
+
 Creates source-backed technology-history Shorts for YouTube and Instagram. The existing schedule has three slots a day; quality checks can skip a slot. GitHub Actions runs independently of your PC.
 Original Mind Pop Facts files are saved in `_original/`.
 
@@ -91,6 +129,33 @@ that copy to the live channel is a separate action.
 
 ## Researched edits with real archival footage
 
+The supplied cartoon-short-kit is preserved in `assets/cartoon-kit/` and integrated
+through `src/cartoon.py`. New renders combine a toon character, frame-timed gestures,
+3D device animation, archival imagery, animated captions and narration-led sound
+effects. `cartoon.enabled` controls this layer. The project skill is
+`.agents/skills/cartoon-audio-short/SKILL.md` (with a Claude entrypoint too).
+
+On a fresh machine, install Node 22.6+, run `npm install`, then
+`npx playwright install chromium`. GitHub Actions installs its browser automatically.
+Preview the character looks before rendering the complete animation:
+
+```bash
+python -m src.cartoon out/work_apollo-brag-preview --stills
+python -m src.storyboard assets/apollo_brag_storyboard.json --render-only
+```
+
+The original soldier story remains a reference, not a researched story to publish.
+The hybrid tech scene uses its actual Pen/cast, texture, motion and Three.js code.
+The missing mixer is supplied locally: music is measured at half the narration's
+gated RMS, SFX are capped below the voice, and narration is never retimed.
+
+Growth suggestions from the supplied ScaleLab, vidIQ, Metadata Reactor and ViiTor
+articles are applied as an editorial/measurement workflow, not fixed claims about
+the recommendation system. New review notes include a mobile hook/caption/loop
+checklist. `python -m src.performance` tracks retention, engaged views, subscriber
+conversion and controlled variants at the same age. Blank data remains unknown.
+The source notes and boundaries live in the `brag` skill's growth reference.
+
 The project-local `brag` skill (`.agents/skills/brag/SKILL.md`, also available
 through `.claude/skills/brag/`) directs animation, transitions and master review.
 It adapts selected guidance from
@@ -128,3 +193,15 @@ Output: `out/apollo-real-footage-edit.mp4`, its cover, and a JSON containing sou
 credits and shot durations. This render command never uploads or changes posting
 history. Use a new storyboard name when changing narration so cached audio cannot
 be mistaken for the new script.
+
+## Cloud validation
+
+Every push and pull request runs `Validate production system`: regression tests,
+FFmpeg/font checks, and real Chromium renders of all four animated props. It uses
+no publishing credentials. Download `production-system-check` from the Actions run
+for the contact sheets and JSON evidence. Run `python -m src.cloud_check` locally
+for the same smoke check. Browser dependencies are pinned in `package-lock.json`;
+install them with `npm ci` and `npx playwright install chromium`.
+
+For a complete cloud preview, manually run `Post a Short` with **upload unchecked**.
+The three daily publishing slots keep their existing schedule and review gates.

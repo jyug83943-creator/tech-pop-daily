@@ -1,0 +1,10 @@
+{
+  "name": "tech-pop-cartoon-renderer",
+  "private": true,
+  "engines": {"node": ">=22.6"},
+  "scripts": {
+    "cartoon:stills": "python -m src.cartoon --stills",
+    "cartoon:render": "python -m src.cartoon"
+  },
+  "devDependencies": {"playwright": "1.61.0"}
+}

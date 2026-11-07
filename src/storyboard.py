@@ -11,9 +11,9 @@ import re
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image
 
-from . import captions, music, production_review, render, shorts_playbook, tts, upload, visuals
+from . import captions, creative, music, production_review, render, shorts_playbook, tts, upload, visuals
 from .common import OUT, load_config, log, slugify, user_agent
 
 
@@ -64,7 +64,9 @@ def download_assets(plan, work, cfg):
 
 
 def produce(plan, records, work, cfg):
+    cfg = creative.configure(cfg, plan)
     script = plan["script"]
+    cfg["cartoon"].update(creative.cartoon_settings(cfg, script))
     if plan.get("voice_profile"):
         cfg = dict(cfg, voice=dict(cfg["voice"]))
         cfg["voice"]["profiles"] = [p for p in cfg["voice"].get("profiles", []) if p["name"] == plan["voice_profile"]]
@@ -88,22 +90,13 @@ def produce(plan, records, work, cfg):
     for i, (sentence, dur) in enumerate(zip(sentences, durs)):
         source = records[sentence["asset"]]
         media = dict(source, path=Path(source["path"]))
-        for field in ("transition", "motion", "effect"):
+        for field in ("transition", "motion", "effect", "crop_position"):
             if field in sentence:
                 media[field] = sentence[field]
         if media["kind"] == "image":
-            media["preserve_frame"] = True
-            with Image.open(media["path"]) as original:
-                original = original.convert("RGB")
-                bg = ImageOps.fit(original, (1080, 1920)).filter(ImageFilter.GaussianBlur(40))
-                bg = Image.blend(bg, Image.new("RGB", bg.size, (5, 12, 22)), 0.65)
-                foreground = ImageOps.contain(original, (980, 700), Image.Resampling.LANCZOS)
-                mask = Image.new("L", foreground.size)
-                ImageDraw.Draw(mask).rounded_rectangle((0, 0, foreground.width - 1, foreground.height - 1),
-                                                      radius=24, fill=255)
-                bg.paste(foreground, ((1080 - foreground.width) // 2, 880 - foreground.height // 2), mask)
-                media["path"] = work / f"still_{i}.jpg"
-                bg.save(media["path"], quality=95)
+            media["path"] = visuals.compose_still(media["path"], work / f"still_{i}.jpg",
+                                                 -2 if cfg.get("visuals", {}).get("fullscreen") else -1,
+                                                 media.get("crop_position", (.5, .5)))
         else:
             media["start"] = sentence.get("start", 0)
             if media["start"] + dur > render.ffprobe_duration(media["path"]):
@@ -116,7 +109,7 @@ def produce(plan, records, work, cfg):
     ass = captions.build_ass(voice["words"], script["label"], cfg["channel"]["handle"], total,
                               work / "captions.ass", cap_y=1380, theme=0,
                               sentence_timings=voice["sentences"], script_sentences=sentences,
-                              end_overlay=cfg.get("engagement", {}).get("end_overlay", ""),
+                              end_overlay=("" if cfg.get("cartoon", {}).get("enabled") else cfg.get("engagement", {}).get("end_overlay", "")),
                               overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
     content = ass.read_text(encoding="utf-8")
     position = 0.0
@@ -135,12 +128,13 @@ def produce(plan, records, work, cfg):
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = str(cover)
     artifact = {"meta": meta, "script": script, "sources": records, "check": check,
+                "production": creative.production_record(cfg, script),
                 "seconds": total, "scene_durations": durs,
                 "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes],
                 "quality_checks": {"shorts": check, "visuals": visuals.assess_visuals(scenes, cfg)},
                 "voice_profile": voice.get("voice_profile"),
                 "shots": [{"asset": s["asset"], "seconds": d} for s, d in zip(sentences, durs)]}
-    artifact["quality_checks"]["master"] = production_review.build_review(output, artifact, cfg)
+    artifact["quality_checks"]["master"] = production_review.build_review(output, artifact, cfg, work)
     output.with_suffix(".json").write_text(json.dumps(artifact, indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"Ready for review: {output}")
 
@@ -153,6 +147,8 @@ def main():
     mode.add_argument("--render-only", action="store_true")
     args = parser.parse_args()
     plan = json.loads(args.storyboard.read_text(encoding="utf-8"))
+    if not plan.get("script", {}).get("sentences"):
+        raise SystemExit("Draft has no narration. Add researched sources, assets and script sentences before rendering.")
     cfg = load_config()
     work = OUT / ("work_" + slugify(plan["name"]))
     work.mkdir(parents=True, exist_ok=True)

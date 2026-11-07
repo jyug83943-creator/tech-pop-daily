@@ -62,6 +62,16 @@ episodes:
 music:
   volume: 0.14
 
+cartoon:
+  enabled: true  # supplied cartoon-short-kit: animated host and 3D device over real footage
+  prop: auto
+
+creative:
+  preset: kinetic-tech
+
+review:
+  enforce_creative_package: true
+
 upload:                         # YouTube settings
   privacy: public               # set to private for the first day while you check quality
   category_id: "28"             # 28 = Science & Technology
@@ -141,6 +151,7 @@ affiliate:
 
 # ── Visual sources, tried in this order for every scene ──
 visuals:
+  fullscreen: true  # full-bleed 9:16 visuals for every new render
   order: ["library", "commons_video", "commons", "pexels_video", "pexels_photo", "unsplash", "wiki_article"]
   documentary_layout: true
   animated_edit: true  # automatic push/pull, fade rhythm, focus effect and one reveal accent

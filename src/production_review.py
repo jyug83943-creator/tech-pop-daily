@@ -3,6 +3,7 @@
 python -m src.production_review out/my-video.json
 """
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -12,7 +13,67 @@ from pathlib import Path
 from imageio_ffmpeg import read_frames
 from PIL import Image, ImageDraw, ImageFont
 
-from .common import FONTS, load_config, log, run
+from .common import FONTS, ffprobe_duration, load_config, log, run
+
+
+def master_fingerprint(video):
+    digest = hashlib.sha256()
+    with Path(video).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def review_current_master(video, info):
+    saved = info.get("quality_checks", {}).get("master", {})
+    if saved.get("status") != "PASS" or not saved.get("sha256"):
+        return ["master needs a completed review with a file fingerprint"]
+    try:
+        actual = master_fingerprint(video)
+    except OSError:
+        return ["reviewed master file is missing or unreadable"]
+    if saved["sha256"] != actual:
+        return ["master changed after review; run src.production_review again"]
+    return []
+
+
+def review_production(info, cfg, work=None):
+    """Check rendered evidence and the source/shot plan, never claim to judge taste."""
+    from . import shorts_playbook, visuals
+    features = info.get("production", {})
+    evidence = dict(info.get("production_evidence", {}))
+    if work is not None:
+        work = Path(work)
+        ass = work / "captions.ass"
+        text = ass.read_text(encoding="utf-8") if ass.exists() else ""
+        evidence["caption_events"] = len(re.findall(r"^Dialogue:.*?,Cap,", text, re.M))
+        evidence["cartoon_seconds"] = ffprobe_duration(work / "cartoon-overlay.mov")
+        levels = work / "cartoon-mix.levels.json"
+        evidence["sound_levels"] = json.loads(levels.read_text(encoding="utf-8")) if levels.exists() else {}
+        info["production_evidence"] = evidence
+    media = info.get("media", [])
+    real = [m for m in media if m.get("kind") in ("image", "video")]
+    levels = evidence.get("sound_levels", {})
+    checks = {
+        "fullscreen_visuals": bool(real) and features.get("fullscreen") is True and all(m.get("fullscreen") for m in real),
+        "animated_edit": features.get("animated_edit") is True,
+        "cartoon_animation": (features.get("cartoon") is True and info.get("seconds", 0) > 0
+                              and evidence.get("cartoon_seconds", 0) > 0
+                              and evidence.get("cartoon_seconds", 0) >= info.get("seconds", 0) - .1),
+        "animated_captions": evidence.get("caption_events", 0) > 0,
+        "transition_plan": bool(real) and all(m.get("transition") in ("cut", "fade-in", "dip") for m in real),
+        "visual_effects": any(m.get("effect") in ("focus", "impact") for m in real),
+        "sound_effects": features.get("sound_effects") is True and -100 < levels.get("sfx_to_voice_db", -200) <= -6,
+        "voice_preserved": levels.get("voice_retimed") is False and levels.get("ducking") is False,
+    }
+    source_review = visuals.assess_visuals(media, cfg)
+    script_review = shorts_playbook.predict(info.get("script", {}), info.get("scene_durations", []), info.get("seconds", 0))
+    risks = list(source_review["risks"]) + list(script_review["risks"])
+    if cfg.get("review", {}).get("enforce_creative_package"):
+        risks += [f"required production feature missing: {name}" for name, passed in checks.items() if not passed]
+    return {"status": "WARN" if risks else "PASS", "risks": risks, "checks": checks,
+            "sources": source_review, "script": script_review,
+            "manual_review": ["factual accuracy", "crop/framing", "caption sync/readability", "creative quality"]}
 
 
 def validate_master(video, cfg, expected_duration=None):
@@ -28,6 +89,7 @@ def validate_master(video, cfg, expected_duration=None):
             frames.close()
         report.update(width=meta["size"][0], height=meta["size"][1], fps=meta["fps"],
                       duration=meta["duration"], size_mb=round(video.stat().st_size / 1e6, 2))
+        report["sha256"] = master_fingerprint(video)
         spec = cfg.get("video", {})
         if meta["size"] != (spec.get("width", 1080), spec.get("height", 1920)):
             risks.append("export dimensions do not match the video specification")
@@ -39,8 +101,16 @@ def validate_master(video, cfg, expected_duration=None):
             risks.append("export duration differs from the planned narration")
         result = run(["ffmpeg", "-hide_banner", "-nostats", "-v", "info", "-xerror",
                       "-i", str(video), "-map", "0:v:0", "-map", "0:a:0",
+                      "-vf", "freezedetect=n=0.0001:d=0.4,blackdetect=d=0.3:pix_th=0.05",
                       "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
         report["full_decode"] = "PASS"
+        freezes = [float(x) for x in re.findall(r"freeze_start:\s*([\d.]+)", result.stderr)]
+        black = [float(x) for x in re.findall(r"black_start:\s*([\d.]+)", result.stderr)]
+        report["visual_continuity"] = {"freeze_start_seconds": freezes, "black_gap_start_seconds": black}
+        if freezes:
+            risks.append("export contains a frozen span of at least 0.4 seconds")
+        if black:
+            risks.append("export contains a black gap of at least 0.3 seconds")
         match = re.search(r'\{\s*"input_i".*?\}', result.stderr, re.S)
         if not match:
             risks.append("export audio loudness could not be measured")
@@ -127,17 +197,31 @@ def write_beat_sheet(video, info, shots, report):
                      f"{cell(s['onscreen'])} | {cell(s['motion'])} / {cell(s['transition'])} / {cell(s['effect'])} | {cell(s['source_url'])} |")
     if report["risks"]:
         lines += ["", "Needs review:", "", *[f"- {r}" for r in report["risks"]]]
+    lines += ["", "## Editorial and publishing review", "",
+              "- Watch the first three seconds: show the actual subject immediately and make a specific promise.",
+              "- Check captions and source objects at phone size; watch every transition and reaction cue.",
+              "- Watch twice in a row: the payoff should resolve the hook and the restart should feel natural.",
+              "- Check title/description against the actual story; keep hashtags specific and focused.",
+              "- Use the source/credit record for imagery and the supplied or synthesized soundtrack.",
+              "- If using platform trending audio, select it in that platform's editor before posting.",
+              "- Select a relevant Related Video and themed playlist in Studio when appropriate.",
+              "- Review actual comments and 48-hour/7-day measurements; record one variable per variant.",
+              "- Keep experimental variants as drafts until deliberately selected for posting.", ""]
     target = video.with_suffix(".review.md")
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
 
 
-def build_review(video, info, cfg):
+def build_review(video, info, cfg, work=None):
     video = Path(video).resolve()
     expected = info.get("seconds")
     if expected is None and info.get("shots"):
         expected = sum(s["seconds"] for s in info["shots"])
     report = validate_master(video, cfg, expected)
+    production = review_production(info, cfg, work)
+    report["production"] = production
+    report["risks"].extend(production["risks"])
+    report["status"] = "WARN" if report["risks"] else "PASS"
     shots = shots_from_artifact(info)
     if report.get("duration", 0) > 0 and report["full_decode"] == "PASS":
         try:
@@ -157,6 +241,10 @@ def main():
     args = parser.parse_args()
     info = json.loads(args.metadata.read_text(encoding="utf-8"))
     report = build_review(args.metadata.with_suffix(".mp4"), info, load_config())
+    info.setdefault("quality_checks", {})["master"] = report
+    pending = args.metadata.with_suffix(".tmp")
+    pending.write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
+    pending.replace(args.metadata)
     if report["status"] != "PASS":
         raise SystemExit(1)
 

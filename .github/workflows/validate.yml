@@ -1,0 +1,45 @@
+name: Validate production system
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned browser renderer
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Render all four cartoon props and check production tools
+        run: python -m src.cloud_check
+      - name: Keep browser check evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: production-system-check
+          path: |
+            .runtime/cloud-check/result.json
+            .runtime/cloud-check/*/cartoon-look.jpg
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

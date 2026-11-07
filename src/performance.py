@@ -12,7 +12,9 @@ from collections import defaultdict
 from .common import DATA, load_history, log
 
 FIELDS = ["video_id", "title", "topic", "snapshot_hours", "engaged_views",
-          "stayed_to_watch_percent", "average_percentage_viewed", "subscribers_gained"]
+          "stayed_to_watch_percent", "average_percentage_viewed", "subscribers_gained",
+          "experiment", "variant", "test_variable", "duration_seconds", "hook_seconds",
+          "likes", "comments", "shares", "retention_drop_second", "notes"]
 
 
 def summarize(rows):
@@ -43,6 +45,22 @@ def summarize(rows):
             title = row.get("title", "").replace("|", "/")
             lines.append(f"| {title} | {views:g} | {rate:.2f} |")
         lines.append("")
+        median = statistics.median(v for _, v, _ in entries)
+        def metric(row, name):
+            try:
+                value = float(row.get(name) or "")
+            except (TypeError, ValueError):
+                return "unknown"
+            return f"{value:g}" if math.isfinite(value) and value >= 0 else "unknown"
+        lines += ["| Video | Stayed to watch % | Average viewed % | Views / cohort median | Variant |",
+                  "|---|---:|---:|---:|---|"]
+        for row, views, _ in entries:
+            lines.append(f"| {row.get('title', '').replace('|', '/')} | {metric(row, 'stayed_to_watch_percent')} | "
+                         f"{metric(row, 'average_percentage_viewed')} | {views / median:.2f}× | "
+                         f"{row.get('variant', '').replace('|', '/')} |")
+        lines += ["", "For an experiment, change one variable (hook, pacing, title or visual treatment).",
+                  "Compare variants at the same age; a high ratio is an observation, not proof of causation.",
+                  "Record the first sharp retention drop and review that moment in the next edit.", ""]
     return "\n".join(lines) + "\n"
 
 
@@ -65,7 +83,8 @@ def main():
                              "title": video.get("title", ""), "topic": video.get("topic", "")})
                 known.add(key)
     with sheet.open("w", encoding="utf-8-sig", newline="") as target:
-        writer = csv.DictWriter(target, fieldnames=FIELDS)
+        extra = sorted({key for row in rows for key in row if key not in FIELDS})
+        writer = csv.DictWriter(target, fieldnames=FIELDS + extra)
         writer.writeheader()
         writer.writerows(rows)
     report = folder / "summary.md"
