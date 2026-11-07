@@ -135,7 +135,8 @@ def post(count: int) -> None:
             (not youtube_needed or entry.get("video_id")) and (not instagram_needed or entry.get("ig_id")))
         if ok:
             POSTED.mkdir(exist_ok=True)
-            for f in (path, path.with_suffix(".json"), path.with_suffix(".jpg")):
+            for f in [path] + [path.with_suffix(suffix) for suffix in
+                               (".json", ".jpg", ".contact.jpg", ".review.md", ".validation.json")]:
                 if f.exists():
                     shutil.move(str(f), POSTED / f.name)
             posted += 1

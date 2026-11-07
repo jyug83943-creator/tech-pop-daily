@@ -1,0 +1,127 @@
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from src import captions, media_library, production_review, render
+from src.common import load_config
+
+
+class ProductionTests(unittest.TestCase):
+    def test_library_preserves_credit_and_never_matches_an_unrelated_subject(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "original.jpg"
+            from PIL import Image
+            Image.new("RGB", (80, 80), "navy").save(source)
+            record = {"path": str(source), "kind": "image", "credit": "Museum / Commons",
+                      "source_url": "https://commons.wikimedia.org/wiki/File:Mouse.jpg", "license": "CC BY-SA 4.0"}
+            with patch.object(media_library, "LIBRARY", root / "library"):
+                saved = media_library.add([record], "Computer mouse")[0]
+                found = media_library.find(["computer   MOUSE"], set())
+                self.assertEqual(found["credit"], record["credit"])
+                self.assertEqual(found["source_url"], record["source_url"])
+                self.assertEqual(Path(found["path"]).read_bytes(), source.read_bytes())
+                self.assertIsNone(media_library.find(["Pet mouse"], set()))
+                self.assertIsNone(media_library.find(["Computer mouse"], {saved["id"]}))
+                again = media_library.add([record], "Engelbart mouse")[0]
+                self.assertEqual(len(media_library.records()), 1)
+                self.assertIn("Computer mouse", again["subjects"])
+
+    def test_library_rejects_restricted_licenses_and_fake_nasa_permission(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "image.jpg"
+            source.write_bytes(b"not downloaded")
+            with patch.object(media_library, "LIBRARY", root / "library"):
+                for license_name in ("CC BY-NC 4.0", "NASA media usage guidelines"):
+                    with self.assertRaises(ValueError):
+                        media_library.add([{"path": str(source), "kind": "image", "credit": "Someone",
+                                            "source_url": "https://example.com/image", "license": license_name}], "Computer")
+
+    def test_every_edit_gets_motion_transitions_and_effects_without_mutating_sources(self):
+        sources = [{"kind": "image"} for _ in range(6)]
+        directed = render.direct_scenes(sources, load_config())
+        self.assertTrue(all(m["motion"] in ("push", "pull") for m in directed))
+        self.assertTrue(any(m["transition"] == "fade-in" for m in directed))
+        self.assertEqual(sum(m["effect"] == "impact" for m in directed), 1)
+        self.assertEqual(sources, [{"kind": "image"}] * 6)
+        directed[0].update(motion="hold", effect="none", transition="dip")
+        repeated = render.direct_scenes(directed, load_config())
+        self.assertEqual(repeated, directed)
+
+    def test_cuts_stay_on_frames_without_accumulating_drift(self):
+        voice = {"sentences": [{"start": 0.12 + i * 0.417} for i in range(60)]}
+        total = 25.19
+        durations = render.scene_durations(voice, total)
+        self.assertEqual(len(durations), 60)
+        self.assertTrue(all(abs(d * 30 - round(d * 30)) < 1e-8 for d in durations))
+        self.assertAlmostEqual(sum(durations), math.ceil(total * 30) / 30)
+        self.assertLess(abs(sum(durations) - total), 1 / 30)
+
+    def test_invalid_timelines_are_rejected_instead_of_stretched(self):
+        for voice, total in [({"sentences": []}, 1),
+                             ({"sentences": [{"start": 0}, {"start": 2}]}, 1),
+                             ({"sentences": [{"start": 0}, {"start": 0.01}]}, 1)]:
+            with self.assertRaises(ValueError):
+                render.scene_durations(voice, total)
+
+    def test_caption_time_rounding_carries_into_next_minute(self):
+        self.assertEqual(captions._ass_time(59.999), "0:01:00.00")
+        self.assertEqual(captions._ass_time(3599.999), "1:00:00.00")
+
+    def test_long_caption_fits_its_actual_font_and_entrance(self):
+        for name, size in [("Anton", 108), ("Poppins Black", 100)]:
+            text = "ELECTROMAGNETIC"
+            fitted = captions._fit_size(text, name, size, 900, spacing=8)
+            font = captions._font(name, fitted)
+            self.assertIsNotNone(font)
+            self.assertLessEqual((font.getlength(text) + (len(text) - 1) * 8) * 1.12, 900)
+
+    def test_text_cannot_inject_ass_commands_or_extra_events(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "captions.ass"
+            captions.build_ass([], r"{\pos(0,0)}TITLE" + "\nDialogue: bad", r"@test\N{bad}", 2, target)
+            events = [line for line in target.read_text(encoding="utf-8").splitlines() if line.startswith("Dialogue:")]
+            self.assertEqual(len(events), 2)
+            self.assertNotIn(r"\pos(0,0)", "\n".join(events))
+            self.assertNotIn(r"\N", "\n".join(events))
+
+    def test_master_review_flags_bad_export_and_silent_audio(self):
+        def frames(*args):
+            yield {"size": (640, 480), "fps": 24, "duration": 5, "audio_codec": "aac"}
+        measurement = SimpleNamespace(stderr=json.dumps({"input_i": "-inf", "input_tp": "-inf"}))
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / "bad.mp4"
+            video.write_bytes(b"mock")
+            with patch.object(production_review, "read_frames", frames), patch.object(production_review, "run", return_value=measurement):
+                report = production_review.validate_master(video, load_config(), 3)
+        self.assertEqual(report["status"], "WARN")
+        self.assertEqual(report["full_decode"], "PASS")
+        self.assertGreaterEqual(len(report["risks"]), 4)
+        self.assertIsNone(report["audio"]["integrated_lufs"])
+        json.dumps(report, allow_nan=False)
+
+    def test_broken_master_never_passes_review(self):
+        with patch.object(production_review, "read_frames", side_effect=OSError("broken")):
+            report = production_review.validate_master(Path("missing.mp4"), load_config())
+        self.assertEqual(report["status"], "WARN")
+        self.assertEqual(report["full_decode"], "FAIL")
+
+    def test_archival_artifact_and_preview_samples_keep_first_and_last_beats(self):
+        info = {"script": {"sentences": [{"text": "Hook"}, {"text": "Reveal"}]},
+                "sources": {"a": {"kind": "video", "source_url": "https://example.com/source"}},
+                "shots": [{"asset": "a", "seconds": 2}, {"asset": "a", "seconds": 3}]}
+        shots = production_review.shots_from_artifact(info)
+        self.assertEqual([s["start"] for s in shots], [0, 2])
+        self.assertEqual(shots[-1]["end"], 5)
+        times = production_review.sample_times(shots, 5)
+        self.assertLessEqual(times[0], 0.1)
+        self.assertGreater(times[-1], 4.8)
+
+
+if __name__ == "__main__":
+    unittest.main()

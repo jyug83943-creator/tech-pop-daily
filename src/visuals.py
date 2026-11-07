@@ -155,14 +155,16 @@ def wiki_images(title, cfg, workdir, limit=8):
 
 def compose_still(img_path, out_path, style=0):
     """Build one of six materially different portrait compositions."""
+    if style is None:
+        return img_path  # a media-library fetch retains the original source image
     im = Image.open(img_path).convert("RGB")
     if style == -1:  # consistent safe areas, with the complete historical object visible
         bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
         bg = Image.blend(bg, Image.new("RGB", (W, H), (5, 12, 22)), 0.65)
-        fg = ImageOps.contain(im, (980, 740), Image.LANCZOS)
+        fg = ImageOps.contain(im, (980, 700), Image.LANCZOS)
         mask = Image.new("L", fg.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, fg.width - 1, fg.height - 1), radius=24, fill=255)
-        bg.paste(fg, ((W - fg.width) // 2, 830 - fg.height // 2), mask)
+        bg.paste(fg, ((W - fg.width) // 2, 880 - fg.height // 2), mask)
         bg.save(out_path, quality=95)
         return out_path
     bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(38))
@@ -394,8 +396,13 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
         if people and "commons" in providers:      # celebs / founders: real photos first
             providers.remove("commons")
             providers.insert(0, "commons")
-        for prov in providers if not offline else []:
-            if prov == "commons_video":
+        for prov in providers if not offline else ["library"]:
+            if prov == "library":
+                from . import media_library
+                media = media_library.find(queries, used | this_video, prefer_video=i % 2 == 0)
+                if media and media["kind"] == "image":
+                    media["path"] = compose_still(media["path"], workdir / f"still_{i}.jpg", scene_style)
+            elif prov == "commons_video":
                 media = commons_video(queries, cfg, workdir, i, used | this_video)
             elif prov == "pexels_video" and pex_key:
                 media = pexels_clip(queries, d, used | this_video, workdir, i, pex_key)
@@ -418,12 +425,14 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
                 if media.get("id"):
                     this_video.add(media["id"])
                 break
-        if media is None and not offline:
+        if media is None:
             prev = [m for m in scenes if m["kind"] in ("video", "image")]
             if prev:
                 media = dict(random.Random(visual_seed + i).choice(prev), query="reused", reused=True)
         if media is None:
             media = {"kind": "emoji", "emoji": s.get("emoji") or "✨"}
+        if media["kind"] == "image" and cfg.get("visuals", {}).get("documentary_layout"):
+            media["preserve_frame"] = True
         log(f"  scene {i + 1}: {media['kind']}" + (f" ({media.get('query')})" if media.get("query") else ""))
         scenes.append(media)
     if scenes and scenes[-1]["kind"] == "emoji":

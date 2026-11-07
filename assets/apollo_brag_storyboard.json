@@ -1,0 +1,93 @@
+{
+  "name": "apollo-brag-preview",
+  "assets": {
+    "launch": {
+      "kind": "video",
+      "nasa_id": "Jack Kings Apollo 11 Launch Commentary",
+      "source_url": "https://www.nasa.gov/specials/apollo50th/videos-download.html",
+      "credit": "NASA, Apollo 11 launch archival footage",
+      "license": "NASA media usage guidelines"
+    },
+    "computer": {
+      "kind": "image",
+      "commons_file": "Agc view.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Agc_view.jpg"
+    },
+    "rope": {
+      "kind": "image",
+      "commons_file": "Agc rope.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Agc_rope.jpg"
+    },
+    "panel": {
+      "kind": "image",
+      "commons_file": "Dsky.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dsky.jpg"
+    },
+    "moonwalk": {
+      "kind": "video",
+      "nasa_id": "Apollo_11_moonwalk_montage_720p",
+      "source_url": "https://www.nasa.gov/history/apollo-11-hd-videos/",
+      "credit": "NASA, restored Apollo 11 moonwalk footage",
+      "license": "NASA media usage guidelines"
+    }
+  },
+  "script": {
+    "topic": "Apollo Guidance Computer",
+    "label": "THE COMPUTER THAT GOT US THERE",
+    "title": "How Apollo Landed With About 4KB RAM",
+    "description": "Apollo's guidance computer had 2,048 words of erasable memory. During the Apollo 11 descent, its restart protection preserved critical guidance work when it overloaded.",
+    "tags": [
+      "apollo",
+      "computer history",
+      "moon landing",
+      "nasa",
+      "technology"
+    ],
+    "origin": "researched archival edit",
+    "format": "hidden reason",
+    "category": "tech history",
+    "source_name": "NASA",
+    "source_url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-fm.html",
+    "supporting_sources": [
+      "https://ntrs.nasa.gov/api/citations/19660019469/downloads/19660019469.pdf",
+      "https://www.nasa.gov/wp-content/uploads/static/history/alsj/LM08_Guidance-Navigation-Control_ppGN1-48.pdf"
+    ],
+    "sentences": [
+      {
+        "text": "About four kilobytes. One Moon landing.",
+        "asset": "launch",
+        "start": 10,
+        "onscreen": "ABOUT 4 KB OF WORKING MEMORY"
+      },
+      {
+        "text": "This guidance computer had 2,048 words of working memory.",
+        "asset": "computer",
+        "motion": "pull"
+      },
+      {
+        "text": "Its programs were physically wired into core rope memory.",
+        "asset": "rope",
+        "onscreen": "SOFTWARE, WIRED INTO MEMORY",
+        "motion": "push"
+      },
+      {
+        "text": "Then, during Apollo 11's descent, overload alarms appeared.",
+        "asset": "panel",
+        "onscreen": "1202 / 1201: OVERLOAD",
+        "motion": "pull",
+        "transition": "dip"
+      },
+      {
+        "text": "But restart protection preserved the critical guidance work.",
+        "asset": "moonwalk",
+        "start": 40
+      },
+      {
+        "text": "Tiny memory. Smart priorities. And a landing that made history.",
+        "asset": "moonwalk",
+        "start": 80
+      }
+    ]
+  },
+  "direction": "Crisp archival documentary: source-led cuts, eased detail shots, one dip at the overload beat"
+}

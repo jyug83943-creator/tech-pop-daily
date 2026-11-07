@@ -129,6 +129,7 @@ class PipelineRegressionTests(unittest.TestCase):
                   patch.object(main.captions, "build_ass", return_value=dest / "captions.ass"),
                   patch.object(main.render, "render_video", side_effect=fake_render),
                   patch.object(main.render, "extract_cover", return_value=None),
+                  patch.object(main.production_review, "build_review", return_value={"status": "PASS", "risks": []}),
                   patch.object(main.upload, "upload_video") as publish):
                 main.main()
                 save.assert_not_called()

@@ -43,6 +43,22 @@ Add topic ideas in `assets/idea_bank.json` (research leads only; the engine stil
 Inside Claude Code the same tools are wrapped by the `/techpop` skill (`.claude/skills/techpop/`).
 
 ## Run locally
+
+Wikimedia Commons supplies photos and archival clips without an API key; explicit
+storyboards also use NASA footage. Cache credited sources for reuse before rendering:
+
+```bash
+python -m src.media_library fetch "Computer mouse" --photos 3 --videos 1
+python -m src.media_library seed out/work_apollo-real-footage-edit/sources.json --subject "Apollo Guidance Computer"
+python -m src.media_library status
+```
+
+The pipeline searches `data/media/` first, including offline previews. Assets match
+their recorded subject; source URLs, credits and licenses stay attached. Coverage
+and repetition checks still apply. Pexels remains optional when an existing
+`PEXELS_API_KEY` is configured; its API page reported new key issuance paused on
+2026-11-07. No stock subscription is required for Commons/NASA sources.
+
 ```bash
 pip install -r requirements.txt
 python -m src.download_models
@@ -74,6 +90,29 @@ Channel About copy in `branding/channel_about.txt` matches the series. Applying
 that copy to the live channel is a separate action.
 
 ## Researched edits with real archival footage
+
+The project-local `brag` skill (`.agents/skills/brag/SKILL.md`, also available
+through `.claude/skills/brag/`) directs animation, transitions and master review.
+It adapts selected guidance from
+[awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+into this Python pipeline. Its references record the primary sources and the
+supported shot controls: image `push`/`pull`/`hold` and `cut`/`fade-in`/`dip` transitions.
+
+New renders save a `.contact.jpg`, a `.review.md` beat sheet and a
+`.validation.json` beside the MP4. Master checks decode the exported video and
+audio, verify size, frame rate and planned length, and measure loudness and true
+peak. Failed checks block automatic publication. Inspect sampled frames and watch
+the complete video for visual and factual quality; technical checks cannot certify those.
+
+```bash
+python -m src.production_review out/apollo-real-footage-edit.json
+```
+
+Documentary mode preserves complete objects, uses gently eased image motion,
+fits text using bundled fonts and exports H.264 at CRF 18 with BT.709 tags.
+`visuals.animated_edit: true` gives every new video an automatic motion/transition/
+effect package, with per-shot overrides in storyboards.
+Improved source material is still needed to recover detail absent from an archive.
 
 The Apollo edit uses NASA launch and Moon footage plus actual guidance-computer,
 DSKY and core-rope-memory photographs. Its storyboard records the source pages,

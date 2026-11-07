@@ -1,5 +1,10 @@
 """Animated word-by-word captions (ASS subtitles rendered by ffmpeg/libass)."""
 import re
+from functools import lru_cache
+
+from PIL import ImageFont
+
+from .common import FONTS
 
 WHITE = "&H00FFFFFF"
 YELLOW = "&H0000E6FF"   # #FFE600 in ASS BGR order
@@ -7,11 +12,37 @@ BLACK = "&H00000000"
 
 
 def _ass_time(t: float) -> str:
-    t = max(0.0, t)
-    h = int(t // 3600)
-    m = int(t % 3600 // 60)
-    s = t % 60
-    return f"{h}:{m:02d}:{s:05.2f}"
+    ticks = max(0, round(t * 100))
+    h, ticks = divmod(ticks, 360000)
+    m, ticks = divmod(ticks, 6000)
+    s, cs = divmod(ticks, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def _safe_text(text):
+    return re.sub(r"[{}\\\\\r\n]", "", str(text))
+
+
+@lru_cache(maxsize=12)
+def _font(name, size):
+    target = re.sub(r"[^a-z]", "", name.lower())
+    for path in sorted(FONTS.glob("*.ttf")):
+        if re.sub(r"[^a-z]", "", path.stem.lower()).removesuffix("regular") == target:
+            return ImageFont.truetype(str(path), size)
+    return None
+
+
+def _fit_size(text, name, size, width, spacing=1, scale=1.12):
+    """Reserve room for the widest entrance animation, using the bundled font."""
+    font = _font(name, size)
+    measured = font.getlength(text) if font else len(text) * size * 0.71
+    letter_spacing = max(0, len(text) - 1) * spacing
+    available = max(1, width / scale - letter_spacing)
+    fitted = max(1, min(size, int(size * available / max(1, measured))))
+    # Font hinting can round glyph advances up at a smaller size.
+    while font and fitted > 1 and (_font(name, fitted).getlength(text) + letter_spacing) * scale > width:
+        fitted -= 1
+    return fitted
 
 
 def _display(token: str) -> str:
@@ -53,7 +84,7 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
         ("Poppins ExtraBold", 88, "&H00FFFFFF", 4, 0),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
-    label_y, handle_y = 200, 315
+    label_y, handle_y = 260, 365
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -74,17 +105,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     if end_overlay:
-        text = end_overlay.replace("{", "").replace("}", "").replace("\\", "")[:75]
+        text = _safe_text(end_overlay)[:75]
+        overlay_size = _fit_size(text, "Poppins SemiBold", 32, 900)
         overlay_seconds = max(0.5, min(4.0, float(overlay_seconds)))
         lines.append(f"Dialogue: 4,{_ass_time(max(0, duration - overlay_seconds))},{_ass_time(duration)},Handle,,0,0,0,,"
-                     f"{{\\an5\\pos(540,1570)\\fs32\\c&H00FFFFFF\\bord3\\shad1\\fad(120,180)}}{text}")
+                     f"{{\\an5\\pos(540,1570)\\fs{overlay_size}\\c&H00FFFFFF\\bord3\\shad1\\fad(120,180)}}{text}")
     end_all = _ass_time(duration)
     if label:
-        lab = label.upper().replace("{", "").replace("}", "")
+        lab = _safe_text(label.upper())
+        label_size = _fit_size(lab, "Anton", 66, 880, spacing=2)
         lines.append(f"Dialogue: 2,{_ass_time(0)},{end_all},Label,,0,0,0,,"
-                     f"{{\\pos(540,{label_y})\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
+                     f"{{\\pos(540,{label_y})\\fs{label_size}\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
     if handle:
-        lines.append(f"Dialogue: 1,{_ass_time(0)},{end_all},Handle,,0,0,0,,{{\\pos(540,{handle_y})}}{handle}")
+        handle = _safe_text(handle)
+        handle_size = _fit_size(handle, "Poppins SemiBold", 40, 900)
+        lines.append(f"Dialogue: 1,{_ass_time(0)},{end_all},Handle,,0,0,0,,{{\\pos(540,{handle_y})\\fs{handle_size}}}{handle}")
 
     # Two or three editorial knowledge cards create visual hierarchy beyond
     # captions and leave the viewer with memorable facts/numbers.
@@ -93,7 +128,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         card = sentence.get("onscreen", "").strip().upper()
         if not card or cards >= 3:
             continue
-        card = card.replace("{", "").replace("}", "").replace("\\", "")[:32]
+        card = _safe_text(card)[:32]
+        card_size = _fit_size(card, "Poppins ExtraBold", 54, 880)
         start = float(timing.get("start", 0)) + 0.12
         end = min(float(timing.get("end", start + 1.8)), start + 2.1)
         if end - start < 0.45:
@@ -101,19 +137,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         x, y = 540, 420
         anim = "\\fad(100,140)\\fscx84\\fscy84\\t(0,140,\\fscx100\\fscy100)"
         lines.append(f"Dialogue: 3,{_ass_time(start)},{_ass_time(end)},Fact,,0,0,0,,"
-                     f"{{\\an5\\pos({x},{y}){anim}}}{card}")
+                     f"{{\\an5\\pos({x},{y})\\fs{card_size}{anim}}}{card}")
         cards += 1
 
     groups = _groups(words)
     for gi, g in enumerate(groups):
         g_start = g[0]["start"]
         next_start = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else duration
-        g_end = min(next_start, g[-1]["end"] + 0.35)
-        if g_end - g_start < 0.12:
-            g_end = g_start + 0.12
+        g_end = min(duration, next_start, max(g_start + 0.12, g[-1]["end"] + 0.35))
+        group_size = _fit_size(" ".join(x["disp"] for x in g), font, font_size, 900, spacing=8)
         for wi, w in enumerate(g):
             a = w["start"] if wi else g_start
-            b = g[wi + 1]["start"] if wi + 1 < len(g) else g_end
+            b = min(duration, g[wi + 1]["start"]) if wi + 1 < len(g) else g_end
             if b <= a:
                 continue
             parts = []
@@ -121,11 +156,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 col = accent if wj == wi else WHITE
                 parts.append(f"{{\\c{col}}}{x['disp']}")
             text = " ".join(parts)
-            anim = ""
-            chars = sum(len(x["disp"]) for x in g)
-            est = chars * 0.71 * 100 + (len(g) - 1) * 0.3 * 100
-            if est > 950:
-                anim += f"\\fs{int(100 * 950 / est)}"
+            anim = f"\\fs{group_size}"
             if wi == 0:
                 entrances = [
                     "\\fscx82\\fscy82\\t(0,90,\\fscx108\\fscy108)\\t(90,170,\\fscx100\\fscy100)",

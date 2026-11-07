@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from . import captions, music, render, shorts_playbook, tts, upload, visuals
+from . import captions, music, production_review, render, shorts_playbook, tts, upload, visuals
 from .common import OUT, load_config, log, slugify, user_agent
 
 
@@ -88,16 +88,20 @@ def produce(plan, records, work, cfg):
     for i, (sentence, dur) in enumerate(zip(sentences, durs)):
         source = records[sentence["asset"]]
         media = dict(source, path=Path(source["path"]))
+        for field in ("transition", "motion", "effect"):
+            if field in sentence:
+                media[field] = sentence[field]
         if media["kind"] == "image":
+            media["preserve_frame"] = True
             with Image.open(media["path"]) as original:
                 original = original.convert("RGB")
                 bg = ImageOps.fit(original, (1080, 1920)).filter(ImageFilter.GaussianBlur(40))
                 bg = Image.blend(bg, Image.new("RGB", bg.size, (5, 12, 22)), 0.65)
-                foreground = ImageOps.contain(original, (980, 740), Image.Resampling.LANCZOS)
+                foreground = ImageOps.contain(original, (980, 700), Image.Resampling.LANCZOS)
                 mask = Image.new("L", foreground.size)
                 ImageDraw.Draw(mask).rounded_rectangle((0, 0, foreground.width - 1, foreground.height - 1),
                                                       radius=24, fill=255)
-                bg.paste(foreground, ((1080 - foreground.width) // 2, 830 - foreground.height // 2), mask)
+                bg.paste(foreground, ((1080 - foreground.width) // 2, 880 - foreground.height // 2), mask)
                 media["path"] = work / f"still_{i}.jpg"
                 bg.save(media["path"], quality=95)
         else:
@@ -105,6 +109,7 @@ def produce(plan, records, work, cfg):
             if media["start"] + dur > render.ffprobe_duration(media["path"]):
                 raise ValueError(f"Clip {i} exceeds available footage")
         scenes.append(media)
+    scenes = render.direct_scenes(scenes, cfg)
     check = shorts_playbook.predict(script, durs, total)
     log(f"Edit check: {check['status']}; {total:.1f}s; {len(scenes)} shots")
     track = music.get_music(total, work, 196911)
@@ -113,17 +118,13 @@ def produce(plan, records, work, cfg):
                               sentence_timings=voice["sentences"], script_sentences=sentences,
                               end_overlay=cfg.get("engagement", {}).get("end_overlay", ""),
                               overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
-    # Keep the archival image unobstructed, with a compact header above it.
-    content = ass.read_text(encoding="utf-8").replace("Style: Label,Anton,94,", "Style: Label,Anton,66,")
-    content = content.replace("pos(540,250)", "pos(540,200)").replace("pos(540,400)", "pos(540,315)")
-    content = content.replace("pos(540,650)", "pos(540,450)").replace("pos(580,684)", "pos(580,450)")
-    content = content.replace("pos(540,718)", "pos(540,450)")
-    content = content.replace("Style: Fact,Poppins ExtraBold,54,&H00FFFFFF", "Style: Fact,Poppins ExtraBold,54,&H00000000")
+    content = ass.read_text(encoding="utf-8")
     position = 0.0
     for scene, dur in zip(scenes, durs):
-        credit = "NASA ARCHIVE / APOLLO 11, 1969" if scene["kind"] == "video" else "NASA / WIKIMEDIA COMMONS"
+        credit = captions._safe_text(scene["credit"])
+        credit_size = captions._fit_size(credit, "Poppins SemiBold", 25, 880)
         content += (f"Dialogue: 1,{captions._ass_time(position)},{captions._ass_time(position + dur)},"
-                    f"Handle,,0,0,0,,{{\\an5\\pos(540,1210)\\fs25}}{credit}\n")
+                    f"Handle,,0,0,0,,{{\\an5\\pos(540,1270)\\fs{credit_size}}}{credit}\n")
         position += dur
     ass.write_text(content, encoding="utf-8")
     output = OUT / f"{slugify(plan['name'])}.mp4"
@@ -134,8 +135,12 @@ def produce(plan, records, work, cfg):
     meta = upload.build_metadata(script, cfg, credits)
     meta["cover"] = str(cover)
     artifact = {"meta": meta, "script": script, "sources": records, "check": check,
+                "seconds": total, "scene_durations": durs,
+                "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes],
+                "quality_checks": {"shorts": check, "visuals": visuals.assess_visuals(scenes, cfg)},
                 "voice_profile": voice.get("voice_profile"),
                 "shots": [{"asset": s["asset"], "seconds": d} for s, d in zip(sentences, durs)]}
+    artifact["quality_checks"]["master"] = production_review.build_review(output, artifact, cfg)
     output.with_suffix(".json").write_text(json.dumps(artifact, indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"Ready for review: {output}")
 

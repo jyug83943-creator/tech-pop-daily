@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, episodes, music, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -42,6 +42,8 @@ def main():
         creative_id = (creative_id + 1) % 36
     template_id = creative_id % 6
     caption_theme = (creative_id // 6) % 6
+    if cfg.get("visuals", {}).get("documentary_layout"):
+        template_id, caption_theme = 0, 0
     caption_y = 1380
     history.setdefault("recent_creatives", []).append(creative_id)
     log(f"Creative package: template {template_id + 1}, caption theme {caption_theme + 1}")
@@ -83,6 +85,7 @@ def main():
         log("Upload blocked by Shorts quality gate; rendering an artifact for review only.")
     scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
                                   visual_seed=seed, template_id=template_id)
+    scenes = render.direct_scenes(scenes, cfg)
     visual_check = visuals.assess_visuals(scenes, cfg)
     quality_blocked = quality_blocked or visual_check["status"] != "PASS"
     log(f"Visual check: {visual_check['status']}"
@@ -116,10 +119,14 @@ def main():
     artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
                 "scene_durations": durs, "seconds": total, "voice_profile": voice.get("voice_profile"),
                 "media": [{k: str(v) if k == "path" else v for k, v in m.items()} for m in scenes]}
+    master_check = production_review.build_review(out_path, artifact, cfg)
+    artifact["quality_checks"]["master"] = master_check
+    quality_blocked = quality_blocked or master_check["status"] != "PASS"
     (dest / f"{out_path.stem}.json").write_text(json.dumps(artifact, indent=1, ensure_ascii=False), encoding="utf-8")
     # A rejected queue item belongs with review artifacts, not in the posting queue.
     if args.queue and quality_blocked:
-        for file in (out_path, out_path.with_suffix(".json"), out_path.with_suffix(".jpg")):
+        for file in [out_path] + [out_path.with_suffix(suffix) for suffix in
+                                 (".json", ".jpg", ".contact.jpg", ".review.md", ".validation.json")]:
             if file.exists():
                 shutil.move(str(file), OUT / file.name)
         log("Quality checks need review; video saved in out/ instead of the posting queue.")

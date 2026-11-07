@@ -141,8 +141,9 @@ affiliate:
 
 # ── Visual sources, tried in this order for every scene ──
 visuals:
-  order: ["commons_video", "commons", "pexels_video", "pexels_photo", "unsplash", "wiki_article"]
+  order: ["library", "commons_video", "commons", "pexels_video", "pexels_photo", "unsplash", "wiki_article"]
   documentary_layout: true
+  animated_edit: true  # automatic push/pull, fade rhythm, focus effect and one reveal accent
   min_real_media_ratio: 0.85
   min_unique_media_ratio: 0.70
   show_end_logo: false

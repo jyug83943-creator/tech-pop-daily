@@ -1,5 +1,6 @@
 """Builds the final 1080x1920 Short with ffmpeg."""
 import random
+import math
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -60,6 +61,27 @@ def emoji_png(emoji, out_path, size=470):
     return out_path
 
 
+def direct_scenes(scenes, cfg):
+    """Give every new edit motion, a transition rhythm and one visual accent.
+
+    Explicit storyboard choices win. Return copies so callers retain their inputs.
+    """
+    settings = cfg.get("visuals", {})
+    animated = settings.get("animated_edit", True)
+    directed = []
+    for i, source in enumerate(scenes):
+        media = dict(source)
+        if settings.get("documentary_layout") and media["kind"] in ("image", "video"):
+            media["preserve_frame"] = True
+        media.setdefault("transition", "fade-in" if animated and i > 0 and i % 3 == 0 else "cut")
+        if media["kind"] == "image":
+            media.setdefault("motion", ("push" if i % 2 == 0 else "pull") if animated else "hold")
+        if media["kind"] in ("image", "video"):
+            media.setdefault("effect", ("impact" if i == max(0, len(scenes) - 2) else "focus") if animated else "none")
+        directed.append(media)
+    return directed
+
+
 def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
     out = workdir / f"scene_{idx:02d}.mp4"
     d = f"{dur:.3f}"
@@ -74,12 +96,22 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         transition = 0
     elif template_id == 1:
         transition = 2
+    if "transition" in media:
+        try:
+            transition = {"cut": 0, "fade-in": 1, "dip": 2}[media["transition"]]
+        except KeyError:
+            raise ValueError(f"Unsupported transition: {media['transition']}") from None
     if transition == 0:
         scene_fade = ""  # hard cut / pattern interrupt
     elif transition == 1:
         scene_fade = f",fade=t=in:st=0:d=0.08"
     else:
         scene_fade = f",fade=t=in:st=0:d=0.12,fade=t=out:st={fade_out:.3f}:d=0.14"
+    effects = {"none": "", "focus": ",vignette=PI/6",
+               "impact": ",eq=contrast=1.06,drawbox=x=0:y=0:w=iw:h=ih:color=white@0.12:t=fill:enable='lt(t,0.067)'"}
+    if media.get("effect", "none") not in effects:
+        raise ValueError(f"Unsupported scene effect: {media['effect']}")
+    scene_effect = effects[media.get("effect", "none")]
     if media["kind"] == "video":
         src = media["path"]
         clip_dur = ffprobe_duration(src)
@@ -89,16 +121,19 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
             pre = ["-ss", f"{max(0.0, float(media['start'])):.2f}"]
         elif clip_dur > dur + 1.0:
             pre = ["-ss", f"{rng.uniform(0, min(clip_dur - dur - 0.5, 8)):.2f}"]
-        if w / max(h, 1) > 0.75:  # landscape clip: blurred backdrop + full clip in the middle
+        if w / max(h, 1) > 0.75 or media.get("preserve_frame"):
+            foreground = ("scale=980:700:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"
+                          if media.get("preserve_frame") else f"scale={W}:-2:flags=lanczos")
+            foreground_y = "880-h/2" if media.get("preserve_frame") else "(H-h)/2-120"
             vf = (f"[0:v]fps={FPS},split[a][b];"
                   f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:3,eq=brightness=-0.12[bg];"
-                  f"[b]scale={W}:-2:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-120,setsar=1,format=yuv420p[v]")
+                  f"[b]{foreground}[fg];[bg][fg]overlay=(W-w)/2:{foreground_y},setpts=PTS-STARTPTS{scene_effect}{scene_fade},setsar=1,format=yuv420p[v]")
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
                    "-filter_complex", vf, "-map", "[v]", "-an", *X264, str(out)]
         else:
             # Some packages use a subtle animated handheld/push movement while
             # others stay locked like clean documentary footage.
-            if template_id in (0, 4):
+            if template_id in (0, 4) and not media.get("preserve_frame"):
                 crop = (f"scale={int(W * 1.10)}:{int(H * 1.10)}:force_original_aspect_ratio=increase:flags=lanczos,"
                         f"crop={W}:{H}:x='(in_w-out_w)*(0.5+0.32*sin(n/43))':"
                         f"y='(in_h-out_h)*(0.5+0.22*cos(n/57))'")
@@ -106,22 +141,32 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
                 crop = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
             vf = (f"{crop},"
                   f"fps={FPS},eq=saturation={rng.uniform(1.03, 1.16):.2f}:contrast=1.04"
-                  f"{scene_fade},setsar=1,format=yuv420p")
+                  f",setpts=PTS-STARTPTS{scene_effect}{scene_fade},setsar=1,format=yuv420p")
             cmd = ["ffmpeg", "-y", "-v", "error", *pre, "-stream_loop", "-1", "-i", str(src), "-t", d,
                    "-vf", vf, "-an", *X264, str(out)]
     elif media["kind"] == "image":
-        frames = int(dur * FPS) + 1
-        zoom_amount = rng.uniform(0.08, 0.15)
+        frames = max(1, round(dur * FPS))
+        # Prepared documentary cards already reserve room for the entire object.
+        # A large camera push crops their edges back off the screen.
+        zoom_amount = 0.025 if media.get("preserve_frame") else rng.uniform(0.08, 0.15)
         rate = zoom_amount / max(frames, 1)
         zoom_in = rng.choice([True, True, False])
         z = f"min(1+{rate:.6f}*on,1+{zoom_amount:.3f})" if zoom_in else f"max(1+{zoom_amount:.3f}-{rate:.6f}*on,1)"
-        motion = rng.choice(["center", "left", "right", "rise"])
+        directed_motion = media.get("motion")
+        if directed_motion is not None:
+            if directed_motion not in ("push", "pull", "hold"):
+                raise ValueError(f"Unsupported image motion: {directed_motion}")
+            # Cosine easing leaves the first and final frames at rest.
+            progress = f"(0.5-0.5*cos(PI*min(on/{max(1, frames - 1)},1)))"
+            z = {"push": f"1+{zoom_amount:.4f}*{progress}",
+                 "pull": f"1+{zoom_amount:.4f}*(1-{progress})", "hold": "1"}[directed_motion]
+        motion = "center" if media.get("preserve_frame") or directed_motion else rng.choice(["center", "left", "right", "rise"])
         x = {"center": "iw/2-(iw/zoom/2)", "left": "(iw-iw/zoom)*on/{f}",
              "right": "(iw-iw/zoom)*(1-on/{f})", "rise": "iw/2-(iw/zoom/2)"}[motion].format(f=max(frames, 1))
         y = "(ih-ih/zoom)*(1-on/{})".format(max(frames, 1)) if motion == "rise" else "ih/2-(ih/zoom/2)"
-        vf = (f"scale={W * 2}:{H * 2},zoompan=z='{z}':x='{x}':y='{y}'"
+        vf = (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}'"
               f":d=1:s={W}x{H}:fps={FPS},eq=saturation={rng.uniform(1.02, 1.15):.2f}:contrast=1.04"
-              f"{scene_fade},setsar=1,format=yuv420p")
+              f"{scene_effect}{scene_fade},setsar=1,format=yuv420p")
         cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(media["path"]),
                "-t", d, "-vf", vf, "-an", *X264, str(out)]
     elif media["kind"] == "blank":  # plain animated brand gradient (used under the end-card logo)
@@ -143,19 +188,32 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
               f"fade=t=in:st=0:d=0.12,fade=t=out:st={fade_out:.3f}:d=0.14,setsar=1,format=yuv420p[v]")
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", grad, "-loop", "1", "-framerate", str(FPS),
                "-i", str(png), "-t", d, "-filter_complex", fc, "-map", "[v]", "-an", *X264, str(out)]
+    cmd[-1:-1] = ["-frames:v", str(max(1, round(dur * FPS)))]
     run(cmd)
     return out
 
 
 def scene_durations(tts: dict, total: float):
-    starts = [0.0] + [max(0.0, s["start"] - 0.06) for s in tts["sentences"][1:]]
-    ends = starts[1:] + [total]
-    return [max(0.4, e - s) for s, e in zip(starts, ends)]
+    """Quantize cut boundaries once so independent encodes cannot accumulate drift."""
+    if not tts.get("sentences") or not math.isfinite(total) or total <= 0:
+        raise ValueError("A positive duration and sentence timings are required")
+    starts = [0] + [round(max(0.0, s["start"] - 0.06) * FPS) for s in tts["sentences"][1:]]
+    ends = starts[1:] + [math.ceil(total * FPS)]
+    if any(end <= start for start, end in zip(starts, ends)):
+        raise ValueError("Sentence timings must increase and fit inside the video")
+    return [(end - start) / FPS for start, end in zip(starts, ends)]
 
 
 def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path,
                  style_seed=0, template_id=0, show_end_logo=True):
+    if not scenes or len(scenes) != len(scene_durs):
+        raise ValueError("Every scene must have a duration")
+    if any(not math.isfinite(d) or d <= 0 for d in scene_durs):
+        raise ValueError("Scene durations must be finite and positive")
+    if abs(sum(scene_durs) - total) > 1 / FPS + 1e-6:
+        raise ValueError("Scene durations do not cover the narration")
     log("Rendering scenes…")
+    scenes = direct_scenes(scenes, cfg)
     parts = [render_scene(m, d, i, workdir, style_seed, template_id)
              for i, (m, d) in enumerate(zip(scenes, scene_durs))]
     lst = workdir / "scenes.txt"
@@ -183,7 +241,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     logo_x = ["(W-w)/2", "70", "W-w-70", "(W-w)/2", "70", "W-w-70"][template_id % 6]
     logo_y = ["610", "520", "520", "690", "600", "450"][template_id % 6]
     logo_width = [360, 280, 310, 390, 300, 250][template_id % 6]
-    grade = ("eq=contrast=1.04:saturation=1.02"
+    grade = ("eq=contrast=1.04:saturation=1.02,unsharp=5:5:0.30:5:5:0"
              if cfg.get("visuals", {}).get("documentary_layout") else grades[template_id % len(grades)])
     logo_enable = f"gte(t,{t_end:.2f})" if show_end_logo else "0"
     fc = (
@@ -205,7 +263,8 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
          "-f", "lavfi", "-i", f"color=c={bar_colors[template_id % 6]}:s={W}x10:r={FPS}",
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", T,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
          str(out_path)], cwd=workdir)
     return out_path
