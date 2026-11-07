@@ -25,6 +25,34 @@ under a storyboard's `creative` object. Per-shot `motion`, `zoom_amount`,
 `transition` and `effect` take precedence; `hold` works on photos and footage.
 See [the reusable production controls](.agents/skills/brag/references/reusable-production.md).
 
+Automatic reels choose a coordinated new style per run: bundled font, bright
+accent palette, caption entrance/pattern, transitions, cartoon staging and narrator.
+Consecutive automatic reels avoid repeating those recipe ingredients; the full
+recipe is saved with the artifact and in recent posting history. The default uses
+full-screen images without blurred cards or a repeated vignette. Cartoon poses,
+expressions and left/right staging change at each image cut, with schematic props
+chosen from that sentence and a special reaction on the humor beat.
+
+Incoming `slide-left`, `slide-right` and `dissolve` transitions reveal the next
+picture over the previous shot's last frame, inside the incoming shot's duration.
+They preserve narration, caption and cartoon timing without overlapping speech.
+
+```bash
+python -m src.creative catalog --count 1000 --output out/style-catalog-1000.json
+python -m src.editing_check
+```
+
+The catalog contains design combinations, not 1,000 researched facts. Topic
+selection uses 64 research leads across all active categories. The editorial
+focus is the surprising reasons everyday technology looks and works this way,
+with a short device-specific joke as the signature. Measure 48-hour and 7-day
+results before treating a niche, style or joke as a proven performer.
+
+Set `creative.vary_each_reel: false` to keep a fixed project recipe. A storyboard
+can use `creative.vary_style: false`, or override specific caption/edit/cartoon
+settings. Existing cached voice is preserved and recorded accurately; an explicit
+change to the narrator requires a new storyboard name.
+
 `visuals.fullscreen` fills the portrait canvas by cropping without stretching.
 Explicit storyboards can set `crop_position: [0.7, 0.5]` on a sentence to favor
 the right side of a source; values run from 0 (left/top) to 1 (right/bottom).

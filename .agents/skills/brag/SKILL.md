@@ -32,6 +32,18 @@ The supplied [cartoon-audio-short](../cartoon-audio-short/SKILL.md) is integrate
 
 ## Build and review
 
+The user's newer direction makes humor a signature and changes the coordinated
+style for every reel. Keep `creative.vary_each_reel` enabled: `src.creative.for_reel`
+rotates bundled fonts, colors, caption entrances/patterns, transition order,
+cartoon styling and narrator without consecutive ingredient repeats. Preserve one
+coherent package within each reel. Full-screen source imagery replaces repeated
+blurred cards; the default effect is clean except for one reveal accent.
+Use device-specific humor, never invented factual punchlines. The 1,000-style
+catalog is a design library, not 1,000 researched topics or performance winners.
+The 64-topic bank contains research leads; validate them from fetched sources.
+Run `python -m src.editing_check` after changing transitions and `python -m
+src.cloud_check` after changing the cartoon engine.
+
 Source media from Wikimedia Commons (photos and footage, no API key) and NASA archival collections. Use `python -m src.media_library fetch "<specific subject>" --photos 3 --videos 1` to cache licensed assets, or `seed <sources.json> --subject "<topic>"` for existing researched sources. The pipeline searches the local library first, including offline renders. Pexels is optional if an existing key is configured; do not assume new keys are available. Preserve source credits and distinguish stock illustration from historical evidence.
 
 - Existing researched storyboard: `python -m src.storyboard assets/apollo_storyboard.json --render-only` uses cached sources and matching narration. Without `--render-only`, it downloads assets.

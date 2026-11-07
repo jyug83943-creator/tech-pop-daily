@@ -2,19 +2,19 @@
   "kinetic-tech": {
     "description": "Bright tech host, clear gestures, cyan and yellow accents",
     "cartoon": {"accent": "#ffe259", "secondary": "#42d9fa", "tunic": "#38b6d9", "seed": 7, "energy": 1.0},
-    "editing": {"zoom_amount": 0.04, "fade_every": 3},
+    "editing": {"zoom_amount": 0.04, "fade_every": 3, "transition_cycle": ["slide-left", "dissolve", "slide-right", "fade-in"]},
     "captions": {"theme": 0, "max_words": 3, "max_chars": 14}
   },
   "cinematic-tech": {
     "description": "Warmer palette and slower, restrained prop motion",
     "cartoon": {"accent": "#ffc38a", "secondary": "#b8d7ee", "tunic": "#6c8dab", "seed": 11, "energy": 0.65},
-    "editing": {"zoom_amount": 0.025, "fade_every": 4},
+    "editing": {"zoom_amount": 0.025, "fade_every": 4, "transition_cycle": ["dissolve", "cut", "dissolve", "fade-in"]},
     "captions": {"theme": 5, "max_words": 3, "max_chars": 18}
   },
   "playful-tech": {
     "description": "Purple host with lively yellow and mint accents",
     "cartoon": {"accent": "#ffe66d", "secondary": "#68f2c4", "tunic": "#9874e7", "seed": 3, "energy": 1.3},
-    "editing": {"zoom_amount": 0.055, "fade_every": 3},
+    "editing": {"zoom_amount": 0.055, "fade_every": 3, "transition_cycle": ["slide-left", "slide-right", "dissolve", "fade-in"]},
     "captions": {"theme": 3, "max_words": 2, "max_chars": 14}
   }
 }

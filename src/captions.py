@@ -75,7 +75,8 @@ def _groups(words, max_words=3, max_chars=14):
 
 def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
               sentence_timings=None, script_sentences=None, end_overlay="", overlay_seconds=2.2,
-              max_words=3, max_chars=14, caption_width=860):
+              max_words=3, max_chars=14, caption_width=860, font_name="", accent_hex="",
+              entrance=None, pattern="outline", series_tag=""):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -85,6 +86,16 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
         ("Poppins ExtraBold", 88, "&H00FFFFFF", 4, 0),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
+    if font_name:
+        font = font_name
+    if accent_hex:
+        value = accent_hex.lstrip("#")
+        accent = "&H00" + value[4:6] + value[2:4] + value[:2]
+    border_style = 3 if pattern == "box" else 1
+    if pattern == "box":
+        outline, shadow = 10, 0
+    elif pattern == "shadow":
+        outline, shadow = 4, 7
     label_y, handle_y = 260, 365
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -96,7 +107,7 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,1,{outline},{shadow},5,50,50,0,1
+Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,{border_style},{outline},{shadow},5,50,50,0,1
 Style: Label,Anton,66,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,18,0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
 Style: Fact,Poppins ExtraBold,54,{BLACK},{BLACK},{accent},&HCC000000,0,0,0,0,100,100,1,0,3,14,0,8,70,70,0,1
@@ -105,6 +116,11 @@ Style: Fact,Poppins ExtraBold,54,{BLACK},{BLACK},{accent},&HCC000000,0,0,0,0,100
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
+    if series_tag:
+        badge = _safe_text(series_tag.upper())[:28]
+        size = _fit_size(badge, "Poppins SemiBold", 28, 700)
+        lines.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(duration)},Handle,,0,0,0,,"
+                     f"{{\\an5\\pos(540,180)\\fs{size}\\c&H00FFFFFF\\bord2\\shad1}}{badge}")
     if end_overlay:
         text = _safe_text(end_overlay)[:75]
         overlay_size = _fit_size(text, "Poppins SemiBold", 32, 900)
@@ -164,8 +180,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     "\\frz-3\\fscx88\\fscy88\\t(0,130,\\frz0\\fscx100\\fscy100)",
                     "\\fsp8\\fscx94\\t(0,150,\\fsp1\\fscx100)",
                     "\\fscx112\\fscy112\\t(0,120,\\fscx100\\fscy100)",
+                    "\\fscx100\\fscy85\\t(0,140,\\fscy100)\\fad(45,0)",
+                    "\\fscx85\\fscy100\\t(0,140,\\fscx100)\\fad(45,0)",
                 ]
-                anim += entrances[theme % len(entrances)]
+                anim += entrances[(theme if entrance is None else entrance) % len(entrances)]
             lines.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{{\\an5\\pos(540,{cap_y}){anim}}}{text}")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(lines) + "\n")

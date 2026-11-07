@@ -25,9 +25,9 @@ def leads_for(category_name: str, used_topics: set[str], n: int = 4, seed: int =
     prefer_format puts ideas written for that video format first.
     """
     name = category_name.lower()
+    used_topics = {topic.lower() for topic in used_topics}
     pool = [i for i in load_bank()
             if i["category"].lower() in name and i["article"].lower() not in used_topics]
     random.Random(seed).shuffle(pool)
-    if prefer_format:
-        pool.sort(key=lambda i: i.get("format") != prefer_format)  # stable: matches first, shuffle order kept
+    pool.sort(key=lambda i: (not i.get("priority", False), bool(prefer_format) and i.get("format") != prefer_format))
     return pool[:n]

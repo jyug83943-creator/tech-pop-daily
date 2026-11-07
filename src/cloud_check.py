@@ -7,6 +7,7 @@ from PIL import Image
 from .cartoon import render
 from .common import ASSETS, ROOT, run
 from .creative import cartoon_settings
+from .editing_check import check_transitions
 
 
 def main():
@@ -24,10 +25,12 @@ def main():
             raise RuntimeError(f"Missing production asset: {name}")
     # Synthetic timing exercises animation only; it is never used as a story.
     voice = {"sentences": [{"start": 0}, {"start": 1.2}, {"start": 2.4}]}
-    result = {"ffmpeg": "pass", "assets": "pass", "props": {}}
+    result = {"ffmpeg": "pass", "assets": "pass", "transitions": check_transitions(), "props": {}}
     for prop in ("chip", "mouse", "network", "screen"):
         work = destination / prop
-        options = cartoon_settings({"visuals": {"fullscreen": True}, "cartoon": {"prop": prop}})
+        options = cartoon_settings({"visuals": {"fullscreen": True}, "cartoon": {"prop": prop}},
+                                   {"sentences": [{"text": "The device."}, {"text": "The network."},
+                                                   {"text": "That software needs a nap.", "kind": "humor"}]})
         render(voice, 3.9, work, stills_only=True, options=options)
         hashes = []
         for frame in sorted((work / "cartoon_stills").glob("*.png")):

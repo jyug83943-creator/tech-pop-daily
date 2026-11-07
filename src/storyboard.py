@@ -65,11 +65,18 @@ def download_assets(plan, work, cfg):
 
 def produce(plan, records, work, cfg):
     cfg = creative.configure(cfg, plan)
+    available_profiles = cfg.get("voice", {}).get("profiles", [])
+    if plan.get("creative", {}).get("vary_style", cfg.get("creative", {}).get("vary_each_reel", True)):
+        cfg = creative.for_reel(cfg, plan["name"], preset=plan.get("creative", {}).get("preset"))
+        # Individual storyboard choices still win over automatic combinations.
+        overrides = dict(plan.get("creative", {}))
+        overrides.pop("preset", None)
+        cfg = creative.configure(cfg, {"creative": overrides})
     script = plan["script"]
     cfg["cartoon"].update(creative.cartoon_settings(cfg, script))
     if plan.get("voice_profile"):
         cfg = dict(cfg, voice=dict(cfg["voice"]))
-        cfg["voice"]["profiles"] = [p for p in cfg["voice"].get("profiles", []) if p["name"] == plan["voice_profile"]]
+        cfg["voice"]["profiles"] = [p for p in available_profiles if p["name"] == plan["voice_profile"]]
         if not cfg["voice"]["profiles"]:
             raise ValueError("Unknown requested voice profile")
     cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
@@ -80,17 +87,21 @@ def produce(plan, records, work, cfg):
         voice["wav"] = Path(voice["wav"])
         if [s["text"] for s in voice["sentences"]] != [s["text"] for s in sentences]:
             raise ValueError("Narration changed; use a new storyboard name to regenerate voice")
+        if plan.get("voice_profile") and voice.get("voice_profile") != plan["voice_profile"]:
+            raise ValueError("Voice profile changed; use a new storyboard name to regenerate voice")
     else:
         log("Recording the new narration")
         voice = tts.synthesize([s["text"] for s in sentences], cfg, work)
         voice_file.write_text(json.dumps(voice, default=str, indent=2), encoding="utf-8")
+    if cfg.get("creative", {}).get("recipe"):
+        cfg["creative"]["recipe"]["voice"] = voice.get("voice_profile", cfg["voice"].get("profile_name"))
     total = voice["duration"] + 0.3
     durs = render.scene_durations(voice, total)
     scenes = []
     for i, (sentence, dur) in enumerate(zip(sentences, durs)):
         source = records[sentence["asset"]]
         media = dict(source, path=Path(source["path"]))
-        for field in ("transition", "motion", "effect", "crop_position", "zoom_amount"):
+        for field in ("transition", "transition_seconds", "motion", "motion_curve", "effect", "crop_position", "zoom_amount"):
             if field in sentence:
                 media[field] = sentence[field]
         if media["kind"] == "image":

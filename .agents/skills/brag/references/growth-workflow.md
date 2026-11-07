@@ -32,6 +32,21 @@ claims differ; do not turn those claims into guaranteed performance thresholds.
 
 ## A useful experiment
 
+The latest brief focuses the niche on the surprising reasons everyday technology
+looks and works this way, with humor as the signature. The local measurement
+sheet currently lacks retention values, so this is an editorial hypothesis.
+The [official YouTube discussion of Shorts storytelling](https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/)
+supports immediate hooks and compact mini-stories, not a guaranteed winning niche.
+Primary starting points in the idea bank include the
+[Bluetooth name history](https://www.bluetooth.com/about-us/bluetooth-origin/),
+[DENSO's QR-code history](https://www.qrcode.com/en/history/) and
+[Cambridge's coffee-camera timeline](https://www.cl.cam.ac.uk/coffee/qsf/timeline.html).
+These are research leads; the writer still verifies its actual source text.
+
+Style variety is now the user's default product direction. For a controlled
+retention experiment, freeze a recipe and vary only the intended variable; do
+not claim a changed font, voice and joke isolate the effect of the hook.
+
 `assets/apollo_hook_experiment.json` proposes four source-consistent six-word hooks.
 Keep title, footage, narrator, caption package and posting context comparable; record
 any resulting duration differences. Render each as a uniquely named draft so voice

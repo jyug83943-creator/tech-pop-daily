@@ -17,6 +17,29 @@ FIELDS = ["video_id", "title", "topic", "snapshot_hours", "engaged_views",
           "likes", "comments", "shares", "retention_drop_second", "notes"]
 
 
+def next_edit_actions(row):
+    """User's experiment targets; observations never guarantee future performance."""
+    def number(key):
+        try:
+            value = float(row.get(key) or "")
+            return value if math.isfinite(value) and value >= 0 else None
+        except (ValueError, TypeError):
+            return None
+    actions = []
+    stayed, viewed, drop = (number(k) for k in ("stayed_to_watch_percent", "average_percentage_viewed", "retention_drop_second"))
+    if stayed is not None and stayed < 60:
+        actions.append("Test a different first-frame visual and a shorter opening promise in the next reel.")
+    elif stayed is not None and stayed < 70:
+        actions.append("Test one hook change against the 70% stayed-to-watch experiment target.")
+    if viewed is not None and viewed < 90:
+        actions.append("Review the context section for exposition; shorten the next script without cutting the reveal.")
+    if drop is not None:
+        actions.append(f"Inspect the observed drop at {drop:g}s before deciding whether to remove 4-5 seconds of setup.")
+    if stayed is None or viewed is None:
+        actions.append("Retention measurements are incomplete; do not call this a winner yet.")
+    return actions
+
+
 def summarize(rows):
     groups = defaultdict(list)
     for row in rows:
@@ -61,6 +84,17 @@ def summarize(rows):
         lines += ["", "For an experiment, change one variable (hook, pacing, title or visual treatment).",
                   "Compare variants at the same age; a high ratio is an observation, not proof of causation.",
                   "Record the first sharp retention drop and review that moment in the next edit.", ""]
+        lines += ["Experiment targets: stayed to watch 70%+, average viewed 90-110%; these are targets, not forecasts.", ""]
+        for row, views, rate in entries:
+            for action in next_edit_actions(row):
+                lines.append(f"- {row.get('title', 'Untitled')}: {action}")
+        if 3 <= len(entries) <= 5:
+            lines.append("Review this 3-5 video batch before changing the next batch's main story angle.")
+        median_subs = statistics.median(rate for _, _, rate in entries)
+        followups = [row.get("topic") or row.get("title") for row, views, rate in entries
+                     if views >= median * 2 and rate > median_subs]
+        for topic in followups:
+            lines.append(f"- Follow-up research candidate: {topic}. Investigate two distinct related hardware stories this week; verify both before production.")
     return "\n".join(lines) + "\n"
 
 
@@ -76,7 +110,7 @@ def main():
     for video in load_history()["videos"]:
         if not video.get("video_id"):
             continue
-        for age in ("48", "168"):
+        for age in ("48", "72", "168"):
             key = (video["video_id"], age)
             if key not in known:
                 rows.append({"video_id": key[0], "snapshot_hours": age,

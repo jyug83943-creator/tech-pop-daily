@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from src import cartoon, performance
+from src import cartoon, performance, creative, render
 from src.common import ASSETS
 
 
@@ -43,6 +43,25 @@ class CartoonTests(unittest.TestCase):
         self.assertFalse(levels["voice_retimed"])
         self.assertFalse(levels["ducking"])
 
+    def test_cartoon_changes_match_picture_cuts_and_humor_gets_a_reaction(self):
+        script = {"topic": "Chip", "sentences": [{"text": "Click the mouse."},
+                  {"text": "The network carried messages."},
+                  {"text": "That software needs a coffee break.", "kind": "humor"}]}
+        settings = creative.cartoon_settings({"visuals": {"fullscreen": True}}, script)
+        voice = {"sentences": [{"start": .12}, {"start": 1.22}, {"start": 2.28}]}
+        spec = cartoon.frame_spec(voice, 3.91, settings)
+        durations = render.scene_durations(voice, 3.91)
+        boundary = 0
+        for shot, duration in zip(spec["shots"], durations):
+            self.assertEqual(shot["a"], boundary)
+            boundary += round(duration * 30)
+            self.assertEqual(shot["b"], boundary)
+        self.assertEqual([s["prop"] for s in spec["shots"]], ["mouse", "network", "screen"])
+        self.assertEqual([s["side"] for s in spec["shots"]], ["left", "right", "left"])
+        self.assertEqual(spec["shots"][-1]["pose"], "temple")
+        with self.assertRaises(ValueError):
+            cartoon.frame_spec({"sentences": [{"start": 0}]}, 1, settings)
+
     def test_incomplete_animation_is_not_reused_as_a_completed_render(self):
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
@@ -59,6 +78,14 @@ class CartoonTests(unittest.TestCase):
         self.assertIn("unknown | 130", text)
         self.assertIn("hook A", text)
         self.assertIn("1.00×", text)
+
+    def test_retention_actions_use_real_measurements_and_keep_missing_values_unknown(self):
+        self.assertIn("incomplete", " ".join(performance.next_edit_actions({})))
+        actions = performance.next_edit_actions({"stayed_to_watch_percent": "55", "average_percentage_viewed": "70",
+                                                 "retention_drop_second": "12"})
+        self.assertIn("first-frame", " ".join(actions))
+        self.assertIn("12s", " ".join(actions))
+        self.assertNotIn("incomplete", " ".join(actions))
 
 
 if __name__ == "__main__":

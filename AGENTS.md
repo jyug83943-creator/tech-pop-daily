@@ -20,3 +20,10 @@ Reusable controls and commands are documented in `README.md` and
 `.agents/skills/brag/references/reusable-production.md`. Improvements belong in
 the shared system, not a separate renderer for one topic. Preview rendering does
 not authorize publishing or changes to schedules/accounts.
+
+The latest editing direction makes device-specific humor a signature and varies
+the coordinated style between reels. Keep `creative.vary_each_reel` enabled;
+change fonts, colors, caption entrances, cartoon staging and voices between
+automatic reels while preserving smooth timing inside a reel. Avoid repeated
+blurred-card backgrounds. A 1,000-style catalog means distinct visual recipes;
+topic leads still require source checks and measured audience results.

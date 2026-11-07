@@ -8,6 +8,13 @@
    pick the Mind Pop Facts channel -> Allow.
 5. Copy the three values it prints into your GitHub repo secrets.
 """
+import sys
+
+if "--comments" in sys.argv:
+    from authorize_comments import main
+    main()
+    raise SystemExit(0)
+
 import json
 from pathlib import Path
 

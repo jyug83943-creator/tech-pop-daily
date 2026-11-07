@@ -40,6 +40,10 @@ def main():
     creative_id = seed % 36
     while creative_id in recent_creatives:
         creative_id = (creative_id + 1) % 36
+    if cfg.get("creative", {}).get("vary_each_reel", True):
+        cfg = creative.for_reel(cfg, f"{stamp}-{creative_id}", history.get("recent_styles", []))
+        history.setdefault("recent_styles", []).append(cfg["creative"]["recipe"])
+        history["recent_styles"] = history["recent_styles"][-12:]
     template_id = creative_id % 6
     if cfg.get("visuals", {}).get("documentary_layout"):
         template_id = 0
@@ -140,6 +144,8 @@ def main():
              "origin": script["origin"], "file": out_path.name, "video_id": None, "ig_id": None,
              "source_url": script.get("source_url", ""), "quality_score": script.get("quality_score")}
     entry["creative_id"] = creative_id
+    entry["style_recipe"] = cfg.get("creative", {}).get("recipe")
+    entry["discussion_question"] = meta.get("pinned_comment", "")
     entry["shorts_check"] = check["status"]
     entry["seconds"] = check["seconds"]
     entry["category"] = script.get("category", "")

@@ -39,7 +39,7 @@ def review_current_master(video, info):
 
 def review_production(info, cfg, work=None):
     """Check rendered evidence and the source/shot plan, never claim to judge taste."""
-    from . import shorts_playbook, visuals
+    from . import shorts_playbook, visuals, creative
     features = info.get("production", {})
     evidence = dict(info.get("production_evidence", {}))
     if work is not None:
@@ -61,7 +61,7 @@ def review_production(info, cfg, work=None):
                               and evidence.get("cartoon_seconds", 0) > 0
                               and evidence.get("cartoon_seconds", 0) >= info.get("seconds", 0) - .1),
         "animated_captions": evidence.get("caption_events", 0) > 0,
-        "transition_plan": bool(real) and all(m.get("transition") in ("cut", "fade-in", "dip") for m in real),
+        "transition_plan": bool(real) and all(m.get("transition") in creative.TRANSITIONS for m in real),
         "visual_effects": any(m.get("effect") in ("focus", "impact") for m in real),
         "sound_effects": features.get("sound_effects") is True and -100 < levels.get("sfx_to_voice_db", -200) <= -6,
         "voice_preserved": levels.get("voice_retimed") is False and levels.get("ducking") is False,

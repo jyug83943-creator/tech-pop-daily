@@ -33,15 +33,36 @@ class ReusableCreativeTests(unittest.TestCase):
         cfg = load_config()
         cfg["captions"] = {"width": 820}
         chosen = creative.configure(cfg, {"creative": {"preset": "playful-tech",
-                                             "editing": {"fade_every": 0},
+                                             "editing": {"fade_every": 0, "transition_cycle": []},
                                              "captions": {"max_words": 4}}})
-        self.assertEqual(chosen["editing"], {"zoom_amount": .055, "fade_every": 0})
-        self.assertEqual(creative.caption_options(chosen), {"cap_y": 1380, "theme": 3,
-                          "max_words": 4, "max_chars": 14, "caption_width": 820})
+        self.assertEqual(chosen["editing"]["zoom_amount"], .055)
+        self.assertEqual(chosen["editing"]["transition_cycle"], [])
+        options = creative.caption_options(chosen)
+        self.assertEqual((options["cap_y"], options["theme"], options["max_words"], options["caption_width"]),
+                         (1380, 3, 4, 820))
         self.assertEqual(creative.configure(chosen), chosen)
         scenes = render.direct_scenes([{"kind": "video"}] * 5, chosen)
         self.assertTrue(all(s["transition"] == "cut" for s in scenes))
         self.assertTrue(all(s["zoom_amount"] == .055 for s in scenes))
+
+    def test_each_reel_changes_coordinated_dimensions_and_recipe_is_reproducible(self):
+        cfg = load_config()
+        before = copy.deepcopy(cfg)
+        recent = []
+        for i in range(20):
+            chosen = creative.for_reel(cfg, str(i), recent)
+            recipe = chosen["creative"]["recipe"]
+            if recent:
+                for key in ("preset", "font_name", "palette", "entrance", "pattern", "voice", "humor"):
+                    self.assertNotEqual(recipe[key], recent[-1][key], key)
+            recent.append(recipe)
+        sample = creative.for_reel(cfg, "sample")
+        self.assertEqual(sample, creative.for_reel(cfg, "sample"))
+        self.assertEqual(creative.configure(sample), sample)
+        self.assertEqual(cfg, before)
+        catalog = creative.style_catalog(cfg, 1000)
+        self.assertEqual(len(catalog), 1000)
+        self.assertEqual(len({tuple(r[k] for k in ("preset", "font_name", "palette", "entrance", "pattern")) for r in catalog}), 1000)
 
     def test_unsafe_edit_recipes_fail_before_rendering(self):
         for section, key, value in [("editing", "zoom_amount", float("nan")),

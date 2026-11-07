@@ -27,11 +27,17 @@ def source_signature():
 
 def frame_spec(voice, total, options=None):
     boundaries = [0] + [max(0, round((s["start"] - 0.06) * 30)) for s in voice["sentences"][1:]]
-    end = round(total * 30)
-    if not boundaries or end <= boundaries[-1]:
+    import math
+    end = math.ceil(total * 30)
+    if not voice["sentences"] or any(b <= a for a, b in zip(boundaries, boundaries[1:])) or end <= boundaries[-1]:
         raise ValueError("Cartoon timing must fit the narration")
+    options = options if options is not None else cartoon_settings()
+    designs = options.get("shot_designs", [])
+    if designs and len(designs) != len(boundaries):
+        raise ValueError("Every cartoon shot needs a design matching the picture cuts")
     return {"frames": end, "fps": 30, "cartoon": options if options is not None else cartoon_settings(),
-            "shots": [{"a": a, "b": b} for a, b in zip(boundaries, boundaries[1:] + [end])]}
+            "shots": [dict(a=a, b=b, **(designs[i] if designs else {}))
+                      for i, (a, b) in enumerate(zip(boundaries, boundaries[1:] + [end]))]}
 
 
 def prepare(voice, total, work, options=None):

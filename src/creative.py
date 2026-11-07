@@ -8,13 +8,23 @@ import copy
 import json
 import math
 import re
+import hashlib
+import random
 from pathlib import Path
 
 from .common import ASSETS, slugify
 
 
-EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3}
-CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "y": 1380}
+TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve")
+EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3, "transition_cycle": [], "transition_seconds": .18,
+                 "camera_curve": "linear"}
+CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "y": 1380,
+                    "font_name": "", "accent_hex": "", "entrance": 0, "pattern": "outline"}
+FONTS = ("Poppins Black", "Anton", "Poppins ExtraBold", "Poppins SemiBold")
+PALETTES = [("#ffe259", "#42d9fa"), ("#ff9ad5", "#95f9cf"), ("#a9d4ff", "#ffce85"),
+            ("#b4ffa0", "#ab9eff"), ("#ffd0a1", "#69ddeb"), ("#dec2ff", "#ffe36d")]
+HUMOR_MODES = ("dry understatement", "playful object personification", "expectation versus reality",
+               "a relatable everyday comparison", "a deadpan reaction", "a short setup with a callback")
 
 
 def _bounded(options, name, low, high, integer=False):
@@ -45,7 +55,7 @@ def configure(cfg, plan=None):
     catalog = presets()
     if name not in catalog:
         raise ValueError(f"Unknown creative preset: {name}")
-    result["creative"] = {"preset": name}
+    result["creative"] = dict(cfg.get("creative", {}), preset=name)
     result["cartoon"] = dict(catalog[name]["cartoon"], **result.get("cartoon", {}))
     # A plan's explicit preset overrides palette defaults; its individual settings win last.
     if selection.get("preset"):
@@ -58,12 +68,61 @@ def configure(cfg, plan=None):
         result[section].update(selection.get(section, {}))
     _bounded(result["editing"], "zoom_amount", 0, .12)
     _bounded(result["editing"], "fade_every", 0, 20, integer=True)
+    _bounded(result["editing"], "transition_seconds", .067, .35)
+    cycle = result["editing"]["transition_cycle"]
+    if not isinstance(cycle, list) or any(t not in TRANSITIONS for t in cycle):
+        raise ValueError(f"transition_cycle must be a list of supported transitions: {TRANSITIONS}")
+    if result["editing"]["camera_curve"] not in ("linear", "ease"):
+        raise ValueError("camera_curve must be linear or ease")
     for key, low, high in (("theme", 0, 5), ("max_words", 1, 4), ("max_chars", 8, 30),
-                           ("width", 400, 900), ("y", 1300, 1450)):
+                           ("width", 400, 900), ("y", 1300, 1450), ("entrance", 0, 5)):
         _bounded(result["captions"], key, low, high, integer=True)
+    cap = result["captions"]
+    if cap["font_name"] and cap["font_name"] not in FONTS:
+        raise ValueError("Caption font must be a bundled font")
+    if cap["accent_hex"] and not re.fullmatch(r"#[0-9a-fA-F]{6}", cap["accent_hex"]):
+        raise ValueError("Caption accent_hex must be #RRGGBB")
+    if cap["pattern"] not in ("outline", "box", "shadow"):
+        raise ValueError("Caption pattern must be outline, box or shadow")
     for section in ("cartoon", "visuals"):
         result.setdefault(section, {}).update(selection.get(section, {}))
     return result
+
+
+def for_reel(cfg, identity, recent=(), preset=None):
+    """Mix coordinated ingredients; avoid consecutive repeats in visible dimensions.
+
+    Keep the resolved recipe in the artifact/history so a look can be reproduced.
+    This creates variety, not a claim that any combination wins audience retention.
+    """
+    rng = random.Random(str(identity))
+    previous = recent[-1] if recent else {}
+    def choose(key, values):
+        pool = [v for v in values if v != previous.get(key)]
+        return rng.choice(pool or list(values))
+    recipe = {"preset": preset or choose("preset", list(presets())),
+              "font_name": choose("font_name", FONTS),
+              "palette": choose("palette", list(range(len(PALETTES)))),
+              "entrance": choose("entrance", list(range(6))),
+              "pattern": choose("pattern", ["outline", "box", "shadow"]),
+              "humor": choose("humor", HUMOR_MODES), "seed": str(identity)}
+    result = configure(cfg, {"creative": {"preset": recipe["preset"]}})
+    accent, secondary = PALETTES[recipe["palette"]]
+    result["captions"].update(font_name=recipe["font_name"], accent_hex=accent,
+                               entrance=recipe["entrance"], pattern=recipe["pattern"])
+    result["cartoon"].update(accent=accent, secondary=secondary, tunic=secondary,
+                              seed=int(hashlib.sha256(str(identity).encode()).hexdigest()[:6], 16))
+    cycle = ["slide-left", "dissolve", "slide-right", "dissolve"]
+    rng.shuffle(cycle)
+    result["editing"]["transition_cycle"] = cycle
+    profiles = cfg.get("voice", {}).get("profiles", [])
+    if profiles:
+        names = [p["name"] for p in profiles]
+        recipe["voice"] = choose("voice", names)
+        result["voice"]["profiles"] = [p for p in profiles if p["name"] == recipe["voice"]]
+    result.setdefault("engagement", {})["humor_mode"] = recipe["humor"]
+    result["creative"]["recipe"] = recipe
+    return configure(result)
 
 
 def caption_options(cfg):
@@ -71,7 +130,9 @@ def caption_options(cfg):
     options = configure(cfg)["captions"]
     return {"cap_y": options["y"], "theme": options["theme"],
             "max_words": options["max_words"], "max_chars": options["max_chars"],
-            "caption_width": options["width"]}
+            "caption_width": options["width"], "font_name": options["font_name"],
+            "accent_hex": options["accent_hex"], "entrance": options["entrance"], "pattern": options["pattern"],
+            "series_tag": cfg.get("content_strategy", {}).get("series_tag", "")}
 
 
 def cartoon_settings(cfg=None, script=None):
@@ -86,6 +147,27 @@ def cartoon_settings(cfg=None, script=None):
     if prop not in ("chip", "mouse", "network", "screen"):
         raise ValueError(f"Unknown cartoon prop: {prop}")
     options.update(prop=prop, fullscreen=cfg.get("visuals", {}).get("fullscreen", False))
+    if (script or {}).get("sentences"):
+        designs = []
+        poses = options.get("poses") or ["up", "point", "thumb"]
+        expressions = options.get("expressions") or ["shock", "neutral", "smile", "grin"]
+        for i, sentence in enumerate(script["sentences"]):
+            text = str(sentence.get("text", "")).lower()
+            beat_prop = ("mouse" if re.search(r"\b(mouse|mice|click)\b", text) else
+                         "network" if re.search(r"\b(network|internet|web|wireless|email|signal|message)\b", text) else
+                         "screen" if re.search(r"\b(screen|monitor|display|browser|software|icon)\b", text) else prop)
+            beat = {"prop": beat_prop, "pose": poses[i % len(poses)],
+                    "expression": expressions[i % len(expressions)], "side": "left" if i % 2 == 0 else "right"}
+            beat.update(sentence.get("cartoon", {}))
+            if (beat["prop"] not in ("chip", "mouse", "network", "screen")
+                    or beat["pose"] not in ("up", "point", "thumb", "hip", "hang", "wave", "temple", "cross")
+                    or beat["expression"] not in ("shock", "neutral", "smile", "grin")
+                    or beat["side"] not in ("left", "right")):
+                raise ValueError(f"Invalid cartoon direction on sentence {i + 1}")
+            designs.append(beat)
+            if sentence.get("kind") == "humor" and not sentence.get("cartoon"):
+                beat.update(pose="temple", expression="grin")
+        options["shot_designs"] = designs
     options.pop("enabled", None)
     return options
 
@@ -98,6 +180,7 @@ def production_record(cfg, script=None):
             "captions": True, "sound_effects": cfg.get("cartoon", {}).get("enabled", False),
             "editing_settings": configure(cfg)["editing"],
             "caption_settings": configure(cfg)["captions"],
+            "recipe": cfg.get("creative", {}).get("recipe"),
             "cartoon_settings": cartoon_settings(cfg, script)}
 
 
@@ -115,10 +198,30 @@ def scaffold(path, topic, preset):
     return data
 
 
+def style_catalog(cfg, count=1000):
+    """Enumerate distinct reproducible recipes, not a list of researched facts."""
+    maximum = len(presets()) * len(FONTS) * len(PALETTES) * 6 * 3
+    if not isinstance(count, int) or not 1 <= count <= maximum:
+        raise ValueError(f"Style count must be between 1 and {maximum}")
+    recipes, seen = [], set()
+    for index in range(count * 30):
+        recipe = for_reel(cfg, f"catalog-{index}")["creative"]["recipe"]
+        key = tuple(recipe[k] for k in ("preset", "font_name", "palette", "entrance", "pattern"))
+        if key not in seen:
+            seen.add(key)
+            recipes.append(recipe)
+        if len(recipes) == count:
+            return recipes
+    raise ValueError("Requested more unique styles than the configured ingredients provide")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("presets")
+    catalog = commands.add_parser("catalog")
+    catalog.add_argument("--count", type=int, default=1000)
+    catalog.add_argument("--output", type=Path, required=True)
     create = commands.add_parser("init")
     create.add_argument("destination", type=Path)
     create.add_argument("--topic", required=True)
@@ -127,6 +230,12 @@ def main():
     if args.command == "presets":
         for name, value in presets().items():
             print(f"{name}: {value['description']}")
+    elif args.command == "catalog":
+        from .common import load_config
+        recipes = style_catalog(load_config(), args.count)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps({"count": len(recipes), "recipes": recipes}, indent=2), encoding="utf-8")
+        print(f"Saved {len(recipes)} distinct style recipes to {args.output}")
     else:
         scaffold(args.destination, args.topic, args.preset)
         print(f"Created {args.destination}; add verified sources and narration, then use src.storyboard. Nothing published.")

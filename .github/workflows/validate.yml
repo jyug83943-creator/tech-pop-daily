@@ -40,6 +40,8 @@ jobs:
           path: |
             .runtime/cloud-check/result.json
             .runtime/cloud-check/*/cartoon-look.jpg
+            .runtime/editing-check/result.json
+            .runtime/editing-check/*/transition-check.jpg
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7

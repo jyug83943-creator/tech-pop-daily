@@ -9,29 +9,48 @@ project settings override them. A storyboard's explicitly chosen preset
 supplies that film's palette, then its individual overrides win.
 
 Presets now carry camera, transition and caption recipes as well as host styling.
-`kinetic-tech` uses a 4% push/pull, a fade every third shot and three-word caption
-groups; `cinematic-tech` uses a 2.5% camera move, a fade every fourth shot and a
+`kinetic-tech` uses a 4% push/pull and three-word caption
+groups; `cinematic-tech` uses a 2.5% camera move and a
 restrained caption style; `playful-tech` uses 5.5% movement and two-word groups.
 All keep the animated host/props, measured audio and review package. Documentary
 cards cap automatic zoom at 2.5% to protect object edges.
+
+With `creative.vary_each_reel: true`, each automatic reel mixes a new coordinated
+recipe and saves it in the artifact/history. Storyboards use their name as the
+reproducible seed; set `creative.vary_style: false` for fixed styling. A sentence
+may override cartoon `prop`, `pose`, `expression` and `side`. Poses and staging
+change at every picture boundary; props follow sentence content. Humor gets a
+specific cartoon reaction. Incoming slides and dissolves preserve audio timing.
 
 Set project overrides under `editing` or `captions` in `config.yaml`, or per-film
 overrides under `creative` in a storyboard:
 
 ```json
 {"creative": {"preset": "playful-tech",
-  "editing": {"zoom_amount": 0.045, "fade_every": 0},
+  "vary_style": false,
+  "editing": {"zoom_amount": 0.045, "fade_every": 0, "transition_cycle": []},
   "captions": {"theme": 3, "max_words": 2, "max_chars": 14,
                "width": 820, "y": 1380}}}
 ```
 
-`fade_every: 0` selects hard cuts throughout. `zoom_amount` accepts 0–0.12;
+`transition_cycle: []` plus `fade_every: 0` selects hard cuts throughout.
+Otherwise the cycle assigns incoming transitions; presets and mixed styles use
+`slide-left`, `slide-right`, `dissolve`, `cut` or `fade-in`.
+`transition_seconds` accepts 0.067–0.35 (default 0.18), capped inside the shot.
+These use the previous shot's final frame during the incoming reveal, rather
+than stretching the timeline. The first frame is always immediate by default.
+`zoom_amount` accepts 0–0.12;
 `theme` accepts 0–5. Caption groups accept 1–4 words and 8–30 characters;
 `width` accepts 400–900 pixels and `y` accepts 1300–1450. These are local layout
 guardrails, not universal platform safe zones. Text still fits its actual font
 and widest entrance animation. Check the phone-size preview for UI collisions.
 Resolved settings are saved as `production.editing_settings` and
 `production.caption_settings` in each new artifact.
+
+Caption overrides also accept `font_name` (one of the four bundled fonts),
+`accent_hex` (`#RRGGBB`), `entrance` (0–5), and `pattern` (`outline`, `box`,
+`shadow`). Run `python -m src.creative catalog --count 1000 --output
+out/style-catalog-1000.json` for a reproducible library of distinct combinations.
 
 Both `src.main` and `src.storyboard` use `src.creative.configure` and record the
 resolved production settings in the artifact. Do not maintain a separate one-off

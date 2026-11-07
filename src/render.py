@@ -78,12 +78,17 @@ def direct_scenes(scenes, cfg):
         if settings.get("fullscreen") and media["kind"] in ("image", "video"):
             media.update(fullscreen=True, preserve_frame=False)
         fade_every = edit["fade_every"]
-        media.setdefault("transition", "fade-in" if animated and fade_every and i > 0 and i % fade_every == 0 else "cut")
+        cycle = edit["transition_cycle"]
+        transition = (cycle[(i - 1) % len(cycle)] if animated and i > 0 and cycle else
+                      "fade-in" if animated and fade_every and i > 0 and i % fade_every == 0 else "cut")
+        media.setdefault("transition", transition)
+        media.setdefault("transition_seconds", edit["transition_seconds"])
         if media["kind"] in ("image", "video"):
             media.setdefault("motion", ("push" if i % 2 == 0 else "pull") if animated else "hold")
             media.setdefault("zoom_amount", min(edit["zoom_amount"], .025) if media.get("preserve_frame") else edit["zoom_amount"])
+            media.setdefault("motion_curve", edit["camera_curve"])
         if media["kind"] in ("image", "video"):
-            media.setdefault("effect", ("impact" if i == max(0, len(scenes) - 2) else "focus") if animated else "none")
+            media.setdefault("effect", "impact" if animated and i == max(0, len(scenes) - 2) else "none")
         directed.append(media)
     return directed
 
@@ -97,7 +102,12 @@ def camera_zoom(media, frames, fallback=.04):
     if (isinstance(amount, bool) or not isinstance(amount, (int, float))
             or not math.isfinite(amount) or not 0 <= amount <= .12):
         raise ValueError("zoom_amount must be a number between 0 and 0.12")
-    progress = f"(0.5-0.5*cos(PI*min(on/{max(1, frames - 1)},1)))"
+    curve = media.get("motion_curve", "linear")
+    if curve not in ("linear", "ease"):
+        raise ValueError("motion_curve must be linear or ease")
+    progress = f"min(on/{max(1, frames - 1)},1)"
+    if curve == "ease":
+        progress = f"(0.5-0.5*cos(PI*{progress}))"
     return {"push": f"1+{amount:.4f}*{progress}",
             "pull": f"1+{amount:.4f}*(1-{progress})", "hold": "1"}[motion]
 
@@ -118,7 +128,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         transition = 2
     if "transition" in media:
         try:
-            transition = {"cut": 0, "fade-in": 1, "dip": 2}[media["transition"]]
+            transition = {"cut": 0, "fade-in": 1, "dip": 2, "slide-left": 0, "slide-right": 0, "dissolve": 0}[media["transition"]]
         except KeyError:
             raise ValueError(f"Unsupported transition: {media['transition']}") from None
     if transition == 0:
@@ -181,7 +191,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         frames = max(1, round(dur * FPS))
         # Prepared documentary cards already reserve room for the entire object.
         # A large camera push crops their edges back off the screen.
-        zoom_amount = 0.04 if media.get("fullscreen") else 0.025 if media.get("preserve_frame") else rng.uniform(0.08, 0.15)
+        zoom_amount = 0.04 if media.get("fullscreen") else 0.025 if media.get("preserve_frame") else rng.uniform(0.08, 0.12)
         rate = zoom_amount / max(frames, 1)
         zoom_in = rng.choice([True, True, False])
         z = f"min(1+{rate:.6f}*on,1+{zoom_amount:.3f})" if zoom_in else f"max(1+{zoom_amount:.3f}-{rate:.6f}*on,1)"
@@ -232,6 +242,39 @@ def scene_durations(tts: dict, total: float):
     return [(end - start) / FPS for start, end in zip(starts, ends)]
 
 
+def transition_parts(parts, scenes, durations, workdir):
+    """Bring each new image over the previous shot's last frame without moving cuts.
+
+    Transitions live inside incoming shots. Audio, captions and cartoon boundaries
+    keep their original timing; no overlapping narration or black padding.
+    """
+    result = list(parts)
+    for i in range(1, len(parts)):
+        style = scenes[i].get("transition", "cut")
+        if style not in ("slide-left", "slide-right", "dissolve"):
+            continue
+        seconds = scenes[i].get("transition_seconds", .18)
+        if not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or not .067 <= seconds <= .35:
+            raise ValueError("transition_seconds must be between 0.067 and 0.35")
+        seconds = min(seconds, max(1 / FPS, durations[i] - 1 / FPS))
+        still = workdir / f"transition_{i:02d}.png"
+        run(["ffmpeg", "-y", "-v", "error", "-sseof", str(-1 / FPS), "-i", str(parts[i - 1]),
+             "-frames:v", "1", str(still)])
+        if style == "dissolve":
+            filters = (f"[1:v]format=rgba,fade=t=in:st=0:d={seconds:.6f}:alpha=1[incoming];"
+                       "[0:v][incoming]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]")
+        else:
+            sign = "" if style == "slide-left" else "-"
+            x = f"{sign}W*max(0,1-t/{seconds:.6f})"
+            filters = f"[0:v][1:v]overlay=x='{x}':y=0:shortest=1:format=auto,format=yuv420p[v]"
+        target = workdir / f"joined_{i:02d}.mp4"
+        run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(still),
+             "-i", str(parts[i]), "-filter_complex", filters, "-map", "[v]", "-an",
+             "-frames:v", str(max(1, round(durations[i] * FPS))), *X264, str(target)])
+        result[i] = target
+    return result
+
+
 def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, out_path,
                  style_seed=0, template_id=0, show_end_logo=True):
     from . import creative
@@ -247,6 +290,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     scenes = direct_scenes(scenes, cfg)
     parts = [render_scene(m, d, i, workdir, style_seed, template_id)
              for i, (m, d) in enumerate(zip(scenes, scene_durs))]
+    parts = transition_parts(parts, scenes, scene_durs, workdir)
     lst = workdir / "scenes.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
     base = workdir / "base.mp4"

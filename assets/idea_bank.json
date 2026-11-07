@@ -1,44 +1,392 @@
 {
-  "_note": "Research leads, not facts. Each 'article' is an English Wikipedia title to investigate; 'angle' is a question the source must answer. The engine only uses claims that appear in the fetched article, and drops an angle the article does not support. 'category' must be a substring of a category name in config.yaml.",
+  "_note": "Research leads, not facts. Each 'article' is an English Wikipedia title to investigate; 'angle' is a question the source must answer. The engine only uses claims that appear in the fetched article, and drops an angle the article does not support. 'category' must be a substring of a category name in config.yaml. Topic hooks are questions to investigate, not verified scripts or promised winners. Primary research_source links are optional starting points.",
   "ideas": [
-    {"category": "how a piece of tech works", "article": "Lithium-ion battery", "angle": "What does the article say about why capacity fades and how charging habits matter?", "format": "hidden reason"},
-    {"category": "how a piece of tech works", "article": "Flash memory", "angle": "How does a drive keep data with no power, and what wears it out?", "format": "hidden reason"},
-    {"category": "how a piece of tech works", "article": "Dynamic random-access memory", "angle": "Why does memory need constant refreshing and lose data without power?", "format": "hidden reason"},
-    {"category": "how a piece of tech works", "article": "QR code", "angle": "What problem was it created to solve and who made it?", "format": "surprising tech origin"},
-    {"category": "how a piece of tech works", "article": "Global Positioning System", "angle": "What does a phone need from satellites to work out where it is?", "format": "numbers that break your brain"},
-    {"category": "how a piece of tech works", "article": "Submarine communications cable", "angle": "How do internet connections cross oceans, and which figures does the article give?", "format": "numbers that break your brain"},
-
-    {"category": "tech company and product history", "article": "Nokia 3310", "angle": "What does the source say about its sales and its reputation for toughness?", "format": "myth versus reality"},
-    {"category": "tech company and product history", "article": "BlackBerry", "angle": "What changed between its peak and the move away from keyboards?", "format": "then versus now"},
-    {"category": "tech company and product history", "article": "Game Boy", "angle": "Which design choices does the article credit for its success?", "format": "tiny timeline"},
-    {"category": "tech company and product history", "article": "Walkman", "angle": "How did it start and what did it change about listening to music?", "format": "tiny timeline"},
-    {"category": "tech company and product history", "article": "Netscape", "angle": "What did the company introduce to the web and what happened next?", "format": "tiny timeline"},
-    {"category": "tech company and product history", "article": "Xerox Alto", "angle": "Which familiar interface ideas does the article link to this machine?", "format": "surprising tech origin"},
-
-    {"category": "surprising origins", "article": "QWERTY", "angle": "Check the popular belief about slowing typists against what the article documents.", "format": "myth versus reality"},
-    {"category": "surprising origins", "article": "Caps lock", "angle": "Where does the key come from and what did it do on early machines?", "format": "surprising tech origin"},
-    {"category": "surprising origins", "article": "Control-Alt-Delete", "angle": "Who created the combination and what was it meant for?", "format": "hidden reason"},
-    {"category": "surprising origins", "article": "Floppy disk", "angle": "Why does the save icon still look like one, and what did the disk once hold?", "format": "then versus now"},
-    {"category": "surprising origins", "article": "Trojan Room coffee pot", "angle": "What was the first webcam pointed at, and why?", "format": "surprising tech origin"},
-
-    {"category": "old technology still powering", "article": "Magnetic tape data storage", "angle": "Where is tape still used today and what are its current capacity figures?", "format": "then versus now"},
-    {"category": "old technology still powering", "article": "COBOL", "angle": "Which systems still run it and why has it lasted?", "format": "hidden reason"},
-    {"category": "old technology still powering", "article": "Fax", "angle": "Why do some industries still use it?", "format": "hidden reason"},
-    {"category": "old technology still powering", "article": "Year 2038 problem", "angle": "Which systems count time in a way that overflows, and when?", "format": "hidden reason"},
-    {"category": "old technology still powering", "article": "Pager", "angle": "Where are pagers still relied on and why?", "format": "then versus now"},
-
-    {"category": "early internet", "article": "ARPANET", "angle": "What was sent first and how did the network grow?", "format": "tiny timeline"},
-    {"category": "early internet", "article": "Hotmail", "angle": "How did it spread and how did it end up at Microsoft?", "format": "tiny timeline"},
-    {"category": "early internet", "article": "ICQ", "angle": "What did it pioneer in messaging that apps still use?", "format": "then versus now"},
-    {"category": "early internet", "article": "Mosaic (web browser)", "angle": "What did it add that made the web mainstream?", "format": "tiny timeline"},
-    {"category": "early internet", "article": "Emoticon", "angle": "Who proposed the first smiley in text and where?", "format": "surprising tech origin"},
-    {"category": "early internet", "article": "Emoji", "angle": "Where did emoji start and how did they reach phones worldwide?", "format": "surprising tech origin"},
-    {"category": "early internet", "article": "Spam (electronic)", "angle": "Why is junk mail named after a food brand?", "format": "hidden reason"},
-
-    {"category": "famous tech founders", "article": "Grace Hopper", "angle": "Check the famous moth-in-the-computer story against what the sources record.", "format": "myth versus reality"},
-    {"category": "famous tech founders", "article": "Ada Lovelace", "angle": "What did her notes on the Analytical Engine actually contain?", "format": "three things you didn't know"},
-    {"category": "famous tech founders", "article": "Margaret Hamilton (software engineer)", "angle": "What was her role in the Apollo flight software?", "format": "three things you didn't know"},
-    {"category": "famous tech founders", "article": "Dennis Ritchie", "angle": "Which widely used languages and systems trace back to his work?", "format": "three things you didn't know"},
-    {"category": "famous tech founders", "article": "Hedy Lamarr", "angle": "Check the claim that she invented Wi-Fi against what the article documents.", "format": "myth versus reality"}
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Lithium-ion battery",
+      "angle": "What does the article say about why capacity fades and how charging habits matter?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Flash memory",
+      "angle": "How does a drive keep data with no power, and what wears it out?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Dynamic random-access memory",
+      "angle": "Why does memory need constant refreshing and lose data without power?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising origins",
+      "article": "QR code",
+      "angle": "What problem was it created to solve and who made it?",
+      "format": "surprising tech origin",
+      "research_source": "https://www.qrcode.com/en/history/"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Global Positioning System",
+      "angle": "What does a phone need from satellites to work out where it is?",
+      "format": "numbers that break your brain"
+    },
+    {
+      "category": "early internet",
+      "article": "Submarine communications cable",
+      "angle": "How do internet connections cross oceans, and which figures does the article give?",
+      "format": "numbers that break your brain"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Nokia 3310",
+      "angle": "What does the source say about its sales and its reputation for toughness?",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "mobile networks",
+      "article": "BlackBerry",
+      "angle": "What changed between its peak and the move away from keyboards?",
+      "format": "then versus now"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Game Boy",
+      "angle": "Which design choices does the article credit for its success?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Walkman",
+      "angle": "How did it start and what did it change about listening to music?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "early internet",
+      "article": "Netscape",
+      "angle": "What did the company introduce to the web and what happened next?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Xerox Alto",
+      "angle": "Which familiar interface ideas does the article link to this machine?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "surprising origins",
+      "article": "QWERTY",
+      "angle": "Check the popular belief about slowing typists against what the article documents.",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Caps lock",
+      "angle": "Where does the key come from and what did it do on early machines?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Control-Alt-Delete",
+      "angle": "Who created the combination and what was it meant for?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Floppy disk",
+      "angle": "Why does the save icon still look like one, and what did the disk once hold?",
+      "format": "then versus now"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Trojan Room coffee pot",
+      "angle": "What was the first webcam pointed at, and why?",
+      "format": "surprising tech origin",
+      "research_source": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Magnetic tape data storage",
+      "angle": "Where is tape still used today and what are its current capacity figures?",
+      "format": "then versus now"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "COBOL",
+      "angle": "Which systems still run it and why has it lasted?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Fax",
+      "angle": "Why do some industries still use it?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Year 2038 problem",
+      "angle": "Which systems count time in a way that overflows, and when?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Pager",
+      "angle": "Where are pagers still relied on and why?",
+      "format": "then versus now"
+    },
+    {
+      "category": "early internet",
+      "article": "ARPANET",
+      "angle": "What was sent first and how did the network grow?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "early internet",
+      "article": "Hotmail",
+      "angle": "How did it spread and how did it end up at Microsoft?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "early internet",
+      "article": "ICQ",
+      "angle": "What did it pioneer in messaging that apps still use?",
+      "format": "then versus now"
+    },
+    {
+      "category": "early internet",
+      "article": "Mosaic (web browser)",
+      "angle": "What did it add that made the web mainstream?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "early internet",
+      "article": "Emoticon",
+      "angle": "Who proposed the first smiley in text and where?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "early internet",
+      "article": "Emoji",
+      "angle": "Where did emoji start and how did they reach phones worldwide?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "early internet",
+      "article": "Spam (electronic)",
+      "angle": "Why is junk mail named after a food brand?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Grace Hopper",
+      "angle": "Check the famous moth-in-the-computer story against what the sources record.",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Ada Lovelace",
+      "angle": "What did her notes on the Analytical Engine actually contain?",
+      "format": "three things you didn't know"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Margaret Hamilton (software engineer)",
+      "angle": "What was her role in the Apollo flight software?",
+      "format": "three things you didn't know"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Dennis Ritchie",
+      "angle": "Which widely used languages and systems trace back to his work?",
+      "format": "three things you didn't know"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Hedy Lamarr",
+      "angle": "Check the claim that she invented Wi-Fi against what the article documents.",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "surprising origins",
+      "article": "USB",
+      "angle": "Why did the original plug have a right way up, and which later design changed that?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Computer keyboard",
+      "angle": "Why do some keys have tactile bumps, and which claims does the article actually support?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Touchpad",
+      "angle": "What did touchpads replace on laptops, and what early designs can be shown?",
+      "format": "then versus now"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Scroll lock",
+      "angle": "What was this key meant to do, and where does it still have a purpose?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Computer icon",
+      "angle": "Which familiar icons depict obsolete physical objects?",
+      "format": "then versus now"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Bluetooth",
+      "angle": "Why does a wireless standard have this name and symbol? Separate branding from technical claims.",
+      "format": "surprising tech origin",
+      "research_source": "https://www.bluetooth.com/about-us/bluetooth-origin/"
+    },
+    {
+      "category": "mobile networks",
+      "article": "SIM card",
+      "angle": "What changed from card-sized SIMs to embedded SIMs, and what stayed the same?",
+      "format": "then versus now"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Short Message Service",
+      "angle": "Which documented design constraints explain the original message limit?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "mobile networks",
+      "article": "Wi-Fi",
+      "angle": "What does the name mean, and which supposed expansions are myths?",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "mobile networks",
+      "article": "T9 (predictive text)",
+      "angle": "How could nine keys predict whole words before touchscreen keyboards?",
+      "format": "then versus now"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Solid-state drive",
+      "angle": "Why can an SSD work without a spinning disk? Show the old and new parts.",
+      "format": "then versus now"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Hard disk drive",
+      "angle": "How did the physical size and storage mechanism change from early drives?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Graphics processing unit",
+      "angle": "What problem were early graphics chips built for before modern general computation?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "origins of RAM, SSDs, GPUs",
+      "article": "Secure Digital",
+      "angle": "What does the small switch on an SD card actually control?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "ThinkPad",
+      "angle": "Why did this laptop line keep a pointing stick? Investigate the documented design.",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Computer fan",
+      "angle": "What exactly needs cooling inside a computer, and how did that affect case design?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "MagSafe",
+      "angle": "What physical problem was the connector designed to solve?",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "IBM Model M",
+      "angle": "What mechanism makes this keyboard sound and feel distinctive?",
+      "format": "then versus now"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Recycle Bin (Windows)",
+      "angle": "Why does deleting a file first put it into a bin? Trace the interface metaphor.",
+      "format": "hidden reason"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Undo",
+      "angle": "How did undo become a normal command, and what were its early limits?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Copy and paste",
+      "angle": "How did this physical editing metaphor become an everyday computer action?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "surprising software, app",
+      "article": "Screensaver",
+      "angle": "What problem did screensavers originally solve, and what changed with later displays?",
+      "format": "then versus now"
+    },
+    {
+      "category": "early internet",
+      "article": "HTTP 404",
+      "angle": "What does 404 actually mean? Check popular room-number stories before repeating them.",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "early internet",
+      "article": "Computer cookie",
+      "angle": "What problem did browser cookies solve before their use in tracking?",
+      "format": "surprising tech origin"
+    },
+    {
+      "category": "early internet",
+      "article": "CAPTCHA",
+      "angle": "What problem was this test built to solve, and how did its forms change?",
+      "format": "tiny timeline"
+    },
+    {
+      "category": "early internet",
+      "article": "Electronic mail",
+      "angle": "What did early email look like before inbox apps and attachments?",
+      "format": "then versus now"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Legacy system",
+      "angle": "Why can replacing old software be harder than keeping it working? Use one documented example.",
+      "format": "hidden reason"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Dot matrix printing",
+      "angle": "Why do impact printers survive in some workflows? Show the mechanism rather than guessing.",
+      "format": "hidden reason"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "Mainframe computer",
+      "angle": "What does a mainframe do differently from a desktop, and which current uses are documented?",
+      "format": "myth versus reality"
+    },
+    {
+      "category": "old technology still powering",
+      "article": "RS-232",
+      "angle": "Why does this older connector still appear on equipment? Check the article for specific uses.",
+      "format": "then versus now"
+    }
   ]
 }

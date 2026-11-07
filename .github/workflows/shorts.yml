@@ -97,6 +97,8 @@ jobs:
           if [ ${#missing[@]} -gt 0 ]; then
             echo "::warning title=Instagram Reels disabled::Missing GitHub Actions secrets: ${missing[*]}"
             echo "Instagram will be skipped; YouTube will continue. Add both secrets under Settings > Secrets and variables > Actions."
+            echo "### Instagram is blocked" >> "$GITHUB_STEP_SUMMARY"
+            echo "Missing secrets: ${missing[*]}. YouTube can continue; Instagram Reels cannot publish until these are configured." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Instagram Reels credentials are configured."
           fi
@@ -114,6 +116,18 @@ jobs:
           AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG }}
           UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
         run: python -m src.main
+
+      - name: Add discussion comment to new YouTube Shorts
+        if: github.event_name == 'schedule' || inputs.upload
+        continue-on-error: true
+        env:
+          YT_COMMENTS_CLIENT_ID: ${{ secrets.YT_COMMENTS_CLIENT_ID }}
+          YT_COMMENTS_CLIENT_SECRET: ${{ secrets.YT_COMMENTS_CLIENT_SECRET }}
+          YT_COMMENTS_REFRESH_TOKEN: ${{ secrets.YT_COMMENTS_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m src.comments --apply --first-only
 
       - name: Keep a copy of the video (7 days)
         if: always()
@@ -161,6 +175,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.json
           if [ -f data/episodes.json ]; then git add data/episodes.json; fi
+          if [ -f data/comment_state.json ]; then git add data/comment_state.json; fi
           if git diff --cached --quiet; then echo "No history change to save"; exit 0; fi
           git commit -m "Log new Short [skip ci]"
           for attempt in 1 2 3 4 5; do

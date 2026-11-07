@@ -15,6 +15,7 @@ The user supplied this kit and requested that its animation be used in every new
 - Reuse each preset's camera/transition and caption recipes alongside its host palette. `motion: hold` keeps the camera still on images or footage while original footage action continues. Use `zoom_amount` for a deliberate per-shot camera override; preserve narration and the measured sound mix across styles.
 - Existing narration and its sentence timings are enough to proceed. Do not restart the idea/intake stages when the project already supplies a script and voice. If starting a wholly new cartoon story without those, offer original ideas, verify factual claims, then obtain or generate the authorized narration.
 - Match picture to narration. Use the kit's idle, blink, overshoot and camera helpers; cue reactions just before their phrase. Do not stretch, trim or accelerate a supplied voiceover.
+- Cartoon shot designs now follow the same quantized cuts as the images. Reuse `src.creative.cartoon_settings` to select per-sentence props, poses, expressions and alternating host sides. A humor sentence gets a grin/temple reaction. Optional sentence `cartoon` overrides accept `prop`, `pose`, `expression` and `side`. Keep the same character identity within a reel; change its coordinated style on the next reel.
 - The user subsequently requested animated captions through the growth articles, so retain the project's captions in this hybrid format. Avoid covering faces, sources or evidence with captions or CTA banners.
 
 ## Commands

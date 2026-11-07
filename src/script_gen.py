@@ -338,6 +338,7 @@ SCRIPT_SCHEMA = {
         "description": {"type": "STRING"},
         "tags": {"type": "ARRAY", "items": {"type": "STRING"}},
         "product": {"type": "STRING"},
+        "discussion_question": {"type": "STRING"},
     },
     "required": ["usable", "label", "title", "sentences", "claims", "description", "tags", "product"],
 }
@@ -353,6 +354,8 @@ def _candidates(cfg, category, history):
     angles = strategy.get("priority_angles", []) if category.get("origins") else []
     leads = strategy.get("research_leads", []) if category.get("origins") else []
     strategy_text = ""
+    if strategy.get("niche"):
+        strategy_text += "\nEditorial niche: " + strategy["niche"] + ".\n"
     if angles:
         strategy_text += "\nPrioritize these editorial angles (not verified performance winners):\n" + "\n".join(f"- {x}" for x in angles)
     if leads:
@@ -404,10 +407,20 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
                   "Never invent a quote, comparison, number, event, motive or product capability for a joke. "
                   "Keep the joke inside the word budget and let the narration sound like a relaxed storyteller."
                   if cfg.get("engagement", {}).get("humor", True) else "")
+    if humor_rule:
+        humor_rule += (f" Humor is the signature of this series. Comic device for this reel: "
+                       f"{cfg.get('engagement', {}).get('humor_mode', 'dry understatement')}. "
+                       "Build a tiny setup before the humor sentence and deliver a short punchline after the viewer "
+                       "understands the real fact. Make the joke about this specific device or design quirk. "
+                       "Avoid generic AI jokes, insults, forced slang and repeated punchlines. "
+                       "The last payoff may echo the joke, but must still answer the opening promise.")
     prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
 Series promise: {series}. A viewer should know what related discovery subscribing will bring.
 Tone: deep-voiced, conversational, curious and lightly witty. Use natural contractions and punctuation.
+Target runtime is 22-30 seconds with a four-part arc: immediate hook (0-3s), context and tension,
+the main reveal, then a short callback that flows into the opening. Timings are editorial targets,
+not instructions to speed up a supplied recording. Keep humor central without replacing the reveal.
 {humor_rule}
 Angle to look for: {teaser}
 Format: {fmt['name']} — {fmt['brief']}
@@ -424,7 +437,7 @@ Writing rules:
 - {target_lo}-{target_hi} words in total, 6-10 sentences, each sentence 4-10 words. Spoken English, simple words, energetic, curious, friendly. Split any longer thought into two visual beats.
 - Sentence 1 is a specific 5-7 word curiosity hook that stops the scroll in about 3 seconds at the actual voice speed. Never start with "Did you know", "Imagine", "In today's video", or a generic greeting.
 - The first visual must show the concrete contradiction immediately: old versus modern hardware, an unusual mechanism, or the object whose origin is being questioned. Do not begin with generic typing, server-room, or smartphone filler when a more specific subject is available.
-- Do not reveal every key detail in the hook. Deliver only a partial payoff by sentence 3, build with source-supported clues or escalation, and place the core reveal in the final 20 percent of the script.
+- Do not reveal every key detail in the hook. Build context and tension after the hook, deliver the core insight around seconds 13-22 of a 22-30 second story, and reserve the ending for a short callback. These are approximate story beats; do not withhold the answer beyond the ending.
 - Make the ending loop smoothly back into sentence 1 whenever it can sound natural: the final thought should set up, complete, or reframe the opening so a replay feels continuous. Never force a confusing loop or repeat the hook word-for-word.
 - Make every sentence earn its place: hook, clue, escalation, reveal, consequence, or interaction. Remove throat-clearing, repeated facts, vague hype, and filler transitions.
 - Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
@@ -439,6 +452,7 @@ Writing rules:
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
 {shorts_playbook.prompt_block(hook)}
 - "tags": 8-12 lowercase search tags.
+- "discussion_question": one specific, friendly choice or redesign question about this story, ending in a question mark. No invented release dates or promises about another part.
 {extra_rules}
 - Accuracy is more important than drama. Preserve exact dates, names, quantities, chronology and qualifiers. Never invent motives, causal links, dollar values, consequences, superlatives, or connections between separate source facts. If the source is uncertain or disputed, say so plainly.
 - "claims": list EVERY factual assertion in the narration and title, including implied comparisons and causal claims. Split compound assertions into separate claims. For each, give "evidence" = one contiguous sentence fragment copied word-for-word from the SOURCE that directly proves it (at least 8 words). Do not paraphrase evidence.

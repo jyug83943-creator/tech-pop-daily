@@ -36,8 +36,8 @@ host.position.set(-300,hostY,30);stage.add(host);
 const outfit={tunic:design.tunic||'#38b6d9',skin:design.skin||'#ffe2c2',hair:'#2b253b',cap:accent,apron:'#e9f3ff'};
 
 // An intentionally schematic device, not a reconstruction of historical hardware.
+function makeDevice(kind){
 const device = new THREE.Group();device.position.set(260,-660,30);stage.add(device);
-const kind=design.prop||'chip';
 const geometry=kind==='mouse'?new THREE.SphereGeometry(95,24,16):kind==='network'?new THREE.IcosahedronGeometry(100,1):new THREE.BoxGeometry(kind==='screen'?255:200,150,55);
 const body = new THREE.Mesh(geometry,new THREE.MeshToonMaterial({color:kind==='mouse'?secondary:'#1d394e',wireframe:kind==='network'}));device.add(body);
 if(kind==='mouse')body.scale.set(.8,1.12,.48);
@@ -62,9 +62,12 @@ if(kind==='screen'){
  const stem=new THREE.Mesh(new THREE.BoxGeometry(20,65,25),new THREE.MeshToonMaterial({color:secondary}));stem.position.y=-105;device.add(stem);
  const base=new THREE.Mesh(new THREE.BoxGeometry(130,12,50),new THREE.MeshToonMaterial({color:secondary}));base.position.y=-137;device.add(base);
 }
+return {device,cells};
+}
+const devices=Object.fromEntries(['chip','mouse','network','screen'].map(kind=>[kind,makeDevice(kind)]));
 const orbit=[];
 for(let i=0;i<7;i++){
- const p=new THREE.Mesh(new THREE.SphereGeometry(kind==='network'?10:5,8,6),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.7}));stage.add(p);orbit.push(p);
+ const p=new THREE.Mesh(new THREE.SphereGeometry(6,8,6),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.7}));stage.add(p);orbit.push(p);
 }
 const labelCanvas=document.createElement('canvas');labelCanvas.width=1000;labelCanvas.height=90;
 const lg=labelCanvas.getContext('2d');lg.fillStyle='#d7e8ff';lg.font='600 28px Arial';lg.textAlign='center';
@@ -82,22 +85,28 @@ window.renderFrame=(f)=>{
  const expressions=design.expressions||['shock','neutral','smile','shock','smile','grin'];
  // Update gestures shortly before the corresponding phrase starts.
  const poses=design.poses||['up','point','thumb'];
- const pose=poses[shot%poses.length];
+ const pose=s.pose||poses[shot%poses.length];
+ const expression=s.expression||expressions[shot%expressions.length];
+ const side=s.side==='right'?-1:s.side==='left'?1:(shot%2===0?1:-1);
+ const kind=s.prop||design.prop||'chip';
+ Object.entries(devices).forEach(([name,item])=>{item.device.visible=name===kind;});
+ const {device,cells}=devices[kind]||devices.chip;
  const shape=[shot,blink,Math.round(life.bob*500),Math.round(life.headTilt*2),Math.round(life.tilt*2)].join('|');
  if(shape!==lastKey){
   ctx.clearRect(0,0,600,1000);
-  T.romanFront(pen,outfit,{seed,expr:expressions[shot%expressions.length],blink,L:'hip',R:pose,bob:life.bob,headTilt:life.headTilt,tilt:life.tilt});
+  T.romanFront(pen,outfit,{seed,expr:expression,blink,L:'hip',R:pose,bob:life.bob,headTilt:life.headTilt,tilt:life.tilt});
   texture.needsUpdate=true;lastKey=shape;
  }
  const cam=camFromKeys([{f:s.a,pos:[0,0,1000],look:[0,0,0],fov:40},{f:s.b,pos:[8,4,1000],look:[8,4,0],fov:39}],f,{creep:0});
  camera.position.set(...cam.pos);camera.lookAt(...cam.look);
- host.rotation.z=life.tilt*Math.PI/180;host.position.y=hostY+Math.sin(f*.11*energy)*3;
+ host.rotation.z=life.tilt*Math.PI/180;
+ host.position.set(-300*side,hostY+Math.sin(f*.11*energy)*3,30);
  host.scale.setScalar(.97+.03*M.smooth(Math.min(1,local/18)));
  device.scale.setScalar((full?1.15:1)*(.90+.1*enter));
  device.rotation.set(.12+Math.sin(f*.025*energy)*.10,Math.sin(f*.019*energy)*.28,Math.sin(f*.013*energy)*.05);
- device.position.y=-660+Math.sin(f*.055)*10;
+ device.position.set(260*side,-660+Math.sin(f*.055)*10,30);
  cells.forEach((c,i)=>{c.material.color.set((Math.floor(f/9)+i)%3?secondary:accent);});
- orbit.forEach((p,i)=>{const a=f*.025+i*Math.PI*2/7;p.position.set(260+Math.cos(a)*165,-660+Math.sin(a)*110,40+Math.sin(a)*20);});
+ orbit.forEach((p,i)=>{const a=f*.025+i*Math.PI*2/7;p.position.set(260*side+Math.cos(a)*165,-660+Math.sin(a)*110,40+Math.sin(a)*20);});
  renderer.render(scene,camera);
  return true;
 };

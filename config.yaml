@@ -12,6 +12,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
+  target_seconds: [22, 30]  # editorial target; source-backed story and actual recorded timing decide
   # GitHub's Kokoro voice measured ~2.2 words/second. The writer's inner
   # margin therefore targets 56-64 words: roughly 25-29 seconds.
   min_words: 52
@@ -20,11 +21,15 @@ video:
 # Editorial direction to test against measured channel performance.
 content_strategy:
   series: "the hidden history of everyday tech"
+  niche: "the surprising reasons everyday tech looks and works this way, told with device-specific humor"
   subscribe_message: "Subscribe for the hidden history of everyday tech."
   follow_message: "Follow for the hidden history of everyday tech."
   minimum_quality_score: 80
+  series_tag: "TECH CURIOSITIES"
   formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin"]
   priority_angles:
+    - "start from a familiar object, button, icon or everyday annoyance, then reveal its documented design reason"
+    - "make humor a signature: one topic-specific punchline, a visual cartoon reaction and a connected final callback"
     - "surprising origin stories behind everyday computing hardware"
     - "old or forgotten technology still used inside modern systems"
     - "early internet, messaging and software decisions with unexpected consequences"
@@ -52,8 +57,17 @@ engagement:
   end_overlay: "FOLLOW FOR MORE HIDDEN TECH HISTORY"
   overlay_seconds: 2.2
 
-episodes:
+comments:
   enabled: true
+  start_date: "2026-11-08"
+  first_comment: true
+  auto_replies: true
+  max_videos: 5
+  max_writes_per_run: 5
+  max_writes_per_day: 20
+
+episodes:
+  enabled: false  # fresh standalone topics by default; named series badge gives continuity
   parts: 2
   gap_days: 2
   # Other Shorts can continue while a series waits for its next part.
@@ -68,6 +82,7 @@ cartoon:
 
 creative:
   preset: kinetic-tech
+  vary_each_reel: true  # coordinated new font, palette, caption entrance, cartoon and voice recipe
 
 review:
   enforce_creative_package: true

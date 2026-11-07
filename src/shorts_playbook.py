@@ -178,8 +178,30 @@ def hashtag_line(extra: list[str], tags: list[str]) -> str:
 def pinned_comment(script: dict) -> str:
     """Comment to pin: the script's closing question, or a simple opinion prompt."""
     sents = script.get("sentences", [])
+    discussion = script.get("discussion_question", "").strip()
+    if discussion.endswith("?") and len(discussion) <= 240 and not re.search(r"https?://|tomorrow|next part", discussion, re.I):
+        return discussion
+    topic = script.get("topic", "").lower()
+    if "mouse" in topic:
+        return "Would you daily-drive a wooden mouse if the electronics were modern?"
     last = sents[-1].get("text", "").strip() if sents else ""
     if last.endswith("?"):
         return last
     label = script.get("label", "").strip().title()
-    return f"Which part of this surprised you most? ({label})" if label else "Which part surprised you most?"
+    return f"What would you change about {label.lower()} if you could redesign it?" if label else "Which everyday gadget deserves a redesign, and why?"
+
+
+def related_video_suggestion(script, history):
+    """Suggest a real published channel video for the manual Studio Related Video field."""
+    words = _content_words(script.get("topic", "") + " " + script.get("title", ""))
+    choices = [v for v in history.get("videos", []) if v.get("video_id")]
+    if not choices:
+        return None
+    def score(video):
+        overlap = len(words & _content_words(video.get("topic", "") + " " + video.get("title", "")))
+        return overlap + (2 if script.get("category") and video.get("category") == script["category"] else 0)
+    best = max(reversed(choices), key=score)
+    if score(best) == 0:
+        return None
+    return {"video_id": best["video_id"], "title": best.get("title", ""),
+            "url": f"https://youtube.com/shorts/{best['video_id']}", "apply_in": "YouTube Studio > Related Video"}
