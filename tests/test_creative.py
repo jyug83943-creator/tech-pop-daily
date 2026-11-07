@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -27,6 +28,62 @@ class ReusableCreativeTests(unittest.TestCase):
         chip = cartoon.frame_spec(voice, 3, {"prop": "chip"})
         mouse = cartoon.frame_spec(voice, 3, {"prop": "mouse"})
         self.assertNotEqual(chip, mouse)
+
+    def test_shared_edit_recipe_precedence_and_repeat_configuration(self):
+        cfg = load_config()
+        cfg["captions"] = {"width": 820}
+        chosen = creative.configure(cfg, {"creative": {"preset": "playful-tech",
+                                             "editing": {"fade_every": 0},
+                                             "captions": {"max_words": 4}}})
+        self.assertEqual(chosen["editing"], {"zoom_amount": .055, "fade_every": 0})
+        self.assertEqual(creative.caption_options(chosen), {"cap_y": 1380, "theme": 3,
+                          "max_words": 4, "max_chars": 14, "caption_width": 820})
+        self.assertEqual(creative.configure(chosen), chosen)
+        scenes = render.direct_scenes([{"kind": "video"}] * 5, chosen)
+        self.assertTrue(all(s["transition"] == "cut" for s in scenes))
+        self.assertTrue(all(s["zoom_amount"] == .055 for s in scenes))
+
+    def test_unsafe_edit_recipes_fail_before_rendering(self):
+        for section, key, value in [("editing", "zoom_amount", float("nan")),
+                                    ("editing", "zoom_amount", .5),
+                                    ("editing", "fade_every", 1.5),
+                                    ("captions", "max_words", 0),
+                                    ("captions", "y", 1800),
+                                    ("captions", "width", 1100)]:
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                creative.configure({section: {key: value}})
+
+    def test_video_camera_obeys_hold_pull_and_animation_off(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for motion in ("push", "pull", "hold"):
+                with patch.object(render, "ffprobe_duration", return_value=3), \
+                     patch.object(render, "_probe_size", return_value=(1080, 1920)), \
+                     patch.object(render, "run") as run:
+                    render.render_scene({"kind": "video", "path": "source.mp4", "fullscreen": True,
+                                         "motion": motion, "zoom_amount": .055}, 1, 0, Path(folder))
+                    command = run.call_args.args[0]
+                    filters = command[command.index("-vf") + 1]
+                    if motion == "hold":
+                        self.assertNotIn("zoompan", filters)
+                    else:
+                        self.assertIn(render.camera_zoom({"motion": motion, "zoom_amount": .055}, 30), filters)
+        directed = render.direct_scenes([{"kind": "video"}, {"kind": "image"}],
+                                        {"visuals": {"animated_edit": False}})
+        self.assertTrue(all(s["motion"] == "hold" for s in directed))
+        self.assertTrue(all(s["effect"] == "none" for s in directed))
+
+    def test_caption_recipe_changes_grouping_and_retains_word_timing(self):
+        from src import captions
+        words = [{"text": text, "start": i * .3, "end": (i + 1) * .3, "sent": 0}
+                 for i, text in enumerate(["a", "tiny", "chip"])]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "captions.ass"
+            captions.build_ass(words, "", "", 1.2, target, max_words=1, caption_width=800)
+            events = [line for line in target.read_text().splitlines() if ",Cap," in line]
+            self.assertEqual(len(events), 3)
+            for event, word in zip(events, words):
+                self.assertIn("," + captions._ass_time(word["start"]) + ",", event)
+                self.assertIn(word["text"].upper(), event)
 
     def test_crop_position_keeps_selected_side_visible_and_rejects_bad_values(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -67,6 +67,8 @@ def direct_scenes(scenes, cfg):
     Explicit storyboard choices win. Return copies so callers retain their inputs.
     """
     settings = cfg.get("visuals", {})
+    from .creative import configure
+    edit = configure(cfg)["editing"]
     animated = settings.get("animated_edit", True)
     directed = []
     for i, source in enumerate(scenes):
@@ -75,13 +77,29 @@ def direct_scenes(scenes, cfg):
             media["preserve_frame"] = True
         if settings.get("fullscreen") and media["kind"] in ("image", "video"):
             media.update(fullscreen=True, preserve_frame=False)
-        media.setdefault("transition", "fade-in" if animated and i > 0 and i % 3 == 0 else "cut")
-        if media["kind"] == "image":
+        fade_every = edit["fade_every"]
+        media.setdefault("transition", "fade-in" if animated and fade_every and i > 0 and i % fade_every == 0 else "cut")
+        if media["kind"] in ("image", "video"):
             media.setdefault("motion", ("push" if i % 2 == 0 else "pull") if animated else "hold")
+            media.setdefault("zoom_amount", min(edit["zoom_amount"], .025) if media.get("preserve_frame") else edit["zoom_amount"])
         if media["kind"] in ("image", "video"):
             media.setdefault("effect", ("impact" if i == max(0, len(scenes) - 2) else "focus") if animated else "none")
         directed.append(media)
     return directed
+
+
+def camera_zoom(media, frames, fallback=.04):
+    """Shared frame-timed camera curve for photos and footage; hold adds no zoom."""
+    motion = media.get("motion", "push")
+    if motion not in ("push", "pull", "hold"):
+        raise ValueError(f"Unsupported camera motion: {motion}")
+    amount = media.get("zoom_amount", fallback)
+    if (isinstance(amount, bool) or not isinstance(amount, (int, float))
+            or not math.isfinite(amount) or not 0 <= amount <= .12):
+        raise ValueError("zoom_amount must be a number between 0 and 0.12")
+    progress = f"(0.5-0.5*cos(PI*min(on/{max(1, frames - 1)},1)))"
+    return {"push": f"1+{amount:.4f}*{progress}",
+            "pull": f"1+{amount:.4f}*(1-{progress})", "hold": "1"}[motion]
 
 
 def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
@@ -123,11 +141,13 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         # Archive reels can contain held frames. A small continuous push keeps
         # these beats alive without cropping the object out of its safe card.
         archive_motion = ""
-        if media.get("preserve_frame") or media.get("fullscreen"):
+        if (media.get("preserve_frame") or media.get("fullscreen") or "motion" in media):
             frames = max(1, round(dur * FPS))
-            archive_motion = (f",scale={W * 2}:{H * 2}:flags=lanczos,"
-                              f"zoompan=z='1+0.04*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
-                              f":d=1:s={W}x{H}:fps={FPS}")
+            z = camera_zoom(media, frames, .025 if media.get("preserve_frame") else .04)
+            if z != "1":
+                archive_motion = (f",scale={W * 2}:{H * 2}:flags=lanczos,"
+                                  f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+                                  f":d=1:s={W}x{H}:fps={FPS}")
         pre = []
         if media.get("start") is not None:
             pre = ["-ss", f"{max(0.0, float(media['start'])):.2f}"]
@@ -145,7 +165,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         else:
             # Some packages use a subtle animated handheld/push movement while
             # others stay locked like clean documentary footage.
-            if template_id in (0, 4) and not media.get("preserve_frame") and not media.get("fullscreen"):
+            if template_id in (0, 4) and not media.get("preserve_frame") and not media.get("fullscreen") and "motion" not in media:
                 crop = (f"scale={int(W * 1.10)}:{int(H * 1.10)}:force_original_aspect_ratio=increase:flags=lanczos,"
                         f"crop={W}:{H}:x='(in_w-out_w)*(0.5+0.32*sin(n/43))':"
                         f"y='(in_h-out_h)*(0.5+0.22*cos(n/57))'")
@@ -167,12 +187,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         z = f"min(1+{rate:.6f}*on,1+{zoom_amount:.3f})" if zoom_in else f"max(1+{zoom_amount:.3f}-{rate:.6f}*on,1)"
         directed_motion = media.get("motion")
         if directed_motion is not None:
-            if directed_motion not in ("push", "pull", "hold"):
-                raise ValueError(f"Unsupported image motion: {directed_motion}")
-            # Cosine easing leaves the first and final frames at rest.
-            progress = f"(0.5-0.5*cos(PI*min(on/{max(1, frames - 1)},1)))"
-            z = {"push": f"1+{zoom_amount:.4f}*{progress}",
-                 "pull": f"1+{zoom_amount:.4f}*(1-{progress})", "hold": "1"}[directed_motion]
+            z = camera_zoom(media, frames, zoom_amount)
         motion = "center" if media.get("preserve_frame") or directed_motion else rng.choice(["center", "left", "right", "rise"])
         x = {"center": "iw/2-(iw/zoom/2)", "left": "(iw-iw/zoom)*on/{f}",
              "right": "(iw-iw/zoom)*(1-on/{f})", "rise": "iw/2-(iw/zoom/2)"}[motion].format(f=max(frames, 1))

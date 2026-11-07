@@ -90,7 +90,7 @@ def produce(plan, records, work, cfg):
     for i, (sentence, dur) in enumerate(zip(sentences, durs)):
         source = records[sentence["asset"]]
         media = dict(source, path=Path(source["path"]))
-        for field in ("transition", "motion", "effect", "crop_position"):
+        for field in ("transition", "motion", "effect", "crop_position", "zoom_amount"):
             if field in sentence:
                 media[field] = sentence[field]
         if media["kind"] == "image":
@@ -107,7 +107,7 @@ def produce(plan, records, work, cfg):
     log(f"Edit check: {check['status']}; {total:.1f}s; {len(scenes)} shots")
     track = music.get_music(total, work, 196911)
     ass = captions.build_ass(voice["words"], script["label"], cfg["channel"]["handle"], total,
-                              work / "captions.ass", cap_y=1380, theme=0,
+                              work / "captions.ass", **creative.caption_options(cfg),
                               sentence_timings=voice["sentences"], script_sentences=sentences,
                               end_overlay=("" if cfg.get("cartoon", {}).get("enabled") else cfg.get("engagement", {}).get("end_overlay", "")),
                               overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))

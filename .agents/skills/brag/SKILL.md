@@ -24,6 +24,8 @@ Reuse `src/creative.py` and `assets/creative_presets.json`. `python -m src.creat
 
 Write beats with narration, visual/source, on-screen emphasis, camera intent, transition and effect. Distinguish footage showing the actual event from an illustrative shot. A late reveal should pay off the opening rather than introduce an unrelated CTA.
 
+Apply the user's recurring Shorts direction in every new video: an immediate source-backed hook, filler-free writing, purposeful visual beats about every 1.5–3 seconds, short speech-timed captions, voice-led sound and a connected payoff. Allow evidence enough reading time. Use the shared preset's `editing` and `captions` recipes through `src.creative`; automatic and storyboard renders must resolve the same settings. Every style includes the animation/audio package. Reuse relevant editing skills; unrelated app skills do not improve every film automatically.
+
 For actual controls, supported shot fields and production examples, read [motion-and-transitions.md](references/motion-and-transitions.md). For the external catalog and selected primary guidance, read [sources.md](references/sources.md) when evaluating another tool.
 
 The supplied [cartoon-audio-short](../cartoon-audio-short/SKILL.md) is integrated and enabled: real archival imagery stays visible alongside animated characters and 3D props, followed by captions. Use it for the cartoon engine and voice-preserving sound mix. Read [growth-workflow.md](references/growth-workflow.md) when applying the user's Shorts growth articles or planning measured experiments.

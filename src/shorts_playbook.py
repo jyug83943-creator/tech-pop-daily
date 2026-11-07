@@ -56,6 +56,10 @@ def prompt_block(hook: dict) -> str:
         "The first frame should show the subject already in action; no fade or introductory logo. "
         "Deliver a specific final payoff, and connect it naturally to the opening. "
         "Use a relevant question instead of a generic like-and-subscribe line when a question fits.\n"
+        "- Edit for speech: remove filler, repeated setup and empty pauses in the script. "
+        "Build purposeful visual beats about every 1.5-3 seconds using a new detail, comparison, "
+        "caption emphasis or cutaway; allow evidence time to be read. Use problem-solution or "
+        "before-after when the source supports it. Keep the final payoff connected to the opening.\n"
         f"- \"description\": two short sentences teasing the fact. Only the first {DESC_LEAD_CHARS} characters preview, so put the "
         "main keyword and the hook promise in the first sentence."
     )

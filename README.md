@@ -17,6 +17,14 @@ Style settings live in `assets/creative_presets.json`; project defaults are in
 `config.yaml`, with optional per-storyboard `creative` overrides. Props select
 automatically from the topic (chip, mouse, network or screen).
 
+Each preset also supplies reusable camera movement, transition rhythm and caption
+styling. `kinetic-tech` is crisp, `cinematic-tech` is restrained, and `playful-tech`
+uses livelier movement with shorter caption groups. Both rendering paths use the
+same settings. Override `editing` / `captions` in `config.yaml`, or those sections
+under a storyboard's `creative` object. Per-shot `motion`, `zoom_amount`,
+`transition` and `effect` take precedence; `hold` works on photos and footage.
+See [the reusable production controls](.agents/skills/brag/references/reusable-production.md).
+
 `visuals.fullscreen` fills the portrait canvas by cropping without stretching.
 Explicit storyboards can set `crop_position: [0.7, 0.5]` on a sentence to favor
 the right side of a source; values run from 0 (left/top) to 1 (right/bottom).

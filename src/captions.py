@@ -74,7 +74,8 @@ def _groups(words, max_words=3, max_chars=14):
 
 
 def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
-              sentence_timings=None, script_sentences=None, end_overlay="", overlay_seconds=2.2):
+              sentence_timings=None, script_sentences=None, end_overlay="", overlay_seconds=2.2,
+              max_words=3, max_chars=14, caption_width=860):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -140,12 +141,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"{{\\an5\\pos({x},{y})\\fs{card_size}{anim}}}{card}")
         cards += 1
 
-    groups = _groups(words)
+    groups = _groups(words, max_words=max_words, max_chars=max_chars)
     for gi, g in enumerate(groups):
         g_start = g[0]["start"]
         next_start = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else duration
         g_end = min(duration, next_start, max(g_start + 0.12, g[-1]["end"] + 0.35))
-        group_size = _fit_size(" ".join(x["disp"] for x in g), font, font_size, 900, spacing=8)
+        group_size = _fit_size(" ".join(x["disp"] for x in g), font, font_size, caption_width, spacing=8)
         for wi, w in enumerate(g):
             a = w["start"] if wi else g_start
             b = min(duration, g[wi + 1]["start"]) if wi + 1 < len(g) else g_end

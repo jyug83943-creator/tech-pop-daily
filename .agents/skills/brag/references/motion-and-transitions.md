@@ -17,7 +17,8 @@ These controls are implemented in `src/render.py` and consumed by `src/storyboar
 
 | Field | Choices | Actual behavior |
 |---|---|---|
-| `motion` | `push`, `pull`, `hold` | Image-only, centered cosine-eased zoom or locked frame. Documentary cards limit zoom to 2.5%. |
+| `motion` | `push`, `pull`, `hold` | Centered cosine-eased camera zoom on images and video, or no added camera movement. Original footage action continues. |
+| `zoom_amount` | 0–0.12 | Per-shot camera amount; shared preset supplies the default. Documentary cards cap automatic zoom at 2.5%. |
 | `transition` | `cut`, `fade-in`, `dip` | Hard cut; 80 ms fade from black; or 120 ms fade in and 140 ms fade out. Applied inside each shot. |
 | `effect` | `none`, `focus`, `impact` | No extra effect; a soft vignette; or contrast emphasis with a two-frame translucent light accent. All applied before text. |
 | `start` | Nonnegative seconds | Exact source-video in-point, checked against available footage. |
@@ -25,7 +26,7 @@ These controls are implemented in `src/render.py` and consumed by `src/storyboar
 
 `fade-in` and `dip` are fades through black, not overlapping cross-dissolves. Scene duration comes from the recorded narration and is quantized to 30 fps; do not add unbudgeted transition time. Image motion does not animate the object itself. Video retains its original action and framing in documentary mode.
 
-`visuals.animated_edit: true` is the project default requested by the user. `render.direct_scenes` assigns alternating push/pull to images, a fade-in every third scene, focus effects and one impact accent on the penultimate shot. Storyboard fields override these choices, including `motion: hold` and `effect: none` for evidence that needs stillness. Captions and fact cards animate independently; the progress bar spans the video.
+`visuals.animated_edit: true` is the project default requested by the user. `render.direct_scenes` assigns alternating push/pull to images and video, the preset's fade rhythm, focus effects and one impact accent on the penultimate shot. Storyboard fields override these choices, including `motion: hold` and `effect: none` for evidence that needs stillness. Captions and fact cards animate independently; the progress bar spans the video. See [reusable-production.md](reusable-production.md) for shared editing and caption recipe controls.
 
 ## Choose a recipe
 

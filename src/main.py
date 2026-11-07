@@ -41,10 +41,9 @@ def main():
     while creative_id in recent_creatives:
         creative_id = (creative_id + 1) % 36
     template_id = creative_id % 6
-    caption_theme = (creative_id // 6) % 6
     if cfg.get("visuals", {}).get("documentary_layout"):
-        template_id, caption_theme = 0, 0
-    caption_y = 1380
+        template_id = 0
+    caption_theme = cfg["captions"]["theme"]
     history.setdefault("recent_creatives", []).append(creative_id)
     log(f"Creative package: template {template_id + 1}, caption theme {caption_theme + 1}")
     OUT.mkdir(exist_ok=True)
@@ -99,7 +98,7 @@ def main():
 
     # 5. captions
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
-                             total, work / "captions.ass", cap_y=caption_y, theme=caption_theme,
+                             total, work / "captions.ass", **creative.caption_options(cfg),
                              sentence_timings=voice["sentences"], script_sentences=script["sentences"],
                              end_overlay=("" if cfg.get("cartoon", {}).get("enabled") else cfg.get("engagement", {}).get("end_overlay", "")),
                              overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
