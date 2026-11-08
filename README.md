@@ -43,7 +43,7 @@ python -m src.editing_check
 ```
 
 The catalog contains design combinations, not 1,000 researched facts. Topic
-selection uses 67 research leads across all active categories. The editorial
+selection uses 64 research leads across all active categories. The editorial
 focus is the surprising reasons everyday technology looks and works this way,
 with a short device-specific joke as the signature. Measure 48-hour and 7-day
 results before treating a niche, style or joke as a proven performer.

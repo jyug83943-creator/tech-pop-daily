@@ -7,6 +7,7 @@ from imageio_ffmpeg import read_frames
 from PIL import Image
 
 from . import render
+from .creative import XFADE_TRANSITIONS
 from .common import ROOT, run
 
 
@@ -21,7 +22,7 @@ def check_transitions(destination=None):
         parts.append(render.render_scene({"kind": "image", "path": source, "motion": "hold",
                                           "effect": "none", "transition": "cut"}, .6, i, root))
     result = {}
-    for style in ("slide-left", "slide-right", "dissolve"):
+    for style in ("slide-left", "slide-right", "dissolve", *XFADE_TRANSITIONS):
         work = root / style
         work.mkdir(exist_ok=True)
         joined = render.transition_parts(parts, [{"transition": "cut"},
@@ -42,10 +43,11 @@ def check_transitions(destination=None):
             expected = (False, True) if style == "slide-left" else (True, False)
             if (incoming_left, incoming_right) != expected:
                 raise RuntimeError(f"Slide direction is wrong: {style}")
-        else:
+        elif style == "dissolve":
             average = middle.mean(axis=(0, 1))
             if not (average[0] > 40 and average[2] > 40):
                 raise RuntimeError("Dissolve did not blend the pictures")
+
         run(["ffmpeg", "-v", "error", "-i", str(joined[-1]), "-f", "null", "-"])
         sheet = Image.new("RGB", (648, 384))
         for index, frame in enumerate((frames[0], middle, frames[-1])):

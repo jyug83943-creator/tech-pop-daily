@@ -67,6 +67,32 @@ class ProductionTests(unittest.TestCase):
         repeated = render.direct_scenes(directed, load_config())
         self.assertEqual(repeated, directed)
 
+    def test_flow_director_paces_hook_long_shots_and_quick_transitions(self):
+        sources = [{"kind": "image"} for _ in range(6)]
+        durations = [2.0, 1.0, 3.0, 2.0, 2.0, 2.0]
+        directed = render.direct_scenes(sources, load_config(), durations)
+        self.assertEqual((directed[0]["motion"], directed[0]["motion_curve"]), ("push", "ease"))
+        self.assertGreaterEqual(directed[0]["zoom_amount"], .06)
+        self.assertEqual(directed[2]["motion"], "punch")
+        self.assertTrue(directed[3]["motion"].startswith("drift"))
+        self.assertLessEqual(directed[1]["transition_seconds"], .12)
+        long_run = render.direct_scenes([{"kind": "image"} for _ in range(6)], load_config(), [3.0] * 6)
+        motions = [m["motion"] for m in long_run]
+        self.assertFalse(any(x == y == "punch" for x, y in zip(motions, motions[1:])))
+        self.assertGreaterEqual(motions.count("punch"), 1)
+        self.assertEqual(sources, [{"kind": "image"}] * 6)
+        self.assertEqual(render.direct_scenes(directed, load_config(), durations), directed)
+
+    def test_new_camera_moves_and_shaped_transitions_render_valid_filters(self):
+        self.assertIn("cos(PI*", render.camera_zoom({"motion": "punch"}, 90))
+        self.assertEqual(render.camera_zoom({"motion": "drift-left", "zoom_amount": .04}, 90), "1+0.0600")
+        self.assertIn("(1-", render.camera_pan({"motion": "drift-right"}, 90))
+        self.assertIsNone(render.camera_pan({"motion": "push"}, 90))
+        with self.assertRaises(ValueError):
+            render.camera_zoom({"motion": "spin"}, 90)
+        from src import creative
+        self.assertTrue(set(creative.XFADE_TRANSITIONS) <= set(creative.TRANSITIONS))
+
     def test_cuts_stay_on_frames_without_accumulating_drift(self):
         voice = {"sentences": [{"start": 0.12 + i * 0.417} for i in range(60)]}
         total = 25.19

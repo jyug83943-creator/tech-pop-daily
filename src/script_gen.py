@@ -17,7 +17,7 @@ import time
 
 import requests
 
-from . import ideas, news, shorts_playbook
+from . import copyedit, ideas, news, shorts_playbook
 from .common import ASSETS, ROOT, log, user_agent
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -246,7 +246,7 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
     sents = script.get("sentences", [])
     if not sents:
         return 0, ["missing sentences"]
-    score, misses = 27, []
+    score, misses = 15, []
     hook = sents[0].get("text", "")
     hook_n = len(hook.split())
     if 5 <= hook_n <= 7:
@@ -286,6 +286,9 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
         score += 6
     else:
         misses.append("make the label short and meaningful")
+    craft, craft_misses = copyedit.craft_score(script)
+    score += craft
+    misses.extend(craft_misses)
     return min(score, 100), misses
 
 
@@ -442,6 +445,9 @@ Writing rules:
 - Make the ending loop smoothly back into sentence 1 whenever it can sound natural: the final thought should set up, complete, or reframe the opening so a replay feels continuous. Never force a confusing loop or repeat the hook word-for-word.
 - Make every sentence earn its place: hook, clue, escalation, reveal, consequence, or interaction. Remove throat-clearing, repeated facts, vague hype, and filler transitions.
 - Create curiosity with withheld context, not deception. Each new sentence must answer one question while opening the next; the late reveal must fully satisfy the promise made by the hook.
+- Credibility ("receipts"): within the first three sentences, plant one verifiable anchor taken from the SOURCE (a year, a named person, company or device, or a measured number) so the viewer feels the claim is checkable. Attribute the central claim once in plain speech ("{src_name} records that...") only if it fits in the word budget. Use exact qualifiers ("about", "reportedly", "according to") whenever the source does. Never sound more certain than the source. Say what the source documents ("records", "describes", "reports"); never imply the narrator tested, used, saw or verified anything personally. Keep the hook's count or number consistent with every later mention.
+- Intrigue ladder: sentence 1 opens ONE specific question the viewer wants answered (not a vague teaser). Around the middle, add a turn that breaks the viewer's first guess ("But that was not the real reason", only if the SOURCE supports it) so the question deepens instead of stalling. When the source allows, voice the plausible wrong guess once, as a quick pick-a-side beat, before the reveal; it invites replies without a begging call to action. Close with the answer plus one concrete detail the viewer can repeat to a friend.
+- Deliver the single strongest fact in the plainest, shortest words, with no hype adjectives ("incredible", "insane"); understatement makes a verified fact feel more credible, and the surprise carries itself.
 - Follow this video's assigned flow identity instead of defaulting to the same hook-explanation-summary formula. Let sentence lengths, transitions, and visual scale reflect its assigned pacing and narrator mode.
 - Vary sentence rhythm: mix very short punch lines with explanatory lines. Use one vivid comparison to everyday things only when the source supports both sides of it.
 - Deliver the promised answer before the ending. Use one short, natural invitation to subscribe or follow for the related discovery. A compact niche-specific follow strip is added by the editor, so never recite a list of commands. Mark the invitation kind=cta and factual sentences kind=fact. Never tease another part unless the episode brief explicitly provides it.
@@ -452,6 +458,7 @@ Writing rules:
   "onscreen": usually an empty string. For EXACTLY 2 or 3 of the strongest sentences, provide a 2-5 word knowledge card (max 32 characters) containing its key number, contrast, mechanism, or takeaway. It must add learning value, not repeat the headline.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
 {shorts_playbook.prompt_block(hook)}
+{copyedit.prompt_block()}
 - "tags": 8-12 lowercase search tags.
 - "discussion_question": one specific, friendly choice or redesign question about this story, ending in a question mark. No invented release dates or promises about another part.
 {extra_rules}
@@ -462,6 +469,69 @@ Writing rules:
 SOURCE:
 \"\"\"{article['text']}\"\"\""""
     return gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.65)
+
+
+def _normalize(s: dict) -> dict:
+    s["sentences"] = [
+        {"text": copyedit.polish(clean_sentence(x["text"])), "visual": x.get("visual", ""), "emoji": x.get("emoji", ""),
+         "onscreen": clean_sentence(x.get("onscreen", ""))[:32], "kind": x.get("kind", "fact")}
+        for x in s.get("sentences", []) if clean_sentence(x.get("text", ""))
+    ]
+    return s
+
+
+def _edit_prompt(cfg, article, draft, misses):
+    lo, hi = cfg["video"]["min_words"], cfg["video"]["max_words"]
+    count = sum(len(x['text'].split()) for x in draft['sentences'])
+    numbered = chr(10).join(f"{i + 1}. [{x['kind']}] {x['text']}" for i, x in enumerate(draft["sentences"]))
+    notes = chr(10).join(f"- {m}" for m in misses) or "- none flagged; still look for the weakest line"
+    return f"""You are the senior script editor of "{cfg['channel']['name']}". Below is a verified draft voiceover for a vertical Short.
+Make it measurably better for a scrolling viewer, without adding any fact that is not in the SOURCE.
+
+Title: {draft.get('title', '')}
+Draft:
+{numbered}
+
+Copy-desk notes to fix:
+{notes}
+
+Edit like this:
+- Sharpen the hook to the strangest true detail in 5-7 words. Cut any sentence that repeats another.
+- Replace abstract words with the concrete name, date or number already in the SOURCE.
+- Put the sharpest fact last; make each line at least as surprising as the one before.
+- Keep exactly one kind=humor sentence (if the draft has one), make it funnier through understatement or irony drawn from the facts.
+- HARD LENGTH LIMIT: the draft has {count} words. Your version must have {lo + 3}-{hi - 3} words in total (count them), 6-10 sentences, each 4-10 words. Tightening is fine, but replace every cut line with a concrete fact from the SOURCE so you stay inside the range. Keep kind=cta only if it exists.
+- Do not weaken accuracy: preserve dates, names, quantities and qualifiers. Do not invent quotes, motives or numbers.
+- Return the FULL script in the same JSON shape: usable=true, label, title ({shorts_playbook.TITLE_MIN}-{shorts_playbook.TITLE_MAX} chars), sentences with visual/emoji/onscreen/kind (keep 2-3 onscreen cards), claims (EVERY factual assertion with evidence copied word-for-word from the SOURCE, 8+ words), description, tags, product, discussion_question.
+- Keep the visual query for any sentence you did not change.
+
+{copyedit.prompt_block()}
+SOURCE:
+\"\"\"{article['text']}\"\"\""""
+
+
+def _editor_pass(cfg, art, draft, score, misses):
+    """Second model pass. The result only replaces the draft if it passes every validator and scores higher."""
+    if not cfg.get("content_strategy", {}).get("editor_pass", True):
+        return draft, score
+    try:
+        edited = gemini_json(_edit_prompt(cfg, art, draft, misses), SCRIPT_SCHEMA, cfg, temperature=0.5)
+    except RuntimeError as e:
+        log(f"  Editor pass skipped: {e}")
+        return draft, score
+    if not edited.get("usable", True):
+        return draft, score
+    edited = _normalize(edited)
+    problems = validate_script(edited, cfg, art["text"])
+    new_score, _ = quality_score(edited)
+    if problems or new_score <= score:
+        why = "; ".join(problems) if problems else f"score {new_score} <= {score}"
+        log(f"  Editor pass discarded ({why})")
+        return draft, score
+    for key in ("topic", "product"):
+        edited.setdefault(key, draft.get(key, ""))
+    log(f"  Editor pass improved quality {score} -> {new_score}")
+    return edited, new_score
 
 
 def _finish(s, art, category, fmt, source_label):
@@ -489,16 +559,17 @@ def _try_write(cfg, art, category, fmt, teaser):
         if not s.get("usable", False):
             log("  Writer said the article is not surprising enough")
             return None
-        s["sentences"] = [
-            {"text": clean_sentence(x["text"]), "visual": x.get("visual", ""), "emoji": x.get("emoji", ""),
-             "onscreen": clean_sentence(x.get("onscreen", ""))[:32], "kind": x.get("kind", "fact")}
-            for x in s["sentences"] if clean_sentence(x.get("text", ""))
-        ]
+        s = _normalize(s)
         problems = validate_script(s, cfg, art["text"])
         score, creative_misses = quality_score(s)
         if not problems and score > best_score:
             best, best_score = s, score
         # First two drafts must also close the loop (replay-friendly ending); the last draft accepts the best.
+        if not problems and (score < 96 or creative_misses):
+            s, score = _editor_pass(cfg, art, s, score, creative_misses)
+            creative_misses = quality_score(s)[1]
+            if score > best_score:
+                best, best_score = s, score
         loop_ok = attempt == 2 or not any("callback" in m for m in creative_misses)
         if not problems and loop_ok and score >= max(88, int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80))):
             s["quality_score"] = score

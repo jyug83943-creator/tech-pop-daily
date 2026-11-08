@@ -6,6 +6,7 @@ import re
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from .creative import XFADE_TRANSITIONS
 from .common import ASSETS, FONTS, ffprobe_duration, find_emoji_font, log, run
 
 W, H, FPS = 1080, 1920, 30
@@ -64,18 +65,24 @@ def emoji_png(emoji, out_path, size=470):
     return out_path
 
 
-def direct_scenes(scenes, cfg):
+def direct_scenes(scenes, cfg, durations=None):
     """Give every new edit motion, a transition rhythm and one visual accent.
 
     Explicit storyboard choices win. Return copies so callers retain their inputs.
+    With shot durations the director also paces the flow: a stronger eased push on
+    the hook, a punch-in on shots that would otherwise sit still for 2.6 s+, an
+    occasional sideways drift, and shorter transitions on quick shots.
     """
     settings = cfg.get("visuals", {})
     from .creative import configure
     edit = configure(cfg)["editing"]
     animated = settings.get("animated_edit", True)
     directed = []
+    count = len(scenes)
+    last = None
     for i, source in enumerate(scenes):
         media = dict(source)
+        dur = durations[i] if durations and i < len(durations) else None
         if settings.get("documentary_layout") and media["kind"] in ("image", "video"):
             media["preserve_frame"] = True
         if settings.get("fullscreen") and media["kind"] in ("image", "video"):
@@ -85,34 +92,72 @@ def direct_scenes(scenes, cfg):
         transition = (cycle[(i - 1) % len(cycle)] if animated and i > 0 and cycle else
                       "fade-in" if animated and fade_every and i > 0 and i % fade_every == 0 else "cut")
         media.setdefault("transition", transition)
-        media.setdefault("transition_seconds", edit["transition_seconds"])
+        quick = animated and dur is not None and dur < 1.4
+        media.setdefault("transition_seconds", min(edit["transition_seconds"], .12) if quick else edit["transition_seconds"])
         if media["kind"] in ("image", "video"):
-            media.setdefault("motion", ("push" if i % 2 == 0 else "pull") if animated else "hold")
-            media.setdefault("zoom_amount", min(edit["zoom_amount"], .025) if media.get("preserve_frame") else edit["zoom_amount"])
-            media.setdefault("motion_curve", edit["camera_curve"])
-        if media["kind"] in ("image", "video"):
-            media.setdefault("effect", "impact" if animated and i == max(0, len(scenes) - 2) else "none")
+            motion = ("push" if i % 2 == 0 else "pull") if animated else "hold"
+            curve = edit["camera_curve"]
+            boost = 0
+            if animated and dur is not None:
+                if i == 0:
+                    motion, curve, boost = "push", "ease", .06  # hook: decisive move in the first second
+                elif dur >= 2.6 and (i < count - 1 or dur >= 3.5) and last != "punch":
+                    motion = "punch"
+                elif i % 4 == 3 or (dur >= 2.6 and i < count - 1):
+                    motion = "drift-left" if (i // 2) % 2 == 0 else "drift-right"
+            media.setdefault("motion", motion)
+            last = media["motion"]
+            amount = max(edit["zoom_amount"], boost)
+            media.setdefault("zoom_amount", min(amount, .025) if media.get("preserve_frame") else amount)
+            media.setdefault("motion_curve", curve)
+            media.setdefault("effect", "impact" if animated and i == max(0, count - 2) else "none")
         directed.append(media)
     return directed
 
 
+CAMERA_MOTIONS = ("push", "pull", "hold", "punch", "drift-left", "drift-right")
+
+
+def _camera_progress(media, frames):
+    curve = media.get("motion_curve", "linear")
+    if curve not in ("linear", "ease"):
+        raise ValueError("motion_curve must be linear or ease")
+    progress = f"min(on/{max(1, frames - 1)},1)"
+    return f"(0.5-0.5*cos(PI*{progress}))" if curve == "ease" else progress
+
+
 def camera_zoom(media, frames, fallback=.04):
-    """Shared frame-timed camera curve for photos and footage; hold adds no zoom."""
+    """Shared frame-timed camera curve for photos and footage; hold adds no zoom.
+
+    punch: a six-frame snap-in at mid-shot, a pattern interrupt for long shots.
+    drift-*: constant slight zoom while camera_pan travels across the frame.
+    """
     motion = media.get("motion", "push")
-    if motion not in ("push", "pull", "hold"):
+    if motion not in CAMERA_MOTIONS:
         raise ValueError(f"Unsupported camera motion: {motion}")
     amount = media.get("zoom_amount", fallback)
     if (isinstance(amount, bool) or not isinstance(amount, (int, float))
             or not math.isfinite(amount) or not 0 <= amount <= .12):
         raise ValueError("zoom_amount must be a number between 0 and 0.12")
-    curve = media.get("motion_curve", "linear")
-    if curve not in ("linear", "ease"):
-        raise ValueError("motion_curve must be linear or ease")
-    progress = f"min(on/{max(1, frames - 1)},1)"
-    if curve == "ease":
-        progress = f"(0.5-0.5*cos(PI*{progress}))"
+    progress = _camera_progress(media, frames)
+    if motion == "punch":
+        start = max(0, frames // 2 - 3)
+        snap = f"min(max((on-{start})/6,0),1)"
+        return f"1+{max(amount, .05):.4f}*(0.5-0.5*cos(PI*{snap}))"
+    if motion.startswith("drift"):
+        return f"1+{max(amount, .06):.4f}"
     return {"push": f"1+{amount:.4f}*{progress}",
             "pull": f"1+{amount:.4f}*(1-{progress})", "hold": "1"}[motion]
+
+
+def camera_pan(media, frames):
+    """Horizontal zoompan x expression for drift motions; None keeps the frame centred."""
+    motion = media.get("motion", "push")
+    if motion not in ("drift-left", "drift-right"):
+        return None
+    progress = _camera_progress(media, frames)
+    travel = progress if motion == "drift-left" else f"(1-{progress})"
+    return f"(iw-iw/zoom)*{travel}"
 
 
 def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
@@ -131,7 +176,8 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         transition = 2
     if "transition" in media:
         try:
-            transition = {"cut": 0, "fade-in": 1, "dip": 2, "slide-left": 0, "slide-right": 0, "dissolve": 0}[media["transition"]]
+            transition = ({"cut": 0, "fade-in": 1, "dip": 2, "slide-left": 0, "slide-right": 0, "dissolve": 0}
+                          | dict.fromkeys(XFADE_TRANSITIONS, 0))[media["transition"]]
         except KeyError:
             raise ValueError(f"Unsupported transition: {media['transition']}") from None
     if transition == 0:
@@ -158,8 +204,9 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
             frames = max(1, round(dur * FPS))
             z = camera_zoom(media, frames, .025 if media.get("preserve_frame") else .04)
             if z != "1":
+                pan = camera_pan(media, frames) or "iw/2-iw/zoom/2"
                 archive_motion = (f",scale={W * 2}:{H * 2}:flags=lanczos,"
-                                  f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+                                  f"zoompan=z='{z}':x='{pan}':y='ih/2-ih/zoom/2'"
                                   f":d=1:s={W}x{H}:fps={FPS}")
         pre = []
         if media.get("start") is not None:
@@ -205,6 +252,8 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         x = {"center": "iw/2-(iw/zoom/2)", "left": "(iw-iw/zoom)*on/{f}",
              "right": "(iw-iw/zoom)*(1-on/{f})", "rise": "iw/2-(iw/zoom/2)"}[motion].format(f=max(frames, 1))
         y = "(ih-ih/zoom)*(1-on/{})".format(max(frames, 1)) if motion == "rise" else "ih/2-(ih/zoom/2)"
+        if directed_motion is not None:
+            x = camera_pan(media, frames) or x
         vf = (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}'"
               f":d=1:s={W}x{H}:fps={FPS},eq=saturation={rng.uniform(1.02, 1.15):.2f}:contrast=1.04"
               f"{scene_effect}{scene_fade},setsar=1,format=yuv420p")
@@ -254,7 +303,7 @@ def transition_parts(parts, scenes, durations, workdir):
     result = list(parts)
     for i in range(1, len(parts)):
         style = scenes[i].get("transition", "cut")
-        if style not in ("slide-left", "slide-right", "dissolve"):
+        if style not in ("slide-left", "slide-right", "dissolve", *XFADE_TRANSITIONS):
             continue
         seconds = scenes[i].get("transition_seconds", .18)
         if not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or not .067 <= seconds <= .35:
@@ -263,7 +312,15 @@ def transition_parts(parts, scenes, durations, workdir):
         still = workdir / f"transition_{i:02d}.png"
         run(["ffmpeg", "-y", "-v", "error", "-sseof", str(-1 / FPS), "-i", str(parts[i - 1]),
              "-frames:v", "1", str(still)])
-        if style == "dissolve":
+        hold = []
+        if style in XFADE_TRANSITIONS:
+            # xfade needs both inputs on one timebase; the held still outlasts the blend.
+            norm = f"fps={FPS},settb=1/{FPS},format=yuv420p"
+            filters = (f"[0:v]{norm}[a];[1:v]{norm}[b];"
+                       f"[a][b]xfade=transition={XFADE_TRANSITIONS[style]}:duration={seconds:.6f}:offset=0,"
+                       "format=yuv420p[v]")
+            hold = ["-t", f"{seconds + .2:.3f}"]
+        elif style == "dissolve":
             filters = (f"[1:v]format=rgba,fade=t=in:st=0:d={seconds:.6f}:alpha=1[incoming];"
                        "[0:v][incoming]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]")
         else:
@@ -271,7 +328,7 @@ def transition_parts(parts, scenes, durations, workdir):
             x = f"{sign}W*max(0,1-t/{seconds:.6f})"
             filters = f"[0:v][1:v]overlay=x='{x}':y=0:shortest=1:format=auto,format=yuv420p[v]"
         target = workdir / f"joined_{i:02d}.mp4"
-        run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(still),
+        run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), *hold, "-i", str(still),
              "-i", str(parts[i]), "-filter_complex", filters, "-map", "[v]", "-an",
              "-frames:v", str(max(1, round(durations[i] * FPS))), *X264, str(target)])
         result[i] = target
@@ -290,7 +347,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     if abs(sum(scene_durs) - total) > 1 / FPS + 1e-6:
         raise ValueError("Scene durations do not cover the narration")
     log("Rendering scenes…")
-    scenes = direct_scenes(scenes, cfg)
+    scenes = direct_scenes(scenes, cfg, scene_durs)
     parts = [render_scene(m, d, i, workdir, style_seed, template_id)
              for i, (m, d) in enumerate(zip(scenes, scene_durs))]
     parts = transition_parts(parts, scenes, scene_durs, workdir)
@@ -309,7 +366,8 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
         overlay = cartoon.render(tts, total, workdir, options=cfg.get("cartoon", {}))
         cartoon_input = ["-i", str(overlay)]
         cartoon_filter = f"[5:v]settb=1/{FPS},setpts=N[toon];[v0b][toon]overlay=0:0:eof_action=repeat:format=auto[vbase];"
-        voice_path, mix_gain, _ = cartoon_audio.build_mix(tts, music, total, workdir)
+        voice_path, mix_gain, _ = cartoon_audio.build_mix(tts, music, total, workdir,
+                                                        [m.get("transition", "cut") for m in scenes])
     vol = float(cfg["music"].get("volume", 0.16))
     music_in = ["-i", str(music["path"])] if music.get("generated") else ["-stream_loop", "-1", "-i", str(music["path"])]
     T = f"{total:.3f}"

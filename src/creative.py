@@ -15,7 +15,10 @@ from pathlib import Path
 from .common import ASSETS, slugify
 
 
-TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve")
+# Shaped reveals rendered with ffmpeg xfade over the previous shot's held last frame.
+XFADE_TRANSITIONS = {"wipe": "wipeleft", "zoom": "zoomin", "iris": "circleopen",
+                     "pixelize": "pixelize", "flash": "fadewhite", "whip": "hblur"}
+TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve", *XFADE_TRANSITIONS)
 EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3, "transition_cycle": [], "transition_seconds": .18,
                  "camera_curve": "linear"}
 CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "y": 1380,
@@ -112,8 +115,7 @@ def for_reel(cfg, identity, recent=(), preset=None):
                                entrance=recipe["entrance"], pattern=recipe["pattern"])
     result["cartoon"].update(accent=accent, secondary=secondary, tunic=secondary,
                               seed=int(hashlib.sha256(str(identity).encode()).hexdigest()[:6], 16))
-    cycle = ["slide-left", "dissolve", "slide-right", "dissolve"]
-    rng.shuffle(cycle)
+    cycle = rng.sample(["slide-left", "slide-right", "dissolve", "wipe", "zoom", "iris", "whip", "flash", "pixelize"], 6)
     result["editing"]["transition_cycle"] = cycle
     profiles = cfg.get("voice", {}).get("profiles", [])
     if profiles:

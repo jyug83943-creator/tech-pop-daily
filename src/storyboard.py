@@ -113,7 +113,7 @@ def produce(plan, records, work, cfg):
             if media["start"] + dur > render.ffprobe_duration(media["path"]):
                 raise ValueError(f"Clip {i} exceeds available footage")
         scenes.append(media)
-    scenes = render.direct_scenes(scenes, cfg)
+    scenes = render.direct_scenes(scenes, cfg, durs)
     check = shorts_playbook.predict(script, durs, total)
     log(f"Edit check: {check['status']}; {total:.1f}s; {len(scenes)} shots")
     track = music.get_music(total, work, 196911)

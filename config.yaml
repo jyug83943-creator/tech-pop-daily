@@ -25,6 +25,7 @@ content_strategy:
   subscribe_message: "Subscribe for the hidden history of everyday tech."
   follow_message: "Follow for the hidden history of everyday tech."
   minimum_quality_score: 80
+  editor_pass: true  # second Gemini pass sharpens valid drafts; kept only if claims stay source-backed and score rises
   series_tag: "TECH CURIOSITIES"
   formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin"]
   priority_angles:

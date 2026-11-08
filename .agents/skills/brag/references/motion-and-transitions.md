@@ -17,10 +17,12 @@ These controls are implemented in `src/render.py` and consumed by `src/storyboar
 
 | Field | Choices | Actual behavior |
 |---|---|---|
-| `motion` | `push`, `pull`, `hold` | Centered cosine-eased camera zoom on images and video, or no added camera movement. Original footage action continues. |
+| `motion` | `push`, `pull`, `hold` | Camera zoom on images and video (linear, or cosine-eased with `motion_curve: ease`), or no added camera movement. Original footage action continues. |
+| `motion` | `punch`, `drift-left`, `drift-right` | `punch`: six-frame snap-in at mid-shot, a pattern interrupt for long shots. `drift-*`: slight constant zoom while the camera pans across the frame. |
 | `zoom_amount` | 0–0.12 | Per-shot camera amount; shared preset supplies the default. Documentary cards cap automatic zoom at 2.5%. |
 | `transition` | `cut`, `fade-in`, `dip` | Hard cut; 80 ms fade from black; or 120 ms fade in and 140 ms fade out. Applied inside each shot. |
 | `transition` | `slide-left`, `slide-right`, `dissolve` | Reveal the incoming shot over the previous shot's held final frame. Runs inside the incoming duration, before captions and cartoons. |
+| `transition` | `wipe`, `zoom`, `iris`, `pixelize`, `flash`, `whip` | Shaped reveals (ffmpeg xfade: wipe, zoom-in, circle open, pixelize, white flash, horizontal blur) over the previous shot's held final frame, inside the incoming duration. Cartoon audio adds a low thump under `zoom`, `iris`, `pixelize` and `flash`. |
 | `transition_seconds` | 0.067–0.35 | Reveal duration, default 0.18 seconds; capped to fit the shot. |
 | `effect` | `none`, `focus`, `impact` | No extra effect; a soft vignette; or contrast emphasis with a two-frame translucent light accent. All applied before text. |
 | `start` | Nonnegative seconds | Exact source-video in-point, checked against available footage. |
@@ -28,7 +30,7 @@ These controls are implemented in `src/render.py` and consumed by `src/storyboar
 
 `fade-in` and `dip` are fades through black, not overlapping cross-dissolves. Scene duration comes from the recorded narration and is quantized to 30 fps; do not add unbudgeted transition time. Image motion does not animate the object itself. Video retains its original action and framing in documentary mode.
 
-`visuals.animated_edit: true` is the project default requested by the user. `render.direct_scenes` assigns alternating push/pull to images and video, the resolved transition cycle and one impact accent on the penultimate shot. Other shots keep a clean picture by default. Storyboard fields override these choices, including `motion: hold` and `effect: none` for evidence that needs stillness. Captions and fact cards animate independently; the progress bar spans the video. See [reusable-production.md](reusable-production.md) for shared editing and caption recipe controls.
+`visuals.animated_edit: true` is the project default requested by the user. `render.direct_scenes` assigns alternating push/pull to images and video, the resolved transition cycle and one impact accent on the penultimate shot. Other shots keep a clean picture by default. When shot durations are known (main, storyboard and `render_video` pass them) the director also paces the flow: the hook gets an eased push of at least 6%, shots of 2.6 s or more (except the last) get a `punch`, every fourth shot drifts sideways, and shots under 1.4 s use transitions of at most 0.12 s. Storyboard fields override these choices, including `motion: hold` and `effect: none` for evidence that needs stillness. Captions and fact cards animate independently; the progress bar spans the video. See [reusable-production.md](reusable-production.md) for shared editing and caption recipe controls.
 
 ## Choose a recipe
 

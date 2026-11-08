@@ -9,7 +9,7 @@ import soundfile as sf
 from .common import ASSETS, run
 
 
-def build_mix(voice, music, total, work):
+def build_mix(voice, music, total, work, transitions=None):
     sr = 48000
     size = round(total * sr)
     rng = np.random.default_rng(196911)
@@ -26,6 +26,9 @@ def build_mix(voice, music, total, work):
         whoosh = noise * np.sin(np.pi * t / .32) ** 2
         if i == len(voice["sentences"]) - 2:
             whoosh += .2 * np.sin(2 * np.pi * 1046 * t) * np.exp(-t * 12)
+        style = transitions[i] if transitions and i < len(transitions) else None
+        if style in ("flash", "iris", "pixelize", "zoom"):  # low thump marks the bigger reveals
+            whoosh += .3 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 14)
         end = min(size, start + length)
         sfx[start:end] += whoosh[:end-start].astype(np.float32)
     sf.write(work / "cartoon-sfx.wav", sfx, sr, subtype="PCM_24")

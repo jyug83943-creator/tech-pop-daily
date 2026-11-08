@@ -102,6 +102,17 @@ def loop_echo(script: dict) -> bool:
     return bool(_content_words(sents[0].get("text", "")) & _content_words(sents[-1].get("text", "")))
 
 
+def has_receipt(sents: list[dict]) -> bool:
+    """True when the first 3 sentences carry a checkable anchor: a number/year or a proper name after word 1."""
+    for s in sents[:3]:
+        words = s.get("text", "").split()
+        if any(re.search(r"\d", w) for w in words):
+            return True
+        if any(w[:1].isupper() and w.lower().strip(".,!?\"'") not in {"i", "it", "this", "that", "the"} for w in words[1:]):
+            return True
+    return False
+
+
 def keyword_in_lead(script: dict, description: str | None = None) -> bool:
     """Main title keyword (first content word) appears in the first 125 characters of the description."""
     words = [w for w in re.findall(r"[A-Za-z0-9]+", script.get("title", "")) if len(w) >= 4 and w.lower() not in _STOP]
@@ -146,8 +157,14 @@ def predict(script: dict, durs: list[float], total: float) -> dict:
         notes.append("compare this length against the channel's own retention; duration alone does not predict reach")
     if not loop_echo(script):
         notes.append("closing line does not echo the hook, so a replay will not feel seamless")
+    if sents and not has_receipt(sents):
+        notes.append("no checkable anchor (year, number or proper name) in the first 3 sentences; add one source-backed detail for credibility")
     if not keyword_in_lead(script):
         notes.append("title keyword is missing from the first 125 description characters")
+    from . import copyedit
+    for issue in copyedit.lint(script)[:3]:
+        where = f"sentence {issue['index'] + 1}: " if issue["index"] >= 0 else ""
+        notes.append(f"copy edit - {where}{issue['message']}")
     status = "PASS" if not risks else "WARN"
     return {"status": status, "risks": risks, "fixes": fixes, "notes": notes, "seconds": round(total, 1),
             "length_zone": zone, "in_sweet_spot": SWEET_SPOT_SECONDS[0] <= total <= SWEET_SPOT_SECONDS[1]}
