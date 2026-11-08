@@ -6,8 +6,8 @@ from PIL import Image
 
 from .cartoon import render
 from .common import ASSETS, ROOT, run
-from .creative import cartoon_settings
-from .editing_check import check_transitions, check_master_timeline
+from .creative import CARTOON_PROPS, cartoon_settings
+from .editing_check import check_transitions, check_master_timeline, check_looks
 
 
 def main():
@@ -27,7 +27,8 @@ def main():
     voice = {"sentences": [{"start": 0}, {"start": 1.2}, {"start": 2.4}]}
     result = {"ffmpeg": "pass", "assets": "pass", "transitions": check_transitions(), "props": {}}
     result["master_timeline"] = check_master_timeline()
-    for prop in ("chip", "mouse", "network", "screen"):
+    result["looks"] = check_looks()
+    for prop in CARTOON_PROPS:
         work = destination / prop
         options = cartoon_settings({"visuals": {"fullscreen": True}, "cartoon": {"prop": prop}},
                                    {"sentences": [{"text": "The device."}, {"text": "The network."},

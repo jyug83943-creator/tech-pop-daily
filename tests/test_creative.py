@@ -16,7 +16,8 @@ class ReusableCreativeTests(unittest.TestCase):
         cfg = load_config()
         before = copy.deepcopy(cfg)
         for topic, prop in [("Computer mouse", "mouse"), ("Early internet", "network"),
-                            ("Display history", "screen"), ("Apollo memory", "chip")]:
+                            ("Display history", "screen"), ("Apollo memory", "chip"),
+                            ("Trojan Room coffee pot", "coffee")]:
             self.assertEqual(creative.cartoon_settings(cfg, {"topic": topic})["prop"], prop)
         chosen = creative.configure(cfg, {"creative": {"preset": "playful-tech", "cartoon": {"seed": 19}}})
         self.assertEqual(chosen["cartoon"]["seed"], 19)

@@ -274,7 +274,8 @@ be mistaken for the new script.
 ## Cloud validation
 
 Every push and pull request runs `Validate production system`: regression tests,
-FFmpeg/font checks, and real Chromium renders of all four animated props. It uses
+FFmpeg/font checks, every rotating grade/frame combination, and real Chromium
+renders of all five animated props (including coffee). It uses
 no publishing credentials. Download `production-system-check` from the Actions run
 for the contact sheets and JSON evidence. Run `python -m src.cloud_check` locally
 for the same smoke check. Browser dependencies are pinned in `package-lock.json`;

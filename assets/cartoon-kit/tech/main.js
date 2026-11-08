@@ -42,6 +42,7 @@ const outfit={tunic:design.tunic||'#38b6d9',skin:design.skin||'#ffe2c2',hair:'#2
 // An intentionally schematic device, not a reconstruction of historical hardware.
 function makeDevice(kind){
 const device = new THREE.Group();device.position.set(260,-660,30);stage.add(device);
+if(kind==='coffee')return makeCoffee(device);
 const geometry=kind==='mouse'?new THREE.SphereGeometry(95,24,16):kind==='network'?new THREE.IcosahedronGeometry(100,1):new THREE.BoxGeometry(kind==='screen'?255:200,150,55);
 const body = new THREE.Mesh(geometry,new THREE.MeshToonMaterial({color:kind==='mouse'?secondary:'#1d394e',wireframe:kind==='network'}));device.add(body);
 if(kind==='mouse')body.scale.set(.8,1.12,.48);
@@ -68,7 +69,49 @@ if(kind==='screen'){
 }
 return {device,cells};
 }
-const devices=Object.fromEntries(['chip','mouse','network','screen'].map(kind=>[kind,makeDevice(kind)]));
+// "Brewster": a cartoon glass coffee carafe with eyes and steam. A character, not the historical pot.
+function makeCoffee(device){
+const outline=new THREE.LineBasicMaterial({color:'#241726'});
+const profile=[[0,-95],[78,-95],[96,-60],[100,-10],[88,30],[62,62],[52,82],[56,96],[0,96]].map(([x,y])=>new THREE.Vector2(x,y));
+const glass=new THREE.Mesh(new THREE.LatheGeometry(profile,32),new THREE.MeshToonMaterial({color:'#cfe9ff',transparent:true,opacity:.42,depthWrite:false}));
+device.add(glass);
+const fillProfile=[[0,-90],[74,-90],[91,-58],[95,-15],[0,-15]].map(([x,y])=>new THREE.Vector2(x,y));
+const coffee=new THREE.Mesh(new THREE.LatheGeometry(fillProfile,32),new THREE.MeshToonMaterial({color:'#5a3220'}));device.add(coffee);
+const surface=new THREE.Mesh(new THREE.CircleGeometry(95,32),new THREE.MeshToonMaterial({color:'#8a5232'}));
+surface.rotation.x=-Math.PI/2;surface.position.y=-15;device.add(surface);
+const lid=new THREE.Mesh(new THREE.CylinderGeometry(60,58,26,32),new THREE.MeshToonMaterial({color:'#241726'}));lid.position.y=104;device.add(lid);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(16,16,10),new THREE.MeshToonMaterial({color:accent}));knob.position.y=124;device.add(knob);
+const band=new THREE.Mesh(new THREE.TorusGeometry(62,7,8,32),new THREE.MeshToonMaterial({color:'#241726'}));band.rotation.x=Math.PI/2;band.position.y=66;device.add(band);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(55,13,10,24,Math.PI),new THREE.MeshToonMaterial({color:'#241726'}));
+handle.rotation.z=-Math.PI/2;handle.position.set(98,10,0);device.add(handle);
+const spout=new THREE.Mesh(new THREE.ConeGeometry(16,34,12),new THREE.MeshToonMaterial({color:'#cfe9ff',transparent:true,opacity:.6}));
+spout.rotation.z=Math.PI/2.6;spout.position.set(-62,86,0);device.add(spout);
+glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry,40),outline));
+const eyes=[];
+for(const x of [-30,30]){
+ const white=new THREE.Mesh(new THREE.SphereGeometry(21,16,12),new THREE.MeshToonMaterial({color:'#ffffff'}));
+ white.scale.z=.5;white.position.set(x,28,92);device.add(white);
+ const pupil=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshBasicMaterial({color:'#241726'}));
+ pupil.position.set(x,26,104);device.add(pupil);eyes.push({white,pupil,x});
+}
+const steam=[];
+for(let i=0;i<4;i++){
+ const puff=new THREE.Mesh(new THREE.SphereGeometry(18,12,8),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.6,depthWrite:false}));
+ device.add(puff);steam.push(puff);
+}
+return {device,cells:[],coffee:{eyes,steam}};
+}
+function animateCoffee(parts,f,blink){
+ parts.eyes.forEach((e,i)=>{
+  e.white.scale.y=blink?.12:1;e.pupil.visible=!blink;
+  e.pupil.position.x=e.x+Math.sin(f*.04+i*.3)*6;e.pupil.position.y=26+Math.cos(f*.03)*3;
+ });
+ parts.steam.forEach((p,i)=>{
+  const t=((f*.012)+i/parts.steam.length)%1;
+  p.position.set(Math.sin(t*6+i)*16,140+t*150,0);p.scale.setScalar(.6+t*1.1);p.material.opacity=.65*(1-t);
+ });
+}
+const devices=Object.fromEntries(['chip','mouse','network','screen','coffee'].map(kind=>[kind,makeDevice(kind)]));
 const orbit=[];
 for(let i=0;i<7;i++){
  const p=new THREE.Mesh(new THREE.SphereGeometry(6,8,6),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.7}));stage.add(p);orbit.push(p);
@@ -94,7 +137,8 @@ window.renderFrame=(f)=>{
  const side=s.side==='right'?-1:s.side==='left'?1:(shot%2===0?1:-1);
  const kind=s.prop||design.prop||'chip';
  Object.entries(devices).forEach(([name,item])=>{item.device.visible=name===kind;});
- const {device,cells}=devices[kind]||devices.chip;
+ const {device,cells,coffee}=devices[kind]||devices.chip;
+ if(coffee)animateCoffee(coffee,f,blink);
  const shape=[shot,blink,Math.round(life.bob*500),Math.round(life.headTilt*2),Math.round(life.tilt*2)].join('|');
  if(shape!==lastKey){
   ctx.clearRect(0,0,600,1000);

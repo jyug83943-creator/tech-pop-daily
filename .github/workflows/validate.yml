@@ -30,7 +30,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Regression tests
         run: python -m unittest discover -s tests -v -b
-      - name: Render all four cartoon props and check production tools
+      - name: Render all supported cartoon props and check production tools
         run: python -m src.cloud_check
       - name: Keep browser check evidence
         if: always()
@@ -43,6 +43,7 @@ jobs:
             .runtime/editing-check/result.json
             .runtime/editing-check/master-check.mp4
             .runtime/editing-check/*/transition-check.jpg
+            .runtime/editing-check/look-*.jpg
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7

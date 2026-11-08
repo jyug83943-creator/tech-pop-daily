@@ -105,8 +105,10 @@ def produce(plan, records, work, cfg):
             if field in sentence:
                 media[field] = sentence[field]
         if media["kind"] == "image":
+            # "framing": "card" keeps a small or detailed source whole instead of cropping it full-bleed.
+            fullscreen = cfg.get("visuals", {}).get("fullscreen") and sentence.get("framing") != "card"
             media["path"] = visuals.compose_still(media["path"], work / f"still_{i}.jpg",
-                                                 -2 if cfg.get("visuals", {}).get("fullscreen") else -1,
+                                                 -2 if fullscreen else -1,
                                                  media.get("crop_position", (.5, .5)))
         else:
             media["start"] = sentence.get("start", 0)

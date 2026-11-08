@@ -11,6 +11,27 @@ from .creative import XFADE_TRANSITIONS
 from .common import ROOT, run
 
 
+def check_looks(destination=None):
+    """Compile every rotating grade/frame with FFmpeg before it reaches a daily render."""
+    from .creative import FRAMES, GRADES, look_filter
+    root = Path(destination) if destination else ROOT / ".runtime/editing-check"
+    root.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for grade in GRADES:
+        for frame in FRAMES:
+            recipe = {"grade": grade, "frame": frame, "palette": 0}
+            output = root / f"look-{grade}-{frame}.jpg"
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                 "testsrc2=size=1080x1920:rate=30", "-vf",
+                 look_filter({"creative": {"recipe": recipe}}) + ",scale=270:480",
+                 "-frames:v", "1", str(output)])
+            with Image.open(output) as image:
+                if image.size != (270, 480) or image.getbbox() is None:
+                    raise RuntimeError(f"Missing graded picture: {grade}/{frame}")
+            result[f"{grade}/{frame}"] = "PASS"
+    return result
+
+
 def check_transitions(destination=None):
     root = Path(destination) if destination else ROOT / ".runtime/editing-check"
     root.mkdir(parents=True, exist_ok=True)

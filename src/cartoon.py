@@ -124,7 +124,7 @@ def main():
     parser.add_argument("work", type=Path)
     parser.add_argument("--stills", action="store_true")
     parser.add_argument("--preset", choices=("kinetic-tech", "cinematic-tech", "playful-tech"))
-    parser.add_argument("--prop", choices=("auto", "chip", "mouse", "network", "screen"))
+    parser.add_argument("--prop", choices=("auto", "chip", "mouse", "network", "screen", "coffee"))
     parser.add_argument("--topic", default="")
     args = parser.parse_args()
     voice = json.loads((args.work / "voice_timings.json").read_text(encoding="utf-8"))

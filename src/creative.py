@@ -198,16 +198,20 @@ def caption_options(cfg):
             "headline_style": options["headline_style"], "headline_seconds": options["headline_seconds"]}
 
 
+CARTOON_PROPS = ("chip", "mouse", "network", "screen", "coffee")
+
+
 def cartoon_settings(cfg=None, script=None):
     cfg = configure(cfg or {})
     options = dict(cfg["cartoon"])
     prop = options.get("prop", "auto")
     if prop == "auto":
         text = " ".join(str((script or {}).get(k, "")) for k in ("topic", "title", "category")).lower()
-        prop = ("mouse" if re.search(r"\b(mouse|mice)\b", text) else
+        prop = ("coffee" if re.search(r"\b(coffee|coffeepot)\b", text) else
+                "mouse" if re.search(r"\b(mouse|mice)\b", text) else
                 "network" if re.search(r"\b(network|internet|web|wireless|email|messaging)\b", text) else
                 "screen" if re.search(r"\b(screen|monitor|display|browser|software)\b", text) else "chip")
-    if prop not in ("chip", "mouse", "network", "screen"):
+    if prop not in CARTOON_PROPS:
         raise ValueError(f"Unknown cartoon prop: {prop}")
     options.update(prop=prop, fullscreen=cfg.get("visuals", {}).get("fullscreen", False))
     if (script or {}).get("sentences"):
@@ -222,7 +226,7 @@ def cartoon_settings(cfg=None, script=None):
             beat = {"prop": beat_prop, "pose": poses[i % len(poses)],
                     "expression": expressions[i % len(expressions)], "side": "left" if i % 2 == 0 else "right"}
             beat.update(sentence.get("cartoon", {}))
-            if (beat["prop"] not in ("chip", "mouse", "network", "screen")
+            if (beat["prop"] not in CARTOON_PROPS
                     or beat["pose"] not in ("up", "point", "thumb", "hip", "hang", "wave", "temple", "cross")
                     or beat["expression"] not in ("shock", "neutral", "smile", "grin")
                     or beat["side"] not in ("left", "right")):
