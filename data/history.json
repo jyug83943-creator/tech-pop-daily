@@ -829,6 +829,35 @@
    "format": "the twist",
    "upload_blocked": true,
    "visual_check": "WARN"
+  },
+  {
+   "date": "2026-11-08 13:03",
+   "topic": "PowerBook 100",
+   "title": "PowerBook 100 Layout Origin",
+   "origin": "gemini",
+   "file": "20261108_125721_powerbook-100.mp4",
+   "video_id": "RuidvtWIo2w",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/PowerBook_100",
+   "quality_score": 80,
+   "creative_id": 21,
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 0,
+    "entrance": 5,
+    "pattern": "shadow",
+    "humor": "a relatable everyday comparison",
+    "seed": "20261108_125721-21",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Would you prefer a modern trackpad or the vintage PowerBook trackball?",
+   "shorts_check": "PASS",
+   "seconds": 19.2,
+   "category": "surprising laptop and PC design history",
+   "format": "myth versus reality",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1229,10 +1258,16 @@
   "cm6963942",
   "cm7721853",
   "cm17911044",
-  "cm22948476"
+  "cm22948476",
+  "cm152817119",
+  "cm1685321",
+  "cm1689502",
+  "cm2105185",
+  "cm23136728",
+  "cm47086785",
+  "wikiNone"
  ],
  "recent_creatives": [
-  1,
   19,
   16,
   26,
@@ -1255,7 +1290,8 @@
   8,
   26,
   5,
-  11
+  11,
+  21
  ],
  "recent_styles": [
   {
@@ -1277,6 +1313,16 @@
    "humor": "a deadpan reaction",
    "seed": "20261108_084923-11",
    "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 0,
+   "entrance": 5,
+   "pattern": "shadow",
+   "humor": "a relatable everyday comparison",
+   "seed": "20261108_125721-21",
+   "voice": "deep cinematic"
   }
  ]
 }
