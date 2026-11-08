@@ -39,7 +39,7 @@ class ReusableCreativeTests(unittest.TestCase):
         self.assertEqual(chosen["editing"]["transition_cycle"], [])
         options = creative.caption_options(chosen)
         self.assertEqual((options["cap_y"], options["theme"], options["max_words"], options["caption_width"]),
-                         (1380, 3, 4, 820))
+                         (1300, 3, 4, 820))
         self.assertEqual(creative.configure(chosen), chosen)
         scenes = render.direct_scenes([{"kind": "video"}] * 5, chosen)
         self.assertTrue(all(s["transition"] == "cut" for s in scenes))

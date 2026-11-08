@@ -22,6 +22,13 @@ Keep `visuals.fullscreen`, `visuals.animated_edit`, `cartoon.enabled` and `revie
 
 Reuse `src/creative.py` and `assets/creative_presets.json`. `python -m src.creative presets` lists the three styles. `python -m src.creative init assets/my-short.json --topic "Computer mouse" --preset playful-tech` creates a draft without overwriting another plan or inventing narration. Use [reusable-production.md](references/reusable-production.md) for overrides, topic props and review evidence.
 
+For the user's high-level style changes, select a complete art direction:
+bold editorial (`kinetic-tech`), museum documentary (`cinematic-tech`), or
+comic explainer (`playful-tech`). Their composition, casing, title treatment,
+transition family and character staging differ. Keep those choices coherent
+within a reel. Compare the same timed story across styles when reviewing a
+redesign; a new palette alone does not establish a different art direction.
+
 Write beats with narration, visual/source, on-screen emphasis, camera intent, transition and effect. Distinguish footage showing the actual event from an illustrative shot. A late reveal should pay off the opening rather than introduce an unrelated CTA.
 
 Apply the user's recurring Shorts direction in every new video: an immediate source-backed hook, filler-free writing, purposeful visual beats about every 1.5–3 seconds, short speech-timed captions, voice-led sound and a connected payoff. Allow evidence enough reading time. Use the shared preset's `editing` and `captions` recipes through `src.creative`; automatic and storyboard renders must resolve the same settings. Every style includes the animation/audio package. Reuse relevant editing skills; unrelated app skills do not improve every film automatically.

@@ -45,18 +45,18 @@ def _fit_size(text, name, size, width, spacing=1, scale=1.12):
     return fitted
 
 
-def _display(token: str) -> str:
+def _display(token: str, uppercase=True) -> str:
     t = token.strip()
     t = re.sub(r"^[\"'(]+|[\"')]+$", "", t)
     t = re.sub(r"[.,;:]+$", "", t)
     t = t.replace("{", "").replace("}", "").replace("\\", "")
-    return t.upper()
+    return t.upper() if uppercase else t
 
 
-def _groups(words, max_words=3, max_chars=14):
+def _groups(words, max_words=3, max_chars=14, uppercase=True):
     groups, cur = [], []
     for w in words:
-        disp = _display(w["text"])
+        disp = _display(w["text"], uppercase=uppercase)
         if not re.search(r"\w", disp):
             continue
         item = dict(w, disp=disp)
@@ -76,7 +76,8 @@ def _groups(words, max_words=3, max_chars=14):
 def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
               sentence_timings=None, script_sentences=None, end_overlay="", overlay_seconds=2.2,
               max_words=3, max_chars=14, caption_width=860, font_name="", accent_hex="",
-              entrance=None, pattern="outline", series_tag=""):
+              entrance=None, pattern="outline", series_tag="", layout="center", casing="upper",
+              headline_style="filled", headline_seconds=2.4):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -96,6 +97,14 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
         outline, shadow = 10, 0
     elif pattern == "shadow":
         outline, shadow = 4, 7
+    if headline_style == "minimal":
+        outline, shadow = min(outline, 4), min(shadow, 2)
+    label_primary = BLACK if headline_style == "filled" else WHITE
+    label_border, label_outline = (3, 12) if headline_style == "filled" else (1, 3)
+    label_outline_color = accent if headline_style == "filled" else BLACK
+    cap_anchor = r"\an4\pos(110," + str(cap_y) + ")" if layout == "left" else r"\an5\pos(500," + str(cap_y) + ")"
+    # Preserve room for right-side player controls in both layouts.
+    caption_width = min(caption_width, 790 if layout == "left" else 800)
     label_y, handle_y = 260, 365
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -108,7 +117,7 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{font_size},{WHITE},{WHITE},{BLACK},&H96000000,0,0,0,0,100,100,1,0,{border_style},{outline},{shadow},5,50,50,0,1
-Style: Label,Anton,66,{BLACK},{BLACK},{accent},&H00000000,0,0,0,0,100,100,2,0,3,18,0,8,40,40,0,1
+Style: Label,Anton,66,{label_primary},{label_primary},{label_outline_color},&H00000000,0,0,0,0,100,100,2,0,{label_border},{label_outline},0,8,40,40,0,1
 Style: Handle,Poppins SemiBold,40,&H40FFFFFF,&H40FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,8,40,40,0,1
 Style: Fact,Poppins ExtraBold,54,{BLACK},{BLACK},{accent},&HCC000000,0,0,0,0,100,100,1,0,3,14,0,8,70,70,0,1
 
@@ -129,10 +138,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"{{\\an5\\pos(540,1570)\\fs{overlay_size}\\c&H00FFFFFF\\bord3\\shad1\\fad(120,180)}}{text}")
     end_all = _ass_time(duration)
     if label:
-        lab = _safe_text(label.upper())
+        lab = _safe_text(label if headline_style == "minimal" else label.upper())
         label_size = _fit_size(lab, "Anton", 66, 880, spacing=2)
-        lines.append(f"Dialogue: 2,{_ass_time(0)},{end_all},Label,,0,0,0,,"
-                     f"{{\\pos(540,{label_y})\\fs{label_size}\\fscx70\\fscy70\\t(0,180,\\fscx106\\fscy106)\\t(180,300,\\fscx100\\fscy100)}}{lab}")
+        title_end = _ass_time(min(duration, headline_seconds))
+        title_anim = ("\\fad(0,140)" if headline_style == "minimal" else
+                      "\\fad(0,120)\\fscx94\\fscy94\\t(0,150,\\fscx100\\fscy100)")
+        lines.append(f"Dialogue: 2,{_ass_time(0)},{title_end},Label,,0,0,0,,"
+                     f"{{\\pos(540,{label_y})\\fs{label_size}{title_anim}}}{lab}")
+        if headline_style == "underline":
+            lines.append(f"Dialogue: 1,{_ass_time(0)},{title_end},Handle,,0,0,0,,"
+                         f"{{\\an7\\pos(430,345)\\p1\\bord0\\shad0\\c{accent}\\fad(0,120)}}m 0 0 l 220 0 220 6 0 6{{\\p0}}")
     if handle:
         handle = _safe_text(handle)
         handle_size = _fit_size(handle, "Poppins SemiBold", 40, 900)
@@ -157,7 +172,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"{{\\an5\\pos({x},{y})\\fs{card_size}{anim}}}{card}")
         cards += 1
 
-    groups = _groups(words, max_words=max_words, max_chars=max_chars)
+    groups = _groups(words, max_words=max_words, max_chars=max_chars, uppercase=casing == "upper")
     for gi, g in enumerate(groups):
         g_start = g[0]["start"]
         next_start = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else duration
@@ -184,7 +199,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     "\\fscx85\\fscy100\\t(0,140,\\fscx100)\\fad(45,0)",
                 ]
                 anim += entrances[(theme if entrance is None else entrance) % len(entrances)]
-            lines.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{{\\an5\\pos(540,{cap_y}){anim}}}{text}")
+            lines.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{{{cap_anchor}{anim}}}{text}")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(lines) + "\n")
     return out_path

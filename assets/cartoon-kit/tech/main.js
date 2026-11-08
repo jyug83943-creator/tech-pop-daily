@@ -9,6 +9,10 @@ const spec = await (await fetch('./spec.json')).json();
 const design=spec.cartoon||{};
 const accent=design.accent||'#ffe259',secondary=design.secondary||'#42d9fa';
 const energy=design.energy??1,seed=design.seed??7,full=!!design.fullscreen;
+const layout=design.stage_layout||'presenter';
+const staging={presenter:{host:1,prop:1.15,y:-650,orbits:3},
+ gallery:{host:.86,prop:.95,y:-650,orbits:0},
+ comic:{host:1.08,prop:1.2,y:-660,orbits:5}}[layout];
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(1080,1920,false); renderer.setPixelRatio(1);
@@ -31,7 +35,7 @@ const card = document.createElement('canvas');card.width=600;card.height=1000;
 const ctx = card.getContext('2d');const pen = new T.Pen(ctx);
 const texture = new THREE.CanvasTexture(card);texture.colorSpace=THREE.SRGBColorSpace;
 const host = new THREE.Mesh(new THREE.PlaneGeometry(full?330:270,full?550:450),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
-const hostY=full?-650:-625;
+const hostY=full?staging.y:-625;
 host.position.set(-300,hostY,30);stage.add(host);
 const outfit={tunic:design.tunic||'#38b6d9',skin:design.skin||'#ffe2c2',hair:'#2b253b',cap:accent,apron:'#e9f3ff'};
 
@@ -69,11 +73,11 @@ const orbit=[];
 for(let i=0;i<7;i++){
  const p=new THREE.Mesh(new THREE.SphereGeometry(6,8,6),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.7}));stage.add(p);orbit.push(p);
 }
-const labelCanvas=document.createElement('canvas');labelCanvas.width=1000;labelCanvas.height=90;
-const lg=labelCanvas.getContext('2d');lg.fillStyle='#d7e8ff';lg.font='600 28px Arial';lg.textAlign='center';
-lg.fillText(full?'ANIMATED EXPLAINER  •  REAL ARCHIVAL SOURCES':'ANIMATED EXPLAINER  •  ARCHIVAL FOOTAGE ABOVE',500,55);
-const label=new THREE.Mesh(new THREE.PlaneGeometry(760,68),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false}));
-label.position.set(0,-885,50);stage.add(label);
+const labelCanvas=document.createElement('canvas');labelCanvas.width=500;labelCanvas.height=90;
+const lg=labelCanvas.getContext('2d');lg.fillStyle='#e4edfa';lg.font='600 48px Arial';lg.textAlign='center';
+lg.fillText('ILLUSTRATION',250,58);
+const label=new THREE.Mesh(new THREE.PlaneGeometry(300,54),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false,opacity:.8}));
+label.position.set(260,-830,50);stage.add(label);
 
 let lastKey='';
 window.renderFrame=(f)=>{
@@ -100,13 +104,14 @@ window.renderFrame=(f)=>{
  const cam=camFromKeys([{f:s.a,pos:[0,0,1000],look:[0,0,0],fov:40},{f:s.b,pos:[8,4,1000],look:[8,4,0],fov:39}],f,{creep:0});
  camera.position.set(...cam.pos);camera.lookAt(...cam.look);
  host.rotation.z=life.tilt*Math.PI/180;
- host.position.set(-300*side,hostY+Math.sin(f*.11*energy)*3,30);
- host.scale.setScalar(.97+.03*M.smooth(Math.min(1,local/18)));
- device.scale.setScalar((full?1.15:1)*(.90+.1*enter));
+ host.position.set(-300*side+side*20*(1-enter),hostY+Math.sin(f*.11*energy)*3,30);
+ host.scale.setScalar((full?staging.host:1)*(.97+.03*M.smooth(Math.min(1,local/18))));
+ device.scale.setScalar((full?staging.prop:1)*(.90+.1*enter));
  device.rotation.set(.12+Math.sin(f*.025*energy)*.10,Math.sin(f*.019*energy)*.28,Math.sin(f*.013*energy)*.05);
  device.position.set(260*side,-660+Math.sin(f*.055)*10,30);
  cells.forEach((c,i)=>{c.material.color.set((Math.floor(f/9)+i)%3?secondary:accent);});
- orbit.forEach((p,i)=>{const a=f*.025+i*Math.PI*2/7;p.position.set(260*side+Math.cos(a)*165,-660+Math.sin(a)*110,40+Math.sin(a)*20);});
+ label.position.x=260*side;
+ orbit.forEach((p,i)=>{p.visible=i<staging.orbits;const a=f*.025+i*Math.PI*2/7;p.position.set(260*side+Math.cos(a)*165,-660+Math.sin(a)*110,40+Math.sin(a)*20);});
  renderer.render(scene,camera);
  return true;
 };

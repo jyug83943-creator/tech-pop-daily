@@ -2,6 +2,28 @@
 
 ## Defaults and precedence
 
+The three presets now define different art directions, not just palettes:
+
+- `kinetic-tech`: bold editorial; a brief filled headline, centred uppercase
+  captions, presenter staging and directional cuts/reveals.
+- `cinematic-tech`: museum documentary; a minimal unboxed title, left-aligned
+  natural-case captions, a smaller host and a quiet stage without orbit particles.
+- `playful-tech`: comic explainer; an underlined opening title, two-word caption
+  beats, larger character/prop staging and shaped reveals.
+
+All keep the source full-screen. Headlines clear after 2.2–2.8 seconds; the small
+series badge and channel handle provide continuity. Cartoon props carry a short
+`ILLUSTRATION` label rather than a long implementation footer. The art direction
+selects a coherent transition family, and per-reel mixing varies its order,
+font, palette, entrance, pattern and voice. Each next automatic reel chooses a
+different preset from the previous one.
+
+Caption controls include `layout: center|left`, `casing: upper|natural`,
+`headline_style: filled|minimal|underline`, and `headline_seconds: 1–4.5`.
+`cartoon.stage_layout` accepts `presenter`, `gallery`, or `comic`. Caption width
+reserves the right edge in both layouts. Check actual crops and text at phone
+size; these local coordinates are not a platform-wide safe-zone guarantee.
+
 `config.yaml` enables full-screen visuals, animation/effects, cartoon and the review gate.
 `assets/creative_presets.json` supplies three reusable palette/motion presets:
 `kinetic-tech`, `cinematic-tech`, `playful-tech`. A preset supplies defaults;

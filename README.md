@@ -33,6 +33,14 @@ full-screen images without blurred cards or a repeated vignette. Cartoon poses,
 expressions and left/right staging change at each image cut, with schematic props
 chosen from that sentence and a special reaction on the humor beat.
 
+Style changes also alter the art direction. **Bold editorial** uses a filled
+opening headline and centred uppercase captions. **Museum documentary** uses
+left-aligned natural-case captions, an unboxed title and quiet gallery staging.
+**Comic explainer** uses an underlined title, short caption beats and larger toon
+staging. The title clears after the hook to give the footage more space; the
+channel handle and series badge remain. Each direction has its own transition
+family, with a different per-reel combination of fonts, colors and entrances.
+
 Incoming `slide-left`, `slide-right` and `dissolve` transitions reveal the next
 picture over the previous shot's last frame, inside the incoming shot's duration.
 They preserve narration, caption and cartoon timing without overlapping speech.

@@ -22,7 +22,8 @@ TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve",
 EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3, "transition_cycle": [], "transition_seconds": .18,
                  "camera_curve": "linear"}
 CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "y": 1380,
-                    "font_name": "", "accent_hex": "", "entrance": 0, "pattern": "outline"}
+                    "font_name": "", "accent_hex": "", "entrance": 0, "pattern": "outline",
+                    "layout": "center", "casing": "upper", "headline_style": "filled", "headline_seconds": 2.4}
 FONTS = ("Poppins Black", "Anton", "Poppins ExtraBold", "Poppins SemiBold")
 PALETTES = [("#ffe259", "#42d9fa"), ("#ff9ad5", "#95f9cf"), ("#a9d4ff", "#ffce85"),
             ("#b4ffa0", "#ab9eff"), ("#ffd0a1", "#69ddeb"), ("#dec2ff", "#ffe36d")]
@@ -81,6 +82,13 @@ def configure(cfg, plan=None):
                            ("width", 400, 900), ("y", 1300, 1450), ("entrance", 0, 5)):
         _bounded(result["captions"], key, low, high, integer=True)
     cap = result["captions"]
+    _bounded(cap, "headline_seconds", 1, 4.5)
+    if cap["layout"] not in ("center", "left") or cap["casing"] not in ("upper", "natural"):
+        raise ValueError("Caption layout must be center or left; casing must be upper or natural")
+    if cap["headline_style"] not in ("filled", "minimal", "underline"):
+        raise ValueError("headline_style must be filled, minimal or underline")
+    if result["cartoon"].get("stage_layout", "presenter") not in ("presenter", "gallery", "comic"):
+        raise ValueError("stage_layout must be presenter, gallery or comic")
     if cap["font_name"] and cap["font_name"] not in FONTS:
         raise ValueError("Caption font must be a bundled font")
     if cap["accent_hex"] and not re.fullmatch(r"#[0-9a-fA-F]{6}", cap["accent_hex"]):
@@ -115,7 +123,12 @@ def for_reel(cfg, identity, recent=(), preset=None):
                                entrance=recipe["entrance"], pattern=recipe["pattern"])
     result["cartoon"].update(accent=accent, secondary=secondary, tunic=secondary,
                               seed=int(hashlib.sha256(str(identity).encode()).hexdigest()[:6], 16))
-    cycle = rng.sample(["slide-left", "slide-right", "dissolve", "wipe", "zoom", "iris", "whip", "flash", "pixelize"], 6)
+    # Art direction chooses the transition family; each reel varies its order.
+    families = {"kinetic-tech": ["cut", "slide-left", "slide-right", "wipe", "zoom", "dissolve"],
+                "cinematic-tech": ["cut", "cut", "dissolve", "dissolve", "iris", "slide-left"],
+                "playful-tech": ["wipe", "zoom", "iris", "pixelize", "slide-right", "dissolve"]}
+    cycle = families[recipe["preset"]][:]
+    rng.shuffle(cycle)
     result["editing"]["transition_cycle"] = cycle
     profiles = cfg.get("voice", {}).get("profiles", [])
     if profiles:
@@ -134,7 +147,9 @@ def caption_options(cfg):
             "max_words": options["max_words"], "max_chars": options["max_chars"],
             "caption_width": options["width"], "font_name": options["font_name"],
             "accent_hex": options["accent_hex"], "entrance": options["entrance"], "pattern": options["pattern"],
-            "series_tag": cfg.get("content_strategy", {}).get("series_tag", "")}
+            "series_tag": cfg.get("content_strategy", {}).get("series_tag", ""),
+            "layout": options["layout"], "casing": options["casing"],
+            "headline_style": options["headline_style"], "headline_seconds": options["headline_seconds"]}
 
 
 def cartoon_settings(cfg=None, script=None):
