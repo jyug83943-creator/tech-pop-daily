@@ -858,6 +858,35 @@
    "format": "myth versus reality",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-08 15:21",
+   "topic": "Google",
+   "title": "Google Was Originally Called BackRub",
+   "origin": "fallback",
+   "file": "20261108_151330_google.mp4",
+   "video_id": "fXXeVpE5kuM",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Google",
+   "quality_score": null,
+   "creative_id": 18,
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Poppins Black",
+    "palette": 1,
+    "entrance": 3,
+    "pattern": "box",
+    "humor": "dry understatement",
+    "seed": "20261108_151330-18",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "What would you change about google's first name if you could redesign it?",
+   "shorts_check": "PASS",
+   "seconds": 28.1,
+   "category": "fallback",
+   "format": "single fact deep-dive",
+   "upload_blocked": false,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1265,10 +1294,18 @@
   "cm2105185",
   "cm23136728",
   "cm47086785",
-  "wikiNone"
+  "wikiNone",
+  "cm110598041",
+  "cm114372368",
+  "cm13352840",
+  "cm151298091",
+  "cm27241672",
+  "cm36916050",
+  "cm45255269",
+  "cm83300784",
+  "cm83650676"
  ],
  "recent_creatives": [
-  19,
   16,
   26,
   20,
@@ -1291,7 +1328,8 @@
   26,
   5,
   11,
-  21
+  21,
+  18
  ],
  "recent_styles": [
   {
@@ -1323,6 +1361,16 @@
    "humor": "a relatable everyday comparison",
    "seed": "20261108_125721-21",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Poppins Black",
+   "palette": 1,
+   "entrance": 3,
+   "pattern": "box",
+   "humor": "dry understatement",
+   "seed": "20261108_151330-18",
+   "voice": "warm baritone"
   }
  ]
 }
