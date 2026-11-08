@@ -99,11 +99,18 @@ def validate_master(video, cfg, expected_duration=None):
             risks.append("export has no audio track")
         if expected_duration is not None and abs(meta["duration"] - expected_duration) > 0.15:
             risks.append("export duration differs from the planned narration")
-        result = run(["ffmpeg", "-hide_banner", "-nostats", "-v", "info", "-xerror",
+        result = run(["ffmpeg", "-hide_banner", "-nostats", "-v", "info", "-xerror", "-progress", "pipe:1",
                       "-i", str(video), "-map", "0:v:0", "-map", "0:a:0",
                       "-vf", "freezedetect=n=0.0001:d=0.4,blackdetect=d=0.3:pix_th=0.05",
                       "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
         report["full_decode"] = "PASS"
+        counts = re.findall(r"^frame=(\d+)\s*$", getattr(result, "stdout", ""), re.M)
+        if counts:
+            report["decoded_video_frames"] = int(counts[-1])
+            picture_seconds = report["decoded_video_frames"] / meta["fps"]
+            report["decoded_video_seconds"] = round(picture_seconds, 3)
+            if expected_duration is not None and abs(picture_seconds - expected_duration) > .15:
+                risks.append("decoded picture duration differs from narration; audio/container duration can hide missing frames")
         freezes = [float(x) for x in re.findall(r"freeze_start:\s*([\d.]+)", result.stderr)]
         black = [float(x) for x in re.findall(r"black_start:\s*([\d.]+)", result.stderr)]
         report["visual_continuity"] = {"freeze_start_seconds": freezes, "black_gap_start_seconds": black}
