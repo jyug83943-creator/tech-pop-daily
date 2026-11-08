@@ -178,7 +178,7 @@ visuals:
 # When the online writer fails, post a hand-written evergreen tech fact (true) or skip the slot.
 fallback:
   enabled: true
-  daily_quality_attempts: 2
+  daily_quality_attempts: 3
   allow_repeats: false
   file: "assets/fallback_tech.json"
   max_category_tries: 3

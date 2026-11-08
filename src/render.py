@@ -1,6 +1,8 @@
 """Builds the final 1080x1920 Short with ffmpeg."""
+import json
 import random
 import math
+import re
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -360,7 +362,44 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
          str(out_path)], cwd=workdir)
+    limit_true_peak(out_path)
     return out_path
+
+
+TRUE_PEAK_CEILING = -1.5  # dBTP aimed at when correcting
+TRUE_PEAK_ACCEPT = -1.2   # dBTP; the master review blocks publishing above -1.0
+
+
+def measure_true_peak(path):
+    """True peak (dBTP) of the finished file's audio, measured like production_review does."""
+    result = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0",
+                  "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
+    match = re.search(r'\{\s*"input_i".*?\}', result.stderr, re.S)
+    if not match:
+        raise RuntimeError("Could not measure export audio true peak")
+    return float(json.loads(match.group(0))["input_tp"])
+
+
+def limit_true_peak(path, tries=3):
+    """Pull a hot export under the true-peak gate.
+
+    The limiter works before AAC; the encoder can overshoot it by 2+ dB, so the only
+    reliable check is on the finished file. Lower the audio gain and re-encode audio
+    only (video is copied). Quiet files are left untouched. Returns the final dBTP.
+    """
+    peak = measure_true_peak(path)
+    for _ in range(tries):
+        if not math.isfinite(peak) or peak <= TRUE_PEAK_ACCEPT:
+            return peak
+        gain = TRUE_PEAK_CEILING - peak
+        log(f"Audio true peak {peak:.2f} dBTP is too hot; lowering gain {gain:.2f} dB")
+        tmp = path.with_name(f"{path.stem}.peak{path.suffix}")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-map", "0:v", "-map", "0:a:0",
+             "-c:v", "copy", "-af", f"volume={gain:.3f}dB", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-movflags", "+faststart", str(tmp)])
+        tmp.replace(path)
+        peak = measure_true_peak(path)
+    return peak
 
 
 def extract_cover(video_path, at: float = 1.5):

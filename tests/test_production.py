@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from src import captions, media_library, production_review, render
-from src.common import load_config
+from src.common import load_config, run
 
 
 class ProductionTests(unittest.TestCase):
@@ -138,6 +138,34 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(report["status"], "WARN")
         self.assertEqual(report["visual_continuity"]["freeze_start_seconds"], [1.2])
         self.assertEqual(report["visual_continuity"]["black_gap_start_seconds"], [3.0])
+
+    def test_hot_export_is_pulled_under_the_true_peak_gate_without_touching_video(self):
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / "hot.mp4"
+            run(["ffmpeg", "-y", "-v", "error",
+                 "-f", "lavfi", "-i", "color=c=black:s=64x64:r=10:d=2",
+                 "-f", "lavfi", "-i", "aevalsrc=0.95*sin(2*PI*1000*t):s=48000:d=2",
+                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                 "-shortest", str(video)])
+            self.assertGreater(render.measure_true_peak(video), -1.0)
+            peak = render.limit_true_peak(video)
+            self.assertLessEqual(peak, -1.2)
+            self.assertLessEqual(render.measure_true_peak(video), -1.2)
+            meta = next(production_review.read_frames(str(video)))
+            self.assertEqual(meta["audio_codec"], "aac")
+            self.assertAlmostEqual(meta["duration"], 2.0, delta=.15)
+            self.assertEqual(meta["size"], (64, 64))
+
+    def test_quiet_export_is_left_byte_identical(self):
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / "quiet.mp4"
+            run(["ffmpeg", "-y", "-v", "error",
+                 "-f", "lavfi", "-i", "color=c=black:s=64x64:r=10:d=2",
+                 "-f", "lavfi", "-i", "aevalsrc=0.3*sin(2*PI*1000*t):s=48000:d=2",
+                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(video)])
+            before = video.read_bytes()
+            render.limit_true_peak(video)
+            self.assertEqual(video.read_bytes(), before)
 
     def test_archival_artifact_and_preview_samples_keep_first_and_last_beats(self):
         info = {"script": {"sentences": [{"text": "Hook"}, {"text": "Reveal"}]},
