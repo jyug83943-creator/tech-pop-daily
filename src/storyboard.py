@@ -14,7 +14,7 @@ import requests
 from PIL import Image
 
 from . import captions, creative, music, production_review, render, shorts_playbook, tts, upload, visuals
-from .common import OUT, load_config, log, slugify, user_agent
+from .common import OUT, load_config, load_history, log, slugify, user_agent
 
 
 def download_assets(plan, work, cfg):
@@ -137,6 +137,7 @@ def produce(plan, records, work, cfg):
     cover = render.extract_cover(output, 1.4)
     credits = list(dict.fromkeys(s["credit"] + " — " + s["source_url"] for s in scenes))
     meta = upload.build_metadata(script, cfg, credits)
+    meta["related_video_suggestion"] = shorts_playbook.related_video_suggestion(script, load_history())
     meta["cover"] = str(cover)
     artifact = {"meta": meta, "script": script, "sources": records, "check": check,
                 "production": creative.production_record(cfg, script),

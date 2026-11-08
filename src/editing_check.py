@@ -56,5 +56,39 @@ def check_transitions(destination=None):
     return result
 
 
+def check_master_timeline(destination=None):
+    """Exercise mixed still/video inputs through the actual final compositor."""
+    import soundfile as sf
+    from . import captions
+    root = Path(destination) if destination else ROOT / ".runtime/editing-check"
+    root.mkdir(parents=True, exist_ok=True)
+    for i, color in enumerate(((210, 40, 35), (25, 55, 205))):
+        Image.new("RGB", (1080, 1920), color).save(root / f"color-{i}.png")
+    clip = render.render_scene({"kind": "image", "path": root / "color-1.png", "motion": "hold",
+                                "transition": "cut", "effect": "none"}, .6, 9, root)
+    total = 1.8
+    time = np.arange(round(total * 48000)) / 48000
+    signal = (.15 * np.sin(2 * np.pi * 220 * time)).astype(np.float32)
+    sf.write(root / "check-voice.wav", signal, 48000)
+    sf.write(root / "check-music.wav", signal * .1, 48000)
+    voice = {"wav": root / "check-voice.wav", "words": [],
+             "sentences": [{"start": 0}, {"start": .6}, {"start": 1.2}]}
+    scenes = [{"kind": "image", "path": root / "color-0.png"}, {"kind": "video", "path": clip},
+              {"kind": "image", "path": root / "color-0.png"}]
+    ass = captions.build_ass([], "TIMELINE CHECK", "", total, root / "captions.ass")
+    cfg = {"music": {"volume": .1}, "cartoon": {"enabled": False},
+           "visuals": {"fullscreen": True, "documentary_layout": True}}
+    target = root / "master-check.mp4"
+    render.render_video(scenes, [.6] * 3, voice, {"path": root / "check-music.wav", "generated": True},
+                        ass, total, cfg, root, target, show_end_logo=False)
+    reader = read_frames(str(target), pix_fmt="rgb24")
+    meta = next(reader)
+    frames = sum(1 for _ in reader)
+    # Output/mux boundaries can differ by one frame; whole missing shots cannot.
+    if abs(frames - 54) > 1 or abs(meta["duration"] - total) > .1 or not meta.get("audio_codec"):
+        raise RuntimeError(f"Final compositor lost picture frames or audio: {frames} frames")
+    return {"status": "PASS", "frames": frames, "duration": meta["duration"], "audio": True}
+
+
 if __name__ == "__main__":
-    print(json.dumps(check_transitions(), indent=2))
+    print(json.dumps({"transitions": check_transitions(), "master": check_master_timeline()}, indent=2))

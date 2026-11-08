@@ -105,7 +105,8 @@ def post(count: int) -> None:
         entry = next((v for v in history["videos"] if v.get("file") == path.name), None)
         if entry is None:
             entry = {"file": path.name, "topic": info["script"].get("topic", ""), "title": meta["title"],
-                     "date": time.strftime("%Y-%m-%d %H:%M"), "origin": info["script"].get("origin", "queued")}
+                     "date": time.strftime("%Y-%m-%d %H:%M"), "origin": info["script"].get("origin", "queued"),
+                     "source_url": info["script"].get("source_url", ""), "discussion_question": meta.get("pinned_comment", "")}
             history["videos"].append(entry)
         youtube_needed = upload.credentials_present()
         instagram_needed = cfg.get("instagram", {}).get("enabled") and upload.instagram_present()

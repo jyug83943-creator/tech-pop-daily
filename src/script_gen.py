@@ -125,7 +125,8 @@ def used_urls(history: dict):
 
 
 def used_topics(history: dict):
-    return {v.get("topic", "").split(" — Part ")[0].lower() for v in history["videos"] if v.get("topic")}
+    return {v.get("topic", "").split(" — Part ")[0].lower() for v in history["videos"]
+            if v.get("topic") and not v.get("upload_blocked", False)}
 
 
 # ───────────────────────────── Validation ─────────────────────────────

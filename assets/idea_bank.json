@@ -387,6 +387,29 @@
       "article": "RS-232",
       "angle": "Why does this older connector still appear on equipment? Check the article for specific uses.",
       "format": "then versus now"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Grid Compass",
+      "angle": "Trace the clamshell portable and its electroluminescent screen against the museum prototype; do not assume foam/wood mockups, the reason LCD was rejected, or almost-exclusive NASA sales without primary evidence.",
+      "format": "surprising tech origin",
+      "priority": true,
+      "research_source": "https://www.cooperhewitt.org/2011/07/21/the-grid-compass-laptop-and-the-space-shuttle/"
+    },
+    {
+      "category": "surprising laptop and PC",
+      "article": "Osborne 1",
+      "angle": "Show the physical contrast between a suitcase-style portable with a small CRT and a later flat-screen clamshell. Verify dimensions and weight; do not call it the first portable computer without qualification.",
+      "format": "then versus now",
+      "priority": true
+    },
+    {
+      "category": "mobile networks",
+      "article": "Selective availability",
+      "angle": "Explain what actually changed for existing civilian GPS receivers when intentional signal degradation ended in May 2000. Civilian GPS already existed; it was not first unlocked for civilians that night.",
+      "format": "the twist",
+      "priority": true,
+      "research_source": "https://www.gps.gov/selective-availability"
     }
   ]
 }

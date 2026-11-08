@@ -388,6 +388,7 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
     order = cfg.get("visuals", {}).get("order", ["pexels_video", "pexels_photo", "unsplash", "commons", "wiki_article"])
     used = set(history.get("recent_clip_ids", []))
     this_video = set()
+    seen_sources = set()
     scenes = []
     wiki_pool = None
     people = bool(script.get("people"))
@@ -408,7 +409,10 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
         if people and "commons" in providers:      # celebs / founders: real photos first
             providers.remove("commons")
             providers.insert(0, "commons")
-        for prov in providers if not offline else ["library"]:
+        pending = list(providers if not offline else ["library"])
+        duplicate_retries = {}
+        while pending:
+            prov = pending.pop(0)
             if prov == "library":
                 from . import media_library
                 media = media_library.find(queries, used | this_video, prefer_video=i % 2 == 0)
@@ -436,6 +440,17 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
             if media:
                 if media.get("id"):
                     this_video.add(media["id"])
+                identity = str(media.get("source_url") or media.get("id") or media.get("path"))
+                if identity in seen_sources:
+                    # A library copy, Commons result and article image can have
+                    # different IDs but still refer to exactly the same source.
+                    # Try the next asset from that provider before reusing it.
+                    media = None
+                    duplicate_retries[prov] = duplicate_retries.get(prov, 0) + 1
+                    if duplicate_retries[prov] <= 2:
+                        pending.insert(0, prov)
+                    continue
+                seen_sources.add(identity)
                 break
         if media is None:
             prev = [m for m in scenes if m["kind"] in ("video", "image")]

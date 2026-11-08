@@ -42,6 +42,20 @@ class ProductionTests(unittest.TestCase):
                         media_library.add([{"path": str(source), "kind": "image", "credit": "Someone",
                                             "source_url": "https://example.com/image", "license": license_name}], "Computer")
 
+    def test_media_planning_retries_aliases_of_the_same_source_before_reusing_a_picture(self):
+        from src import visuals
+        records = [{"kind": "video", "path": Path("source.mp4"), "id": name, "source_url": url,
+                    "credit": "Archive", "license": "Public domain"}
+                   for name, url in [("library-copy", "https://example.com/one"),
+                                     ("different-id-same-source", "https://example.com/one"),
+                                     ("fresh-source", "https://example.com/two")]]
+        script = {"topic": "Computer mouse", "sentences": [{"visual": "Computer mouse"}] * 2}
+        with tempfile.TemporaryDirectory() as folder, patch.object(media_library, "find", side_effect=records) as find:
+            scenes = visuals.plan_visuals(script, [2, 2], load_config(), {}, Path(folder), offline=True)
+        self.assertEqual(find.call_count, 3)
+        self.assertEqual(len({s["source_url"] for s in scenes}), 2)
+        self.assertEqual(visuals.assess_visuals(scenes, load_config())["status"], "PASS")
+
     def test_every_edit_gets_motion_transitions_and_effects_without_mutating_sources(self):
         sources = [{"kind": "image"} for _ in range(6)]
         directed = render.direct_scenes(sources, load_config())

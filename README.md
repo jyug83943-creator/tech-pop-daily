@@ -43,7 +43,7 @@ python -m src.editing_check
 ```
 
 The catalog contains design combinations, not 1,000 researched facts. Topic
-selection uses 64 research leads across all active categories. The editorial
+selection uses 67 research leads across all active categories. The editorial
 focus is the surprising reasons everyday technology looks and works this way,
 with a short device-specific joke as the signature. Measure 48-hour and 7-day
 results before treating a niche, style or joke as a proven performer.
@@ -52,6 +52,39 @@ Set `creative.vary_each_reel: false` to keep a fixed project recipe. A storyboar
 can use `creative.vary_style: false`, or override specific caption/edit/cartoon
 settings. Existing cached voice is preserved and recorded accurately; an explicit
 change to the narrator requires a new storyboard name.
+
+The daily cloud runner makes at most two generation attempts when a quality gate
+rejects a topic before any upload. A partial or uncertain upload is never retried
+as a fresh video. Rejected artifacts remain available for review. Media planning
+deduplicates source URLs as well as provider IDs, so a library copy and a Commons
+result cannot silently count as different pictures.
+
+Comment automation adds a topic-specific discussion comment after new YouTube
+uploads and checks for eligible viewer replies every two hours (up to five writes
+per run and twenty per UTC day). It replies to simple thanks, laughter and source
+requests; factual questions and corrections stay for a personal answer. It checks
+channel ownership and prior replies, and journals pending writes before sending.
+Only videos published since `comments.start_date` are eligible automatically.
+
+Google requires separate commenting access. Run locally once:
+
+```bash
+python get_refresh_token.py --comments --github-repo jyug83943-creator/tech-pop-daily
+```
+
+Sign in as the channel owner. This saves `YT_COMMENTS_CLIENT_ID`,
+`YT_COMMENTS_CLIENT_SECRET` and `YT_COMMENTS_REFRESH_TOKEN` directly to GitHub;
+upload credentials stay separate. Until authorization is complete, cloud summaries
+explicitly report that commenting is inactive. `python -m src.comments` is a dry
+run; `--apply` performs writes. Pinning is manual because the
+[YouTube comment API](https://developers.google.com/youtube/v3/docs/comments)
+does not expose a pin operation. Artifact metadata also suggests an existing
+related channel video; apply that in the
+[Studio Related Video field](https://support.google.com/youtube/answer/14075157).
+
+The 22–30 second four-part arc and retention thresholds are experiment targets.
+`src.performance` prepares 48-hour, 72-hour and seven-day measurements and suggests
+edits from actual observations; it never fills missing analytics with guesses.
 
 `visuals.fullscreen` fills the portrait canvas by cropping without stretching.
 Explicit storyboards can set `crop_position: [0.7, 0.5]` on a sentence to favor

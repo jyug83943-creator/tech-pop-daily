@@ -41,6 +41,7 @@ jobs:
             .runtime/cloud-check/result.json
             .runtime/cloud-check/*/cartoon-look.jpg
             .runtime/editing-check/result.json
+            .runtime/editing-check/master-check.mp4
             .runtime/editing-check/*/transition-check.jpg
           include-hidden-files: true
           if-no-files-found: ignore

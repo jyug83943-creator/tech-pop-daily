@@ -171,8 +171,8 @@ def contact_sheet(video, shots, duration):
         for i, at in enumerate(times):
             frame = Path(folder) / f"{i}.jpg"
             run(["ffmpeg", "-y", "-v", "error", "-ss", str(at), "-i", str(video),
-                 "-frames:v", "1", "-vf", "scale=270:480:force_original_aspect_ratio=decrease,"
-                 "pad=270:480:(ow-iw)/2:(oh-ih)/2", str(frame)])
+                 "-frames:v", "1", "-vf", "scale=270:480:force_original_aspect_ratio=decrease:out_range=pc,"
+                 "pad=270:480:(ow-iw)/2:(oh-ih)/2,format=yuvj420p", "-color_range", "pc", str(frame)])
             x, y = (i % 3) * 270, (i // 3) * 516
             with Image.open(frame) as image:
                 sheet.paste(image, (x, y))

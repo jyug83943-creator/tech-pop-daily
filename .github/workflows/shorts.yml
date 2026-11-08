@@ -115,7 +115,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG }}
           UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
-        run: python -m src.main
+        run: python -m src.daily
 
       - name: Add discussion comment to new YouTube Shorts
         if: github.event_name == 'schedule' || inputs.upload
@@ -127,7 +127,13 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python -m src.comments --apply --first-only
+        run: |
+          if [ -z "$YT_COMMENTS_CLIENT_ID" ] || [ -z "$YT_COMMENTS_CLIENT_SECRET" ] || [ -z "$YT_COMMENTS_REFRESH_TOKEN" ]; then
+            echo "::warning title=First comment not posted::One-time Google commenting authorization is still needed."
+            echo "### First comments await Google commenting access" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python -m src.comments --apply --first-only
 
       - name: Keep a copy of the video (7 days)
         if: always()

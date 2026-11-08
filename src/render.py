@@ -13,7 +13,8 @@ PALETTES = [
     ("0x071a2b", "0x00e5ff"), ("0x241005", "0xffd000"), ("0x071f18", "0x39ff88"),
     ("0x210826", "0xf45bff"),
 ]
-X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS)]
+X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS),
+        "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 
 
 def _probe_size(path):
@@ -305,7 +306,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
         from . import cartoon, cartoon_audio
         overlay = cartoon.render(tts, total, workdir, options=cfg.get("cartoon", {}))
         cartoon_input = ["-i", str(overlay)]
-        cartoon_filter = "[v0b][5:v]overlay=0:0:eof_action=repeat:format=auto[vbase];"
+        cartoon_filter = f"[5:v]settb=1/{FPS},setpts=N[toon];[v0b][toon]overlay=0:0:eof_action=repeat:format=auto[vbase];"
         voice_path, mix_gain, _ = cartoon_audio.build_mix(tts, music, total, workdir)
     vol = float(cfg["music"].get("volume", 0.16))
     music_in = ["-i", str(music["path"])] if music.get("generated") else ["-stream_loop", "-1", "-i", str(music["path"])]
@@ -330,12 +331,12 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
              if cfg.get("visuals", {}).get("documentary_layout") else grades[template_id % len(grades)])
     logo_enable = f"gte(t,{t_end:.2f})" if show_end_logo else "0"
     fc = (
-        f"[0:v]{grade}[v0];"
+        f"[0:v]settb=1/{FPS},setpts=N,{grade}[v0];"
         f"[4:v]scale={logo_width}:-1,format=rgba,fade=t=in:st={t_end:.2f}:d=0.3:alpha=1[bm];"
         f"[v0][bm]overlay=x={logo_x}:y={logo_y}:enable='{logo_enable}':shortest=1[v0b];"
         f"{cartoon_filter}[vbase]subtitles={ass_path.name}:fontsdir='{fonts_dir}'[v1];"
         f"[3:v]format=rgba[bar];"
-        f"[v1][bar]overlay=x='-w+w*t/{T}':y=0:shortest=1,format=yuv420p[v];"
+        f"[v1][bar]overlay=x='-w+w*t/{T}':y=0:shortest=1,fps={FPS},format=yuv420p[v];"
     )
     audio_fc = (
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,asplit=2[vo][key];"
@@ -350,7 +351,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
                     "aresample=48000[a]")
     fc += audio_fc
     run(["ffmpeg", "-y", "-v", "error",
-         "-i", base.name, "-i", str(voice_path), *music_in,
+         "-reinit_filter", "0", "-i", base.name, "-i", str(voice_path), *music_in,
          "-f", "lavfi", "-i", f"color=c={bar_colors[template_id % 6]}:s={W}x10:r={FPS}",
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
          *cartoon_input,
@@ -371,7 +372,8 @@ def extract_cover(video_path, at: float = 1.5):
     cover = video_path.with_suffix(".jpg")
     try:
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at:.2f}", "-i", str(video_path),
-             "-frames:v", "1", "-q:v", "2", str(cover)])
+             "-frames:v", "1", "-vf", "scale=iw:ih:out_range=pc,format=yuvj420p", "-color_range", "pc",
+             "-q:v", "2", str(cover)])
     except Exception as e:  # noqa: BLE001
         log(f"  cover frame skipped: {e}")
         return None

@@ -119,6 +119,7 @@ def main():
 
     credits = [m.get("credit", "") for m in scenes if m["kind"] in ("video", "image")]
     meta = upload.build_metadata(script, cfg, credits)
+    meta["related_video_suggestion"] = shorts_playbook.related_video_suggestion(script, history)
     meta["cover"] = cover.name if cover else None
     artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
                 "production": creative.production_record(cfg, script),
@@ -190,6 +191,8 @@ def main():
         episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
+    if requested_upload and quality_blocked:
+        sys.exit(2)  # daily runner may try a different topic; nothing was uploaded
     if failed:
         sys.exit(1)
 

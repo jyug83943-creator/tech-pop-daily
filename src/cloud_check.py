@@ -7,7 +7,7 @@ from PIL import Image
 from .cartoon import render
 from .common import ASSETS, ROOT, run
 from .creative import cartoon_settings
-from .editing_check import check_transitions
+from .editing_check import check_transitions, check_master_timeline
 
 
 def main():
@@ -26,6 +26,7 @@ def main():
     # Synthetic timing exercises animation only; it is never used as a story.
     voice = {"sentences": [{"start": 0}, {"start": 1.2}, {"start": 2.4}]}
     result = {"ffmpeg": "pass", "assets": "pass", "transitions": check_transitions(), "props": {}}
+    result["master_timeline"] = check_master_timeline()
     for prop in ("chip", "mouse", "network", "screen"):
         work = destination / prop
         options = cartoon_settings({"visuals": {"fullscreen": True}, "cartoon": {"prop": prop}},

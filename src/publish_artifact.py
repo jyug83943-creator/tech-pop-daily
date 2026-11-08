@@ -44,6 +44,7 @@ def main():
                  "origin": script.get("origin", "reviewed artifact"), "source_url": script.get("source_url", ""),
                  "category": script.get("category", ""), "format": script.get("format", ""),
                  "shorts_check": "PASS", "visual_check": "PASS", "seconds": ffprobe_duration(video)}
+        entry["discussion_question"] = info["meta"].get("pinned_comment", "")
         history["videos"].append(entry)
     if entry.get("video_id"):
         log(f"Already published: https://youtube.com/shorts/{entry['video_id']}")
