@@ -771,6 +771,35 @@
    "format": "then versus now",
    "upload_blocked": false,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-08 04:00",
+   "topic": "Floppy disk",
+   "title": "Floppy Disk Hidden Protection Origin",
+   "origin": "gemini",
+   "file": "20261108_035441_floppy-disk.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Floppy_disk",
+   "quality_score": 90,
+   "creative_id": 5,
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 2,
+    "entrance": 1,
+    "pattern": "shadow",
+    "humor": "a short setup with a callback",
+    "seed": "20261108_035441-5",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "Which floppy disk size did you use first?",
+   "shorts_check": "PASS",
+   "seconds": 26.1,
+   "category": "surprising origins of keyboards, mice, screens and everyday computer hardware",
+   "format": "surprising tech origin",
+   "upload_blocked": true,
+   "visual_check": "PASS"
   }
  ],
  "recent_clip_ids": [
@@ -1160,10 +1189,18 @@
   "cm2205234",
   "cm68500279",
   "cm70750182",
-  "wikiNone"
+  "wikiNone",
+  "cm127157952",
+  "cm127157955",
+  "cm127157956",
+  "cm127157957",
+  "cm157995888",
+  "cm19314605",
+  "cm3474695",
+  "cm6963942",
+  "cm7721853"
  ],
  "recent_creatives": [
-  18,
   3,
   1,
   19,
@@ -1186,6 +1223,19 @@
   27,
   16,
   8,
-  26
+  26,
+  5
+ ],
+ "recent_styles": [
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 2,
+   "entrance": 1,
+   "pattern": "shadow",
+   "humor": "a short setup with a callback",
+   "seed": "20261108_035441-5",
+   "voice": "warm baritone"
+  }
  ]
 }
