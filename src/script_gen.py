@@ -24,11 +24,23 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 
 _MISSING_MODELS: set[str] = set()
+_COOLDOWN: dict[str, float] = {}  # model -> time.monotonic() when it may be tried again
 FIN_HYPE = re.compile(r"\b(guaranteed|skyrocket|will (?:soar|surge|crash)|buy now|sell now|you should (?:buy|sell|invest)|get rich)\b", re.I)
 BANNED = re.compile(r"\b(kill(ed|ing)?|murder|suicide|massacre|genocide|rape|terror|bomb(ing)?|war crime|abuse)\b", re.I)
 
 
 # ───────────────────────────── Gemini ─────────────────────────────
+def _cooldown_seconds(response) -> float:
+    """How long to leave a rate-limited model alone: Retry-After, or longer for a daily quota."""
+    try:
+        wait = float(response.headers.get("Retry-After", ""))
+    except (TypeError, ValueError):
+        wait = 0.0
+    if re.search(r"per ?day|daily", response.text or "", re.I):
+        return 3600.0
+    return min(max(wait, 60.0), 3600.0)
+
+
 def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) -> dict:
     key = os.environ.get("GEMINI_API_KEY", "").strip().lstrip("\ufeff")
     if not key:
@@ -42,9 +54,12 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) 
         },
     }
     last = "no model tried"
-    for model in cfg["gemini"]["models"]:
-        if model in _MISSING_MODELS:
-            continue
+    available = [m for m in cfg["gemini"]["models"] if m not in _MISSING_MODELS]
+    ready = [m for m in available if _COOLDOWN.get(m, 0) <= time.monotonic()]
+    if available and not ready:  # everything is cooling down: try anyway rather than fail
+        ready = available
+        time.sleep(5)
+    for model in ready:
         for attempt in range(2):
             try:
                 r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=(15, 45),
@@ -57,7 +72,12 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) 
                 last = f"{model}: model not available"
                 _MISSING_MODELS.add(model)
                 break  # try next model
-            if r.status_code == 429 or r.status_code >= 500:
+            if r.status_code == 429:
+                # Quota is per model: go to the next model now and skip this one for a while.
+                last = f"{model}: HTTP 429"
+                _COOLDOWN[model] = time.monotonic() + _cooldown_seconds(r)
+                break
+            if r.status_code >= 500:
                 last = f"{model}: HTTP {r.status_code}"
                 time.sleep(5 * (attempt + 1))
                 continue
