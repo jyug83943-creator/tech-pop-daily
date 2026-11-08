@@ -1,8 +1,10 @@
 {
-  "name": "coffee-cam-v3",
+  "name": "coffee-cam-v5",
   "creative": {
     "preset": "playful-tech",
-    "cartoon": {"prop": "coffee"}
+    "cartoon": {
+      "prop": "coffee"
+    }
   },
   "assets": {
     "frame": {
@@ -19,11 +21,6 @@
       "kind": "image",
       "commons_file": "Trojan Room coffee pot xvcoffee.jpeg",
       "source_url": "https://commons.wikimedia.org/wiki/File:Trojan_Room_coffee_pot_xvcoffee.jpeg"
-    },
-    "tower": {
-      "kind": "image",
-      "commons_file": "Former Computer Laboratory tower - geograph.org.uk - 1704030.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Former_Computer_Laboratory_tower_-_geograph.org.uk_-_1704030.jpg"
     },
     "quentin": {
       "kind": "image",
@@ -46,7 +43,13 @@
     "label": "THE FIRST WEBCAM",
     "title": "The First Webcam Watched… Coffee?!",
     "description": "The world's first webcam was pointed at a coffee pot in the University of Cambridge Computer Laboratory in 1991, so people would not walk to an empty pot. It went on the web in 1993 and was switched off in 2001.",
-    "tags": ["webcam", "tech history", "internet history", "cambridge", "coffee"],
+    "tags": [
+      "webcam",
+      "tech history",
+      "internet history",
+      "cambridge",
+      "coffee"
+    ],
     "origin": "researched archival edit",
     "format": "hidden reason",
     "category": "tech history",
@@ -62,38 +65,42 @@
         "framing": "card",
         "onscreen": "THE WORLD'S FIRST WEBCAM",
         "motion": "push",
-        "cartoon": {"prop": "coffee", "pose": "point", "expression": "shock", "side": "left"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "point",
+          "expression": "shock",
+          "side": "left"
+        }
       },
       {
-        "text": "Cambridge University's Computer Laboratory, 1991.",
-        "asset": "tower",
-        "onscreen": "CAMBRIDGE, 1991",
-        "motion": "pull",
-        "cartoon": {"prop": "coffee", "pose": "hip", "expression": "neutral", "side": "right"}
-      },
-      {
-        "text": "People kept walking over, only to find the coffee pot empty.",
+        "text": "At Cambridge in 1991, people kept finding the coffee pot empty.",
         "asset": "client",
         "framing": "card",
         "kind": "humor",
         "motion": "push",
-        "cartoon": {"prop": "coffee", "pose": "cross", "expression": "neutral", "side": "left"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "cross",
+          "expression": "neutral",
+          "side": "right"
+        },
+        "onscreen": "CAMBRIDGE, 1991"
       },
       {
         "text": "So Quentin Stafford-Fraser and Paul Jardetzky pointed a camera at it.",
         "asset": "quentin",
         "onscreen": "QUENTIN STAFFORD-FRASER",
         "motion": "pull",
-        "crop_position": [0.5, 0.35],
-        "cartoon": {"prop": "coffee", "pose": "up", "expression": "smile", "side": "right"}
-      },
-      {
-        "text": "Its tiny greyscale picture updated about three times a minute.",
-        "asset": "camview",
-        "framing": "card",
-        "onscreen": "128 × 128 PIXELS",
-        "motion": "push",
-        "cartoon": {"prop": "coffee", "pose": "temple", "expression": "grin", "side": "left"}
+        "crop_position": [
+          0.5,
+          0.35
+        ],
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "up",
+          "expression": "smile",
+          "side": "left"
+        }
       },
       {
         "text": "In 1993, it went live on the web for anyone to check.",
@@ -101,22 +108,37 @@
         "onscreen": "1993: LIVE ON THE WEB",
         "motion": "pull",
         "transition": "dip",
-        "cartoon": {"prop": "coffee", "pose": "wave", "expression": "smile", "side": "right"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "wave",
+          "expression": "smile",
+          "side": "right"
+        }
       },
       {
         "text": "When the lab moved in 2001, the camera was switched off.",
         "asset": "newlab",
         "onscreen": "SWITCHED OFF: AUGUST 2001",
         "motion": "push",
-        "cartoon": {"prop": "coffee", "pose": "hang", "expression": "shock", "side": "left"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "hang",
+          "expression": "shock",
+          "side": "left"
+        }
       },
       {
-        "text": "Later, one machine sold on eBay for 3,350 pounds.",
+        "text": "Later, the machine fetched 3,350 pounds on eBay.",
         "asset": "camview",
         "framing": "card",
         "onscreen": "SOLD: £3,350",
         "motion": "pull",
-        "cartoon": {"prop": "coffee", "pose": "thumb", "expression": "shock", "side": "right"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "thumb",
+          "expression": "shock",
+          "side": "right"
+        }
       },
       {
         "text": "The first webcam on Earth, and it only cared about coffee.",
@@ -124,7 +146,12 @@
         "framing": "card",
         "kind": "humor",
         "motion": "push",
-        "cartoon": {"prop": "coffee", "pose": "temple", "expression": "grin", "side": "left"}
+        "cartoon": {
+          "prop": "coffee",
+          "pose": "temple",
+          "expression": "grin",
+          "side": "left"
+        }
       }
     ]
   },
