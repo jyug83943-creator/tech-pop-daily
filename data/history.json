@@ -800,6 +800,35 @@
    "format": "surprising tech origin",
    "upload_blocked": true,
    "visual_check": "PASS"
+  },
+  {
+   "date": "2026-11-08 08:57",
+   "topic": "Border Gateway Protocol",
+   "title": "BGP Routing Ran On Two Napkins",
+   "origin": "gemini",
+   "file": "20261108_084923_border-gateway-protocol.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol",
+   "quality_score": 90,
+   "creative_id": 11,
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins Black",
+    "palette": 3,
+    "entrance": 3,
+    "pattern": "box",
+    "humor": "a deadpan reaction",
+    "seed": "20261108_084923-11",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Would you trust a napkin design to run the global internet?",
+   "shorts_check": "PASS",
+   "seconds": 30.2,
+   "category": "old technology still powering modern computers and data centres",
+   "format": "the twist",
+   "upload_blocked": true,
+   "visual_check": "WARN"
   }
  ],
  "recent_clip_ids": [
@@ -1198,10 +1227,11 @@
   "cm19314605",
   "cm3474695",
   "cm6963942",
-  "cm7721853"
+  "cm7721853",
+  "cm17911044",
+  "cm22948476"
  ],
  "recent_creatives": [
-  3,
   1,
   19,
   16,
@@ -1224,7 +1254,8 @@
   16,
   8,
   26,
-  5
+  5,
+  11
  ],
  "recent_styles": [
   {
@@ -1236,6 +1267,16 @@
    "humor": "a short setup with a callback",
    "seed": "20261108_035441-5",
    "voice": "warm baritone"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins Black",
+   "palette": 3,
+   "entrance": 3,
+   "pattern": "box",
+   "humor": "a deadpan reaction",
+   "seed": "20261108_084923-11",
+   "voice": "British storyteller"
   }
  ]
 }
