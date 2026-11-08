@@ -64,6 +64,27 @@ class ReusableCreativeTests(unittest.TestCase):
         self.assertEqual(len(catalog), 1000)
         self.assertEqual(len({tuple(r[k] for k in ("preset", "font_name", "palette", "entrance", "pattern")) for r in catalog}), 1000)
 
+    def test_each_reel_changes_whole_frame_look_and_closer(self):
+        cfg = load_config()
+        recent = []
+        for i in range(12):
+            chosen = creative.for_reel(cfg, f"look-{i}", recent)
+            recipe = chosen["creative"]["recipe"]
+            if recent:
+                for key in ("grade", "frame", "caption_zone", "mascot", "closing"):
+                    self.assertNotEqual(recipe[key], recent[-1][key], key)
+            self.assertEqual(chosen["captions"]["y"], creative.CAPTION_ZONES[recipe["caption_zone"]])
+            self.assertEqual(chosen["cartoon"]["host_scale"], creative.MASCOT_SIZES[recipe["mascot"]])
+            self.assertTrue(creative.look_filter(chosen).startswith(creative.GRADES[recipe["grade"]]))
+            self.assertEqual(creative.closing_line(chosen), recipe["closing"])
+            recent.append(recipe)
+        part_one = {"episode": {"part": 1, "total_parts": 2}}
+        self.assertIn("PART 2", creative.closing_line(chosen, part_one))
+        part_one["episode"]["gap_days"] = 1
+        self.assertIn("IN 1 DAY", creative.closing_line(chosen, part_one))
+        self.assertEqual(creative.closing_line(chosen, {"episode": {"part": 2, "total_parts": 2}}), recipe["closing"])
+        self.assertIsNone(creative.look_filter({}))
+
     def test_unsafe_edit_recipes_fail_before_rendering(self):
         for section, key, value in [("editing", "zoom_amount", float("nan")),
                                     ("editing", "zoom_amount", .5),

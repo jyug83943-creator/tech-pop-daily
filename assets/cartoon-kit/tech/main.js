@@ -105,7 +105,7 @@ window.renderFrame=(f)=>{
  camera.position.set(...cam.pos);camera.lookAt(...cam.look);
  host.rotation.z=life.tilt*Math.PI/180;
  host.position.set(-300*side+side*20*(1-enter),hostY+Math.sin(f*.11*energy)*3,30);
- host.scale.setScalar((full?staging.host:1)*(.97+.03*M.smooth(Math.min(1,local/18))));
+ host.scale.setScalar((full?staging.host:1)*(design.host_scale??1)*(.97+.03*M.smooth(Math.min(1,local/18))));
  device.scale.setScalar((full?staging.prop:1)*(.90+.1*enter));
  device.rotation.set(.12+Math.sin(f*.025*energy)*.10,Math.sin(f*.019*energy)*.28,Math.sin(f*.013*energy)*.05);
  device.position.set(260*side,-660+Math.sin(f*.055)*10,30);

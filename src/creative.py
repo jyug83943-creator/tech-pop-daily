@@ -27,6 +27,18 @@ CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "
 FONTS = ("Poppins Black", "Anton", "Poppins ExtraBold", "Poppins SemiBold")
 PALETTES = [("#ffe259", "#42d9fa"), ("#ff9ad5", "#95f9cf"), ("#a9d4ff", "#ffce85"),
             ("#b4ffa0", "#ab9eff"), ("#ffd0a1", "#69ddeb"), ("#dec2ff", "#ffe36d")]
+# Whole-frame looks. Captions and the cartoon sit above the grade, so they stay crisp.
+GRADES = {
+    "clean": "eq=contrast=1.04:saturation=1.02,unsharp=5:5:0.30:5:5:0",
+    "punchy": "eq=contrast=1.12:saturation=1.22:brightness=-0.02,unsharp=5:5:0.6",
+    "warm-film": "colorbalance=rs=.08:gs=.02:bs=-.07,eq=contrast=1.06:saturation=0.95,noise=alls=7:allf=t,vignette=PI/5",
+    "cool-steel": "colorbalance=rs=-.05:bs=.09,eq=contrast=1.10:saturation=0.85,vignette=PI/6",
+    "noir": "hue=s=0,eq=contrast=1.22:brightness=-0.03,noise=alls=9:allf=t,vignette=PI/4",
+    "faded-print": "curves=all='0/0.07 1/0.94',eq=saturation=0.80,colorbalance=rs=.03:bs=.02",
+}
+FRAMES = ("full", "letterbox", "inset")
+CAPTION_ZONES = {"low": 1380, "high-low": 1300, "mid": 1060}
+MASCOT_SIZES = {"full": 1.0, "compact": .78, "peek": .62}
 HUMOR_MODES = ("dry understatement", "playful object personification", "expectation versus reality",
                "a relatable everyday comparison", "a deadpan reaction", "a short setup with a callback")
 
@@ -79,7 +91,7 @@ def configure(cfg, plan=None):
     if result["editing"]["camera_curve"] not in ("linear", "ease"):
         raise ValueError("camera_curve must be linear or ease")
     for key, low, high in (("theme", 0, 5), ("max_words", 1, 4), ("max_chars", 8, 30),
-                           ("width", 400, 900), ("y", 1300, 1450), ("entrance", 0, 5)):
+                           ("width", 400, 900), ("y", 1000, 1450), ("entrance", 0, 5)):
         _bounded(result["captions"], key, low, high, integer=True)
     cap = result["captions"]
     _bounded(cap, "headline_seconds", 1, 4.5)
@@ -116,12 +128,20 @@ def for_reel(cfg, identity, recent=(), preset=None):
               "palette": choose("palette", list(range(len(PALETTES)))),
               "entrance": choose("entrance", list(range(6))),
               "pattern": choose("pattern", ["outline", "box", "shadow"]),
-              "humor": choose("humor", HUMOR_MODES), "seed": str(identity)}
+              "humor": choose("humor", HUMOR_MODES),
+              "grade": choose("grade", list(GRADES)), "frame": choose("frame", FRAMES),
+              "caption_zone": choose("caption_zone", list(CAPTION_ZONES)),
+              "mascot": choose("mascot", list(MASCOT_SIZES)), "seed": str(identity)}
+    closings = cfg.get("engagement", {}).get("end_overlays") or []
+    if closings:
+        recipe["closing"] = choose("closing", closings)
     result = configure(cfg, {"creative": {"preset": recipe["preset"]}})
     accent, secondary = PALETTES[recipe["palette"]]
     result["captions"].update(font_name=recipe["font_name"], accent_hex=accent,
-                               entrance=recipe["entrance"], pattern=recipe["pattern"])
+                               entrance=recipe["entrance"], pattern=recipe["pattern"],
+                               y=CAPTION_ZONES[recipe["caption_zone"]])
     result["cartoon"].update(accent=accent, secondary=secondary, tunic=secondary,
+                              host_scale=MASCOT_SIZES[recipe["mascot"]],
                               seed=int(hashlib.sha256(str(identity).encode()).hexdigest()[:6], 16))
     # Art direction chooses the transition family; each reel varies its order.
     families = {"kinetic-tech": ["cut", "slide-left", "slide-right", "wipe", "zoom", "dissolve"],
@@ -138,6 +158,32 @@ def for_reel(cfg, identity, recent=(), preset=None):
     result.setdefault("engagement", {})["humor_mode"] = recipe["humor"]
     result["creative"]["recipe"] = recipe
     return configure(result)
+
+
+def look_filter(cfg):
+    """FFmpeg grade + frame for this reel's recipe, or None to keep the legacy grade."""
+    recipe = cfg.get("creative", {}).get("recipe") or {}
+    if recipe.get("grade") not in GRADES:
+        return None
+    chain = GRADES[recipe["grade"]]
+    frame = recipe.get("frame", "full")
+    if frame == "letterbox":
+        chain += ",drawbox=x=0:y=0:w=iw:h=210:c=black@1:t=fill,drawbox=x=0:y=ih-210:w=iw:h=210:c=black@1:t=fill"
+    elif frame == "inset":
+        accent = PALETTES[recipe.get("palette", 0) % len(PALETTES)][0].lstrip("#")
+        chain += f",drawbox=x=26:y=26:w=iw-52:h=ih-52:c=0x{accent}@0.85:t=9"
+    return chain
+
+
+def closing_line(cfg, script=None):
+    """End-card line: next-part promise for a multipart story, else this reel's rotating closer."""
+    episode = (script or {}).get("episode") or {}
+    if episode and episode.get("part", 1) < episode.get("total_parts", 1):
+        gap = int(episode.get("gap_days", cfg.get("episodes", {}).get("gap_days", 2)))
+        unit = "DAY" if gap == 1 else "DAYS"
+        return f"PART {episode['part'] + 1} DROPS IN {gap} {unit} - FOLLOW SO YOU CATCH IT"
+    recipe = cfg.get("creative", {}).get("recipe") or {}
+    return recipe.get("closing") or cfg.get("engagement", {}).get("end_overlay", "")
 
 
 def caption_options(cfg):

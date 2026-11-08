@@ -77,7 +77,7 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
               sentence_timings=None, script_sentences=None, end_overlay="", overlay_seconds=2.2,
               max_words=3, max_chars=14, caption_width=860, font_name="", accent_hex="",
               entrance=None, pattern="outline", series_tag="", layout="center", casing="upper",
-              headline_style="filled", headline_seconds=2.4):
+              headline_style="filled", headline_seconds=2.4, overlay_y=1570):
     themes = [
         ("Poppins Black", 100, YELLOW, 8, 5),
         ("Anton", 108, "&H004CFF6B", 7, 3),
@@ -132,10 +132,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"{{\\an5\\pos(540,180)\\fs{size}\\c&H00FFFFFF\\bord2\\shad1}}{badge}")
     if end_overlay:
         text = _safe_text(end_overlay)[:75]
-        overlay_size = _fit_size(text, "Poppins SemiBold", 32, 900)
+        overlay_size = _fit_size(text, "Poppins ExtraBold", 54, 880)
         overlay_seconds = max(0.5, min(4.0, float(overlay_seconds)))
-        lines.append(f"Dialogue: 4,{_ass_time(max(0, duration - overlay_seconds))},{_ass_time(duration)},Handle,,0,0,0,,"
-                     f"{{\\an5\\pos(540,1570)\\fs{overlay_size}\\c&H00FFFFFF\\bord3\\shad1\\fad(120,180)}}{text}")
+        # Accent plate (Fact style) so the closer reads as an end card, not a footnote.
+        lines.append(f"Dialogue: 4,{_ass_time(max(0, duration - overlay_seconds))},{_ass_time(duration)},Fact,,0,0,0,,"
+                     f"{{\\an5\\pos(540,{int(overlay_y)})\\fs{overlay_size}\\fad(120,180)"
+                     f"\\fscx86\\fscy86\\t(0,160,\\fscx100\\fscy100)}}{text}")
     end_all = _ass_time(duration)
     if label:
         lab = _safe_text(label if headline_style == "minimal" else label.upper())

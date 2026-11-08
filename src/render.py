@@ -399,8 +399,12 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     logo_x = ["(W-w)/2", "70", "W-w-70", "(W-w)/2", "70", "W-w-70"][template_id % 6]
     logo_y = ["610", "520", "520", "690", "600", "450"][template_id % 6]
     logo_width = [360, 280, 310, 390, 300, 250][template_id % 6]
-    grade = ("eq=contrast=1.04:saturation=1.02,unsharp=5:5:0.30:5:5:0"
-             if cfg.get("visuals", {}).get("documentary_layout") else grades[template_id % len(grades)])
+    grade = creative.look_filter(cfg) or (
+        "eq=contrast=1.04:saturation=1.02,unsharp=5:5:0.30:5:5:0"
+        if cfg.get("visuals", {}).get("documentary_layout") else grades[template_id % len(grades)])
+    recipe = cfg.get("creative", {}).get("recipe") or {}
+    bar_color = ("0x" + creative.PALETTES[recipe["palette"] % len(creative.PALETTES)][0].lstrip("#")
+                 if "palette" in recipe else bar_colors[template_id % 6])
     logo_enable = f"gte(t,{t_end:.2f})" if show_end_logo else "0"
     fc = (
         f"[0:v]settb=1/{FPS},setpts=N,{grade}[v0];"
@@ -424,7 +428,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
     fc += audio_fc
     run(["ffmpeg", "-y", "-v", "error",
          "-reinit_filter", "0", "-i", base.name, "-i", str(voice_path), *music_in,
-         "-f", "lavfi", "-i", f"color=c={bar_colors[template_id % 6]}:s={W}x10:r={FPS}",
+         "-f", "lavfi", "-i", f"color=c={bar_color}:s={W}x10:r={FPS}",
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
          *cartoon_input,
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", T,

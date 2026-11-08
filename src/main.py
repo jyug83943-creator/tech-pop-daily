@@ -104,7 +104,8 @@ def main():
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
                              total, work / "captions.ass", **creative.caption_options(cfg),
                              sentence_timings=voice["sentences"], script_sentences=script["sentences"],
-                             end_overlay=("" if cfg.get("cartoon", {}).get("enabled") else cfg.get("engagement", {}).get("end_overlay", "")),
+                             end_overlay=creative.closing_line(cfg, script),
+                             overlay_y=600 if cfg.get("cartoon", {}).get("enabled") else 1570,
                              overlay_seconds=cfg.get("engagement", {}).get("overlay_seconds", 2.2))
 
     # 6. render

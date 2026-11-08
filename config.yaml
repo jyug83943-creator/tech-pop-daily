@@ -56,6 +56,14 @@ voice:
 engagement:
   humor: true
   end_overlay: "FOLLOW FOR MORE HIDDEN TECH HISTORY"
+  # One closer per reel, rotated so consecutive Shorts never end the same way.
+  end_overlays:
+    - "FOLLOW FOR MORE HIDDEN TECH HISTORY"
+    - "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?"
+    - "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE"
+    - "SEND THIS TO SOMEONE WHO USES ONE DAILY"
+    - "ONE NEW TECH SECRET EVERY DAY - FOLLOW"
+    - "WOULD YOU HAVE GUESSED? TELL ME BELOW"
   overlay_seconds: 2.2
 
 comments:
@@ -68,7 +76,7 @@ comments:
   max_writes_per_day: 20
 
 episodes:
-  enabled: false  # fresh standalone topics by default; named series badge gives continuity
+  enabled: true  # 2-part stories with a "PART 2 DROPS IN 2 DAYS" end card; standalones run between parts
   parts: 2
   gap_days: 2
   # Other Shorts can continue while a series waits for its next part.
