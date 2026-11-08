@@ -14,6 +14,18 @@ WIKI_API = "https://en.wikipedia.org/w/api.php"
 W, H = 1080, 1920
 
 
+# Full-bleed 1080x1920 crops of a landscape photo scale it up to fill the height,
+# so a 1280px-wide source looks soft. Rank pictures by that enlargement.
+MAX_UPSCALE = 1.4
+THUMB_WIDTH = 2160
+
+
+def upscale_factor(info):
+    """How much a source must be enlarged to fill the 1080x1920 frame; unknown size sorts last."""
+    w, h = info.get("width") or 0, info.get("height") or 0
+    return max(W / w, H / h) if w and h else float("inf")
+
+
 def media_matches(query, title, description=""):
     """Check the asset's own description, not search-engine ranking alone."""
     ignored = {"the", "and", "with", "for", "from", "close", "closeup", "portrait",
@@ -116,13 +128,15 @@ def wiki_images(title, cfg, workdir, limit=8):
     try:
         r = requests.get(WIKI_API, timeout=30, headers={"User-Agent": user_agent(cfg)}, params={
             "action": "query", "format": "json", "formatversion": 2, "generator": "images",
-            "titles": title, "gimlimit": 40, "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280,
+            "titles": title, "gimlimit": 40, "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": THUMB_WIDTH,
         })
         r.raise_for_status()
         pages = r.json().get("query", {}).get("pages", [])
     except Exception as e:  # noqa: BLE001
         log(f"  Wikipedia images failed: {e}")
         return []
+    max_up = cfg.get("visuals", {}).get("max_upscale", MAX_UPSCALE)
+    pages = sorted(pages, key=lambda p: upscale_factor((p.get("imageinfo") or [{}])[0]) > max_up)
     bad = ("logo", "icon", "flag", "symbol", "edit-clear", "commons-", "wiki", "question_book", "padlock", "map")
     out = []
     for p in pages:
@@ -345,14 +359,18 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
             r = requests.get(COMMONS_API, timeout=30, headers={"User-Agent": user_agent(cfg)}, params={
                 "action": "query", "format": "json", "formatversion": 2, "generator": "search",
                 "gsrsearch": f"{q} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 15,
-                "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280,
+                "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": THUMB_WIDTH,
             })
             r.raise_for_status()
             pages = r.json().get("query", {}).get("pages", [])
         except Exception as e:  # noqa: BLE001
             log(f"  Commons search failed for '{q}': {e}")
             continue
-        for p in sorted(pages, key=lambda x: x.get("index", 99)):
+        max_up = cfg.get("visuals", {}).get("max_upscale", MAX_UPSCALE)
+        # Sharp pictures first; search relevance still orders each group, and
+        # media_matches below still has to accept the asset's own text.
+        for p in sorted(pages, key=lambda x: (upscale_factor((x.get("imageinfo") or [{}])[0]) > max_up,
+                                              x.get("index", 99))):
             info = (p.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
             lic = (meta.get("LicenseShortName", {}).get("value") or "")

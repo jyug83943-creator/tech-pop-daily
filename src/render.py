@@ -65,13 +65,15 @@ def emoji_png(emoji, out_path, size=470):
     return out_path
 
 
-def direct_scenes(scenes, cfg, durations=None):
+def direct_scenes(scenes, cfg, durations=None, beats=None):
     """Give every new edit motion, a transition rhythm and one visual accent.
 
     Explicit storyboard choices win. Return copies so callers retain their inputs.
     With shot durations the director also paces the flow: a stronger eased push on
     the hook, a punch-in on shots that would otherwise sit still for 2.6 s+, an
     occasional sideways drift, and shorter transitions on quick shots.
+    With `beats` (the sentence kinds: fact, humor, cta) the cut follows the story: a hard
+    cut and punch-in with the impact accent on the joke, and a soft dissolve into the call to action.
     """
     settings = cfg.get("visuals", {})
     from .creative import configure
@@ -80,8 +82,11 @@ def direct_scenes(scenes, cfg, durations=None):
     directed = []
     count = len(scenes)
     last = None
+    beats = list(beats or [])
+    humor_at = next((i for i, k in enumerate(beats[:count]) if k == "humor"), None)
     for i, source in enumerate(scenes):
         media = dict(source)
+        beat = beats[i] if i < len(beats) else "fact"
         dur = durations[i] if durations and i < len(durations) else None
         if settings.get("documentary_layout") and media["kind"] in ("image", "video"):
             media["preserve_frame"] = True
@@ -91,6 +96,10 @@ def direct_scenes(scenes, cfg, durations=None):
         cycle = edit["transition_cycle"]
         transition = (cycle[(i - 1) % len(cycle)] if animated and i > 0 and cycle else
                       "fade-in" if animated and fade_every and i > 0 and i % fade_every == 0 else "cut")
+        if animated and i > 0 and beat == "humor":
+            transition = "cut"  # comedic timing needs a hard cut
+        elif animated and i > 0 and beat == "cta":
+            transition = "dissolve"
         media.setdefault("transition", transition)
         quick = animated and dur is not None and dur < 1.4
         media.setdefault("transition_seconds", min(edit["transition_seconds"], .12) if quick else edit["transition_seconds"])
@@ -105,12 +114,15 @@ def direct_scenes(scenes, cfg, durations=None):
                     motion = "punch"
                 elif i % 4 == 3 or (dur >= 2.6 and i < count - 1):
                     motion = "drift-left" if (i // 2) % 2 == 0 else "drift-right"
+            if animated and beat == "humor" and i > 0:
+                motion = "drift-right" if last == "punch" else "punch"
             media.setdefault("motion", motion)
             last = media["motion"]
             amount = max(edit["zoom_amount"], boost)
             media.setdefault("zoom_amount", min(amount, .025) if media.get("preserve_frame") else amount)
             media.setdefault("motion_curve", curve)
-            media.setdefault("effect", "impact" if animated and i == max(0, count - 2) else "none")
+            accent = humor_at if humor_at is not None else max(0, count - 2)
+            media.setdefault("effect", "impact" if animated and i == accent else "none")
         directed.append(media)
     return directed
 

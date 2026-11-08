@@ -85,6 +85,20 @@ def has_anchor(text: str, topic_words: set[str] | None = None) -> bool:
     return False
 
 
+_LINK_WORDS = frozenset("it its they their them he his she her that this these those but so then and now still yet why how "
+                        "here there while because instead later once after before until meanwhile one another".split())
+
+
+def _linked(prev: str, cur: str) -> bool:
+    """True when a sentence visibly continues the previous one: shared noun, pronoun or bridge word."""
+    words = [w.lower() for w in _words(cur)]
+    if not words:
+        return True
+    if words[0] in _LINK_WORDS or any(w in ("it", "its", "they", "their", "them", "he", "his", "she", "her") for w in words):
+        return True
+    return bool(_content(prev) & _content(cur))
+
+
 def lint(script: dict, topic: str = "") -> list[dict]:
     """Return [{index, kind, message}] for weak writing. index is 0-based, or -1 for the whole script."""
     sents = [s.get("text", "") for s in script.get("sentences", [])]
@@ -126,6 +140,10 @@ def lint(script: dict, topic: str = "") -> list[dict]:
     for w, n in sorted(repeats.items()):
         if n >= 4:
             add(-1, "repeat-word", f"'{w}' appears in {n} sentences: cut or replace one")
+    broken = [i for i in range(1, len(sents)) if not _linked(sents[i - 1], sents[i])]
+    if len(broken) >= 3:
+        add(broken[0], "choppy", f"{len(broken)} sentences do not connect to the line before: add a bridge word "
+            "(but, so, then, that) or repeat the key noun so the story flows")
     anchored = sum(has_anchor(t, topic_words) for t in sents)
     if anchored < max(3, len(sents) // 2):
         add(-1, "low-specificity", f"only {anchored}/{len(sents)} sentences carry a name, number or object; add concrete detail")
@@ -153,7 +171,7 @@ def craft_score(script: dict, topic: str = "") -> tuple[int, list[str]]:
         misses += [quote(x) for x in issues if x["kind"] in voice][:3]
     else:
         points += 4
-    flow = {"passive", "hard-to-say", "same-start", "repeat-word"}
+    flow = {"passive", "hard-to-say", "same-start", "repeat-word", "choppy"}
     if kinds & flow:
         misses += [quote(x) for x in issues if x["kind"] in flow][:3]
     else:
@@ -179,5 +197,8 @@ def prompt_block() -> str:
         "sharpest line. If the best fact is in the middle, move it to the end.\n"
         "- Ending: either a callback that re-frames the hook, or one tight payoff line. Never 'and that's it', "
         "'thanks for watching', or a summary of what was just said.\n"
+        "- Flow: each sentence must pick up from the one before it (repeat the key noun, or use it, they, that, but, so, then). "
+        "Read it as a stranger: every sentence must make sense without context. Name a person by full name or role on first mention, "
+        "never first name alone, and never use a detail the viewer has not been told yet.\n"
         "- Humor must come from the facts (an ironic contrast, a deadpan understatement), never from filler slang.\n"
     )

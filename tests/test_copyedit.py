@@ -46,6 +46,20 @@ class LintTests(unittest.TestCase):
         self.assertTrue(any("game-changer" in m and "sentence 1" in m for m in misses))
 
 
+class FlowTests(unittest.TestCase):
+    def test_flags_choppy_script(self):
+        s = script("Sony designed the 1991 PowerBook.", "Engineers pushed keyboards backward.",
+                   "Palm rests appeared.", "Trackballs followed.", "Gadget magazines cheered.",
+                   topic="PowerBook 100")
+        self.assertIn("choppy", {x["kind"] for x in copyedit.lint(s)})
+
+    def test_connected_script_is_not_choppy(self):
+        s = script("Sony designed the 1991 PowerBook.", "It moved the keyboard toward the screen.",
+                   "That freed space for palm rests.", "Then trackballs filled the gap.",
+                   "But Apple still got the credit.", topic="PowerBook 100")
+        self.assertNotIn("choppy", {x["kind"] for x in copyedit.lint(s)})
+
+
 class ScoreIntegration(unittest.TestCase):
     def test_quality_score_penalises_cliches(self):
         good = {"title": "Why QWERTY keys look scrambled", "label": "QWERTY ORIGIN",
@@ -57,10 +71,6 @@ class ScoreIntegration(unittest.TestCase):
         bad = {**good, "sentences": [dict(x) for x in good["sentences"]]}
         bad["sentences"][0]["text"] = "This is a game-changer."
         self.assertLess(script_gen.quality_score(bad)[0], script_gen.quality_score(good)[0])
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class EditorPassTests(unittest.TestCase):
@@ -99,3 +109,28 @@ class EditorPassTests(unittest.TestCase):
         base, (result, score) = self.run_pass(edited)
         self.assertIs(result, base)
         self.assertEqual(score, 50)
+
+    def test_rejected_edit_is_retried_with_the_reason(self):
+        bad = self.draft("A wooden mouse")  # 3-word hook fails validation
+        good = self.draft("A wooden mouse moved cursors.")
+        replies, prompts = [bad, good], []
+        orig = script_gen.gemini_json
+
+        def fake(prompt, *a, **k):
+            prompts.append(prompt)
+            return replies.pop(0)
+
+        script_gen.gemini_json = fake
+        try:
+            base = script_gen._normalize(self.draft("This is a game-changer."))
+            result, score = script_gen._editor_pass(self.CFG, self.ART, base, 50, ["x"])
+        finally:
+            script_gen.gemini_json = orig
+        self.assertEqual(result["sentences"][0]["text"], "A wooden mouse moved cursors.")
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("PREVIOUS EDIT WAS REJECTED", prompts[1])
+        self.assertIn("hook must contain 5-7 words", prompts[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

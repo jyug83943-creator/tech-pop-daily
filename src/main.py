@@ -89,7 +89,7 @@ def main():
         log("Upload blocked by Shorts quality gate; rendering an artifact for review only.")
     scenes = visuals.plan_visuals(script, durs, cfg, history, work, offline=args.offline,
                                   visual_seed=seed, template_id=template_id)
-    scenes = render.direct_scenes(scenes, cfg, durs)
+    scenes = render.direct_scenes(scenes, cfg, durs, [s.get("kind", "fact") for s in script["sentences"]])
     visual_check = visuals.assess_visuals(scenes, cfg)
     quality_blocked = quality_blocked or visual_check["status"] != "PASS"
     log(f"Visual check: {visual_check['status']}"

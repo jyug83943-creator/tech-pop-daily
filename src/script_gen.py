@@ -531,27 +531,36 @@ SOURCE:
 
 
 def _editor_pass(cfg, art, draft, score, misses):
-    """Second model pass. The result only replaces the draft if it passes every validator and scores higher."""
+    """Second model pass. The result only replaces the draft if it passes every validator and scores higher.
+
+    A rewrite rejected for a fixable reason (word count, hook length, unbacked claim) gets one retry
+    that tells the editor exactly what failed.
+    """
     if not cfg.get("content_strategy", {}).get("editor_pass", True):
         return draft, score
-    try:
-        edited = gemini_json(_edit_prompt(cfg, art, draft, misses), SCRIPT_SCHEMA, cfg, temperature=0.5)
-    except RuntimeError as e:
-        log(f"  Editor pass skipped: {e}")
-        return draft, score
-    if not edited.get("usable", True):
-        return draft, score
-    edited = _normalize(edited)
-    problems = validate_script(edited, cfg, art["text"])
-    new_score, _ = quality_score(edited)
-    if problems or new_score <= score:
+    prompt = _edit_prompt(cfg, art, draft, misses)
+    for attempt in range(2):
+        try:
+            edited = gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.5)
+        except RuntimeError as e:
+            log(f"  Editor pass skipped: {e}")
+            return draft, score
+        if not edited.get("usable", True):
+            return draft, score
+        edited = _normalize(edited)
+        problems = validate_script(edited, cfg, art["text"])
+        new_score, _ = quality_score(edited)
+        if not problems and new_score > score:
+            for key in ("topic", "product"):
+                edited.setdefault(key, draft.get(key, ""))
+            log(f"  Editor pass improved quality {score} -> {new_score}")
+            return edited, new_score
         why = "; ".join(problems) if problems else f"score {new_score} <= {score}"
-        log(f"  Editor pass discarded ({why})")
-        return draft, score
-    for key in ("topic", "product"):
-        edited.setdefault(key, draft.get(key, ""))
-    log(f"  Editor pass improved quality {score} -> {new_score}")
-    return edited, new_score
+        log(f"  Editor pass attempt {attempt + 1} rejected ({why})")
+        prompt = (_edit_prompt(cfg, art, draft, misses)
+                  + chr(10) + "YOUR PREVIOUS EDIT WAS REJECTED: " + why
+                  + ". Fix exactly that, keep the improvements, and stay inside every limit above." + chr(10))
+    return draft, score
 
 
 def _finish(s, art, category, fmt, source_label):

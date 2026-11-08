@@ -83,6 +83,18 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(sources, [{"kind": "image"}] * 6)
         self.assertEqual(render.direct_scenes(directed, load_config(), durations), directed)
 
+    def test_story_beats_direct_the_joke_and_the_call_to_action(self):
+        sources = [{"kind": "image"} for _ in range(6)]
+        durations = [2.0, 2.0, 3.0, 2.0, 2.0, 2.0]
+        beats = ["fact", "fact", "fact", "humor", "fact", "cta"]
+        directed = render.direct_scenes(sources, load_config(), durations, beats)
+        self.assertEqual(directed[3]["transition"], "cut")
+        self.assertIn(directed[3]["motion"], ("punch", "drift-right"))
+        self.assertEqual(directed[3]["effect"], "impact")
+        self.assertEqual(directed[4]["effect"], "none")
+        self.assertEqual(directed[5]["transition"], "dissolve")
+        self.assertEqual(sum(m["effect"] == "impact" for m in directed), 1)
+
     def test_new_camera_moves_and_shaped_transitions_render_valid_filters(self):
         self.assertIn("cos(PI*", render.camera_zoom({"motion": "punch"}, 90))
         self.assertEqual(render.camera_zoom({"motion": "drift-left", "zoom_amount": .04}, 90), "1+0.0600")
