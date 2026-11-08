@@ -61,7 +61,7 @@ jobs:
           key: kokoro-v1.0-int8
 
       - name: Check topic, script, media and queue regressions
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -v -b
 
       - name: Download offline voice fallback
         run: |
@@ -202,6 +202,7 @@ jobs:
       - name: Write run summary
         if: always()
         run: |
+          python -m src.run_summary
           echo "## Tech Pop Daily run" >> "$GITHUB_STEP_SUMMARY"
           echo "- Trigger: ${{ github.event_name }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Scheduled slot: ${{ github.event.schedule || 'manual' }}" >> "$GITHUB_STEP_SUMMARY"

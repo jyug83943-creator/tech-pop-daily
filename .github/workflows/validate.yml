@@ -29,7 +29,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Regression tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -v -b
       - name: Render all four cartoon props and check production tools
         run: python -m src.cloud_check
       - name: Keep browser check evidence
