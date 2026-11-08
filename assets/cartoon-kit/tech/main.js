@@ -77,7 +77,7 @@ const labelCanvas=document.createElement('canvas');labelCanvas.width=500;labelCa
 const lg=labelCanvas.getContext('2d');lg.fillStyle='#e4edfa';lg.font='600 48px Arial';lg.textAlign='center';
 lg.fillText('ILLUSTRATION',250,58);
 const label=new THREE.Mesh(new THREE.PlaneGeometry(300,54),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(labelCanvas),transparent:true,depthWrite:false,opacity:.8}));
-label.position.set(260,-830,50);stage.add(label);
+label.position.set(260,-890,50);stage.add(label);
 
 let lastKey='';
 window.renderFrame=(f)=>{
