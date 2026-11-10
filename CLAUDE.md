@@ -30,6 +30,14 @@ upload refresh token does not have.
 - `upload.py`: title without `#shorts`, 1–5 hashtags within 60 characters, `pinned_comment` saved in the output JSON
 - `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
 
+## Cinema films (`src/cinema.py`)
+
+Long-form films drawn entirely in code (canvas engine in `assets/cinema/engine/`), one continuous camera
+move over a desk of real public-domain prints. Each part is re-rendered as a vertical Short. Stories live
+in `assets/cinema/<slug>/story.json`. Rules and workflow: `.claude/skills/techpop/sub-skills/cinema.md`.
+`.github/workflows/cinema.yml` posts the next unposted story on Saturdays (film live, Shorts scheduled
+one per day). Posted films are recorded under `cinema` in `data/history.json`.
+
 ## Offline tools (no network, no API keys)
 
 Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube skill) routes to:
@@ -41,3 +49,4 @@ Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube 
 - `python -m src.performance` prepares 48-hour and 7-day measurement rows for published IDs; blank metrics remain unknown.
 - Main and queue posting both check media coverage, uniqueness and source credits. Recorded failed reviews block publishing.
 - Run `python -m unittest discover -s tests -v` before changing topic, media or upload retry behavior.
+- Cartoon films (Tech Pop Tales): `python -m src.film <story>` renders a fully animated original story (title card, acts, per-character voices, "THE MORAL" card). Cast can be people or `species` cat/fox/bear/rabbit/dog/mouse/owl/robot; scenes take `props`, `transition`, stage `enter: later`/`exit`; beats take `move`. `--stills` contact sheet, `--all` every story, `--long` lifts the 175 s Shorts cap, `--workers N` parallel browsers, `--generate "<lesson>"` writes a Gemini story (auto-repaired, errors fed back up to 3 tries). Engine: `assets/cartoon-kit/film/` (main.js, critters.js, props.js). Review-only; never uploads; metadata carries the AI disclosure.

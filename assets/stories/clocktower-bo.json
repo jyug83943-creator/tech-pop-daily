@@ -1,0 +1,286 @@
+{
+  "name": "clocktower-bo",
+  "title": "The Apprentice Who Knew Everything",
+  "logline": "A clock stops. A secret nearly breaks the town.",
+  "moral": "Saying \"I don't know\" is how learning begins.",
+  "theme": "humility, asking for help",
+  "cast": {
+    "bo": {
+      "name": "Bo",
+      "color": "#ffcf5a",
+      "voice": "am_puck",
+      "speed": 1.05,
+      "pitch": 1.5,
+      "outfit": {
+        "tunic": "#4f7fb8",
+        "skin": "#f5c9a0",
+        "hair": "#5a3b2a"
+      }
+    },
+    "mira": {
+      "name": "Mira",
+      "color": "#ff9ec4",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "pitch": 0,
+      "outfit": {
+        "tunic": "#d9a441",
+        "skin": "#c99067",
+        "hair": "#1e1714",
+        "dress": "#c25a7a"
+      }
+    },
+    "tinker": {
+      "name": "Old Tinker",
+      "color": "#9fe0b0",
+      "voice": "bm_george",
+      "speed": 0.95,
+      "pitch": -2.5,
+      "outfit": {
+        "tunic": "#3f6a6f",
+        "skin": "#f3d6bb",
+        "cap": "#5b4a8a",
+        "beard": "#f4f1ea",
+        "brows": "#f4f1ea",
+        "apron": "#d8c9a6"
+      }
+    }
+  },
+  "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.98,
+    "pitch": -1
+  },
+  "scenes": [
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "town",
+      "time": "dawn",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "bo",
+          "slot": "left"
+        },
+        {
+          "id": "mira",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In the little town of Gearwick, everyone trusted the great clock tower.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "narrator",
+          "text": "And everyone trusted Bo, the clockmaker's apprentice, who never, ever said I do not know.",
+          "emotion": "neutral",
+          "react": {
+            "bo": "proud"
+          }
+        },
+        {
+          "who": "mira",
+          "text": "Bo, the tower clock just stopped. Can you fix it?",
+          "emotion": "worried",
+          "emote": "?"
+        },
+        {
+          "who": "bo",
+          "text": "Easy! I know everything about clocks.",
+          "emotion": "proud",
+          "pose": "thumb",
+          "emote": "star"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": "center"
+        },
+        {
+          "kind": "lamp",
+          "x": "farright"
+        }
+      ]
+    },
+    {
+      "label": "THE TROUBLE",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "bo",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "But the truth was, Bo had never opened a clock like this one.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "bo",
+          "text": "Hmm. Is this spring supposed to be loose? Nobody is watching. I will just twist it tight.",
+          "emotion": "thinking",
+          "emote": "sweat",
+          "shot": "close",
+          "move": {
+            "bo": "right"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Twist. Snap. Boing! Gears flew across the room.",
+          "emotion": "neutral",
+          "react": {
+            "bo": "surprised"
+          }
+        },
+        {
+          "who": "bo",
+          "text": "Oh no. Oh no, no, no. Now it is worse.",
+          "emotion": "scared",
+          "emote": "!",
+          "move": {
+            "bo": "center"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "right"
+        },
+        {
+          "kind": "books",
+          "x": "farleft",
+          "layer": "front"
+        }
+      ]
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "town",
+      "time": "sunset",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "bo",
+          "slot": "left"
+        },
+        {
+          "id": "mira",
+          "slot": "center"
+        },
+        {
+          "id": "tinker",
+          "slot": "right",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "By evening, the whole town was waiting. Bo could not hide it any longer.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "mira",
+          "text": "Bo, the clock is ticking backwards. What did you do?",
+          "emotion": "angry",
+          "emote": "anger"
+        },
+        {
+          "who": "bo",
+          "text": "I broke it. I did not know how to fix it, and I was too proud to ask.",
+          "emotion": "sad",
+          "emote": "sad",
+          "shot": "close"
+        },
+        {
+          "who": "tinker",
+          "text": "Ha! I broke my first clock too. The trick is simply to ask, my boy.",
+          "emotion": "laugh",
+          "react": {
+            "bo": "surprised"
+          },
+          "move": {
+            "tinker": "right"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": "center"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "THE FIX",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "bo",
+          "slot": "left"
+        },
+        {
+          "id": "tinker",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "tinker",
+          "text": "Now. Which part do you not understand?",
+          "emotion": "thinking"
+        },
+        {
+          "who": "bo",
+          "text": "All of it, honestly. But I would love to learn.",
+          "emotion": "happy",
+          "emote": "idea"
+        },
+        {
+          "who": "narrator",
+          "text": "Together they worked until midnight. Tick, tock, tick. The great clock began to sing again.",
+          "emotion": "neutral",
+          "shot": "wide",
+          "react": {
+            "bo": "relieved",
+            "tinker": "proud"
+          }
+        },
+        {
+          "who": "bo",
+          "text": "I do not know everything. But now I know who to ask!",
+          "emotion": "excited",
+          "emote": "heart",
+          "shot": "close"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center"
+        },
+        {
+          "kind": "lantern",
+          "x": "farright",
+          "layer": "front"
+        }
+      ]
+    }
+  ]
+}

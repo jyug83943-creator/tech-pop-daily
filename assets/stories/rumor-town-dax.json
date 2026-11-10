@@ -1,0 +1,273 @@
+{
+  "name": "rumor-town-dax",
+  "title": "The Rumor That Ate The Town",
+  "logline": "One message. A hundred shares. Zero checks.",
+  "moral": "Check before you share. A rumor travels faster than the truth.",
+  "theme": "media literacy, checking sources",
+  "cast": {
+    "dax": {
+      "name": "Dax",
+      "color": "#ffcf5a",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch": 0,
+      "outfit": {
+        "tunic": "#f1ead8",
+        "skin": "#f5c9a0",
+        "toga": "#6b3c8f",
+        "hair": "#3b2a20",
+        "stout": true
+      }
+    },
+    "lena": {
+      "name": "Lena",
+      "color": "#ff9ec4",
+      "voice": "af_nicole",
+      "speed": 1.02,
+      "pitch": 0.5,
+      "outfit": {
+        "tunic": "#4f7fb8",
+        "skin": "#f5c9a0",
+        "hair": "#2b211c",
+        "dress": "#3f8a9a"
+      }
+    },
+    "ro": {
+      "name": "Grandma Ro",
+      "color": "#9fe0b0",
+      "voice": "bf_emma",
+      "speed": 0.95,
+      "pitch": -1,
+      "outfit": {
+        "tunic": "#9c4a3c",
+        "skin": "#f3d6bb",
+        "hair": "#e8e4dc",
+        "dress": "#7a5bb5",
+        "brows": "#e8e4dc"
+      }
+    }
+  },
+  "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.98,
+    "pitch": -1
+  },
+  "scenes": [
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "dax",
+          "slot": "left"
+        },
+        {
+          "id": "lena",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In Chatterton, news travelled by town crier, and Dax was the loudest crier of all.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "dax",
+          "text": "Lena! I heard the bakery is giving away free bread at noon. Everyone in town is going!",
+          "emotion": "excited",
+          "emote": "!",
+          "pose": "up"
+        },
+        {
+          "who": "lena",
+          "text": "Free bread? I will tell everyone!",
+          "emotion": "excited",
+          "emote": "star"
+        }
+      ],
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "center",
+          "label": "BAKERY"
+        },
+        {
+          "kind": "lamp",
+          "x": "farright"
+        }
+      ]
+    },
+    {
+      "label": "THE TROUBLE",
+      "bg": "town",
+      "time": "day",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "dax",
+          "slot": "left"
+        },
+        {
+          "id": "lena",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "By noon, the news had grown. Free bread became free cake, then free gold coins.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "lena",
+          "text": "I heard the baker is giving away a whole treasure chest!",
+          "emotion": "excited",
+          "emote": "heart",
+          "move": {
+            "lena": "right"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "A hundred people rushed to the bakery. The poor baker had only twelve loaves.",
+          "emotion": "neutral",
+          "react": {
+            "dax": "scared",
+            "lena": "worried"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "bread",
+          "x": "right"
+        },
+        {
+          "kind": "crate",
+          "x": "farleft",
+          "layer": "front"
+        }
+      ]
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "town",
+      "time": "sunset",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "dax",
+          "slot": "left"
+        },
+        {
+          "id": "ro",
+          "slot": "right",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "ro",
+          "text": "Dax, where did you hear this?",
+          "emotion": "angry",
+          "emote": "?",
+          "shot": "close",
+          "move": {
+            "ro": "right"
+          }
+        },
+        {
+          "who": "dax",
+          "text": "Well, someone told me. Who? I truly do not remember.",
+          "emotion": "worried",
+          "emote": "sweat"
+        },
+        {
+          "who": "ro",
+          "text": "So you shouted it to the whole town without checking. The baker only said he had twelve loaves left.",
+          "emotion": "angry"
+        },
+        {
+          "who": "dax",
+          "text": "Oh no. I turned a small fact into a big mess.",
+          "emotion": "sad",
+          "emote": "sad",
+          "shot": "close"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bench",
+          "x": "center"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "THE LESSON",
+      "bg": "town",
+      "time": "dawn",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "dax",
+          "slot": "left"
+        },
+        {
+          "id": "lena",
+          "slot": "center"
+        },
+        {
+          "id": "ro",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The next day, Dax made a new rule, and he shouted it just as loudly.",
+          "emotion": "neutral",
+          "shot": "wide",
+          "react": {
+            "dax": "proud"
+          }
+        },
+        {
+          "who": "dax",
+          "text": "Hear ye! Before I share anything, I will ask three questions: who said it, how do they know, and can I check?",
+          "emotion": "proud",
+          "pose": "up",
+          "emote": "idea",
+          "shot": "close"
+        },
+        {
+          "who": "lena",
+          "text": "That is a lot slower than gossip, Dax.",
+          "emotion": "laugh"
+        },
+        {
+          "who": "ro",
+          "text": "Slower, my dear. But it is never wrong.",
+          "emotion": "happy",
+          "emote": "heart"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bread",
+          "x": "farright"
+        },
+        {
+          "kind": "flowerpot",
+          "x": "farleft",
+          "layer": "front"
+        }
+      ]
+    }
+  ]
+}

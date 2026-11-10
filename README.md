@@ -290,3 +290,31 @@ install them with `npm ci` and `npx playwright install chromium`.
 
 For a complete cloud preview, manually run `Post a Short` with **upload unchecked**.
 The three daily publishing slots keep their existing schedule and review gates.
+
+## Cartoon films (Tech Pop Tales)
+
+Fully animated story films with a lesson, separate from the sourced news Shorts.
+
+```bash
+python -m src.film --list
+python -m src.film fox-password --stills        # look check of key moments
+python -m src.film fox-password                 # out/film_fox-password.mp4 + .json + cover
+python -m src.film --all                        # render every story
+python -m src.film --generate "why checking before sharing matters"   # needs GEMINI_API_KEY
+```
+
+A story is JSON:
+- `cast`: name, caption colour, Kokoro `voice`, `speed`, `pitch`, `species` (`human` default, or cat, fox, bear,
+  rabbit, dog, mouse, owl, robot) and `outfit` (people: tunic, skin, hair, cap, dress, apron, beard, toga, stout;
+  animals and robots: fur, belly, tunic as a vest, scarf, hat, glasses).
+- `scenes`: `bg` (meadow, forest, town, workshop, desert, shore, mountain), `time` (day, dawn, sunset, night,
+  storm), `weather` (rain, snow, fireflies, leaves, sparkles, lightning), `transition` (fade, iris, wipe, slide),
+  `props` (20 kinds such as clock, chest, computer, phone, campfire, signpost with a label; `layer` back/front),
+  `stage` (who stands in which slot; `"enter": "later"` waits off stage, `"exit": true` walks off at the end).
+- `beats`: one spoken line each with `emotion`, optional `emote` bubble, camera `shot`, `pose`, `react`
+  (other characters' faces) and `move` (`{"bolt": "center"}`, or `"off"` to walk away).
+
+Characters walk on when new to a scene, turn to face whoever is talking, gesture by emotion and lip-sync to
+estimated word timing; the camera pushes in on speakers and shakes on shocks and lightning. Voices are cached per
+line and never retimed; frames are cached and rendered by several headless browsers in parallel.
+Run `python -m unittest discover -s tests -v` after changing the timeline, blocking or story validation.

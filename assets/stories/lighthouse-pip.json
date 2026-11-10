@@ -1,0 +1,266 @@
+{
+  "name": "lighthouse-pip",
+  "title": "The Lighthouse Shortcut",
+  "logline": "One lazy night. One very foggy storm.",
+  "moral": "Small jobs done every day keep big disasters away.",
+  "theme": "consistency, responsibility",
+  "cast": {
+    "pip": {
+      "name": "Pip",
+      "color": "#7fd0ff",
+      "voice": "am_eric",
+      "speed": 1.0,
+      "pitch": 0.5,
+      "outfit": {
+        "tunic": "#d2463f",
+        "skin": "#f5c9a0",
+        "cap": "#f4efe2"
+      }
+    },
+    "captain": {
+      "name": "Captain Salt",
+      "color": "#ffd28a",
+      "voice": "bm_lewis",
+      "speed": 0.95,
+      "pitch": -2,
+      "outfit": {
+        "tunic": "#2f4a78",
+        "skin": "#c99067",
+        "cap": "#f2c94c",
+        "beard": "#c9c4bb",
+        "stout": true
+      }
+    },
+    "wren": {
+      "name": "Wren",
+      "color": "#c9a0ff",
+      "voice": "af_bella",
+      "speed": 1.03,
+      "pitch": 1,
+      "outfit": {
+        "tunic": "#5d8a3a",
+        "skin": "#ecd0b6",
+        "hair": "#8a3b2a",
+        "dress": "#7a5bb5"
+      }
+    }
+  },
+  "narrator": {
+    "voice": "bm_fable",
+    "speed": 0.98,
+    "pitch": -1
+  },
+  "scenes": [
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "shore",
+      "time": "sunset",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "pip",
+          "slot": "left"
+        },
+        {
+          "id": "wren",
+          "slot": "right",
+          "exit": true
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Pip kept the lighthouse at the edge of the world. Every evening, one chore came first: polish the big glass lens.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "wren",
+          "text": "Pip, it takes an hour, and the sea is calm tonight. Why not skip it just once?",
+          "emotion": "happy",
+          "emote": "?"
+        },
+        {
+          "who": "pip",
+          "text": "You know what? Nobody will notice. Just this once!",
+          "emotion": "happy",
+          "pose": "wave",
+          "emote": "star"
+        }
+      ],
+      "props": [
+        {
+          "kind": "lantern",
+          "x": "center"
+        },
+        {
+          "kind": "rock",
+          "x": "farright",
+          "layer": "front"
+        }
+      ]
+    },
+    {
+      "label": "THE TROUBLE",
+      "bg": "shore",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "pip",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Pip skipped it once. Then twice. Then every night for a month. The lens grew cloudy with salt.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "narrator",
+          "text": "Then one night, thunder rolled in, and the fog swallowed the whole sea.",
+          "emotion": "neutral",
+          "react": {
+            "pip": "scared"
+          }
+        },
+        {
+          "who": "pip",
+          "text": "The light is so dim! Ships will not see it. Oh, why did I skip the lens?",
+          "emotion": "scared",
+          "emote": "!",
+          "shot": "close",
+          "move": {
+            "pip": "left"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "lantern",
+          "x": "right"
+        }
+      ]
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "shore",
+      "time": "night",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "pip",
+          "slot": "left"
+        },
+        {
+          "id": "captain",
+          "slot": "right",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "captain",
+          "text": "Ahoy! I cannot see the rocks. Is that your light, lad? It is barely a candle!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "shot": "close",
+          "move": {
+            "captain": "right"
+          }
+        },
+        {
+          "who": "pip",
+          "text": "Hold on, Captain! I will clean it right now, as fast as I can!",
+          "emotion": "excited",
+          "pose": "up"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip scrubbed through the storm, one frantic wipe at a time, until the glass finally shone.",
+          "emotion": "neutral",
+          "shot": "wide",
+          "react": {
+            "pip": "worried"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "rock",
+          "x": "farleft",
+          "layer": "front"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "shore",
+      "time": "dawn",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "pip",
+          "slot": "left"
+        },
+        {
+          "id": "captain",
+          "slot": "center"
+        },
+        {
+          "id": "wren",
+          "slot": "right",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The beam cut through the fog. The ship turned, and the rocks slid safely past.",
+          "emotion": "neutral",
+          "shot": "wide",
+          "react": {
+            "captain": "relieved",
+            "pip": "relieved"
+          }
+        },
+        {
+          "who": "captain",
+          "text": "You saved us, lad. But that was far too close.",
+          "emotion": "relieved",
+          "emote": "heart"
+        },
+        {
+          "who": "pip",
+          "text": "I learned something tonight. An hour a day is nothing, compared to one bad night.",
+          "emotion": "proud",
+          "pose": "thumb",
+          "shot": "close"
+        },
+        {
+          "who": "wren",
+          "text": "And I will help you polish it. Every single evening!",
+          "emotion": "excited",
+          "emote": "star",
+          "move": {
+            "wren": "right"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "lantern",
+          "x": "farleft"
+        },
+        {
+          "kind": "campfire",
+          "x": "farright",
+          "layer": "front"
+        }
+      ]
+    }
+  ]
+}

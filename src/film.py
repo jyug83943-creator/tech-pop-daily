@@ -1,0 +1,780 @@
+"""Tech Pop Tales: fully animated cartoon story films with a lesson at the end.
+
+python -m src.film assets/stories/clocktower-bo.json            # voice + animate + mix -> out/*.mp4
+python -m src.film assets/stories/clocktower-bo.json --stills   # contact sheet of key moments only
+python -m src.film --generate "why asking for help is a strength"   # new story via Gemini -> data/stories/
+python -m src.film --list
+
+A story file is original fiction: a cast (outfit + voice per character), scenes (background, time of
+day, weather, who stands where) and beats (one spoken line each, with emotion, emote and camera shot).
+The film is title card -> acts -> "THE MORAL". Nothing is published from here; the command writes the
+MP4, a cover still, a contact sheet and a metadata JSON for review.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from . import cartoon, music, render, tts
+from .common import ASSETS, FONTS, OUT, ROOT, load_config, log, run, slugify
+
+FPS = 30
+KIT = ASSETS / "cartoon-kit"
+ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js")
+STORIES = ASSETS / "stories"
+GENERATED = ROOT / "data" / "stories"
+EMOTIONS = ("neutral", "happy", "proud", "sad", "worried", "angry", "surprised", "laugh",
+            "thinking", "excited", "scared", "relieved")
+SLOTS = ("farleft", "left", "center", "right", "farright")
+BACKGROUNDS = ("meadow", "forest", "town", "workshop", "desert", "shore", "mountain")
+TIMES = ("day", "dawn", "sunset", "night", "storm")
+WEATHER = ("none", "rain", "snow", "fireflies", "leaves", "sparkles", "lightning")
+EMOTES = ("!", "?", "idea", "heart", "sweat", "anger", "zzz", "star", "sad")
+SHOTS = ("wide", "mid", "close")
+POSES = ("hang", "hip", "wave", "up", "point", "thumb", "temple", "cheek", "belly", "cross", "shield", "lift", "reach")
+SPECIES = ("human", "cat", "fox", "bear", "rabbit", "dog", "mouse", "owl", "robot")
+PROPS = ("clock", "lantern", "chest", "bread", "books", "campfire", "signpost", "table", "gift", "computer",
+         "phone", "bench", "rock", "flowerpot", "coins", "lamp", "tree", "crate", "robotarm", "cake")
+TRANSITIONS = ("fade", "iris", "wipe", "slide")
+VOICES = ("am_puck", "am_eric", "am_adam", "am_michael", "am_fenrir", "am_liam", "am_echo", "am_onyx", "bm_george",
+          "bm_lewis", "bm_daniel", "bm_fable", "af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky", "af_nova",
+          "af_river", "bf_emma", "bf_isabella", "bf_alice", "bf_lily")
+SERIES = "TECH POP TALES"
+MAX_SECONDS = 175  # YouTube Shorts allows up to 3 minutes; --long lifts this for regular uploads
+CTA = "FOLLOW FOR MORE TALES"
+DISCLOSURE = "Original story. Narration and animation are AI-generated."
+
+
+# ───────────────────────── story files ─────────────────────────
+def moves_of(beat):
+    """A beat's moves as {character: slot or "off"}; story files may use a dict or a list of {id, to}."""
+    m = beat.get("move") or {}
+    return {x["id"]: x["to"] for x in m} if isinstance(m, list) else dict(m)
+
+
+def blocking(story):
+    """Positions per beat: [[(at, to), ...] per scene]. New arrivals walk in during a scene's first beat;
+    `"enter": "later"` keeps a character off stage until a beat moves them on."""
+    out, previous = [], set()
+    for n, s in enumerate(story["scenes"]):
+        current = {x["id"]: "off" if x.get("enter") == "later" else x["slot"] for x in s["stage"]}
+        arriving = {x["id"] for x in s["stage"] if n and x["id"] not in previous and x.get("enter") != "later"}
+        rows = []
+        for j, b in enumerate(s["beats"]):
+            at = dict(current)
+            if j == 0:
+                at.update({cid: "off" for cid in arriving})
+            to = dict(current)
+            to.update(moves_of(b))
+            rows.append((at, to))
+            current = to
+        out.append(rows)
+        previous = {cid for cid, slot in current.items() if slot != "off"}
+    return out
+
+
+def validate(story):
+    """Raise ValueError with every problem found, so a bad story is fixed in one pass."""
+    errors = []
+    for key in ("title", "logline", "moral", "cast", "scenes"):
+        if not story.get(key):
+            errors.append(f"missing {key}")
+    cast = story.get("cast") or {}
+    for cid, c in cast.items():
+        species = c.get("species", "human")
+        if species not in SPECIES:
+            errors.append(f"cast {cid}: species must be one of {', '.join(SPECIES)}")
+        if not isinstance(c.get("outfit", {}), dict) or (species == "human" and "tunic" not in (c.get("outfit") or {})):
+            errors.append(f"cast {cid}: a human outfit needs a tunic colour")
+        if not c.get("name") or not c.get("voice") or not re.fullmatch(r"#[0-9a-fA-F]{6}", c.get("color", "")):
+            errors.append(f"cast {cid}: needs name, voice and a #rrggbb colour")
+    scenes = story.get("scenes") or []
+    if len(scenes) < 3:
+        errors.append("a story needs at least 3 scenes (setup, trouble, resolution)")
+    for i, s in enumerate(scenes):
+        where = f"scene {i + 1}"
+        for field, allowed in (("bg", BACKGROUNDS), ("time", TIMES), ("weather", WEATHER), ("transition", TRANSITIONS)):
+            if field in s and s[field] not in allowed:
+                errors.append(f"{where}: {field} must be one of {', '.join(allowed)}")
+        if s.get("bg") is None:
+            errors.append(f"{where}: needs a bg")
+        stage = s.get("stage") or []
+        if not stage:
+            errors.append(f"{where}: needs a stage")
+        slots = [x.get("slot") for x in stage]
+        if len(set(slots)) != len(slots) or any(x not in SLOTS for x in slots):
+            errors.append(f"{where}: stage slots must be unique and one of {', '.join(SLOTS)}")
+        for x in stage:
+            if x.get("id") not in cast:
+                errors.append(f"{where}: unknown character {x.get('id')}")
+        for p in s.get("props") or []:
+            if p.get("kind") not in PROPS:
+                errors.append(f"{where}: prop must be one of {', '.join(PROPS)}")
+            x = p.get("x", "center")
+            if not (x in SLOTS or (isinstance(x, (int, float)) and -100 <= x <= 1180)):
+                errors.append(f"{where}: prop x must be a slot or a number of pixels")
+            if p.get("layer", "back") not in ("back", "front"):
+                errors.append(f"{where}: prop layer must be back or front")
+        on = {x.get("id") for x in stage}
+        if not s.get("beats"):
+            errors.append(f"{where}: needs beats")
+        for j, b in enumerate(s.get("beats") or []):
+            tag = f"{where} beat {j + 1}"
+            if b.get("who") != "narrator" and b.get("who") not in on:
+                errors.append(f"{tag}: speaker must be the narrator or on stage")
+            if not 3 <= len((b.get("text") or "").split()) <= 40:
+                errors.append(f"{tag}: line must be 3-40 words")
+            for field, allowed in (("emotion", EMOTIONS), ("emote", EMOTES), ("shot", SHOTS), ("pose", POSES)):
+                if b.get(field) not in (None, *allowed):
+                    errors.append(f"{tag}: {field} must be one of {', '.join(allowed)}")
+            for cid, mood in (b.get("react") or {}).items():
+                if cid not in on or mood not in EMOTIONS:
+                    errors.append(f"{tag}: bad reaction {cid}={mood}")
+            try:
+                for cid, target in moves_of(b).items():
+                    if cid not in on or target not in (*SLOTS, "off"):
+                        errors.append(f"{tag}: bad move {cid}->{target}")
+            except (KeyError, TypeError):
+                errors.append(f"{tag}: move must be {{id: slot}} or [{{id, to}}]")
+    if not errors:
+        for i, rows in enumerate(blocking(story)):
+            for j, (_, to) in enumerate(rows):
+                taken = [v for v in to.values() if v != "off"]
+                if len(taken) != len(set(taken)):
+                    errors.append(f"scene {i + 1} beat {j + 1}: two characters would share a slot")
+                who = story["scenes"][i]["beats"][j]["who"]
+                if who != "narrator" and to.get(who) == "off":
+                    errors.append(f"scene {i + 1} beat {j + 1}: {who} speaks while off stage")
+    if errors:
+        raise ValueError("Story is not valid:\n - " + "\n - ".join(errors))
+    return story
+
+
+def repair(story):
+    """Fix the slips a language model makes (unknown enum values, duplicate slots, speakers missing from the
+    stage) so validation only rejects real story problems."""
+    story = json.loads(json.dumps(story))
+    used_voices = set()
+    for cid, c in story.get("cast", {}).items():
+        c["species"] = c.get("species", "human") if c.get("species", "human") in SPECIES else "human"
+        c.setdefault("outfit", {})
+        if c["species"] == "human":
+            c["outfit"].setdefault("tunic", "#4f7fb8")
+            c["outfit"].setdefault("skin", "#f5c9a0")
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", c.get("color", "")):
+            c["color"] = "#ffcf5a"
+        if c.get("voice") not in VOICES or c["voice"] in used_voices:
+            c["voice"] = next(v for v in VOICES if v not in used_voices and v != "bm_fable")
+        used_voices.add(c["voice"])
+        c["speed"] = min(1.2, max(.85, float(c.get("speed", 1.0) or 1.0)))
+        c["pitch"] = min(4.0, max(-4.0, float(c.get("pitch", 0) or 0)))
+    story.setdefault("narrator", {"voice": "bm_fable", "speed": .98, "pitch": -1})
+    for n, s in enumerate(story.get("scenes", [])):
+        for field, allowed, default in (("bg", BACKGROUNDS, "meadow"), ("time", TIMES, "day"), ("weather", WEATHER, "none"),
+                                        ("transition", TRANSITIONS, TRANSITIONS[n % len(TRANSITIONS)])):
+            if s.get(field) not in allowed:
+                s[field] = default
+        seen, stage = set(), []
+        for x in s.get("stage", []):
+            if x.get("id") in story.get("cast", {}) and x["id"] not in {y["id"] for y in stage}:
+                if x.get("slot") not in SLOTS or x["slot"] in seen:
+                    x["slot"] = next(sl for sl in ("left", "right", "center", "farleft", "farright") if sl not in seen)
+                seen.add(x["slot"])
+                stage.append(x)
+        s["stage"] = stage
+        s["props"] = [p for p in s.get("props", []) if p.get("kind") in PROPS]
+        for p in s["props"]:
+            if p.get("x") not in SLOTS and not isinstance(p.get("x"), (int, float)):
+                p["x"] = "center"
+            if p.get("layer") not in ("back", "front"):
+                p["layer"] = "back"
+        for b in s.get("beats", []):
+            who = b.get("who")
+            if who != "narrator" and who in story.get("cast", {}) and who not in {x["id"] for x in stage}:
+                free = next((sl for sl in ("left", "right", "center", "farleft", "farright") if sl not in seen), None)
+                if free:
+                    stage.append({"id": who, "slot": free})
+                    seen.add(free)
+            elif who not in story.get("cast", {}):
+                b["who"] = "narrator"
+            if b.get("emotion") not in EMOTIONS:
+                b["emotion"] = "neutral"
+            for field, allowed in (("emote", EMOTES), ("shot", SHOTS), ("pose", POSES)):
+                if b.get(field) not in allowed:
+                    b.pop(field, None)
+            on = {x["id"] for x in stage}
+            b["react"] = {k: v for k, v in (b.get("react") or {}).items() if k in on and v in EMOTIONS}
+            if not b["react"]:
+                b.pop("react")
+            try:
+                mv = {k: v for k, v in moves_of(b).items() if k in on and v in (*SLOTS, "off")}
+            except (KeyError, TypeError):
+                mv = {}
+            if mv:
+                b["move"] = mv
+            else:
+                b.pop("move", None)
+    return story
+
+
+def load_story(path):
+    path = Path(path)
+    if not path.exists():
+        for folder in (STORIES, GENERATED):
+            if (folder / f"{path.stem}.json").exists():
+                path = folder / f"{path.stem}.json"
+                break
+    story = json.loads(path.read_text(encoding="utf-8"))
+    story.setdefault("name", slugify(story.get("title", path.stem)))
+    return validate(story)
+
+
+def list_stories():
+    found = []
+    for folder in (STORIES, GENERATED):
+        for p in sorted(folder.glob("*.json")) if folder.exists() else []:
+            s = json.loads(p.read_text(encoding="utf-8"))
+            found.append((p, s))
+    return found
+
+
+STORY_SCHEMA = {
+    "type": "OBJECT",
+    "required": ["name", "title", "logline", "moral", "theme", "cast", "narrator", "scenes"],
+    "properties": {
+        "name": {"type": "STRING"}, "title": {"type": "STRING"}, "logline": {"type": "STRING"},
+        "moral": {"type": "STRING"}, "theme": {"type": "STRING"},
+        "cast": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["id", "name", "species", "color", "voice", "outfit"], "properties": {
+            "id": {"type": "STRING"}, "name": {"type": "STRING"}, "species": {"type": "STRING"}, "color": {"type": "STRING"},
+            "voice": {"type": "STRING"}, "speed": {"type": "NUMBER"}, "pitch": {"type": "NUMBER"},
+            "outfit": {"type": "OBJECT", "properties": {
+                "tunic": {"type": "STRING"}, "skin": {"type": "STRING"}, "hair": {"type": "STRING"}, "cap": {"type": "STRING"},
+                "dress": {"type": "STRING"}, "apron": {"type": "STRING"}, "beard": {"type": "STRING"}, "brows": {"type": "STRING"},
+                "moustache": {"type": "STRING"}, "toga": {"type": "STRING"}, "stout": {"type": "BOOLEAN"},
+                "fur": {"type": "STRING"}, "belly": {"type": "STRING"}, "scarf": {"type": "STRING"}, "hat": {"type": "STRING"},
+                "glasses": {"type": "BOOLEAN"}}}}}},
+        "narrator": {"type": "OBJECT", "properties": {"voice": {"type": "STRING"}, "speed": {"type": "NUMBER"}, "pitch": {"type": "NUMBER"}}},
+        "scenes": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["label", "bg", "time", "weather", "stage", "beats"], "properties": {
+            "label": {"type": "STRING"}, "bg": {"type": "STRING"}, "time": {"type": "STRING"}, "weather": {"type": "STRING"},
+            "transition": {"type": "STRING"},
+            "props": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["kind", "x"], "properties": {
+                "kind": {"type": "STRING"}, "x": {"type": "STRING"}, "layer": {"type": "STRING"}, "label": {"type": "STRING"}}}},
+            "stage": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["id", "slot"], "properties": {
+                "id": {"type": "STRING"}, "slot": {"type": "STRING"}, "enter": {"type": "STRING"}, "exit": {"type": "BOOLEAN"}}}},
+            "beats": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["who", "text", "emotion"], "properties": {
+                "who": {"type": "STRING"}, "text": {"type": "STRING"}, "emotion": {"type": "STRING"}, "emote": {"type": "STRING"},
+                "shot": {"type": "STRING"}, "pose": {"type": "STRING"},
+                "move": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["id", "to"], "properties": {
+                    "id": {"type": "STRING"}, "to": {"type": "STRING"}}}}}}}}}},
+    },
+}
+
+STORY_BRIEF = f"""Write an ORIGINAL animated cartoon story for a vertical short film (about 70-110 seconds spoken).
+It must teach one clear lesson, shown through what happens, never lectured at the start.
+Structure: 4 or 5 scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene (HAPPILY EVER AFTER, THE FIX or THE LESSON).
+Rules:
+- 2 to 4 characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
+  Give each a short id (lowercase), name, a distinct #rrggbb caption colour and an outfit object.
+  People: tunic and skin colours, optional hair, cap, dress, apron, beard, brows, moustache, toga, stout.
+  Animals and robots: optional fur, belly, tunic (a vest colour), scarf, hat, glasses.
+  Kokoro voice from: {' '.join(v for v in VOICES if v != 'bm_fable')}. No two characters share a voice; pitch -3..3 makes small
+  characters higher and big ones deeper. Narrator voice: bm_fable.
+- 3-5 beats per scene, 14-20 beats in total. Each line is 6-30 words, plain spoken English, no stage directions, no emoji.
+- Mix narrator lines with dialogue. Characters in a beat must be on that scene's stage. Use slots {', '.join(SLOTS)}, unique per scene.
+- Use movement: a beat may move characters ([{{"id","to"}}] where to is a slot or "off"). A stage entry with enter "later" starts off
+  stage and needs a move to walk on; exit true walks them off at the end of the scene.
+- Dress each scene with 0-3 props from: {', '.join(PROPS)}. x is a slot name; layer back or front; a signpost may have a short label.
+- Something must go wrong because of a believable flaw, the flaw must cost something, and the character must change.
+- Be funny at least twice with a specific joke, not a generic one.
+- bg is one of {', '.join(BACKGROUNDS)}; time one of {', '.join(TIMES)}; weather one of {', '.join(WEATHER)}; transition one of {', '.join(TRANSITIONS)}.
+- emotion one of {', '.join(EMOTIONS)}; optional emote one of {', '.join(EMOTES)}; optional shot one of {', '.join(SHOTS)};
+  optional pose one of {', '.join(POSES)}.
+- Moral: one sentence under 14 words that a child could repeat.
+- Title under 6 words. Logline under 10 words and curiosity-first.
+- Do not retell a real person's life or invent facts about real events. Fiction only, nothing frightening beyond mild peril."""
+
+
+def _from_model(data):
+    data = dict(data)
+    cast = data.get("cast") or []
+    data["cast"] = {c.pop("id"): c for c in cast} if isinstance(cast, list) else cast
+    data["name"] = slugify(data.get("name") or data.get("title", "story"))
+    for s in data.get("scenes", []):
+        for p in s.get("props", []):
+            if isinstance(p.get("x"), str) and p["x"].lstrip("-").isdigit():
+                p["x"] = int(p["x"])
+        for x in s.get("stage", []):
+            if x.get("enter") not in ("later",):
+                x.pop("enter", None)
+            if not x.get("exit"):
+                x.pop("exit", None)
+        for b in s.get("beats", []):
+            for k in ("emote", "shot", "pose"):
+                if not b.get(k) or b[k] == "none":
+                    b.pop(k, None)
+    return repair(data)
+
+
+def generate_story(idea, cfg, attempts=3, ask=None):
+    """Write a story with Gemini. Validation errors go back to the model so it can fix them (up to `attempts`)."""
+    if ask is None:
+        from .script_gen import gemini_json
+
+        def ask(prompt):
+            return gemini_json(prompt, STORY_SCHEMA, cfg, temperature=0.95)
+    prompt = f"{STORY_BRIEF}\n\nLesson or idea to build the story around: {idea}"
+    data, problem = None, None
+    for attempt in range(1, attempts + 1):
+        data = _from_model(ask(prompt))
+        try:
+            validate(data)
+            problem = None
+            break
+        except ValueError as error:
+            problem = error
+            log(f"Story draft {attempt} needs fixes; asking again")
+            prompt = (f"{STORY_BRIEF}\n\nLesson or idea: {idea}\n\nYour previous draft had these problems:\n{error}\n\n"
+                      f"Previous draft:\n{json.dumps(data, ensure_ascii=False)[:12000]}\n\nReturn the corrected full story.")
+    if problem:
+        raise problem
+    GENERATED.mkdir(parents=True, exist_ok=True)
+    target = GENERATED / f"{data['name']}.json"
+    target.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    log(f"Story written: {target}")
+    return target
+
+
+# ───────────────────────── voices ─────────────────────────
+def _voice_of(story, who):
+    c = story["narrator"] if who == "narrator" else story["cast"][who]
+    return {"voice": c.get("voice", "bm_fable"), "speed": float(c.get("speed", 1.0)), "pitch": float(c.get("pitch", 0))}
+
+
+def _pitch(audio, sr, semitones, work, tag):
+    semitones = max(-5.0, min(5.0, semitones))
+    if not semitones:
+        return audio
+    ratio = 2 ** (semitones / 12)
+    src, dst = work / f"pitch_{tag}.wav", work / f"pitch_{tag}_out.wav"
+    sf.write(src, audio, sr)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af",
+         f"asetrate={int(sr * ratio)},aresample={sr},atempo={1 / ratio:.6f}", "-ar", str(sr), str(dst)])
+    out, _ = sf.read(dst, dtype="float32")
+    return out
+
+
+def speak(text, who, story, work, tag):
+    k = tts._kokoro()
+    v = _voice_of(story, who)
+    voice = v["voice"] if v["voice"] in k.get_voices() else "am_michael"
+    lang = "en-gb" if voice.startswith("b") else "en-us"
+    samples, sr = k.create(tts.spoken(text), voice=voice, speed=v["speed"], lang=lang)
+    audio = tts._trim(np.asarray(samples, dtype=np.float32), sr)
+    return _pitch(audio, sr, v["pitch"], work, tag), sr
+
+
+def _signature(story):
+    keep = {"cast": {k: [c.get("voice"), c.get("speed"), c.get("pitch")] for k, c in story["cast"].items()},
+            "narrator": story.get("narrator"), "lines": [story["title"], story["moral"]] +
+            [(b["who"], b["text"]) for s in story["scenes"] for b in s["beats"]]}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
+
+
+def record_voices(story, work):
+    """One audio clip per spoken line (title, every beat, the moral). Cached until a line or voice changes."""
+    cache = work / "film_voices.json"
+    sig = _signature(story)
+    if cache.exists():
+        data = json.loads(cache.read_text(encoding="utf-8"))
+        if data.get("signature") == sig and all((work / f).exists() for f in data["files"].values()):
+            log("Using the recorded character voices")
+            return data
+    lines = [("title", "narrator", story["title"])]
+    for i, s in enumerate(story["scenes"]):
+        for j, b in enumerate(s["beats"]):
+            lines.append((f"s{i}b{j}", b["who"], b["text"]))
+    lines.append(("moral", "narrator", "The moral of the story. " + story["moral"]))
+    files, durations = {}, {}
+    for key, who, text in lines:
+        log(f"Recording {who}: {text[:48]}")
+        audio, sr = speak(text, who, story, work, key)
+        sf.write(work / f"line_{key}.wav", audio, sr)
+        files[key] = f"line_{key}.wav"
+        durations[key] = len(audio) / sr
+    data = {"signature": sig, "sr": sr, "files": files, "durations": durations}
+    cache.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return data
+
+
+# ───────────────────────── timeline ─────────────────────────
+def _words(text, a, b):
+    """Spread frame times over a spoken line, weighting longer words and pauses after punctuation."""
+    tokens = text.split()
+    weights = [len(t) + 2 + (5 if t[-1] in ",;:" else 0) + (9 if t[-1] in ".!?" else 0) for t in tokens]
+    total, at, out = sum(weights), float(a), []
+    for tok, w in zip(tokens, weights):
+        end = at + (b - a) * w / total
+        out.append({"t": tok, "a": round(at), "b": max(round(at) + 1, round(end) - 1)})
+        at = end
+    return out
+
+
+def build_timeline(story, voices):
+    """Absolute seconds for every line, then the frame spec the browser renders. Narration is never retimed."""
+    d = voices["durations"]
+    title_audio = 0.35
+    t_title = max(2.8, title_audio + d["title"] + 0.8)
+    t = t_title
+    scenes, previous = [], set()
+    clips = [{"key": "title", "start": title_audio}]
+    for i, s in enumerate(story["scenes"]):
+        beats, a = [], t
+        ids = [x["id"] for x in s["stage"]]
+        for j, b in enumerate(s["beats"]):
+            key, dur = f"s{i}b{j}", d[f"s{i}b{j}"]
+            gap = .38 if b["who"] == "narrator" else .3
+            if j == len(s["beats"]) - 1:
+                gap += .5
+            start = t + .08 if j else t + .45
+            end = start + dur + gap
+            beats.append(dict(b, key=key, a_s=t, b_s=end, v_s=start, d_s=dur))
+            clips.append({"key": key, "start": start})
+            t = end
+        scenes.append({"a_s": a, "b_s": t, "ids": ids, "scene": s, "beats": beats, "previous": set(previous)})
+        previous = set(ids)
+    moral_start = t + .9
+    t_moral = moral_start
+    clips.append({"key": "moral", "start": t_moral})
+    total = t_moral + d["moral"] + 2.6
+    f = lambda sec: round(sec * FPS)
+    frames = f(total)
+    spec_scenes = []
+    positions = blocking(story)
+    for n, sc in enumerate(scenes):
+        a, b = f(sc["a_s"]), f(sc["b_s"])
+        stage = [{"id": x["id"], "slot": x["slot"], "exit": "walk" if x.get("exit") else "none",
+                  **({"scale": x["scale"]} if x.get("scale") else {})} for x in sc["scene"]["stage"]]
+        beats = []
+        for k, bt in enumerate(sc["beats"]):
+            ba = a if k == 0 else f(bt["a_s"])
+            bb = b if k == len(sc["beats"]) - 1 else f(sc["beats"][k + 1]["a_s"])
+            va, vb = f(bt["v_s"]), f(bt["v_s"] + bt["d_s"])
+            at, to = positions[n][k]
+            item = {"a": ba, "b": bb, "who": bt["who"], "text": bt["text"], "emotion": bt.get("emotion", "neutral"),
+                    "words": _words(bt["text"], va, vb), "at": at, "to": to}
+            for opt in ("emote", "shot", "pose", "react", "emote_who"):
+                if bt.get(opt):
+                    item[opt] = bt[opt]
+            beats.append(item)
+        spec_scenes.append({"a": a, "b": b, "label": sc["scene"].get("label", ""), "bg": sc["scene"].get("bg", "meadow"),
+                            "time": sc["scene"].get("time", "day"), "weather": sc["scene"].get("weather", "none"),
+                            "transition": sc["scene"].get("transition", TRANSITIONS[n % len(TRANSITIONS)]),
+                            "props": sc["scene"].get("props", []), "stage": stage, "beats": beats})
+    spec = {"frames": frames, "fps": FPS,
+            "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"], "series": SERIES},
+            "moral": {"a": f(moral_start - .2), "b": frames, "label": "THE MORAL", "text": story["moral"], "cta": CTA},
+            "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
+                         "species": c.get("species", "human")} for k, c in story["cast"].items()},
+            "scenes": spec_scenes}
+    return spec, clips, total
+
+
+# ───────────────────────── sound ─────────────────────────
+SR = 48000
+
+
+def _tone(freq, length, decay=9.0, sweep=0.0, kind="sine"):
+    t = np.arange(round(length * SR)) / SR
+    phase = 2 * np.pi * (freq * t + sweep * t * t / 2)
+    wave = np.sin(phase) if kind == "sine" else np.sign(np.sin(phase)) * .5
+    return (wave * np.exp(-t * decay)).astype(np.float32)
+
+
+def _place(buf, clip, at):
+    i = round(at * SR)
+    if i < 0 or i >= len(buf):
+        return
+    end = min(len(buf), i + len(clip))
+    buf[i:end] += clip[:end - i]
+
+
+def effects(spec, total):
+    """Whooshes, emote stings, thunder and the moral chime, placed on the film's own frame times."""
+    rng = np.random.default_rng(1969)
+    n = round(total * SR)
+    sfx, ambient = np.zeros(n, np.float32), np.zeros(n, np.float32)
+
+    def whoosh(at, length=.45):
+        t = np.arange(round(length * SR)) / SR
+        _place(sfx, (rng.normal(0, .3, len(t)) * np.sin(np.pi * t / length) ** 2).astype(np.float32), at)
+
+    def phrase(notes, at, step=.1, decay=7.0):
+        for i, f in enumerate(notes):
+            _place(sfx, _tone(f, .5, decay) * .8, at + i * step)
+
+    whoosh(.1, .6)
+    phrase([880, 1175, 1568], .2)
+    for sc in spec["scenes"]:
+        if sc["a"] > spec["title"]["b"] - 2:
+            whoosh(sc["a"] / FPS - .12)
+        for b in sc["beats"]:
+            at = b["a"] / FPS + .1
+            e = b.get("emote")
+            if e == "!":
+                _place(sfx, _tone(660, .25, 10, kind="sq"), at); _place(sfx, _tone(880, .3, 9, kind="sq"), at + .09)
+            elif e == "?":
+                _place(sfx, _tone(440, .35, 6, sweep=500), at)
+            elif e == "idea":
+                phrase([784, 988, 1175, 1568], at, .07, 6)
+            elif e in ("heart", "star"):
+                phrase([1047, 1319, 1568], at, .1, 5)
+            elif e == "sad":
+                _place(sfx, _tone(330, .8, 3.5, sweep=-160), at)
+            elif e == "sweat":
+                _place(sfx, _tone(1400, .18, 18, sweep=-900), at)
+            elif e == "anger":
+                _place(sfx, _tone(110, .4, 5, kind="sq"), at)
+            elif e == "zzz":
+                _place(sfx, _tone(260, 1.0, 2.5, sweep=-90), at)
+        if sc["weather"] == "rain":
+            a, b = sc["a"] / FPS, sc["b"] / FPS
+            k = round((b - a) * SR)
+            noise = rng.normal(0, .5, k).astype(np.float32)
+            i = round(a * SR)
+            ambient[i:i + k] += noise[:max(0, min(k, n - i))] if i + k <= n else noise[:n - i]
+        if sc["weather"] == "lightning":
+            for f0 in range(sc["a"], sc["b"]):
+                if f0 % 150 == 0:
+                    length = 1.6
+                    t = np.arange(round(length * SR)) / SR
+                    _place(sfx, (rng.normal(0, .5, len(t)) * np.exp(-t * 2.2) * np.sin(2 * np.pi * 45 * t)).astype(np.float32) * 1.4, f0 / FPS)
+    phrase([523, 659, 784, 1047, 1319], spec["moral"]["a"] / FPS + .05, .13, 4)
+    return sfx, ambient
+
+
+def mix_audio(spec, clips, voices, total, work, seed):
+    n = round(total * SR)
+    voice = np.zeros(n, np.float32)
+    for c in clips:
+        audio, sr = sf.read(work / voices["files"][c["key"]], dtype="float32")
+        if sr != SR:
+            from scipy.signal import resample_poly
+            import math
+            div = math.gcd(sr, SR)
+            audio = resample_poly(audio, SR // div, sr // div).astype(np.float32)
+        i = round(c["start"] * SR)
+        voice[i:i + len(audio)] += audio[:max(0, n - i)]
+    sf.write(work / "film_voice.wav", voice, SR)
+    sfx, ambient = effects(spec, total)
+    sf.write(work / "film_sfx.wav", sfx, SR, subtype="PCM_24")
+    spec_mix = importlib.util.spec_from_file_location("film_level_mix", KIT / "tools/mix.py")
+    mixer = importlib.util.module_from_spec(spec_mix)
+    spec_mix.loader.exec_module(mixer)
+    track = music.get_music(total, work, seed)
+    bed = mixer.read(track["path"])
+    if len(bed) < n:
+        bed = np.tile(bed, (int(np.ceil(n / len(bed))), 1))
+    bed = bed[:n].copy()
+    amb = np.repeat(ambient[:, None], 2, axis=1)
+    if np.any(amb):
+        bed += amb * (np.sqrt(np.mean(bed ** 2)) * .5 / max(np.sqrt(np.mean(amb ** 2)), 1e-9))
+    narration = np.repeat(voice[:, None], 2, axis=1)
+    mixed, levels = mixer.lock_levels(narration, bed, np.repeat(sfx[:, None], 2, axis=1))
+    target = work / "film_mix.wav"
+    sf.write(target, mixed, SR, subtype="PCM_24")
+    (work / "film_mix.levels.json").write_text(json.dumps(levels, indent=2), encoding="utf-8")
+    measured = run(["ffmpeg", "-hide_banner", "-i", str(target), "-af", "loudnorm=I=-14:TP=-1.5:print_format=json", "-f", "null", "-"])
+    found = re.search(r'\{\s*"input_i".*?\}', measured.stderr, re.S)
+    loudness = float(json.loads(found.group(0))["input_i"]) if found else -14.0
+    return target, 10 ** ((-14 - loudness) / 20), levels
+
+
+# ───────────────────────── frames ─────────────────────────
+def prepare_web(spec, work):
+    web = Path(work) / "film_web"
+    (web / "fonts").mkdir(parents=True, exist_ok=True)
+    for name in ENGINE_FILES:
+        shutil.copy2(KIT / "film" / name, web / name)
+    shutil.copy2(KIT / "engine/motion.js", web / "motion.js")
+    for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf"):
+        shutil.copy2(FONTS / name, web / "fonts" / name)
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("Node 22.6+ is required for the cartoon kit")
+    strip = ("const fs=require('node:fs'),m=require('node:module');"
+             "fs.writeFileSync(process.argv[2],m.stripTypeScriptTypes(fs.readFileSync(process.argv[1],'utf8'),{mode:'transform'})"
+             "+'\\n'+fs.readFileSync(process.argv[3],'utf8'));")
+    run([node, "-e", strip, str(KIT / "runtime/lib/toon.ts"), str(web / "toon.js"), str(KIT / "engine/roman.js")])
+    (web / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
+    return web
+
+
+def default_workers():
+    return max(1, min(8, (os.cpu_count() or 2) // 2))
+
+
+def chunks(frames, workers):
+    """Split a frame list into contiguous runs, one per browser worker, as render.mjs selections."""
+    workers = max(1, min(workers, len(frames)))
+    size = -(-len(frames) // workers)
+    parts = [frames[i:i + size] for i in range(0, len(frames), size)]
+    out = []
+    for part in parts:
+        runs, start, prev = [], part[0], part[0]
+        for x in part[1:]:
+            if x != prev + 1:
+                runs.append(f"{start}-{prev}" if prev > start else str(start))
+                start = x
+            prev = x
+        runs.append(f"{start}-{prev}" if prev > start else str(start))
+        out.append(",".join(runs))
+    return out
+
+
+def draw_frames(spec, work, frame_list, folder, workers=None):
+    """Render frames with several headless browsers at once; every frame is pure, so the split is invisible."""
+    web = prepare_web(spec, work)
+    frames = Path(work) / folder
+    if frames.exists() and len(frame_list) == spec["frames"]:
+        shutil.rmtree(frames)
+    frames.mkdir(exist_ok=True)
+    node = shutil.which("node") or "node"
+    jobs = [subprocess.Popen([node, str(KIT / "film/render.mjs"), str(web.resolve()), str(frames.resolve()), sel],
+                             env=cartoon._environment(), cwd=ROOT, stdout=subprocess.DEVNULL if i else None)
+            for i, sel in enumerate(chunks(sorted(frame_list), workers or default_workers()))]
+    failed = [j for j in jobs if j.wait()]
+    if failed:
+        raise RuntimeError("Film rendering failed; check Node, Playwright and Chromium")
+    missing = [f for f in frame_list if not (frames / f"f{f:04d}.jpg").exists()]
+    if missing:
+        raise RuntimeError(f"Film rendering skipped {len(missing)} frames, first {missing[0]}")
+    return frames
+
+
+def key_moments(spec):
+    marks = [min(spec["frames"] - 1, spec["title"]["b"] // 2)]
+    for sc in spec["scenes"]:
+        marks += [min(sc["b"] - 1, b["a"] + 40) for b in sc["beats"][::2]]
+    marks.append(spec["frames"] - 40)
+    return marks
+
+
+def stills(spec, work):
+    from PIL import Image
+    marks = key_moments(spec)
+    frames = draw_frames(spec, work, sorted(set(marks)), "film_stills")
+    cols = 4
+    rows = (len(marks) + cols - 1) // cols
+    sheet = Image.new("RGB", (270 * cols, 480 * rows), "#14243c")
+    for i, m in enumerate(marks):
+        with Image.open(frames / f"f{m:04d}.jpg") as im:
+            sheet.paste(im.resize((270, 480)), ((i % cols) * 270, (i // cols) * 480))
+    target = Path(work) / "film-look.jpg"
+    sheet.save(target, quality=90)
+    return target
+
+
+# ───────────────────────── metadata ─────────────────────────
+def metadata(story, spec, total):
+    chapters, acts = ["0:00 Intro"], []
+    for sc in spec["scenes"]:
+        chapters.append(f"{int(sc['a'] / FPS // 60)}:{int(sc['a'] / FPS % 60):02d} {sc['label'].title()}")
+        acts.append(sc["label"])
+    cast = ", ".join(c["name"] for c in story["cast"].values())
+    tags = ["cartoon", "animated story", "story for kids", "moral story", "bedtime story", "life lessons"] + \
+        [t.strip() for t in story.get("theme", "").split(",") if t.strip()]
+    return {"title": f"{story['title']} | Animated Story with a Moral", "description":
+            f"{story['logline']}\n\nStarring {cast}.\n\nThe moral: {story['moral']}\n\n" +
+            "\n".join(chapters) + f"\n\n{DISCLOSURE}\n#animation #story #moral", "tags": tags[:12],
+            "moral": story["moral"], "seconds": round(total, 1), "acts": acts, "ai_disclosure": DISCLOSURE,
+            "pinned_comment": f"The moral: {story['moral']} Which character were you in this story?"}
+
+
+# ───────────────────────── pipeline ─────────────────────────
+def engine_hash(spec):
+    digest = hashlib.sha256(json.dumps(spec, sort_keys=True).encode())
+    for name in ENGINE_FILES:
+        digest.update((KIT / "film" / name).read_bytes())
+    return digest.hexdigest()
+
+
+def produce(story, work, still_only=False, long_form=False, workers=None):
+    voices = record_voices(story, work)
+    spec, clips, total = build_timeline(story, voices)
+    if total > MAX_SECONDS and not long_form:
+        raise ValueError(f"Film is {total:.0f}s, over the {MAX_SECONDS}s Shorts limit; pass --long for a regular upload")
+    log(f"Film: {total:.1f}s, {len(spec['scenes'])} scenes, {spec['frames']} frames")
+    (work / "film_spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+    if still_only:
+        return stills(spec, work), None
+    seed = int(hashlib.sha256(story["name"].encode()).hexdigest()[:8], 16)
+    mix, gain, levels = mix_audio(spec, clips, voices, total, work, seed)
+    frames = Path(work) / "film_frames"
+    marker = frames / "spec.json"
+    web_hash = engine_hash(spec)
+    if (marker.exists() and marker.read_text() == web_hash
+            and len(list(frames.glob("f*.jpg"))) == spec["frames"]):
+        log("Using the matching rendered frames")
+    else:
+        n = workers or default_workers()
+        log(f"Drawing {spec['frames']} frames with {n} browser workers…")
+        frames = draw_frames(spec, work, list(range(spec["frames"])), "film_frames", n)
+        marker.write_text(web_hash)
+    OUT.mkdir(exist_ok=True)
+    output = OUT / f"film_{slugify(story['name'])}.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.jpg"), "-i", str(mix),
+         "-af", f"volume={gain:.6f},alimiter=limit=0.75:level=false:latency=true,aresample=48000",
+         "-frames:v", str(spec["frames"]), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high",
+         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", str(output)])
+    render.limit_true_peak(output)
+    cover = render.extract_cover(output, spec["title"]["b"] / FPS * .7)
+    meta = metadata(story, spec, total)
+    meta["cover"] = str(cover)
+    meta["levels"] = levels
+    output.with_suffix(".json").write_text(json.dumps({"meta": meta, "story": story, "spec_file": str(work / "film_spec.json")},
+                                                      indent=2, ensure_ascii=False), encoding="utf-8")
+    log(f"Ready for review: {output}")
+    return output, meta
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("story", nargs="?", type=Path)
+    parser.add_argument("--stills", action="store_true", help="only render a contact sheet of key moments")
+    parser.add_argument("--generate", metavar="IDEA", help="write a new story with Gemini, then render it")
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("--all", action="store_true", help="render every story in assets/stories and data/stories")
+    parser.add_argument("--long", action="store_true", help="allow films over the 3-minute Shorts limit")
+    parser.add_argument("--workers", type=int, help=f"parallel browser renderers (default {default_workers()})")
+    args = parser.parse_args()
+    if args.list:
+        for p, s in list_stories():
+            print(f"{p.stem:24} {s.get('title', '')}  |  {s.get('moral', '')}")
+        return
+    if args.all:
+        paths = [p for p, _ in list_stories()]
+    elif args.generate:
+        paths = [generate_story(args.generate, load_config())]
+    elif args.story:
+        paths = [args.story]
+    else:
+        parser.error("give a story file, --generate IDEA, --all or --list")
+    for path in paths:
+        story = load_story(path)
+        work = OUT / ("work_film_" + slugify(story["name"]))
+        work.mkdir(parents=True, exist_ok=True)
+        result, _ = produce(story, work, args.stills, args.long, args.workers)
+        log(str(result))
+
+
+if __name__ == "__main__":
+    main()
