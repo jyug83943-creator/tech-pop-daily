@@ -122,6 +122,10 @@ def upload_video(path, meta: dict, cfg: dict) -> str:
             "embeddable": True,
         },
     }
+    if meta.get("publish_at"):
+        # Scheduled release: YouTube publishes a private upload at publishAt (RFC 3339, UTC).
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = meta["publish_at"]
     media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp, retries = None, 0
@@ -185,3 +189,17 @@ def upload_instagram(path, meta: dict, cfg: dict) -> str:
     if pub.status_code != 200:
         raise RuntimeError(f"Instagram publish failed: {pub.text[:300]}")
     return pub.json()["id"]
+
+
+def set_thumbnail(video_id: str, image_path) -> None:
+    """Custom thumbnail (needs a phone-verified channel; callers treat failure as non-fatal)."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),
+                        token_uri="https://oauth2.googleapis.com/token",
+                        client_id=os.environ["YT_CLIENT_ID"].strip(),
+                        client_secret=os.environ["YT_CLIENT_SECRET"].strip(), scopes=SCOPES)
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg")).execute()

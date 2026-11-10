@@ -41,6 +41,7 @@ for anything the repo can answer offline.
 | New topic ideas, hooks | `sub-skills/ideate.md` | `python -m src.planner`, then edit `assets/idea_bank.json` |
 | Audit setup and output | `sub-skills/review.md` | `python -m src.review` |
 | Title, description, hashtags, pinned comment | `sub-skills/metadata.md` | reads `src/upload.py`, `src/shorts_playbook.py` |
+| Long film drawn in code + Shorts cut from it | `sub-skills/cinema.md` | `python -m src.cinema <slug> --beats` → `--stills` → render → `--upload` |
 
 If the request is about views, retention, CTR, competitors or Studio settings, say it needs live data and route to `/youtube analyze`, `/youtube audit` or `/youtube competitor`.
 

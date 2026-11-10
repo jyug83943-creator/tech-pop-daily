@@ -525,6 +525,9 @@ EXPLAINER MODE (teach one tech concept to a total beginner):
 - Suspense still applies: open on the question the viewer secretly wonders, and hold the clean answer until the middle.
 - HARD LIMITS still apply to explainers, and teaching must fit inside them: {target_lo}-{target_hi} words in total, 6-9 sentences, EVERY sentence at most 10 words (split long definitions into two short sentences), sentence 1 exactly 5-7 words, title 20-40 characters. Teach ONE idea only. Aim for 8 sentences of 7-8 words each (about {(target_lo + target_hi) // 2} words): fewer than {target_lo} words is rejected, so add a concrete SOURCE detail rather than stopping early.
 - Every factual sentence needs a matching claim with evidence copied word-for-word from the SOURCE. If a sentence is only the everyday analogy, mark it kind=fact but leave it out of claims and keep it free of facts.
+- Sound like a friend talking, not a citation: never say "Wikipedia records", "according to the article" or similar in explainers.
+- Hook: a 6-word question with the concept's everyday object in it (e.g. "How does a scratched QR code scan?"). Count: exactly 5-7 words.
+- If you add a follow line (kind=cta), promise the explainer series, e.g. "Follow for one tech idea made simple daily." Never promise tech history or origins here.
 - Fewer, simpler claims are safer: copy each evidence fragment exactly as it appears in the SOURCE (same words, same order), never stitched from two places.
 - SHAPE EXAMPLE (structure and length only; its topic and facts are NOT in your SOURCE, never reuse them). 8 sentences, 60 words, word count per line in brackets:
   1. Why is the second visit faster? [6] (hook: the question)
