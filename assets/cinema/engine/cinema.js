@@ -299,7 +299,10 @@ function planCamera() {
     let L = clamp(0.8 + 0.6 * Math.log2(1 + d), 0.8, 2.6);
     let s = B[i].a + 0.05 - 0.58 * L;
     const prevEnd = i > 1 ? moves[i - 2].e : -1e9;
-    if (s < prevEnd + 0.3) { s = prevEnd + 0.3; L = Math.max(0.7, Math.min(L, B[i].a + 0.6 - s)); }
+    // never leave before the previous line has finished and its last visual moment has been seen
+    const lastCue = Math.max(-1e9, ...(B[i - 1].cues || []).filter(c => c.do !== 'type').map(c => c.t));
+    const earliest = Math.max(prevEnd + 0.3, B[i - 1].b - 0.25, lastCue + 0.75);
+    if (s < earliest) { s = earliest; L = Math.max(d > 0.55 ? 1.15 : 0.7, Math.min(L, B[i].a + 0.8 - s)); }
     moves.push({ i, s, e: s + L, L, d });
   }
   const tEnd = S.duration;
