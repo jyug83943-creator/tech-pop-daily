@@ -62,9 +62,11 @@ class PipelineRegressionTests(unittest.TestCase):
     def test_rotation_stays_in_series_and_uses_matching_formats(self):
         for offset in range(50):
             category, fmt = script_gen.pick_category_and_format(self.cfg, {"videos": []}, offset)
-            self.assertTrue(category.get("origins"))
+            self.assertTrue(category.get("origins") or category.get("explain"))
             self.assertEqual(category["kind"], "wiki")
             self.assertIn(fmt["name"], self.cfg["content_strategy"]["formats"])
+            # explainer formats only run in explainer categories, and vice versa
+            self.assertEqual(bool(fmt.get("explainer")), bool(category.get("explain")))
 
     def test_visual_gate_rejects_missing_and_repeated_media(self):
         good = [{"kind": "image", "id": i, "source_url": f"https://example.com/{i}",

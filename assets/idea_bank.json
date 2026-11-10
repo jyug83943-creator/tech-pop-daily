@@ -410,6 +410,42 @@
       "format": "the twist",
       "priority": true,
       "research_source": "https://www.gps.gov/selective-availability"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Random-access memory",
+      "angle": "explain simply with an everyday example: why a computer forgets everything when power is cut",
+      "format": "explain it simply"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Public-key cryptography",
+      "angle": "explain simply with an everyday example: how two strangers share a secret in public",
+      "format": "explain it simply"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Cloud computing",
+      "angle": "explain simply with an everyday example: where files go when they are saved to the cloud",
+      "format": "explain it simply"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Data compression",
+      "angle": "explain simply with an everyday example: how a huge video fits in your pocket",
+      "format": "explain it simply"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Cache (computing)",
+      "angle": "explain simply with an everyday example: why the second visit to a site is faster",
+      "format": "explain it simply"
+    },
+    {
+      "category": "tech concepts explained",
+      "article": "Domain Name System",
+      "angle": "explain simply with an everyday example: how a web name turns into an address",
+      "format": "explain it simply"
     }
   ]
 }

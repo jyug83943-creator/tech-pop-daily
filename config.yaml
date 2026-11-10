@@ -27,7 +27,7 @@ content_strategy:
   minimum_quality_score: 80
   editor_pass: true  # second Gemini pass sharpens valid drafts; kept only if claims stay source-backed and score rises
   series_tag: "TECH CURIOSITIES"
-  formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin"]
+  formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin", "explain it simply", "example first"]
   priority_angles:
     - "start from a familiar object, button, icon or everyday annoyance, then reveal its documented design reason"
     - "make humor a signature: one topic-specific punchline, a visual cartoon reaction and a connected final callback"
@@ -137,6 +137,7 @@ categories:
   - { name: "surprising origins of keyboards, mice, screens and everyday computer hardware", kind: wiki, origins: true }
   - { name: "old technology still powering modern computers and data centres", kind: wiki, origins: true }
   - { name: "early internet, browsers, email and messaging history", kind: wiki, origins: true }
+  - { name: "tech concepts explained simply with everyday examples", kind: wiki, explain: true }
 
 formats:
   - name: "breaking tech"
@@ -159,6 +160,12 @@ formats:
     brief: "Contrast the subject's earlier version with what changed later, using only comparisons supported by the source."
   - name: "surprising tech origin"
     brief: "Show a familiar modern technology, trace one strange documented origin, and save the strongest source-supported connection for the end."
+  - name: "explain it simply"
+    explainer: true
+    brief: "Teach one tech concept in plain words a beginner understands: what it is, how it works in simple steps, one everyday example, and a one-line recap."
+  - name: "example first"
+    explainer: true
+    brief: "Start with a daily-life moment where this tech works unseen, then explain the concept behind it with a simple analogy and a one-line takeaway."
 
 # ── Affiliate monetisation (Amazon Associates India search links) ──
 affiliate:
