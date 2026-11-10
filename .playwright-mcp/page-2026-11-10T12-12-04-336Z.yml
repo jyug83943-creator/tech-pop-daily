@@ -1,0 +1,426 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - banner [ref=e2]:
+      - navigation [ref=e3]:
+        - link [ref=e4] [cursor=pointer]:
+          - /url: /
+          - img "Kearsleys travel & tours company logo" [ref=e5]
+        - list [ref=e6]:
+          - link "SAFARI" [ref=e7] [cursor=pointer]:
+            - /url: /safari/tanzania-safari-packages
+          - link "BEACHES" [ref=e8] [cursor=pointer]:
+            - /url: /beaches
+          - link "TREKKING" [ref=e9] [cursor=pointer]:
+            - /url: /trekking
+          - link "ABOUT US" [ref=e10] [cursor=pointer]:
+            - /url: /about-us
+          - link "NEWS" [ref=e11] [cursor=pointer]:
+            - /url: /news-and-updates
+          - link "BLOG" [ref=e12] [cursor=pointer]:
+            - /url: /blog
+          - listitem [ref=e13]:
+            - link "ACCOMMODATION" [ref=e14] [cursor=pointer]:
+              - /url: "#"
+        - generic [ref=e17]:
+          - img [ref=e18] [cursor=pointer]
+          - link "Call Kearsleys" [ref=e20] [cursor=pointer]:
+            - /url: tel:+255762224499
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - link [ref=e27] [cursor=pointer]:
+          - /url: /safari/tanzania-safari-packages
+          - heading "SAFARI" [level=3] [ref=e28]
+        - link [ref=e29] [cursor=pointer]:
+          - /url: /beaches
+          - heading "BEACHES" [level=3] [ref=e30]
+        - link [ref=e31] [cursor=pointer]:
+          - /url: /trekking
+          - heading "TREKKING" [level=3] [ref=e32]
+        - link [ref=e33] [cursor=pointer]:
+          - /url: /about-us
+          - heading "ABOUT US" [level=3] [ref=e34]
+        - link [ref=e35] [cursor=pointer]:
+          - /url: /news-and-updates
+          - heading "NEWS" [level=3] [ref=e36]
+        - link [ref=e37] [cursor=pointer]:
+          - /url: /blog
+          - heading "BLOG" [level=3] [ref=e38]
+        - button [ref=e40] [cursor=pointer]:
+          - heading "ACCOMMODATION" [level=3] [ref=e41]
+        - link [ref=e44] [cursor=pointer]:
+          - /url: /contact-us
+          - heading "CONTACT US" [level=3] [ref=e45]
+      - generic [ref=e49]:
+        - link [ref=e50] [cursor=pointer]:
+          - /url: https://www.facebook.com/KearsleysTravelAndTours?mibextid=LQQJ4d
+        - link [ref=e53] [cursor=pointer]:
+          - /url: https://www.instagram.com/kearsleys?igsh=Nmhob2d0and1ejNh&utm_source=qr
+        - link [ref=e57] [cursor=pointer]:
+          - /url: https://x.com/kearsleys?s=21&t=TaYSjvSSaDQdIXvMqRRKKg
+        - link [ref=e60] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/kearsleys/
+        - link [ref=e65] [cursor=pointer]:
+          - /url: https://www.youtube.com/@KearsleysTanzania
+  - main [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e72]:
+        - generic [ref=e75]:
+          - generic:
+            - img "Luxury Tour Operator in Tanzania"
+          - img "Luxury Tour Operator in Tanzania" [ref=e77]
+          - generic:
+            - img "Luxury Tour Operator in Tanzania"
+        - generic [ref=e78]:
+          - heading "Luxury Tour Operator in Tanzania" [level=1] [ref=e79]
+          - paragraph [ref=e80]: Luxury African Safaris and Tailor-made Holidays
+          - link "Contact Us" [ref=e81] [cursor=pointer]:
+            - /url: /contact-us
+      - img "heroBottom" [ref=e83]
+    - generic [ref=e84]:
+      - img "Tanzania safari and beach travel experiences" [ref=e85]
+      - generic [ref=e86]:
+        - heading "ABOUT US" [level=6] [ref=e87]
+        - heading "Discover Kearsleys Journey" [level=2] [ref=e88]
+        - paragraph [ref=e89]: Kearsleys has been attracting international tourists to Tanzania's rich and diverse landscapes since 1948. Visitors can enjoy wildlife safaris, climb Mt. Kilimanjaro, experience local culture, and relax on Zanzibar's pristine beaches. As the oldest travel company in Tanzania, Kearsleys leads the industry with a dedicated team delivering superior, professional services. Our long-serving employees ensure consistent service and continued growth, making us a trusted name in travel and tourism. We are committed to sustainability and enriching the travel experiences of our clients. Join us to explore Tanzania's wonders with unparalleled expertise and care.
+        - link "View More" [ref=e91] [cursor=pointer]:
+          - /url: /about-us
+    - generic [ref=e92]:
+      - generic [ref=e94]:
+        - heading "Kearsleys is an award-winning, family-operated travel company that curates unforgettable journeys while keeping the planet's well-being at heart." [level=4] [ref=e95]
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]: 30k+
+            - generic [ref=e99]: BOOKINGS
+          - generic [ref=e100]:
+            - generic [ref=e101]: 77+
+            - generic [ref=e102]: YEARS
+          - generic [ref=e103]:
+            - generic [ref=e104]: 80k+
+            - generic [ref=e105]: GUESTS
+      - generic [ref=e106]:
+        - generic [ref=e108]:
+          - img "Dream Vacation" [ref=e110]
+          - generic:
+            - img "Dream Vacation"
+          - generic:
+            - img "Dream Vacation"
+        - generic [ref=e111]:
+          - heading "Plan Your Dream Vacation" [level=2] [ref=e112]
+          - paragraph [ref=e113]: Create your ideal Tanzanian getaway with Kearsleys. Choose from a variety of options and let us tailor a unique itinerary to match your interests and needs. Start planning your unforgettable adventure today, and experience the best of Tanzania with ease and confidence.
+          - link "Plan your Vacation" [ref=e115] [cursor=pointer]:
+            - /url: /plan-your-dream-vacation
+    - generic [ref=e116]:
+      - heading "Why Choose Us?" [level=6] [ref=e117]
+      - heading "Our Commitment to Excellence" [level=2] [ref=e118]
+      - generic [ref=e119]:
+        - generic [ref=e121]:
+          - img "24/7 Support" [ref=e122]
+          - heading "24/7 Support" [level=6] [ref=e123]
+          - paragraph [ref=e124]: We're here for you around the clock to ensure your safari experience is seamless and worry-free.
+        - generic [ref=e126]:
+          - img "Flexibility" [ref=e127]
+          - heading "Flexibility" [level=6] [ref=e128]
+          - paragraph [ref=e129]: Our itineraries are tailored to your needs, offering the flexibility to create your perfect adventure.
+        - generic [ref=e131]:
+          - img "Authentic" [ref=e132]
+          - heading "Authentic" [level=6] [ref=e133]
+          - paragraph [ref=e134]: Experience genuine connections with local culture and wildlife, ensuring a true Tanzanian journey.
+        - generic [ref=e136]:
+          - img "Personalized" [ref=e137]
+          - heading "Personalized" [level=6] [ref=e138]
+          - paragraph [ref=e139]: Every safari is customized to your preferences, providing a unique and unforgettable experience just for you.
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - heading "ACCREDITORS" [level=6] [ref=e142]
+        - heading "Our Key Accreditors" [level=2] [ref=e143]
+      - generic [ref=e145]:
+        - generic [ref=e147]:
+          - link [ref=e149] [cursor=pointer]:
+            - /url: https://atta.travel/
+            - img "Atta" [ref=e150]
+          - img "Ngorongo" [ref=e152]
+          - link [ref=e154] [cursor=pointer]:
+            - /url: https://www.iata.org/
+            - img "IATA" [ref=e155]
+          - link [ref=e157] [cursor=pointer]:
+            - /url: https://www.tasota.or.tz/
+            - img "Tasota" [ref=e158]
+          - img "Tourism" [ref=e160]
+          - img "Tanzania" [ref=e162]
+          - link [ref=e164] [cursor=pointer]:
+            - /url: https://www.tatotz.org/
+            - img "TATO" [ref=e165]
+          - img "UHURU" [ref=e167]
+          - link [ref=e169] [cursor=pointer]:
+            - /url: https://www.tawiri.or.tz/
+            - img "TAWIRI" [ref=e170]
+          - img "TACTO" [ref=e172]
+        - generic [ref=e173]:
+          - link [ref=e175] [cursor=pointer]:
+            - /url: https://atta.travel/
+            - img "Atta" [ref=e176]
+          - img "Ngorongo" [ref=e178]
+          - link [ref=e180] [cursor=pointer]:
+            - /url: https://www.iata.org/
+            - img "IATA" [ref=e181]
+          - link [ref=e183] [cursor=pointer]:
+            - /url: https://www.tasota.or.tz/
+            - img "Tasota" [ref=e184]
+          - img "Tourism" [ref=e186]
+          - img "Tanzania" [ref=e188]
+          - link [ref=e190] [cursor=pointer]:
+            - /url: https://www.tatotz.org/
+            - img "TATO" [ref=e191]
+          - img "UHURU" [ref=e193]
+          - link [ref=e195] [cursor=pointer]:
+            - /url: https://www.tawiri.or.tz/
+            - img "TAWIRI" [ref=e196]
+          - img "TACTO" [ref=e198]
+    - generic [ref=e200]:
+      - generic [ref=e201]:
+        - heading "CATEGORIES" [level=6] [ref=e202]
+        - heading "Explore Diverse Adventures" [level=2] [ref=e203]
+      - generic [ref=e204]:
+        - generic [ref=e205]:
+          - generic [ref=e206]:
+            - link [ref=e208] [cursor=pointer]:
+              - /url: /itinerary-type/short-stay
+              - img "Luxury safari short stay in Tanzania" [ref=e209]
+              - generic [ref=e210]:
+                - heading "Luxury safari short stay in Tanzania" [level=6] [ref=e211]
+                - paragraph: Experience the best of Tanzania in a short time. Perfect for quick getaways and short vacations.
+            - link [ref=e213] [cursor=pointer]:
+              - /url: /itinerary-type/cultural-tapestry
+              - img "Men in traditional attire Tanzania" [ref=e214]
+              - generic [ref=e215]:
+                - heading "Men in traditional attire Tanzania" [level=6] [ref=e216]
+                - paragraph: Immerse yourself in Tanzania's vibrant cultural heritage. Explore local traditions, crafts, and communities.
+          - link [ref=e218] [cursor=pointer]:
+            - /url: /itinerary-type/luxury-stay
+            - img "Luxury beach stay in Tanzania" [ref=e219]
+            - generic [ref=e220]:
+              - heading "Luxury beach stay in Tanzania" [level=6] [ref=e221]
+              - paragraph: Indulge in the finest luxury safari lodges and services. Experience unparalleled comfort and elegance.
+        - generic [ref=e222]:
+          - link [ref=e224] [cursor=pointer]:
+            - /url: /itinerary-type/romantic
+            - img "Romantic beach getaway in Zanzibar, Tanzania" [ref=e225]
+            - generic [ref=e226]:
+              - heading "Romantic beach getaway in Zanzibar, Tanzania" [level=6] [ref=e227]
+              - paragraph: Enjoy romantic getaways in stunning landscapes. Perfect for couples seeking an intimate adventure.
+          - generic [ref=e228]:
+            - link [ref=e230] [cursor=pointer]:
+              - /url: /itinerary-type/family
+              - img "Family beach holiday in tanzania" [ref=e231]
+              - generic [ref=e232]:
+                - heading "Family beach holiday in tanzania" [level=6] [ref=e233]
+                - paragraph: Create unforgettable memories with family-friendly safaris. Fun and adventure for all ages.
+            - link [ref=e235] [cursor=pointer]:
+              - /url: /itinerary-type/adventure
+              - img "Adventure safari experience in Tanzania" [ref=e236]
+              - generic [ref=e237]:
+                - heading "Adventure safari experience in Tanzania" [level=6] [ref=e238]
+                - paragraph: Embark on unforgettable adventures that take you beyond the ordinary and into the extraordinary.
+    - generic [ref=e239]:
+      - generic [ref=e242]:
+        - img "Testimonial" [ref=e244]
+        - generic:
+          - img "Testimonial"
+        - generic:
+          - img "Testimonial"
+        - generic:
+          - img "Testimonial"
+        - generic:
+          - img "Testimonial"
+      - generic [ref=e245]:
+        - generic [ref=e246]: REVIEW
+        - paragraph [ref=e247]: If you're planning a safari, look no further than Kearleys in Tanzania. Our trip was seamless. The guides were extremely knowledgeable, easy to be with, engaging, fun and great with kids. We looked forward to seeing them again every morning. They were always on time, the jeeps were always clean and they were upbeat and ready to take us on our next adventure. Sebastian was the senior guide. He had all sorts of tales about escaping from lions and hippos over his 20+ years as a guide. Our teenage son has special needs and he took a liking to Sebastian, always wanting to be in his jeep. Sebastian was always patient with him and engaged him in conversation. Sam took special care of my parents, whose 50 year anniversary we were celebrating. They ended up forming a strong bond. He was fun to ride with and was always smiling and laughing. Jackson was the youngest and newest of the group and the teenagers wanted to spend as much time with him as possible. He too always had a smile on his face and a positive attitude. These guys are the best of the best. I would not do another safari without them. You will be well taken care of. You'll leave with a love for the African people because these guys represent the country and its people so well. Your brain will be full of new information. You'll leave Africa a better person for having spent time with the guides of Kearsleys- Sebastian, Sam and Jackson. You can request them by name and I suggest you do so!
+        - button "Read More" [ref=e248] [cursor=pointer]
+        - heading "Mary Katharine Gill" [level=3] [ref=e250]
+        - generic [ref=e251]:
+          - img [ref=e252] [cursor=pointer]
+          - img [ref=e254] [cursor=pointer]
+    - generic [ref=e256]:
+      - generic [ref=e257]:
+        - heading "OUR ACHIEVEMENTS" [level=6] [ref=e258]
+        - heading "WORLD TRAVEL AWARDS" [level=2] [ref=e259]
+      - generic [ref=e260]:
+        - img "Achievement 0" [ref=e261]
+        - img "Achievement 1" [ref=e262]
+        - img "Achievement 2" [ref=e263]
+        - img "Achievement 3" [ref=e264]
+        - img "Achievement 4" [ref=e265]
+    - generic [ref=e266]:
+      - generic [ref=e267]:
+        - generic [ref=e268]:
+          - heading "OUR BLOGS" [level=6] [ref=e269]
+          - heading "Explore Journals" [level=2] [ref=e271]
+        - generic [ref=e272]:
+          - button [ref=e273] [cursor=pointer]
+          - button [ref=e277] [cursor=pointer]
+      - generic [ref=e281]:
+        - 'link "Lobo in the Northern Serengeti: The Quiet Side of the Great Migration Nov 6, 2026 Lobo in the Northern Serengeti: The Quiet Side of the Great Migration Mountains Travel Tanzania Travel Hacks" [ref=e282] [cursor=pointer]':
+          - /url: /blog/lobo-serengeti-quiet-side-great-migration
+          - generic [ref=e283]:
+            - 'img "Lobo in the Northern Serengeti: The Quiet Side of the Great Migration" [ref=e284]'
+            - generic [ref=e285]: Nov 6, 2026
+          - generic [ref=e286]:
+            - 'heading "Lobo in the Northern Serengeti: The Quiet Side of the Great Migration" [level=3] [ref=e287]'
+            - generic [ref=e288]:
+              - generic [ref=e289]: Mountains
+              - generic [ref=e290]: Travel
+              - generic [ref=e291]: Tanzania
+              - generic [ref=e292]: Travel Hacks
+        - 'link "Mkomazi National Park: Rhino Sanctuary, Wild Dogs and Kilimanjaro Views Oct 21, 2026 Mkomazi National Park: Rhino Sanctuary, Wild Dogs and Kilimanjaro Views Safari Tanzania Travel Mountains" [ref=e293] [cursor=pointer]':
+          - /url: /blog/mkomazi-national-park-safari
+          - generic [ref=e294]:
+            - 'img "Mkomazi National Park: Rhino Sanctuary, Wild Dogs and Kilimanjaro Views" [ref=e295]'
+            - generic [ref=e296]: Oct 21, 2026
+          - generic [ref=e297]:
+            - 'heading "Mkomazi National Park: Rhino Sanctuary, Wild Dogs and Kilimanjaro Views" [level=3] [ref=e298]'
+            - generic [ref=e299]:
+              - generic [ref=e300]: Safari
+              - generic [ref=e301]: Tanzania
+              - generic [ref=e302]: Travel
+              - generic [ref=e303]: Mountains
+        - 'link "Mnemba Atoll Snorkelling Tour in Zanzibar: What to Expect Oct 14, 2026 Mnemba Atoll Snorkelling Tour in Zanzibar: What to Expect Beach Tanzania Travel" [ref=e304] [cursor=pointer]':
+          - /url: /blog/mnemba-island-snorkeling-tour-zanzibar
+          - generic [ref=e305]:
+            - 'img "Mnemba Atoll Snorkelling Tour in Zanzibar: What to Expect" [ref=e306]'
+            - generic [ref=e307]: Oct 14, 2026
+          - generic [ref=e308]:
+            - 'heading "Mnemba Atoll Snorkelling Tour in Zanzibar: What to Expect" [level=3] [ref=e309]'
+            - generic [ref=e310]:
+              - generic [ref=e311]: Beach
+              - generic [ref=e312]: Tanzania
+              - generic [ref=e313]: Travel
+        - 'link "Thanksgiving Safari in Tanzania: A 7-Day Plan for American Families Oct 9, 2026 Thanksgiving Safari in Tanzania: A 7-Day Plan for American Families Safari Tanzania Travel" [ref=e314] [cursor=pointer]':
+          - /url: /blog/thanksgiving-safari-tanzania
+          - generic [ref=e315]:
+            - 'img "Thanksgiving Safari in Tanzania: A 7-Day Plan for American Families" [ref=e316]'
+            - generic [ref=e317]: Oct 9, 2026
+          - generic [ref=e318]:
+            - 'heading "Thanksgiving Safari in Tanzania: A 7-Day Plan for American Families" [level=3] [ref=e319]'
+            - generic [ref=e320]:
+              - generic [ref=e321]: Safari
+              - generic [ref=e322]: Tanzania
+              - generic [ref=e323]: Travel
+        - link "Lake Natron Flamingos and the Engare Sero Waterfall Hike Oct 6, 2026 Lake Natron Flamingos and the Engare Sero Waterfall Hike Safari Tanzania Travel Culture" [ref=e324] [cursor=pointer]:
+          - /url: /blog/lake-natron-flamingos-engare-sero-waterfall-hike
+          - generic [ref=e325]:
+            - img "Lake Natron Flamingos and the Engare Sero Waterfall Hike" [ref=e326]
+            - generic [ref=e327]: Oct 6, 2026
+          - generic [ref=e328]:
+            - heading "Lake Natron Flamingos and the Engare Sero Waterfall Hike" [level=3] [ref=e329]
+            - generic [ref=e330]:
+              - generic [ref=e331]: Safari
+              - generic [ref=e332]: Tanzania
+              - generic [ref=e333]: Travel
+              - generic [ref=e334]: Culture
+        - 'link "Christmas Eve Sunset Dhow Cruise and Beach Dinner in Zanzibar: A Guide for American Travelers Oct 3, 2026 Christmas Eve Sunset Dhow Cruise and Beach Dinner in Zanzibar: A Guide for American Travelers Beach Tanzania Travel" [ref=e335] [cursor=pointer]':
+          - /url: /blog/christmas-eve-dhow-cruise-zanzibar
+          - generic [ref=e336]:
+            - 'img "Christmas Eve Sunset Dhow Cruise and Beach Dinner in Zanzibar: A Guide for American Travelers" [ref=e337]'
+            - generic [ref=e338]: Oct 3, 2026
+          - generic [ref=e339]:
+            - 'heading "Christmas Eve Sunset Dhow Cruise and Beach Dinner in Zanzibar: A Guide for American Travelers" [level=3] [ref=e340]'
+            - generic [ref=e341]:
+              - generic [ref=e342]: Beach
+              - generic [ref=e343]: Tanzania
+              - generic [ref=e344]: Travel
+  - link [ref=e346] [cursor=pointer]:
+    - /url: https://wa.me/+255762224499
+    - 'img "WhatsApp: +255 785 181 718" [ref=e347]'
+  - button "Request a Call Back" [ref=e348] [cursor=pointer]
+  - link [ref=e350] [cursor=pointer]:
+    - /url: /plan-your-dream-vacation
+    - img "heroTop" [ref=e351]
+  - contentinfo [ref=e352]:
+    - generic [ref=e353]:
+      - generic [ref=e354]:
+        - link [ref=e355] [cursor=pointer]:
+          - /url: /
+          - img "Kearsleys travel & tours company logo" [ref=e356]
+        - generic [ref=e357]:
+          - generic [ref=e358]:
+            - heading "Subscribe to Newsletter" [level=5] [ref=e359]
+            - textbox "Enter your email address...." [ref=e360]
+            - textbox [aria-hidden] [ref=e361]
+          - button "Subscribe" [ref=e362] [cursor=pointer]
+      - generic [ref=e363]:
+        - generic [ref=e364]:
+          - heading "Discover" [level=5] [ref=e365]
+          - list [ref=e366]:
+            - link "Make an Enquiry" [ref=e367] [cursor=pointer]:
+              - /url: /contact-us#enquiry
+            - link "FAQ's" [ref=e368] [cursor=pointer]:
+              - /url: /contact-us#faq
+            - link "COVID-19 Policy" [ref=e369] [cursor=pointer]:
+              - /url: /covid-19-policy
+            - link "Privacy Policy" [ref=e370] [cursor=pointer]:
+              - /url: /privacy-policy
+            - link "Terms & Conditions" [ref=e371] [cursor=pointer]:
+              - /url: /terms-and-conditions
+            - link "News & Updates" [ref=e372] [cursor=pointer]:
+              - /url: /news-and-updates
+        - generic [ref=e373]:
+          - heading "Company" [level=5] [ref=e374]
+          - list [ref=e375]:
+            - link "Popular Destinations" [ref=e376] [cursor=pointer]:
+              - /url: /popular-destinations
+            - link "Accommodations" [ref=e377] [cursor=pointer]:
+              - /url: /accommodation
+            - link "Itineraries" [ref=e378] [cursor=pointer]:
+              - /url: /itineraries
+            - link "About us" [ref=e379] [cursor=pointer]:
+              - /url: /about-us
+            - link "Contact us" [ref=e380] [cursor=pointer]:
+              - /url: /contact-us
+            - link "Gallery" [ref=e381] [cursor=pointer]:
+              - /url: /gallery
+            - link "Blogs" [ref=e382] [cursor=pointer]:
+              - /url: /blog
+        - generic [ref=e383]:
+          - generic [ref=e384]:
+            - heading "Category" [level=5] [ref=e385]
+            - list [ref=e386]:
+              - link "Beaches" [ref=e387] [cursor=pointer]:
+                - /url: /beaches
+              - link "Safari" [ref=e388] [cursor=pointer]:
+                - /url: /safari/tanzania-safari-packages
+              - link "Trekking" [ref=e389] [cursor=pointer]:
+                - /url: /trekking
+          - generic [ref=e390]:
+            - heading "Resources" [level=5] [ref=e391]
+            - link "Site Map" [ref=e393] [cursor=pointer]:
+              - /url: /sitemap.xml
+        - generic [ref=e394]:
+          - generic [ref=e395]:
+            - heading "Contact" [level=5] [ref=e396]
+            - generic [ref=e397]:
+              - link "info@kearsleys.tz" [ref=e398] [cursor=pointer]:
+                - /url: mailto:info@kearsleys.tz
+              - link "+255 762 22 44 99" [ref=e399] [cursor=pointer]:
+                - /url: tel:+255762224499
+              - link "WhatsApp" [ref=e400] [cursor=pointer]:
+                - /url: https://wa.me/+255762224499
+          - generic [ref=e401]:
+            - heading "Hours" [level=5] [ref=e402]
+            - paragraph [ref=e403]: Mon - Fri ( 08:30 - 17:00 )Sat ( 10:00 - 12:30 )Closed on Sundays
+      - generic [ref=e404]:
+        - generic [ref=e405]:
+          - text: © Copyright 2026. All rights reserved. Designed & Developed by
+          - link "DotSyndicate" [ref=e406] [cursor=pointer]:
+            - /url: https://dotsyndicate.com/
+        - generic [ref=e407]:
+          - link [ref=e408] [cursor=pointer]:
+            - /url: https://www.facebook.com/KearsleysTravelAndTours?mibextid=LQQJ4d
+          - link [ref=e411] [cursor=pointer]:
+            - /url: https://www.instagram.com/kearsleys?igsh=Nmhob2d0and1ejNh&utm_source=qr
+          - link [ref=e415] [cursor=pointer]:
+            - /url: https://x.com/kearsleys?s=21&t=TaYSjvSSaDQdIXvMqRRKKg
+          - link [ref=e418] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/kearsleys/
+          - link [ref=e423] [cursor=pointer]:
+            - /url: https://www.youtube.com/@KearsleysTanzania
+  - alert [ref=e427]
