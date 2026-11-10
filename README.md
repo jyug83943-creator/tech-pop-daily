@@ -61,11 +61,18 @@ can use `creative.vary_style: false`, or override specific caption/edit/cartoon
 settings. Existing cached voice is preserved and recorded accurately; an explicit
 change to the narrator requires a new storyboard name.
 
-The daily cloud runner makes at most two generation attempts when a quality gate
+The daily cloud runner makes at most three generation attempts when a quality gate
 rejects a topic before any upload. A partial or uncertain upload is never retried
 as a fresh video. Rejected artifacts remain available for review. Media planning
 deduplicates source URLs as well as provider IDs, so a library copy and a Commons
 result cannot silently count as different pictures.
+
+Quality retries exclude topics already rejected during that run, including a due
+multipart episode. The episode remains pending for a future slot while the retry
+tries a standalone story. Successful platform IDs are saved immediately, before
+starting another upload, so an interrupted Instagram upload retains YouTube's ID.
+Missing YouTube credentials fail the requested upload; missing optional Instagram
+credentials are recorded while YouTube continues.
 
 Comment automation adds a topic-specific discussion comment after new YouTube
 uploads and checks for eligible viewer replies every two hours (up to five writes

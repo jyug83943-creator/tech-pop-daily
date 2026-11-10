@@ -32,10 +32,10 @@ def main():
     log(f"Ready: {info['meta']['title']} ({cfg['upload']['privacy']})")
     if args.check_only:
         return
-    if not upload.credentials_present():
-        raise SystemExit("YouTube upload credentials missing")
     history = load_history()
     entry = next((v for v in history["videos"] if v.get("file") == video.name), None)
+    if not (entry and entry.get("video_id")) and not upload.credentials_present():
+        raise SystemExit("YouTube upload credentials missing")
     if entry is None:
         import time
         script = info["script"]
@@ -61,7 +61,13 @@ def main():
         log(f"Published: https://youtube.com/shorts/{entry['video_id']}")
     if cfg.get("instagram", {}).get("enabled") and upload.instagram_present():
         if not entry.get("ig_id"):
-            entry["ig_id"] = upload.upload_instagram(video, info["meta"], cfg)
+            try:
+                entry["ig_id"] = upload.upload_instagram(video, info["meta"], cfg)
+            except Exception as exc:
+                entry["ig_error"] = str(exc)[:300]
+                save_history(history)
+                raise
+            entry.pop("ig_error", None)
             save_history(history)
             episodes.mark_published(info["script"], ig_id=entry["ig_id"])
         log(f"Instagram Reel published: {entry['ig_id']}")

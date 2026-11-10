@@ -1,6 +1,7 @@
 import copy
 import datetime as dt
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -37,6 +38,18 @@ class EpisodeTests(unittest.TestCase):
             episodes.mark_published(script, now=self.now)
             save.assert_not_called()
         self.assertIsNone(self.state["active"]["parts"][0]["published_at"])
+
+    def test_rejected_due_episode_uses_standalone_without_advancing_series(self):
+        history = {"videos": [{"topic": "Part one", "upload_blocked": True,
+                                "generation_run": "current-slot"}]}
+        before = copy.deepcopy(self.state)
+        with (patch.dict(os.environ, {"TECHPOP_GENERATION_RUN": "current-slot"}),
+              patch.object(episodes, "load_state", return_value=self.state),
+              patch.object(episodes.script_gen, "get_script", return_value={"topic": "standalone"}),
+              patch.object(episodes, "save_state") as save):
+            self.assertEqual(episodes.prepare_script(self.cfg, history, persist=True)["topic"], "standalone")
+            save.assert_not_called()
+        self.assertEqual(self.state, before)
 
     def test_explicit_publish_cannot_release_a_sequel_early(self):
         script = self.state["active"]["parts"][1]["script"]

@@ -127,6 +127,9 @@ def prepare_script(cfg, history, persist=False):
         return script_gen.get_script(cfg, history)
     state = load_state()
     ready = next_ready(state)
+    if ready and ready["topic"].split(" — Part ")[0].lower() in script_gen.rejected_topics(history):
+        log("This episode failed quality review in this slot; trying a standalone without advancing the series.")
+        return script_gen.get_script(cfg, history)
     if ready:
         log(f"Multipart story: part {ready['episode']['part']}/{ready['episode']['total_parts']}")
         return ready

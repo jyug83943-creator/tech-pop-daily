@@ -117,6 +117,7 @@ def post(count: int) -> None:
                 log(f"Published: https://youtube.com/shorts/{vid}")
                 if entry:
                     entry["video_id"] = vid
+                    entry.pop("upload_error", None)
                     save_history(history)  # persist before attempting another platform
                     episodes.mark_published(info["script"], video_id=vid)
             except Exception as e:  # noqa: BLE001
@@ -132,6 +133,7 @@ def post(count: int) -> None:
                 log(f"Instagram Reel published (id {ig})")
                 if entry:
                     entry["ig_id"] = ig
+                    entry.pop("ig_error", None)
                     save_history(history)
                     episodes.mark_published(info["script"], ig_id=ig)
             except Exception as e:  # noqa: BLE001

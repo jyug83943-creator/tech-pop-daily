@@ -144,9 +144,17 @@ def used_urls(history: dict):
     return {v.get("source_url", "") for v in history["videos"] if v.get("source_url")}
 
 
+def rejected_topics(history: dict):
+    """Skip quality failures within this slot, without consuming future topics."""
+    run_id = os.environ.get("TECHPOP_GENERATION_RUN")
+    return {v["topic"].split(" — Part ")[0].lower() for v in history["videos"]
+            if run_id and v.get("generation_run") == run_id
+            and v.get("upload_blocked") and v.get("topic")}
+
+
 def used_topics(history: dict):
     return {v.get("topic", "").split(" — Part ")[0].lower() for v in history["videos"]
-            if v.get("topic") and not v.get("upload_blocked", False)}
+            if v.get("topic") and not v.get("upload_blocked", False)} | rejected_topics(history)
 
 
 # ───────────────────────────── Validation ─────────────────────────────

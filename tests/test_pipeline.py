@@ -1,4 +1,5 @@
 import copy
+from contextlib import ExitStack
 import hashlib
 import json
 import tempfile
@@ -176,6 +177,54 @@ class PipelineRegressionTests(unittest.TestCase):
                 self.assertEqual(youtube.call_count, 1)
                 self.assertEqual(instagram.call_count, 2)
                 self.assertTrue((queue / "posted/test.mp4").exists())
+
+    def test_direct_upload_saves_youtube_before_instagram_and_missing_youtube_fails(self):
+        for credentials in (True, False):
+            with self.subTest(credentials=credentials), tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
+                dest = Path(folder)
+                history = {"videos": [], "recent_clip_ids": [], "recent_creatives": []}
+                snapshots = []
+                fact = dict(self.bank[1], origin="fallback")
+                voice = {"duration": 21, "words": [], "sentences": [
+                    {"start": i * 3, "end": (i + 1) * 3} for i in range(len(fact["sentences"]))]}
+
+                def instagram(*args):
+                    if credentials:
+                        self.assertEqual(snapshots[-1]["videos"][0]["video_id"], "yt-id")
+                    raise RuntimeError("Instagram unavailable")
+
+                stack.enter_context(patch("sys.argv", ["main"]))
+                stack.enter_context(patch.dict("os.environ", {"UPLOAD": "true"}))
+                mocks = [
+                    (main, "OUT", {"new": dest}),
+                    (main, "load_history", {"return_value": history}),
+                    (main, "save_history", {"side_effect": lambda h: snapshots.append(copy.deepcopy(h))}),
+                    (main.episodes, "prepare_script", {"return_value": fact}),
+                    (main.episodes, "mark_published", {}),
+                    (main.tts, "synthesize", {"return_value": voice}),
+                    (main.shorts_playbook, "predict", {"return_value": {
+                        "status": "PASS", "risks": [], "notes": [], "seconds": 21, "length_zone": "mid"}}),
+                    (main.visuals, "plan_visuals", {"return_value": [{"kind": "emoji"}] * len(fact["sentences"])}),
+                    (main.visuals, "assess_visuals", {"return_value": {"status": "PASS", "risks": []}}),
+                    (main.music, "get_music", {"return_value": {}}),
+                    (main.captions, "build_ass", {"return_value": dest / "captions.ass"}),
+                    (main.render, "render_video", {"side_effect": lambda *a, **k: a[8].write_bytes(b"master")}),
+                    (main.render, "extract_cover", {"return_value": None}),
+                    (main.production_review, "build_review", {"return_value": {"status": "PASS", "risks": []}}),
+                    (main.upload, "credentials_present", {"return_value": credentials}),
+                    (main.upload, "instagram_present", {"return_value": True}),
+                    (main.upload, "upload_video", {"return_value": "yt-id"}),
+                    (main.upload, "upload_instagram", {"side_effect": instagram}),
+                ]
+                for obj, name, options in mocks:
+                    stack.enter_context(patch.object(obj, name, **options))
+                with self.assertRaises(SystemExit) as stopped:
+                    main.main()
+                self.assertEqual(stopped.exception.code, 1)
+                self.assertEqual(len(history["videos"]), 1)
+                self.assertIn("ig_error", snapshots[-1]["videos"][0])
+                if not credentials:
+                    self.assertIn("credentials missing", history["videos"][0]["upload_error"])
 
 
 if __name__ == "__main__":

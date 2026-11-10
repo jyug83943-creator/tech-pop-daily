@@ -153,6 +153,7 @@ def main():
     entry["category"] = script.get("category", "")
     entry["format"] = script.get("format", "")
     entry["upload_blocked"] = quality_blocked
+    entry["generation_run"] = os.environ.get("TECHPOP_GENERATION_RUN")
     entry["visual_check"] = visual_check["status"]
     if script.get("episode"):
         entry["episode"] = script["episode"]
@@ -160,14 +161,21 @@ def main():
         entry["queued"] = True
     want_upload = requested_upload and not quality_blocked
     failed = False
+    if requested_upload or args.queue:
+        history["videos"].append(entry)
+        save_history(history)
     if want_upload:
         if not upload.credentials_present():
             log("YouTube secrets missing – skipping YouTube upload.")
+            entry["upload_error"] = "YouTube upload credentials missing"
+            failed = True
         else:
             log("Uploading to YouTube…")
             try:
                 vid = upload.upload_video(out_path, meta, cfg)
                 entry["video_id"] = vid
+                save_history(history)
+                episodes.mark_published(script, video_id=vid)
                 log(f"Published: https://youtube.com/shorts/{vid}")
             except Exception as e:  # noqa: BLE001
                 entry["upload_error"] = str(e)[:300]
@@ -177,17 +185,19 @@ def main():
             log("Uploading to Instagram Reels…")
             try:
                 entry["ig_id"] = upload.upload_instagram(out_path, meta, cfg)
+                save_history(history)
+                episodes.mark_published(script, ig_id=entry["ig_id"])
                 log(f"Instagram Reel published (id {entry['ig_id']})")
             except Exception as e:  # noqa: BLE001
                 entry["ig_error"] = str(e)[:300]
                 log(f"Instagram upload failed: {e}")
                 failed = True
         elif cfg.get("instagram", {}).get("enabled"):
+            entry["ig_error"] = "Missing credentials: " + ", ".join(upload.instagram_missing())
             log(f"Instagram secrets missing ({', '.join(upload.instagram_missing())}) – skipping Instagram.")
 
     # Preview renders must not rotate the live calendar or mark a topic used.
     if requested_upload or args.queue:
-        history["videos"].append(entry)
         save_history(history)
         episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
     if not args.keep_work:
