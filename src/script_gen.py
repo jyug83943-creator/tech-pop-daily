@@ -249,6 +249,33 @@ SUSPENSE_FLOWS = [
 ]
 
 
+def draft_feedback(script: dict, cfg: dict, source_text: str) -> str:
+    """Exact, countable notes on a rejected draft: per-line word counts, the lines to split and unbacked evidence."""
+    sents = script.get("sentences", [])
+    if not sents:
+        return ""
+    lo, hi = cfg["video"]["min_words"], cfg["video"]["max_words"]
+    counts = [len(x["text"].split()) for x in sents]
+    total = sum(counts)
+    lines = [f"Your last draft, with word counts: total {total} (allowed {lo}-{hi})."]
+    lines += [f"  {i + 1}. [{n}] {x['text']}" for i, (x, n) in enumerate(zip(sents, counts))]
+    if total < lo:
+        lines.append(f"Add {lo - total + 3} words: one more short sentence with a concrete SOURCE detail.")
+    elif total > hi:
+        lines.append(f"Remove {total - hi + 3} words: cut the weakest sentence or trim adjectives.")
+    long_ones = [i + 1 for i, n in enumerate(counts) if n > 10]
+    if long_ones:
+        lines.append(f"Split sentence(s) {long_ones} into two sentences of 4-8 words each.")
+    if counts and not shorts_playbook.hook_ok(sents[0]["text"]):
+        lines.append(f"Sentence 1 has {counts[0]} words; rewrite it with exactly 6 words.")
+    src = _norm(source_text)
+    bad = [c.get("evidence", "") for c in script.get("claims", []) if not evidence_ok(c.get("evidence", ""), src)]
+    if bad:
+        lines.append("These evidence fragments are NOT word-for-word in the SOURCE; copy exact text or drop the claim "
+                     "and its sentence: " + " | ".join(f'"{b[:90]}"' for b in bad[:3]))
+    return "\n".join(lines) + "\n"
+
+
 def creative_direction(article_title: str, fmt_name: str, explain: bool = False) -> dict:
     """Stable creative brief: different subjects get different story mechanics."""
     seed = int(hashlib.sha256(f"{article_title}|{fmt_name}".encode()).hexdigest()[:12], 16)
@@ -489,13 +516,25 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
                        "Avoid generic AI jokes, insults, forced slang and repeated punchlines. "
                        "The last payoff may echo the joke, but must still answer the opening promise.")
     if fmt.get("explainer"):
-        mode_rules = """
+        mode_rules = f"""
 EXPLAINER MODE (teach one tech concept to a total beginner):
 - Teach exactly ONE idea. Use plain words a 12-year-old knows; define any technical word the moment it appears, in under 8 words.
 - Include one everyday example (a daily-life situation the viewer has lived). Introduce it with "Think of it like..." or "It's like...". Such an analogy is a teaching aid, not a factual claim: keep it free of numbers, dates and invented specifics, and do not list it in "claims".
 - Build real understanding: what it is, how it works in one simple step chain, why it matters to the viewer. Every factual statement still comes from the SOURCE.
-- Finish with a one-line recap the viewer can repeat to a friend ("So next time..., remember: ...").
-- Suspense still applies: open on the question the viewer secretly wonders, and hold the clean answer until the middle."""
+- Finish with a short recap the viewer can repeat to a friend. It may only restate facts already in the SOURCE.
+- Suspense still applies: open on the question the viewer secretly wonders, and hold the clean answer until the middle.
+- HARD LIMITS still apply to explainers, and teaching must fit inside them: {target_lo}-{target_hi} words in total, 6-9 sentences, EVERY sentence at most 10 words (split long definitions into two short sentences), sentence 1 exactly 5-7 words, title 20-40 characters. Teach ONE idea only. Aim for 8 sentences of 7-8 words each (about {(target_lo + target_hi) // 2} words): fewer than {target_lo} words is rejected, so add a concrete SOURCE detail rather than stopping early.
+- Every factual sentence needs a matching claim with evidence copied word-for-word from the SOURCE. If a sentence is only the everyday analogy, mark it kind=fact but leave it out of claims and keep it free of facts.
+- Fewer, simpler claims are safer: copy each evidence fragment exactly as it appears in the SOURCE (same words, same order), never stitched from two places.
+- SHAPE EXAMPLE (structure and length only; its topic and facts are NOT in your SOURCE, never reuse them). 8 sentences, 60 words, word count per line in brackets:
+  1. Why is the second visit faster? [6] (hook: the question)
+  2. Your browser quietly keeps a copy of pages. [8] (what it does)
+  3. That saved copy is called a cache. [7] (jargon defined)
+  4. Think of it like a kitchen shelf. [7] (everyday example)
+  5. You keep salt close, not in the warehouse. [8] (example continued)
+  6. So the browser skips the long trip. [7] (how it works)
+  7. Fetching from the shelf takes far less time. [8] (why it matters)
+  8. Next time a page loads fast, thank the cache. [9] (recap, kind=humor, loops to the hook)"""
     else:
         mode_rules = """
 SUSPENSE MODE (every reel): treat the story like a mini thriller. Open a question in sentence 1 and do not answer it until the last third. Tighten sentences as tension rises, use one quiet short line right before the reveal, and make the reveal land in the final 3-5 seconds. Tension comes from withheld true context, never from fear, exaggeration or invented drama."""
@@ -620,7 +659,8 @@ def _editor_pass(cfg, art, draft, score, misses):
         log(f"  Editor pass attempt {attempt + 1} rejected ({why})")
         prompt = (_edit_prompt(cfg, art, draft, misses)
                   + chr(10) + "YOUR PREVIOUS EDIT WAS REJECTED: " + why
-                  + ". Fix exactly that, keep the improvements, and stay inside every limit above." + chr(10))
+                  + ". Fix exactly that, keep the improvements, and stay inside every limit above." + chr(10)
+                  + draft_feedback(edited, cfg, art["text"]))
     return draft, score
 
 
@@ -669,7 +709,8 @@ def _try_write(cfg, art, category, fmt, teaser):
         all_feedback = problems + creative_misses
         if not problems:
             log(f"  Draft quality {score}/100; requesting a stronger version")
-        feedback = "\nIMPROVE THE NEXT DRAFT: " + "; ".join(all_feedback) + ". Preserve source accuracy.\n"
+        feedback = ("\nIMPROVE THE NEXT DRAFT: " + "; ".join(all_feedback) + ". Preserve source accuracy.\n"
+                    + draft_feedback(s, cfg, art["text"]))
     if best is not None and best_score >= int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80)):
         best["quality_score"] = best_score
         log(f"  Creative quality: {best_score}/100 (best verified draft)")
