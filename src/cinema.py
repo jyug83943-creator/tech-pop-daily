@@ -113,13 +113,22 @@ def voice(story, work):
     cfg["voice"].update(engine="kokoro", kokoro_voice=v.get("kokoro_voice", "bm_george"),
                         speed=v.get("speed", 0.97), hook_speed_boost=1.0, clause_gap=0.08)
     lines = [b["text"] for b in story["beats"]]
-    key = hashlib.sha256(json.dumps([lines, cfg["voice"]["kokoro_voice"], cfg["voice"]["speed"],
-                                     v.get("pitch_semitones", 0)]).encode()).hexdigest()[:16]
+    pauses = [float(b.get("pause", 0)) for b in story["beats"]]
+    line_key = hashlib.sha256(json.dumps([lines, cfg["voice"]["kokoro_voice"], cfg["voice"]["speed"]]).encode()).hexdigest()[:16]
+    key = hashlib.sha256(json.dumps([line_key, pauses, v.get("pitch_semitones", 0)]).encode()).hexdigest()[:16]
     cache = work / f"voice-{key}.json"
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
-    log(f"Voice: {len(lines)} lines with {cfg['voice']['kokoro_voice']}")
-    chunks, timings, _ = tts._kokoro_sentences(lines, cfg)
+    # the synthesised lines are cached on their own, so retiming pauses does not re-run the voice
+    line_cache = work / f"lines-{line_key}.npz"
+    if line_cache.exists():
+        z = np.load(line_cache, allow_pickle=False)
+        chunks = [z[f"a{i}"] for i in range(len(lines))]
+        timings = json.loads(str(z["timings"]))
+    else:
+        log(f"Voice: {len(lines)} lines with {cfg['voice']['kokoro_voice']}")
+        chunks, timings, _ = tts._kokoro_sentences(lines, cfg)
+        np.savez(line_cache, timings=json.dumps(timings), **{f"a{i}": c for i, c in enumerate(chunks)})
     pieces, t = [np.zeros(int(LEAD_IN * tts.SR), np.float32)], LEAD_IN
     beats = []
     for i, (audio, words) in enumerate(zip(chunks, timings)):
@@ -131,6 +140,7 @@ def voice(story, work):
         gap = PART_GAP if nxt is not None and nxt != story["beats"][i]["part"] else BEAT_GAP
         if nxt is None:
             gap = TAIL
+        gap += pauses[i]  # a beat may ask for room to land its punchline
         pieces.append(np.zeros(int(gap * tts.SR), np.float32))
         t += gap
     audio = np.concatenate(pieces)
@@ -455,7 +465,10 @@ def mix(vo_wav, beats, items, t0, duration, speeds, work, name):
 
 def encode(frames_dir, audio, out_path, size):
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames_dir / "f%05d.jpg"), "-i", str(audio),
-         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-tune", "grain", "-maxrate", "28M", "-bufsize", "56M", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-tune", "grain", "-maxrate", "28M", "-bufsize", "56M",
+         # canvas JPEGs are full-range BT.601; deliver TV-range BT.709 so YouTube shows true blacks
+         "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
          "-profile:v", "high", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "320k", "-shortest", str(out_path)])
     return out_path
 
