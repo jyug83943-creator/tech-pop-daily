@@ -59,6 +59,16 @@ HYPE = re.compile(r"\b(amazing|incredible|insane|crazy|massive|huge|unbelievable
 VAGUE = re.compile(r"\b(a lot of|lots of|tons of|a bunch of|some people|many people|things|stuff|something|somehow)\b", re.I)
 WEAK_END = re.compile(r"(thanks for watching|see you|and that'?s (?:it|all)|so yeah|that'?s all|anyway)\W*$", re.I)
 WEAK_HOOK = re.compile(r"^(this is|here is|here'?s|so\b|today|meet|let'?s|welcome|have you|ever wonder)", re.I)
+FLAT_HOOK = re.compile(r"^(?:in|on|by|back in|during|around)\s+(?:\w+\s+)?(?:1[0-9]{3}|20[0-9]{2})\b|"
+                       r"^(?:researchers|engineers|scientists|developers|a team|a group)\b", re.I)
+TENSION = re.compile(r"\?|\b(never|only|wrong|myth|secret|hidden|almost|nobody|no one|why|how|first|last|worst|"
+                     r"banned|accident|mistake|broke|failed|stole|stolen|forgot|lie|lied|real reason|"
+                     r"not|didn'?t|wasn'?t|couldn'?t|can'?t|without|instead|but)\b", re.I)
+STOCK_JOKE = re.compile(r"\b(talk about|race against time|high[- ]stakes|who knew|plot twist|spoiler|fun fact|"
+                        r"not bad for|pretty cool|to say the least|needless to say|the rest is history|"
+                        r"game on|mic drop|say what|oh boy|yikes)\b", re.I)
+BEGGING_CTA = re.compile(r"\b(like (?:and|if|this)|smash|hit (?:the )?(?:like|bell)|please (?:like|subscribe|follow)|"
+                         r"don'?t forget to|subscribe for|follow for|share (?:this|with)|comment below)\b", re.I)
 PASSIVE = re.compile(r"\b(?:is|are|was|were|been|being)\s+(?:\w+(?:ed|en|wn)|built|made|sold|held|laid|taught|found|kept|sent|lost|won)\s+by\b", re.I)
 _STOP = frozenset("that this with from have were been they their what when which about into than then them "
                   "your just more most only also very over after before there these those would could "
@@ -125,8 +135,19 @@ def lint(script: dict, topic: str = "") -> list[dict]:
     hook = sents[0]
     if WEAK_HOOK.search(hook.strip()):
         add(0, "weak-hook", "hook opens with a stock phrase; start on the strange object, date or result")
+    if FLAT_HOOK.search(hook.strip()):
+        add(0, "flat-hook", "hook is a flat statement (a date or 'researchers did X'): open on the strange RESULT or "
+            "contradiction, and hold the date for later")
     if not has_anchor(hook, topic_words):
         add(0, "vague-hook", "hook has no concrete detail (name, number, object); make it specific")
+    for i, item in enumerate(script.get("sentences", [])):
+        kind, t = item.get("kind", "fact"), item.get("text", "")
+        if kind == "humor" and (m := STOCK_JOKE.search(t)):
+            add(i, "stock-joke", f"stock joke '{m.group(0)}': make the punchline about this exact device or quirk, "
+                "using a detail the viewer just learned")
+        if kind == "cta" and (m := BEGGING_CTA.search(t)):
+            add(i, "begging-cta", f"begging line '{m.group(0)}': give a reason instead, e.g. name the next specific "
+                "reveal or end on a question the viewer can answer")
     if WEAK_END.search(sents[-1].strip()):
         add(len(sents) - 1, "weak-end", "ending fades out; end on the sharpest line or a callback")
     starts = [" ".join(_words(t)[:1]).lower() for t in sents]
@@ -166,9 +187,9 @@ def craft_score(script: dict, topic: str = "") -> tuple[int, list[str]]:
         misses += [quote(x) for x in issues if x["kind"] in detail]
     else:
         points += 5
-    voice = {"cliche", "hype", "vague", "weak-hook", "weak-end"}
+    voice = {"cliche", "hype", "vague", "weak-hook", "weak-end", "flat-hook", "stock-joke", "begging-cta"}
     if kinds & voice:
-        misses += [quote(x) for x in issues if x["kind"] in voice][:3]
+        misses += [quote(x) for x in issues if x["kind"] in voice][:4]
     else:
         points += 4
     flow = {"passive", "hard-to-say", "same-start", "repeat-word", "choppy"}
@@ -201,4 +222,16 @@ def prompt_block() -> str:
         "Read it as a stranger: every sentence must make sense without context. Name a person by full name or role on first mention, "
         "never first name alone, and never use a detail the viewer has not been told yet.\n"
         "- Humor must come from the facts (an ironic contrast, a deadpan understatement), never from filler slang.\n"
+        "Script bible (shapes only; never reuse these words or facts):\n"
+        "- HOOK = the strangest RESULT, not the setup. Bad: 'In 1984, researchers timed hand movements.' "
+        "Good shapes: 'Your [object] was secretly slowing you down.' / 'Nobody asked for the [object], yet it won.' / "
+        "'[Object] has a [odd feature]. Here is why.' The hook states a claim the viewer wants proven. Date and names come second.\n"
+        "- JOKE = one line, placed right after the viewer learns the odd fact, about THAT object or decision. "
+        "Bad: 'Talk about a race against time!' (fits any story). Good shapes: the object gets a job title, a deadpan "
+        "understatement of the odd fact, or a petty reaction from the object's point of view. If the joke would still work "
+        "on a different topic, rewrite it.\n"
+        "- MIDDLE TURN = one line that breaks the viewer's first guess ('But the real reason was smaller.').\n"
+        "- CLOSE = answer + callback to the hook's exact noun, in under 10 words, then at most one seven-word value promise "
+        "(kind=cta) such as 'New hidden tech origin every day.' Never write 'like', 'subscribe for', 'follow for', "
+        "'comment below' or 'share this'; the on-screen end card already asks. Give a reason to return instead of a request.\n"
     )

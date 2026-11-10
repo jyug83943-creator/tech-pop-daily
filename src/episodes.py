@@ -98,13 +98,18 @@ def build_series(cfg, history):
     category = {"name": "hidden tech history multipart", "kind": "wiki", "origins": True}
     fmt = {"name": "multipart mini documentary", "brief": "One complete answer, natural humor, a real next chapter."}
     for index, brief in enumerate(briefs):
-        ending = (f"The NEXT PREPARED episode covers: {briefs[index+1]['angle']}. After the payoff, "
-                  f"briefly invite viewers to follow for part {index+2}, arriving {gap} days after release."
+        opener = ("" if index == 0 else
+                  f"This is part {index+1}: open on the strangest NEW fact, then name the earlier discovery in 4-6 words "
+                  "so a viewer who missed part 1 is not lost. ")
+        ending = (f"The NEXT PREPARED episode covers: {briefs[index+1]['angle']}. Deliver this part's full payoff, then "
+                  f"make the LAST sentence (kind=cta) an open question that only part {index+2} answers, phrased from that "
+                  f"angle without stating its answer, then 'Part {index+2} drops in {gap} days.' "
+                  "Never say like, subscribe or follow."
                   if index + 1 < count else
-                  "This is the FINAL part. Close the story and invite viewers to subscribe for another tech origin. "
-                  "Do not promise another part of this story.")
+                  "This is the FINAL part. Close the story with a callback to part 1's hook noun, then one value line such as "
+                  "'New hidden tech origin every day.' Do not promise another part of this story.")
         teaser = (f"Episode {index+1}/{count}: {brief['angle']}. Complete payoff: {brief['payoff']}. "
-                  f"{ending} Keep it self-contained for first-time viewers. Do not retell other parts. "
+                  f"{opener}{ending} Keep it self-contained for first-time viewers. Do not retell other parts. "
                   "Humor must be wordplay or a subjective reaction, not a new factual claim.")
         draft = script_gen._try_write(cfg, article, category, fmt, teaser)
         if not draft:

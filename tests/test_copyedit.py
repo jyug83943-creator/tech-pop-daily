@@ -132,5 +132,33 @@ class EditorPassTests(unittest.TestCase):
         self.assertIn("hook must contain 5-7 words", prompts[1])
 
 
+class ScriptBibleTests(unittest.TestCase):
+    def kinds(self, items):
+        return {x["kind"] for x in copyedit.lint({"topic": "Pointing stick", "sentences": items})}
+
+    def test_flat_year_first_hook_is_flagged_but_a_result_hook_is_not(self):
+        flat = [{"kind": "fact", "text": "In 1984, researchers timed hand movements."}]
+        self.assertIn("flat-hook", self.kinds(flat))
+        strong = [{"kind": "fact", "text": "Your laptop's red nub was never a mouse."}]
+        self.assertNotIn("flat-hook", self.kinds(strong))
+
+    def test_stock_jokes_and_begging_ctas_are_flagged(self):
+        items = [{"kind": "fact", "text": "The pointing stick was never a mouse."},
+                 {"kind": "humor", "text": "Talk about a high-stakes race against time!"},
+                 {"kind": "cta", "text": "Like if surprised, and subscribe for tech origins!"}]
+        self.assertTrue({"stock-joke", "begging-cta"} <= self.kinds(items))
+
+    def test_specific_joke_and_value_promise_pass(self):
+        items = [{"kind": "fact", "text": "The pointing stick was never a mouse."},
+                 {"kind": "humor", "text": "The nub took a job nobody posted."},
+                 {"kind": "cta", "text": "New hidden tech origin every day."}]
+        self.assertFalse({"stock-joke", "begging-cta"} & self.kinds(items))
+
+    def test_writer_prompt_carries_the_script_bible(self):
+        block = copyedit.prompt_block()
+        for needle in ("HOOK = the strangest RESULT", "JOKE =", "CLOSE =", "'comment below'"):
+            self.assertIn(needle, block)
+
+
 if __name__ == "__main__":
     unittest.main()

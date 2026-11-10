@@ -256,9 +256,11 @@ def creative_direction(article_title: str, fmt_name: str) -> dict:
     flow = dict(rng.choice(flows))
     flow.update({
         "cta": rng.choice([
-            "ask viewers to choose between two specific options", "ask for one-word predictions",
-            "ask whether the result is impressive or worrying", "invite a follow for the next related discovery",
-            "invite a like only if the reveal genuinely surprised them",
+            "end on a two-option question about this exact object (old design or new design?)",
+            "end by challenging viewers to spot the quirk on the device they own",
+            "end on whether the odd design choice was brilliant or a mistake",
+            "end with one line promising a new everyday-tech origin every day",
+            "end on a callback to the hook's exact noun, then a one-line promise of tomorrow's discovery",
         ]),
         "visual_rhythm": rng.choice([
             "macro detail, wide context, human reaction, product detail",
@@ -301,7 +303,7 @@ def quality_score(script: dict) -> tuple[int, list[str]]:
     else:
         misses.append("use exactly 2-3 concise knowledge callouts")
     ending = sents[-1].get("text", "").lower()
-    if shorts_playbook.loop_echo(script) or re.search(r"\b(follow|subscribe)\b", ending):
+    if shorts_playbook.loop_echo(script) or re.search(r"\b(follow|subscribe|every day|daily|part \d)\b", ending):
         score += 10
     else:
         misses.append("end with a natural callback or one relevant follow invitation")
