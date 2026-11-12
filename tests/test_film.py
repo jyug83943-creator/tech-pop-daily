@@ -1,5 +1,7 @@
 import copy
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -145,6 +147,36 @@ class FilmTimelineTests(unittest.TestCase):
 
 
 class FilmRenderPlanTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node is required for browser timeline logic")
+    def test_resolution_pause_keeps_last_scene_and_camera(self):
+        s = story()
+        spec, _, _ = film.build_timeline(s, voices(s))
+        source = (film.KIT / "film/main.js").read_text(encoding="utf-8")
+        # Execute the renderer's actual frame-selection and camera functions,
+        # without requiring a browser for this timeline regression.
+        selection = source[source.index("function segmentAt("):source.index("// Where a character stands")]
+        camera = source[source.index("function speakerX("):source.index("function propsLayer(")]
+        script = """
+const assert = require('node:assert/strict');
+const spec = SPEC;
+const SLOT = {farleft:150, left:275, center:540, right:805, farright:930};
+const clamp = x => Math.max(0, Math.min(1, x));
+const lerp = (a,b,t) => a+(b-a)*t;
+const M = {smooth: x => x*x*(3-2*x)};
+SELECTION
+CAMERA
+const sc = spec.scenes.at(-1);
+for (let f = sc.b; f < spec.moral.a; f++) {
+  const seg = segmentAt(f);
+  assert.equal(seg.sc, sc, 'resolution pause returned to the opening scene');
+  const before = camera(segmentAt(sc.b-1), sc.b-1);
+  const after = camera(seg, f);
+  assert.equal(after.x, before.x, 'camera returned to the first speaker');
+  assert.ok(Math.abs(after.z-before.z) < .01, 'camera zoom jumped in the pause');
+}
+""".replace("SPEC", json.dumps(spec)).replace("SELECTION", selection).replace("CAMERA", camera)
+        subprocess.run([shutil.which("node"), "-e", script], check=True, capture_output=True, text=True)
+
     def test_frames_split_into_contiguous_worker_runs_covering_everything(self):
         parts = film.chunks(list(range(100)), 4)
         self.assertEqual(parts, ["0-24", "25-49", "50-74", "75-99"])

@@ -189,7 +189,8 @@ const MOVE = 36;
 function segmentAt(f) {
   if (spec.title && f < spec.title.b) return { kind: 'title', sc: spec.scenes[0], a: 0, b: spec.title.b };
   if (spec.moral && f >= spec.moral.a) return { kind: 'moral', sc: spec.scenes[spec.scenes.length - 1], a: spec.moral.a, b: spec.frames };
-  const i = Math.max(0, spec.scenes.findIndex(s => f >= s.a && f < s.b));
+  const found = spec.scenes.findIndex(s => f >= s.a && f < s.b);
+  const i = found >= 0 ? found : (f < spec.scenes[0].a ? 0 : spec.scenes.length - 1);
   return { kind: 'scene', sc: spec.scenes[i], i, a: spec.scenes[i].a, b: spec.scenes[i].b };
 }
 function beatAt(sc, f) { return sc.beats.find(b => f >= b.a && f < b.b) || (f < sc.a ? sc.beats[0] : sc.beats[sc.beats.length - 1]); }
@@ -217,7 +218,7 @@ function camera(seg, f) {
   const sc = seg.sc, base = { x: 540, z: 1 };
   if (seg.kind !== 'scene') return { x: 540, z: 1.0 + (f - seg.a) * .00012, sx: 0, sy: 0 };
   const tgt = (b) => { const x = speakerX(sc, b); return (x === null || b.shot === 'wide') ? { x: 540, z: 1.02 } : { x: 540 + (x - 540) * .5, z: b.shot === 'close' ? 1.22 : 1.1 }; };
-  const idx = sc.beats.findIndex(b => f >= b.a && f < b.b), b = sc.beats[Math.max(0, idx)];
+  const b = beatAt(sc, f), idx = sc.beats.indexOf(b);
   const prev = idx > 0 ? tgt(sc.beats[idx - 1]) : base, cur = tgt(b), t = M.smooth(clamp((f - b.a) / 18));
   // camera shake: a startled "!" beat and every lightning strike
   let k = 0; const l = f - b.a;
@@ -323,22 +324,19 @@ function moralCard(f) {
   lines.forEach((ln, i) => outlined(ln, 540, 560 + i * 90, '#ffffff', 12)); g.restore();
   g.save(); g.globalAlpha = clamp((l - (m.b - m.a - 60)) / 20); g.textAlign = 'center'; g.font = '800 44px FilmBold'; outlined(m.cta, 540, 1560, '#ffe259', 9); g.restore();
 }
-function cover(kind, p) { // p: 0 = fully covered, 1 = fully open
-  if (p >= 1) return; g.fillStyle = '#060814';
+function cover(kind, p, picture) { // p: 0 = outgoing picture, 1 = fully open
+  if (p >= 1) return; g.fillStyle = picture;
   if (kind === 'iris') { g.beginPath(); g.rect(0, 0, W, H); g.arc(540, 1000, Math.max(.1, M.easeOut(p) * 1250), 0, Math.PI * 2, true); g.fill('evenodd'); }
   else if (kind === 'wipe') g.fillRect(W * M.smooth(p), 0, W * (1 - M.smooth(p)) + 2, H);
   else if (kind === 'slide') g.fillRect(0, 0, W, H * (1 - M.smooth(p)));
   else { g.globalAlpha = 1 - p; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
 }
-function fades(seg, f) {
-  if (seg.kind !== 'scene') return; const sc = seg.sc;
-  if (seg.i > 0) cover(sc.transition || 'fade', clamp((f - sc.a) / 14));
-  const next = spec.scenes[seg.i + 1];
-  if (next) cover(next.transition || 'fade', 1 - clamp((f - (sc.b - 9)) / 9));
-}
-
-window.renderFrame = (f) => {
-  const seg = segmentAt(f), sc = seg.sc, cam = camera(seg, f), px = (cam.x - 540) * 1;
+// Only the incoming picture transitions. Keep the outgoing shot visible right
+// through its final frame, then reveal the next scene without a black pause.
+const outgoing = document.createElement('canvas'); outgoing.width = W; outgoing.height = H;
+let outgoingBoundary = -1;
+function drawWorld(seg, f) {
+  const sc = seg.sc, cam = camera(seg, f), px = (cam.x - 540) * 1;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save();
   g.translate(540 + cam.sx, 1000 + cam.sy); g.scale(cam.z, cam.z); g.translate(-cam.x, -1000);
   backdrop(sc.bg, sc.time || 'day', f, px);
@@ -347,8 +345,21 @@ window.renderFrame = (f) => {
   propsLayer(sc, f, 'front');
   g.restore();
   weather(sc.weather, f); grade(sc.time || 'day');
+}
+
+window.renderFrame = (f) => {
+  const seg = segmentAt(f);
+  const transitionFrames = seg.kind === 'scene' ? Math.min(10, seg.b - seg.a) : 0;
+  const incoming = seg.kind === 'scene' && seg.i > 0 && f - seg.a < transitionFrames;
+  if (incoming && outgoingBoundary !== seg.a) {
+    drawWorld(segmentAt(seg.a - 1), seg.a - 1);
+    outgoing.getContext('2d').drawImage(cv, 0, 0);
+    outgoingBoundary = seg.a;
+  }
+  drawWorld(seg, f);
+  if (incoming) cover(seg.sc.transition || 'fade', clamp((f - seg.a) / transitionFrames), g.createPattern(outgoing, 'no-repeat'));
   if (seg.kind === 'title') titleCard(f); if (seg.kind === 'moral') { moralCard(f); weather('sparkles', f); }
-  caption(seg, f); actChip(seg, f); fades(seg, f);
+  caption(seg, f); actChip(seg, f);
   g.fillStyle = '#ffe259'; g.fillRect(0, 0, W * f / spec.frames, 10);
   return true;
 };

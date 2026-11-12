@@ -317,4 +317,8 @@ A story is JSON:
 Characters walk on when new to a scene, turn to face whoever is talking, gesture by emotion and lip-sync to
 estimated word timing; the camera pushes in on speakers and shakes on shocks and lightning. Voices are cached per
 line and never retimed; frames are cached and rendered by several headless browsers in parallel.
+Scene changes reveal the incoming picture over the outgoing scene's final frame
+in at most ten frames, with captions drawn above the transition. They add no
+time or fade through black. The pause before the moral holds the final scene
+and its speaker framing instead of jumping back to the opening.
 Run `python -m unittest discover -s tests -v` after changing the timeline, blocking or story validation.
