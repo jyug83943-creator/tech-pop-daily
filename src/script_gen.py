@@ -17,7 +17,7 @@ import time
 
 import requests
 
-from . import copyedit, ideas, news, shorts_playbook
+from . import copyedit, ideas, learn, news, shorts_playbook
 from .common import ASSETS, ROOT, log, user_agent
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -143,6 +143,9 @@ def pick_category_and_format(cfg: dict, history: dict, offset: int = 0):
         return category, explain_fmts[(n * 7 + 3) % len(explain_fmts)]
     if not fmts:
         raise ValueError("At least one active category and format are required")
+    fmt_weights = learn.weights(history, "format")
+    if fmt_weights:
+        return category, learn.pick(fmts, lambda f: f["name"], fmt_weights, n)
     fmt = fmts[(n * 7 + 3) % len(fmts)]
     return category, fmt
 
@@ -501,7 +504,7 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
     # to produce an inverted target such as 80-75 words.
     margin = min(5, max(0, (hi - lo - 8) // 2))
     target_lo, target_hi = lo + margin, hi - margin
-    hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}")
+    hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}", cfg.get("_hook_weights"))
     series = cfg.get("content_strategy", {}).get("series", "technology history")
     humor_rule = ("Include exactly one short, original, topic-specific joke or playful aside. "
                   "Mark that sentence kind=humor. Prefer wordplay or an obviously subjective reaction. "
@@ -591,7 +594,10 @@ Writing rules:
 {feedback}
 SOURCE:
 \"\"\"{article['text']}\"\"\""""
-    return gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.65)
+    result = gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.65)
+    if isinstance(result, dict):
+        result["hook_type"] = hook["name"]
+    return result
 
 
 def _normalize(s: dict) -> dict:
@@ -654,7 +660,7 @@ def _editor_pass(cfg, art, draft, score, misses):
         problems = validate_script(edited, cfg, art["text"])
         new_score, _ = quality_score(edited)
         if not problems and new_score > score:
-            for key in ("topic", "product"):
+            for key in ("topic", "product", "hook_type"):
                 edited.setdefault(key, draft.get(key, ""))
             log(f"  Editor pass improved quality {score} -> {new_score}")
             return edited, new_score
@@ -723,6 +729,7 @@ def _try_write(cfg, art, category, fmt, teaser):
 
 
 def online_script_for(cfg, history, offset):
+    cfg["_hook_weights"] = learn.weights(history, "hook_type")
     category, fmt = pick_category_and_format(cfg, history, offset)
     log(f"Category: {category['name']} ({category.get('kind', 'wiki')}) | Format: {fmt['name']}")
     used = used_topics(history)

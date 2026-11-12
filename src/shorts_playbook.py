@@ -37,9 +37,15 @@ HOOK_TYPES = [
 ]
 
 
-def hook_mechanism(seed_text: str) -> dict:
-    """Stable per-topic pick so redraws of the same article keep the same mechanism."""
+def hook_mechanism(seed_text: str, weight_map: dict | None = None) -> dict:
+    """Stable per-topic pick so redraws of the same article keep the same mechanism.
+
+    `weight_map` (from learn.weights) tilts the pick toward mechanisms whose past Shorts drew more views.
+    """
     seed = int(hashlib.sha256(f"hook|{seed_text}".encode()).hexdigest()[:12], 16)
+    if weight_map:
+        from . import learn
+        return learn.pick(HOOK_TYPES, lambda h: h["name"], weight_map, seed)
     return random.Random(seed).choice(HOOK_TYPES)
 
 
@@ -56,6 +62,10 @@ def prompt_block(hook: dict) -> str:
         "The first frame should show the subject already in action; no fade or introductory logo. "
         "Deliver a specific final payoff, and connect it naturally to the opening. "
         "Use a relevant question instead of a generic like-and-subscribe line when a question fits.\n"
+        "- Viral structure (source-backed only): sentence 2 raises the stakes or narrows the question instead of explaining; "
+        "around the midpoint put one pattern interrupt (a surprising number, a reversal, a 'but' turn) so attention resets; "
+        "open one loop in the hook and close it only in the last line; make the last line a reframe that sends the viewer "
+        "back to sentence 1. Never promise a payoff the source does not deliver.\n"
         "- Edit for speech: remove filler, repeated setup and empty pauses in the script. "
         "Build purposeful visual beats about every 1.5-3 seconds using a new detail, comparison, "
         "caption emphasis or cutaway; allow evidence time to be read. Use problem-solution or "

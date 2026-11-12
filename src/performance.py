@@ -9,6 +9,7 @@ import statistics
 import math
 from collections import defaultdict
 
+from . import learn
 from .common import DATA, load_history, log
 
 FIELDS = ["video_id", "title", "topic", "snapshot_hours", "engaged_views",
@@ -98,6 +99,22 @@ def summarize(rows):
     return "\n".join(lines) + "\n"
 
 
+def learning_section(history):
+    """Which hook mechanisms and formats the engine now favours, from measured views per day."""
+    lines = ["", "## Learning weights (views per day vs. channel median)", ""]
+    found = False
+    for key in ("hook_type", "format"):
+        weights = learn.weights(history, key)
+        if weights:
+            found = True
+            lines.append(f"- {key}: " + ", ".join(f"{k} {w:.2f}x" for k, w in sorted(weights.items(), key=lambda i: -i[1])))
+    if not found:
+        lines.append(f"Not enough data yet: need {learn.MIN_SAMPLES}+ videos per option, each at least "
+                     f"{learn.MIN_AGE_HOURS}h old with fetched stats. Selection stays on the normal rotation.")
+    lines.append("Views are observed reach, not proof of cause; the engine keeps exploring every option.")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     folder = DATA / "performance"
     folder.mkdir(parents=True, exist_ok=True)
@@ -121,8 +138,12 @@ def main():
         writer = csv.DictWriter(target, fieldnames=FIELDS + extra)
         writer.writeheader()
         writer.writerows(rows)
+    history = load_history()
+    if learn.refresh_stats(history):
+        from .common import save_history
+        save_history(history)
     report = folder / "summary.md"
-    report.write_text(summarize(rows), encoding="utf-8")
+    report.write_text(summarize(rows) + learning_section(history), encoding="utf-8")
     log(f"Measurement sheet: {sheet}")
     log(f"Performance report: {report}")
 

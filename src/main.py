@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, creative, effects, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, creative, effects, episodes, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -34,6 +34,10 @@ def main():
         args.no_upload = True
     requested_upload = not args.no_upload and os.environ.get("UPLOAD", "true").lower() != "false"
     history = load_history()
+    if requested_upload:
+        refreshed = learn.refresh_stats(history)
+        if refreshed:
+            log(f"Learning: refreshed view counts for {refreshed} videos")
     stamp = time.strftime("%Y%m%d_%H%M%S")
     seed = int(time.time())
     recent_creatives = history.get("recent_creatives", [])[-8:]
@@ -153,6 +157,7 @@ def main():
     entry["seconds"] = check["seconds"]
     entry["category"] = script.get("category", "")
     entry["format"] = script.get("format", "")
+    entry["hook_type"] = script.get("hook_type", "")
     entry["upload_blocked"] = quality_blocked
     entry["generation_run"] = os.environ.get("TECHPOP_GENERATION_RUN")
     entry["visual_check"] = visual_check["status"]
