@@ -316,6 +316,76 @@ def pexels_photo(queries, workdir, idx, key, used_ids, style=0):
     return None
 
 
+def _pixabay_get(kind, q, key, **extra):
+    url = "https://pixabay.com/api/videos/" if kind == "video" else "https://pixabay.com/api/"
+    params = {"key": key, "q": q, "safesearch": "true", "per_page": 15, **extra}
+    r = requests.get(url, timeout=30, params=params)
+    if r.status_code == 429:
+        raise RuntimeError("Pixabay rate limit")
+    r.raise_for_status()
+    return r.json().get("hits", [])
+
+
+def pixabay_clip(queries, need_dur, used_ids, workdir, idx, key):
+    for q in queries:
+        q = (q or "").strip()
+        if not q:
+            continue
+        try:
+            hits = _pixabay_get("video", q, key)
+        except Exception as e:  # noqa: BLE001
+            log(f"  Pixabay video search failed for '{q}': {e}")
+            continue
+        hits = [h for h in hits if f"pbv{h['id']}" not in used_ids]
+        hits.sort(key=lambda h: h.get("duration", 0) < need_dur)
+        for h in hits[:6]:
+            if not media_matches(q, h.get("tags", "").replace(",", " ")):
+                continue
+            f = next((h["videos"][k] for k in ("large", "medium", "small")
+                      if h.get("videos", {}).get(k, {}).get("url")), None)
+            if not f:
+                continue
+            path = workdir / f"clip_{idx}.mp4"
+            try:
+                _download(f["url"], path)
+            except Exception as e:  # noqa: BLE001
+                log(f"  download failed: {e}")
+                continue
+            vid = f"pbv{h['id']}"
+            used_ids.add(vid)
+            return {"kind": "video", "path": path, "id": vid, "query": q, "provider": "pixabay",
+                    "source_url": h.get("pageURL", ""), "license": "Pixabay Content License",
+                    "credit": f"{h.get('user', 'Pixabay')} / Pixabay ({h.get('pageURL', '')})"}
+    return None
+
+
+def pixabay_photo(queries, workdir, idx, key, used_ids, style=0):
+    for q in queries:
+        q = (q or "").strip()
+        if not q:
+            continue
+        try:
+            hits = _pixabay_get("photo", q, key, image_type="photo", orientation="vertical", min_width=700)
+        except Exception as e:  # noqa: BLE001
+            log(f"  Pixabay photo search failed for '{q}': {e}")
+            continue
+        for h in hits:
+            pid = f"pbp{h['id']}"
+            if pid in used_ids or not media_matches(q, h.get("tags", "").replace(",", " ")):
+                continue
+            path = workdir / f"photo_{idx}.jpg"
+            try:
+                _save_photo(h.get("largeImageURL") or h["webformatURL"], path)
+            except Exception:  # noqa: BLE001
+                continue
+            used_ids.add(pid)
+            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
+                    "query": q, "provider": "pixabay", "source_url": h.get("pageURL", ""),
+                    "license": "Pixabay Content License",
+                    "credit": f"{h.get('user', 'Pixabay')} / Pixabay ({h.get('pageURL', '')})"}
+    return None
+
+
 def unsplash_photo(queries, workdir, idx, key, used_ids, style=0):
     for q in queries:
         q = (q or "").strip()
@@ -403,6 +473,7 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
 def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visual_seed=0, template_id=0):
     pex_key = os.environ.get("PEXELS_API_KEY", "").strip()
     uns_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    pbx_key = os.environ.get("PIXABAY_API_KEY", "").strip()
     order = cfg.get("visuals", {}).get("order", ["pexels_video", "pexels_photo", "unsplash", "commons", "wiki_article"])
     used = set(history.get("recent_clip_ids", []))
     this_video = set()
@@ -442,6 +513,10 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
                 media = pexels_clip(queries, d, used | this_video, workdir, i, pex_key)
             elif prov == "pexels_photo" and pex_key:
                 media = pexels_photo(queries, workdir, i, pex_key, used | this_video, scene_style)
+            elif prov == "pixabay_video" and pbx_key:
+                media = pixabay_clip(queries, d, used | this_video, workdir, i, pbx_key)
+            elif prov == "pixabay_photo" and pbx_key:
+                media = pixabay_photo(queries, workdir, i, pbx_key, used | this_video, scene_style)
             elif prov == "unsplash" and uns_key:
                 media = unsplash_photo(queries, workdir, i, uns_key, used | this_video, scene_style)
             elif prov == "commons":

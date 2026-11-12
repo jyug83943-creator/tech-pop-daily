@@ -53,6 +53,11 @@ voice:
   sentence_gap: 0.10
   clause_gap: 0.06
 
+effects:   # post-render pass using .claude/skills/effects (see src/effects.py); tested on out/ render
+  enabled: true
+  pool: [moody]   # whole-video colour grade; text/zoom effects tested and clash with title chip + captions
+  max_effects: 1
+
 engagement:
   humor: true
   end_overlay: "FOLLOW FOR MORE HIDDEN TECH HISTORY"
@@ -183,13 +188,13 @@ affiliate:
 # ── Visual sources, tried in this order for every scene ──
 visuals:
   fullscreen: true  # full-bleed 9:16 visuals for every new render
-  order: ["library", "commons_video", "commons", "pexels_video", "pexels_photo", "unsplash", "wiki_article"]
+  order: ["library", "commons_video", "commons", "pexels_video", "pexels_photo", "pixabay_video", "pixabay_photo", "unsplash", "wiki_article"]
   documentary_layout: true
   animated_edit: true  # automatic push/pull, fade rhythm, focus effect and one reveal accent
   min_real_media_ratio: 0.85
   min_unique_media_ratio: 0.70
   show_end_logo: false
-  # keys: PEXELS_API_KEY, UNSPLASH_ACCESS_KEY (optional). Wikimedia Commons needs none.
+  # keys: PEXELS_API_KEY, UNSPLASH_ACCESS_KEY, PIXABAY_API_KEY (optional; add pixabay_video / pixabay_photo to `order` to use). Wikimedia Commons needs none.
 
 # When the online writer fails, post a hand-written evergreen tech fact (true) or skip the slot.
 fallback:

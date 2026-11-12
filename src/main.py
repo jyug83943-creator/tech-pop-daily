@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, creative, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, creative, effects, episodes, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -116,6 +116,7 @@ def main():
                         style_seed=seed, template_id=template_id,
                         show_end_logo=cfg.get("visuals", {}).get("show_end_logo", False))
     log(f"Video ready: {out_path.name} ({out_path.stat().st_size / 1e6:.1f} MB, {total:.1f}s)")
+    effects.apply(out_path, script, total, cfg, work, seed=seed)
     cover = render.extract_cover(out_path, at=min(1.5, total / 2))
 
     credits = [m.get("credit", "") for m in scenes if m["kind"] in ("video", "image")]
