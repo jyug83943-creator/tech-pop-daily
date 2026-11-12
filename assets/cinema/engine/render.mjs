@@ -35,7 +35,7 @@ try {
     await page.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
     const error = await page.evaluate(() => window.err); if (error) throw new Error(error);
     for (const f of chunk) {
-      const data = await page.evaluate(f => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.94); }, f);
+      const data = await page.evaluate(f => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.98); }, f);
       fs.writeFileSync(path.join(out, `f${String(f).padStart(5, '0')}.jpg`), Buffer.from(data.split(',')[1], 'base64'));
       if (++done % 150 === 0) { const s = (Date.now() - t0) / 1000; console.log(`Cinema: ${done}/${frames.length} frames (${(done / s).toFixed(1)} fps)`); }
     }

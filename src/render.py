@@ -16,7 +16,7 @@ PALETTES = [
     ("0x071a2b", "0x00e5ff"), ("0x241005", "0xffd000"), ("0x071f18", "0x39ff88"),
     ("0x210826", "0xf45bff"),
 ]
-X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS),
+X264 = ["-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS),
         "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 
 
@@ -432,7 +432,7 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
          "-loop", "1", "-framerate", str(FPS), "-i", str(ASSETS / "brand_mark.png"),
          *cartoon_input,
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", T,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
          str(out_path)], cwd=workdir)

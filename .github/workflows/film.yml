@@ -1,0 +1,132 @@
+name: Post a Tech Pop Tales cartoon film
+
+# Animated story film (src/film.py), uploaded as a regular 16:9 video with the AI disclosure on.
+on:
+  schedule:
+    - cron: "7 12 * * 3"   # Wednesdays 17:37 IST
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Story name under assets/stories or data/stories (blank = next unposted story)"
+        type: string
+        default: ""
+      upload:
+        description: "Upload to YouTube? (untick to only render)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mindpop-shorts
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  make-film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate requested upload credentials
+        if: github.event_name == 'schedule' || inputs.upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 -c "import os; missing = [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not os.environ.get(k, '').strip()]; raise SystemExit('Missing secrets: ' + ', '.join(missing) if missing else 0)"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install rendering browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: |
+          for attempt in 1 2 3; do
+            pip install -r requirements.txt && exit 0
+            echo "Package install attempt $attempt failed; retrying..."
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Cache offline voice model
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0-int8
+
+      - name: Download offline voice
+        run: |
+          for attempt in 1 2 3; do
+            python -m src.download_models && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Check film engine
+        run: python -m unittest discover -s tests -p "test_film.py" -v
+
+      - name: Pick story
+        id: pick
+        env:
+          REQUESTED_SLUG: ${{ inputs.slug }}
+        run: |
+          slug="$REQUESTED_SLUG"
+          if [ -z "$slug" ]; then slug=$(python -c "from src.film import next_story; print(next_story() or '')"); fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          if [ -z "$slug" ]; then echo "::notice title=No film this week::Every cartoon story is posted."; fi
+
+      - name: Render (and upload) film
+        if: steps.pick.outputs.slug != ''
+        env:
+          STORY_SLUG: ${{ steps.pick.outputs.slug }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          flag=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then flag="--upload"; else flag="--long"; fi
+          python -m src.film "$STORY_SLUG" --workers 4 $flag
+
+      - name: Keep the film (7 days)
+        if: always() && steps.pick.outputs.slug != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: film-${{ steps.pick.outputs.slug }}-${{ github.run_number }}
+          path: |
+            out/film_*.mp4
+            out/film_*.json
+            out/film_*.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save history
+        if: always() && steps.pick.outputs.slug != ''
+        run: |
+          git config user.name "mindpop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if git diff --cached --quiet; then echo "No history change"; exit 0; fi
+          git commit -m "Log cartoon film [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1

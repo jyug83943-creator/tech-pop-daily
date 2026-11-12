@@ -85,6 +85,8 @@ def build_ass(words, label, handle, duration, out_path, cap_y=1380, theme=0,
         ("Poppins Black", 96, "&H00FF66E8", 6, 7),
         ("Anton", 112, "&H0000A5FF", 10, 1),
         ("Poppins ExtraBold", 88, "&H00FFFFFF", 4, 0),
+        ("Anton", 110, "&H00FFD54F", 9, 4),
+        ("Poppins Black", 94, "&H00A0FF7A", 7, 5),
     ]
     font, font_size, accent, outline, shadow = themes[theme % len(themes)]
     if font_name:

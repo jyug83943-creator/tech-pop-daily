@@ -205,7 +205,7 @@ def spec_for(story, beats, items, size, t0, duration, overlay, ending, all_beats
     clean = [{k: v for k, v in b.items() if v is not None} for b in beats]
     cues = [c for b in (all_beats or beats) for c in b["cues"]]
     return {"W": size[0], "H": size[1], "fps": FPS, "t0": t0, "duration": t0 + duration,
-            "frames": int(round(duration * FPS)), "world": story["world"], "items": items,
+            "frames": int(round(duration * FPS)), "world": story["world"], "desk": story.get("desk", "walnut"), "items": items,
             "beats": clean, "cues": cues, "overlay": overlay, "ending": ending}
 
 
@@ -465,7 +465,7 @@ def mix(vo_wav, beats, items, t0, duration, speeds, work, name):
 
 def encode(frames_dir, audio, out_path, size):
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames_dir / "f%05d.jpg"), "-i", str(audio),
-         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-tune", "grain", "-maxrate", "28M", "-bufsize", "56M",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "grain", "-maxrate", "28M", "-bufsize", "56M",
          # canvas JPEGs are full-range BT.601; deliver TV-range BT.709 so YouTube shows true blacks
          "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",

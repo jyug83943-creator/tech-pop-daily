@@ -29,7 +29,7 @@ try{
  const error=await page.evaluate(()=>window.err);if(error)throw new Error(error);
  let done=0;
  for(const f of frames){
-  const data=await page.evaluate(f=>{window.renderFrame(f);return document.getElementById('c').toDataURL('image/jpeg',0.93);},f);
+  const data=await page.evaluate(f=>{window.renderFrame(f);return document.getElementById('c').toDataURL('image/jpeg',0.98);},f);
   fs.writeFileSync(path.join(out,`f${String(f).padStart(4,'0')}.jpg`),Buffer.from(data.split(',')[1],'base64'));
   if(++done%60===0)console.log(`Film: ${done}/${frames.length} frames`);
  }

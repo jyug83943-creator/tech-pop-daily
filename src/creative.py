@@ -17,7 +17,9 @@ from .common import ASSETS, slugify
 
 # Shaped reveals rendered with ffmpeg xfade over the previous shot's held last frame.
 XFADE_TRANSITIONS = {"wipe": "wipeleft", "zoom": "zoomin", "iris": "circleopen",
-                     "pixelize": "pixelize", "flash": "fadewhite", "whip": "hblur"}
+                     "pixelize": "pixelize", "flash": "fadewhite", "whip": "hblur",
+                     "radial": "radial", "curtain": "horzopen", "squeeze": "squeezeh", "swipe": "smoothleft",
+                     "diamond": "diagtl", "rect": "rectcrop"}
 TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve", *XFADE_TRANSITIONS)
 EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3, "transition_cycle": [], "transition_seconds": .18,
                  "camera_curve": "linear"}
@@ -90,7 +92,7 @@ def configure(cfg, plan=None):
         raise ValueError(f"transition_cycle must be a list of supported transitions: {TRANSITIONS}")
     if result["editing"]["camera_curve"] not in ("linear", "ease"):
         raise ValueError("camera_curve must be linear or ease")
-    for key, low, high in (("theme", 0, 5), ("max_words", 1, 4), ("max_chars", 8, 30),
+    for key, low, high in (("theme", 0, 7), ("max_words", 1, 4), ("max_chars", 8, 30),
                            ("width", 400, 900), ("y", 1000, 1450), ("entrance", 0, 5)):
         _bounded(result["captions"], key, low, high, integer=True)
     cap = result["captions"]
@@ -146,7 +148,7 @@ def for_reel(cfg, identity, recent=(), preset=None):
     # Art direction chooses the transition family; each reel varies its order.
     families = {"kinetic-tech": ["cut", "slide-left", "slide-right", "wipe", "zoom", "dissolve"],
                 "cinematic-tech": ["cut", "cut", "dissolve", "dissolve", "iris", "slide-left"],
-                "playful-tech": ["wipe", "zoom", "iris", "pixelize", "slide-right", "dissolve"]}
+                "playful-tech": ["wipe", "zoom", "iris", "pixelize", "slide-right", "dissolve", "radial", "curtain", "squeeze", "swipe"]}
     cycle = families[recipe["preset"]][:]
     rng.shuffle(cycle)
     result["editing"]["transition_cycle"] = cycle

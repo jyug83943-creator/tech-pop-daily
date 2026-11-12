@@ -9,6 +9,9 @@ export const SPECIES = {
   dog: { fur: '#c9925a', belly: '#f4dfc2', head: 1.02, w: 1.02, ears: 'dog', tail: 'dog', muzzle: true },
   mouse: { fur: '#a9a3b5', belly: '#efe9f2', head: .95, w: .9, ears: 'mouse', tail: 'mouse', muzzle: true, whiskers: true },
   owl: { fur: '#8b6b4a', belly: '#f1dcb8', head: 1.1, w: 1.15, ears: 'owl', tail: 'none', owl: true },
+  pig: { fur: '#f7a8b8', belly: '#ffd3dc', head: 1.05, w: 1.15, ears: 'pig', tail: 'puff', muzzle: false, snout: true },
+  panda: { fur: '#f4f1ea', belly: '#ffffff', head: 1.08, w: 1.2, ears: 'panda', tail: 'puff', muzzle: true, patches: true },
+  frog: { fur: '#5cb85c', belly: '#d9f2b8', head: 1.06, w: 1.0, ears: 'none', tail: 'none', muzzle: false, frog: true },
   robot: { fur: '#9fb4c8', belly: '#2a3550', head: 1, w: 1.05, ears: 'none', tail: 'none', robot: true },
 };
 const FACE = { neutral: ['lid', 'dash', [0, -1]], stern: ['lid', 'frown', [4, -3]], grin: ['happy', 'grin', [-3, -3]], laugh: ['squeeze', 'laugh', [-4, -4]],
@@ -80,6 +83,8 @@ function ears(g, P, fur, inner, cx, cy, r, tilt) {
     case 'bear': for (const s of [-1, 1]) { ell(g, cx + s * 82 * k, cy - 78 * k, 34 * k, 34 * k, fur); ell(g, cx + s * 82 * k, cy - 78 * k, 17 * k, 17 * k, inner, 0); } break;
     case 'mouse': for (const s of [-1, 1]) { ell(g, cx + s * 92 * k, cy - 78 * k, 54 * k, 54 * k, fur); ell(g, cx + s * 92 * k, cy - 78 * k, 32 * k, 32 * k, '#ffb3c6', 0); } break;
     case 'rabbit': for (const s of [-1, 1]) { const a = s * (.12 + tilt * .01); ell(g, cx + s * 44 * k, cy - 178 * k, 28 * k, 92 * k, fur, 8, a); ell(g, cx + s * 44 * k, cy - 172 * k, 13 * k, 66 * k, '#ffb3c6', 0, a); } break;
+    case 'pig': for (const s of [-1, 1]) poly(g, [[cx + s * 50 * k, cy - 80 * k], [cx + s * 104 * k, cy - 112 * k], [cx + s * 96 * k, cy - 40 * k]], shade(fur, .92));  break;
+    case 'panda': for (const s of [-1, 1]) ell(g, cx + s * 82 * k, cy - 78 * k, 34 * k, 34 * k, '#2a2430'); break;
     case 'owl': for (const s of [-1, 1]) poly(g, [[cx + s * 50 * k, cy - 92 * k], [cx + s * 96 * k, cy - 150 * k], [cx + s * 92 * k, cy - 70 * k]], shade(fur, .8)); break;
   }
 }
@@ -144,6 +149,9 @@ export function drawCritter(g, c, o) {
     if (P.owl) { ell(g, hx, hy, r * 1.08, r * .96, fur); for (const s of [-1, 1]) ell(g, hx + s * 42, hy - 6, 50, 52, belly, 6); }
     else { ell(g, hx, hy, r * 1.04, r * .94, fur); if (P.ears === 'dog' || P.ears === 'fox') ell(g, hx + 30, hy - 40, 26, 20, shade(fur, 1.1), 0); }
     if (P.muzzle) { ell(g, hx, hy + 40 * P.head, 54 * P.head, 38 * P.head, belly, 6); ell(g, hx, hy + 18 * P.head, 15, 11, '#3a2228', 0); }
+    if (P.snout) { ell(g, hx, hy + 40, 44, 32, shade(fur, 1.04)); ell(g, hx - 14, hy + 40, 6, 9, '#8a3a4a', 0); ell(g, hx + 14, hy + 40, 6, 9, '#8a3a4a', 0); }
+    if (P.patches) for (const s of [-1, 1]) ell(g, hx + s * 42, hy - 12, 26, 34, '#2a2430', 0, s * .35);
+    if (P.frog) { for (const s of [-1, 1]) { ell(g, hx + s * 62, hy - 84, 38, 38, fur); ell(g, hx + s * 62, hy - 84, 24, 24, '#ffffff', 5); } ell(g, hx, hy + 44, 70, 22, belly, 0); }
     if (P.ears === 'fox') { ell(g, hx - 62, hy + 30, 30, 22, '#fff3e6', 0); ell(g, hx + 62, hy + 30, 30, 22, '#fff3e6', 0); }
     let mk;
     if (P.owl) { mk = face(g, o.expr, o.blink, hx, hy, 1, o.look || 0, { gap: 42, eyeY: -6, eyeScale: 1.35, noMouth: true });

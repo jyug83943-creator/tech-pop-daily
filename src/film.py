@@ -11,6 +11,7 @@ The film is title card -> acts -> "THE MORAL". Nothing is published from here; t
 MP4, a cover still, a contact sheet and a metadata JSON for review.
 """
 import argparse
+import datetime as dt
 import hashlib
 import importlib.util
 import json
@@ -24,7 +25,7 @@ import numpy as np
 import soundfile as sf
 
 from . import cartoon, music, render, tts
-from .common import ASSETS, FONTS, OUT, ROOT, load_config, log, run, slugify
+from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, run, save_history, slugify
 
 FPS = 30
 KIT = ASSETS / "cartoon-kit"
@@ -34,16 +35,17 @@ GENERATED = ROOT / "data" / "stories"
 EMOTIONS = ("neutral", "happy", "proud", "sad", "worried", "angry", "surprised", "laugh",
             "thinking", "excited", "scared", "relieved")
 SLOTS = ("farleft", "left", "center", "right", "farright")
-BACKGROUNDS = ("meadow", "forest", "town", "workshop", "desert", "shore", "mountain")
+BACKGROUNDS = ("meadow", "forest", "town", "workshop", "desert", "shore", "mountain", "space", "castle", "library", "farm", "underwater")
 TIMES = ("day", "dawn", "sunset", "night", "storm")
-WEATHER = ("none", "rain", "snow", "fireflies", "leaves", "sparkles", "lightning")
-EMOTES = ("!", "?", "idea", "heart", "sweat", "anger", "zzz", "star", "sad")
+WEATHER = ("none", "rain", "snow", "fireflies", "leaves", "sparkles", "lightning", "bubbles", "petals", "shooting_stars")
+EMOTES = ("!", "?", "idea", "heart", "sweat", "anger", "zzz", "star", "sad", "music", "sparkle")
 SHOTS = ("wide", "mid", "close")
 POSES = ("hang", "hip", "wave", "up", "point", "thumb", "temple", "cheek", "belly", "cross", "shield", "lift", "reach")
-SPECIES = ("human", "cat", "fox", "bear", "rabbit", "dog", "mouse", "owl", "robot")
+SPECIES = ("human", "cat", "fox", "bear", "rabbit", "dog", "mouse", "owl", "robot", "pig", "panda", "frog")
 PROPS = ("clock", "lantern", "chest", "bread", "books", "campfire", "signpost", "table", "gift", "computer",
-         "phone", "bench", "rock", "flowerpot", "coins", "lamp", "tree", "crate", "robotarm", "cake")
-TRANSITIONS = ("fade", "iris", "wipe", "slide")
+         "phone", "bench", "rock", "flowerpot", "coins", "lamp", "tree", "crate", "robotarm", "cake",
+         "rocket", "telescope", "globe", "shield", "banner", "balloon", "fence", "mailbox", "guitar", "trophy")
+TRANSITIONS = ("fade", "iris", "wipe", "slide", "curtain", "diamond")
 VOICES = ("am_puck", "am_eric", "am_adam", "am_michael", "am_fenrir", "am_liam", "am_echo", "am_onyx", "bm_george",
           "bm_lewis", "bm_daniel", "bm_fable", "af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky", "af_nova",
           "af_river", "bf_emma", "bf_isabella", "bf_alice", "bf_lily")
@@ -534,6 +536,10 @@ def effects(spec, total):
                 _place(sfx, _tone(440, .35, 6, sweep=500), at)
             elif e == "idea":
                 phrase([784, 988, 1175, 1568], at, .07, 6)
+            elif e == "music":
+                phrase([523, 659, 523, 784], at, .12, 5)
+            elif e == "sparkle":
+                phrase([1319, 1760, 2093], at, .06, 8)
             elif e in ("heart", "star"):
                 phrase([1047, 1319, 1568], at, .1, 5)
             elif e == "sad":
@@ -732,7 +738,7 @@ def produce(story, work, still_only=False, long_form=False, workers=None):
     output = OUT / f"film_{slugify(story['name'])}.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.jpg"), "-i", str(mix),
          "-af", f"volume={gain:.6f},alimiter=limit=0.75:level=false:latency=true,aresample=48000",
-         "-frames:v", str(spec["frames"]), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high",
+         "-frames:v", str(spec["frames"]), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
          "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", str(output)])
     render.limit_true_peak(output)
@@ -746,9 +752,55 @@ def produce(story, work, still_only=False, long_form=False, workers=None):
     return output, meta
 
 
+def _posted_names(hist):
+    return {r["name"] for r in hist.get("films", []) if r.get("film_id")}
+
+
+def next_story():
+    """Name of the first story (assets/stories, then data/stories) with no uploaded film, else None."""
+    posted = _posted_names(load_history())
+    for p, s in list_stories():
+        name = s.get("name") or slugify(s.get("title", p.stem))
+        if name not in posted:
+            return p.stem
+    return None
+
+
+def upload_film(story, output, meta, cfg):
+    """Upload the film as a regular 16:9 video. Records the YouTube ID in history under `films`."""
+    from . import upload
+    if not upload.credentials_present():
+        raise RuntimeError("YouTube credentials missing (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+    hist = load_history()
+    records = hist.setdefault("films", [])
+    record = next((r for r in records if r["name"] == story["name"]), None)
+    if record is None:
+        record = {"name": story["name"], "title": story["title"], "date": dt.date.today().isoformat()}
+        records.append(record)
+    if record.get("film_id"):
+        log(f"Already posted: https://youtu.be/{record['film_id']}")
+        return record
+    if record.get("pending_upload"):
+        raise RuntimeError(f"Uncertain film upload for {story['name']}; reconcile its YouTube ID in history before retrying")
+    record["pending_upload"] = True  # persist intent before the external write
+    save_history(hist)
+    cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True}}  # AI disclosure stays on
+    record["film_id"] = upload.upload_video(output, meta, cfg)
+    record.pop("pending_upload", None)
+    save_history(hist)
+    log(f"Film live: https://youtu.be/{record['film_id']}")
+    try:
+        upload.set_thumbnail(record["film_id"], meta["cover"])
+    except Exception as e:  # noqa: BLE001
+        log(f"  custom thumbnail skipped: {e}")
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("story", nargs="?", type=Path)
+    parser.add_argument("--next", action="store_true", help="pick the first story not yet uploaded")
+    parser.add_argument("--upload", action="store_true", help="upload the finished film to YouTube (implies --long)")
     parser.add_argument("--stills", action="store_true", help="only render a contact sheet of key moments")
     parser.add_argument("--generate", metavar="IDEA", help="write a new story with Gemini, then render it")
     parser.add_argument("--list", action="store_true")
@@ -764,16 +816,24 @@ def main():
         paths = [p for p, _ in list_stories()]
     elif args.generate:
         paths = [generate_story(args.generate, load_config())]
+    elif args.next:
+        pick = next_story()
+        if not pick:
+            log("Every story is already posted")
+            return
+        paths = [Path(pick)]
     elif args.story:
         paths = [args.story]
     else:
-        parser.error("give a story file, --generate IDEA, --all or --list")
+        parser.error("give a story file, --next, --generate IDEA, --all or --list")
     for path in paths:
         story = load_story(path)
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
-        result, _ = produce(story, work, args.stills, args.long, args.workers)
+        result, meta = produce(story, work, args.stills, args.long or args.upload, args.workers)
         log(str(result))
+        if args.upload and meta:
+            upload_film(story, result, meta, load_config())
 
 
 if __name__ == "__main__":

@@ -140,6 +140,23 @@ function prerender(o) {
     g.fillStyle = sg; g.fill();
     g.fillStyle = '#e9eef8'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = `600 ${o.w * 0.26}px Poppins`; g.fillText('15:45', 0, -o.h / 2 + o.h * 0.17);
+  } else if (o.kind === 'sticky') {
+    paperFill(g, -o.w / 2, -o.h / 2, o.w, o.h, o.color || '#ffe27a', R, 0.03);
+    g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(-o.w / 2, -o.h / 2, o.w, o.h * 0.1);
+    g.fillStyle = '#2a2418'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const lines = fitFont(g, o.text || '', 'Caveat', o.w * 0.78, o.h * 0.7, 4, 700);
+    const fs = parseFloat(g.font.match(/(\d+(\.\d+)?)px/)[1]);
+    (lines || [o.text || '']).forEach((ln, i, a) => g.fillText(ln, 0, (i - (a.length - 1) / 2) * fs * 1.05 + o.h * 0.04));
+  } else if (o.kind === 'ticket') {
+    paperFill(g, -o.w / 2, -o.h / 2, o.w, o.h, o.color || '#e7d3a1', R, 0.1);
+    g.globalCompositeOperation = 'destination-out';
+    for (const sy of [-1, 1]) { g.beginPath(); g.arc(-o.w * 0.2, sy * o.h / 2, o.h * 0.07, 0, TAU); g.fill(); }
+    for (let k = 0; k < 9; k++) { g.beginPath(); g.arc(-o.w * 0.2, -o.h * 0.4 + k * o.h * 0.1, o.h * 0.014, 0, TAU); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#7a1f16'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.font = `400 ${o.h * 0.34}px Anton`; g.fillText((o.big || 'ADMIT ONE').toUpperCase(), o.w * 0.15, -o.h * 0.05);
+    g.fillStyle = C.ink; g.font = `700 ${o.h * 0.12}px PoppinsB`; g.fillText((o.small || '').toUpperCase(), o.w * 0.15, o.h * 0.27);
+    g.textAlign = 'left'; g.font = `700 ${o.h * 0.09}px Poppins`; g.save(); g.translate(-o.w * 0.34, o.h * 0.36); g.rotate(-Math.PI / 2); g.fillText(o.serial || 'No. 0001', 0, 0); g.restore();
   }
   return c;
 }
@@ -414,7 +431,8 @@ let deskPattern = null;
 function drawDesk(g, cam, t) {
   if (!deskPattern) {
     const tile = mk(1024, 1024), tg = tile.getContext('2d'), R = rng(42);
-    tg.fillStyle = C.desk; tg.fillRect(0, 0, 1024, 1024);
+    const SURF = { walnut: '#17110d', slate: '#14181f', felt: '#10241a', navy: '#0e1626' }, base = SURF[S.desk] || C.desk;
+    tg.fillStyle = base; tg.fillRect(0, 0, 1024, 1024);
     for (let i = 0; i < 260; i++) {
       const y = R() * 1024, a = 0.02 + R() * 0.05, w = 1 + R() * 5;
       tg.strokeStyle = R() < 0.5 ? `rgba(90,60,36,${a})` : `rgba(0,0,0,${a * 1.5})`; tg.lineWidth = w;
