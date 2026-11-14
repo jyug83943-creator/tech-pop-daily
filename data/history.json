@@ -3636,5 +3636,31 @@
    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
    "voice": "deep cinematic"
   }
+ ],
+ "cinema": [
+  {
+   "slug": "bug-1947",
+   "title": "The First Computer Bug Was Not the First Bug",
+   "date": "2026-11-14",
+   "shorts": [
+    {
+     "part": 1,
+     "id": "Pu0dCJgCMQw",
+     "publish_at": null
+    },
+    {
+     "part": 2,
+     "id": "ZVSwZ2XKKh4",
+     "publish_at": "2026-11-15T14:37:00Z"
+    },
+    {
+     "part": 3,
+     "id": "nLGAnzx4iHA",
+     "publish_at": "2026-11-16T14:37:00Z"
+    }
+   ],
+   "film_id": "tf2Cl_lX-l0",
+   "complete": true
+  }
  ]
 }
