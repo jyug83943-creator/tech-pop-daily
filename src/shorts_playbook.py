@@ -16,6 +16,10 @@ HOOK_WORDS = (5, 7)                    # measured Kokoro pace: lands near 1-3 se
 HOOK_MAX_SECONDS = 3.0
 SCENE_MAX_SECONDS = 3.5                # visual change at least every ~3 seconds
 HASHTAGS_MAX, HASHTAG_CHARS_MAX = 3, 60
+TAGS_CHARS_MAX = 480                   # YouTube caps tags at 500 chars (quotes and commas count); keep a margin
+HEAD_TAGS = ("tech history", "technology", "history of technology", "shorts")
+OPEN_LOOP_MAX_GAP = 90.0               # long-form: reopen curiosity at least this often (seconds of narration)
+TITLE_STYLES = ("curiosity gap", "high stakes", "contrarian")
 DESC_LEAD_CHARS = 125                  # only the first 125 chars show in previews
 SWEET_SPOT_SECONDS = (15, 60)
 SHORTS_RPM = (0.01, 0.07)              # USD per 1,000 engaged views; finance niches up to ~0.30
@@ -70,6 +74,11 @@ def prompt_block(hook: dict) -> str:
         "Build purposeful visual beats about every 1.5-3 seconds using a new detail, comparison, "
         "caption emphasis or cutaway; allow evidence time to be read. Use problem-solution or "
         "before-after when the source supports it. Keep the final payoff connected to the opening.\n"
+        "- \"title_variants\": exactly 3 alternative titles, one per style: "
+        f"{TITLE_STYLES[0]} (names the subject, withholds the surprising part the video answers), "
+        f"{TITLE_STYLES[1]} (the concrete consequence the SOURCE records), "
+        f"{TITLE_STYLES[2]} (the common belief the SOURCE corrects). Same {TITLE_MIN}-{TITLE_MAX} character limit, "
+        "keyword first, only facts that are also in the narration and claims, no number the narration does not say.\n"
         f"- \"description\": two short sentences teasing the fact. Only the first {DESC_LEAD_CHARS} characters preview, so put the "
         "main keyword and the hook promise in the first sentence."
     )
@@ -165,7 +174,12 @@ def predict(script: dict, durs: list[float], total: float) -> dict:
     zone = length_zone(total)
     if zone == "medium":
         notes.append("compare this length against the channel's own retention; duration alone does not predict reach")
-    if not loop_echo(script):
+    if not is_final_part(script):
+        # An open part hands the viewer to the next part instead of looping back on itself.
+        nxt = script["episode"]["part"] + 1
+        if not ending_is_cliffhanger([s.get("text", "") for s in sents]):
+            notes.append(f"ending resolves everything; close on a source-backed question that only part {nxt} answers")
+    elif not loop_echo(script):
         notes.append("closing line does not echo the hook, so a replay will not feel seamless")
     if sents and not has_receipt(sents):
         notes.append("no checkable anchor (year, number or proper name) in the first 3 sentences; add one source-backed detail for credibility")
@@ -188,9 +202,15 @@ def clean_title(title: str) -> str:
 
 
 def hashtag_line(extra: list[str], tags: list[str]) -> str:
-    """1-5 hashtags, at most 60 characters in total (Shorts rule). #shorts first."""
-    topic = [f"#{re.sub(r'[^A-Za-z0-9]', '', t)}" for t in tags[:2]]  # topic tags beat generic ones
-    cands = ["#shorts"] + topic + [h for h in extra if h.lower() != "#shorts"]
+    """At most 3 hashtags within 60 characters (Shorts rule), one per tier: broad, niche, branded.
+
+    #shorts is the broad tag, the most specific topic tag is the niche one, and the configured series
+    tag (extra_hashtags, e.g. #techhistory) is the branded one, so every Short also lands on the
+    channel's own hashtag page. A second topic tag fills the slot only when no series tag is set.
+    """
+    topic = [f"#{re.sub(r'[^A-Za-z0-9]', '', t)}" for t in tags[:2]]
+    series = [h for h in extra if h.lower() != "#shorts"]
+    cands = ["#shorts"] + topic[:1] + series + topic[1:]
     out, used = [], 0
     for h in cands:
         if len(h) < 2 or h.lower() in (x.lower() for x in out):
@@ -232,3 +252,138 @@ def related_video_suggestion(script, history):
         return None
     return {"video_id": best["video_id"], "title": best.get("title", ""),
             "url": f"https://youtube.com/shorts/{best['video_id']}", "apply_in": "YouTube Studio > Related Video"}
+
+
+# ── Title variants ──
+def title_grounded(title: str, script: dict) -> bool:
+    """Every number in the title is spoken in the narration, and the title shares a content word with it."""
+    narration = " ".join(s.get("text", "") for s in script.get("sentences", []))
+    spoken = set(re.findall(r"\d+", narration))
+    if any(n not in spoken for n in re.findall(r"\d+", title)):
+        return False
+    words = _content_words(title)
+    return not words or bool(words & _content_words(narration))
+
+
+MAIN_TITLE_PRIOR = 2.0                 # the writer's own pick starts twice as likely as each variant
+
+
+def choose_title(script: dict, weight_map: dict | None = None) -> dict:
+    """Pick the upload title from the writer's main title and its 3 styled variants.
+
+    Only titles that pass length and grounding compete. Among them the pick is a stable weighted
+    draw: the main title has weight MAIN_TITLE_PRIOR, each variant 1.0, both multiplied by
+    `weight_map` (learn.weights on history "title_style"). Variants must win sometimes, or views
+    could never show which style works. The other valid titles are kept as `title_alternatives`.
+    """
+    main = {"style": "main", "title": clean_title(script.get("title", "")).strip()}
+    pool = [main]
+    for v in script.pop("title_variants", None) or []:
+        if isinstance(v, dict) and str(v.get("title", "")).strip():
+            pool.append({"style": str(v.get("style", "")).strip().lower() or "variant",
+                         "title": clean_title(str(v["title"])).strip()})
+    valid = [c for c in pool if title_ok(c["title"]) and title_grounded(c["title"], script)]
+    chosen = valid[0] if valid else main
+    if len(valid) > 1:
+        weights = [(weight_map or {}).get(c["style"], 1.0) * (MAIN_TITLE_PRIOR if c["style"] == "main" else 1.0)
+                   for c in valid]
+        if sum(weights) > 0:
+            seed = int(hashlib.sha256(f"title|{main['title']}".encode()).hexdigest()[:12], 16)
+            chosen = random.Random(seed).choices(valid, weights=weights, k=1)[0]
+    seen, alternatives = {chosen["title"].lower()}, []
+    for c in valid:
+        if c["title"].lower() not in seen:
+            seen.add(c["title"].lower())
+            alternatives.append(c)
+    script["title"] = chosen["title"]
+    script["title_style"] = chosen["style"]
+    script["title_alternatives"] = alternatives[:2]
+    return script
+
+
+# ── Tiered tags ──
+def keyword_tiers(script: dict, cfg: dict) -> dict:
+    """Search keyword cluster for one Short, most specific tier first.
+
+    long_tail: the topic plus multi-word writer tags (what a curious viewer types);
+    niche: single-word writer tags; head: broad niche terms (config upload.head_tags);
+    branded: channel name and handle, so the channel's own videos cluster together.
+    """
+    def norm(t):
+        return re.sub(r"\s+", " ", str(t).replace("<", "").replace(">", "")).strip().lower()
+
+    topic = norm(re.split(r"\s+[—-]\s+Part\s+\d", script.get("topic", ""))[0])
+    tags = [norm(t) for t in script.get("tags", [])]
+    channel = cfg.get("channel", {})
+    raw = {"long_tail": [topic] + [t for t in tags if len(t.split()) >= 2],
+           "niche": [t for t in tags if len(t.split()) == 1],
+           "head": [norm(t) for t in cfg.get("upload", {}).get("head_tags", HEAD_TAGS)],
+           "branded": [norm(channel.get("name", "")), norm(channel.get("handle", "")).lstrip("@")]}
+    seen, tiers = set(), {}
+    for name, items in raw.items():
+        tiers[name] = []
+        for t in items:
+            if t and t not in seen:
+                seen.add(t)
+                tiers[name].append(t)
+    return tiers
+
+
+def tag_list(tiers: dict, budget: int = TAGS_CHARS_MAX) -> list[str]:
+    """YouTube tags inside the character budget, interleaved so every tier survives.
+
+    The first 4 long-tail and 3 niche tags go first, then head and branded, then the rest.
+    A multi-word tag costs 2 extra characters (YouTube quotes it) and each tag after the first
+    costs 1 for the comma.
+    """
+    lt, ni = tiers.get("long_tail", []), tiers.get("niche", [])
+    order = lt[:4] + ni[:3] + tiers.get("head", []) + tiers.get("branded", []) + lt[4:] + ni[3:]
+    out, used = [], 0
+    for t in order:
+        cost = len(t) + (2 if " " in t else 0) + (1 if out else 0)
+        if t in out or used + cost > budget:
+            continue
+        out.append(t)
+        used += cost
+    return out
+
+
+# ── Multipart cliffhangers and long-form open loops ──
+# A line that leaves a question in the viewer's head (Zeigarnik effect): a question, a line that
+# opens with "But", or a turn phrase. A heuristic for review notes, never a verdict on its own.
+_TURN = re.compile(r"(^but\b|\bnot quite\b|\b(then|so) why\b|\buntil\b|\bthe real reason\b|\bturns out\b"
+                   r"|\bthere was a catch\b|\bwhat nobody\b|\bnobody knew\b)", re.I)
+_PART_POINTER = re.compile(r"\bpart (\d|two|three)\b", re.I)
+
+
+def opens_loop(line: str) -> bool:
+    line = line.strip()
+    return "?" in line or bool(_TURN.search(line))
+
+
+def is_final_part(script: dict) -> bool:
+    """True for standalone Shorts and for the last part of a series."""
+    ep = script.get("episode") or {}
+    return not ep or ep.get("part", 1) >= ep.get("total_parts", 1)
+
+
+def ending_is_cliffhanger(lines: list[str]) -> bool:
+    """The last line, or the line before a 'Part 2 drops in 2 days.' pointer, leaves a question open."""
+    lines = [x for x in lines if x.strip()]
+    if not lines:
+        return False
+    last = lines[-1]
+    if not _PART_POINTER.search(last):
+        return opens_loop(last)
+    return "?" in last or (len(lines) > 1 and opens_loop(lines[-2]))
+
+
+def open_loop_gaps(timed_lines: list[tuple[float, str]], total: float,
+                   max_gap: float = OPEN_LOOP_MAX_GAP) -> list[dict]:
+    """Stretches of a long video longer than `max_gap` seconds in which no new loop opens.
+
+    `timed_lines` holds (start second, narration). The start counts as the first loop (the hook).
+    The end closes the last stretch, so a long tail with nothing left to wonder about is flagged too.
+    """
+    marks = [0.0] + [float(t) for t, text in timed_lines if opens_loop(text) and t > 0] + [float(total)]
+    return [{"from": a, "to": b, "seconds": round(b - a, 1)} for a, b in zip(marks, marks[1:]) if b - a > max_gap]

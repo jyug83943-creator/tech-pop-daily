@@ -166,6 +166,25 @@ Inside Claude Code the same tools are wrapped by the `/techpop` skill (`.claude/
 
 ## Run locally
 
+Uploaded videos are automatically removed from local `out/` and `queue/posted/`
+after successful upload IDs are saved for YouTube and, when enabled, Instagram.
+Missing credentials and partial uploads keep the MP4 for retry. Preview videos,
+waiting queue files, work folders, reusable media, metadata, credits and review
+records are preserved. GitHub Actions retains its existing seven-day artifact copy.
+Cleanup uses local upload receipts; it does not check whether a remote video was
+later removed or finished processing. It permanently deletes eligible local MP4s.
+
+Clean up older uploaded videos with:
+
+```bash
+python -m src.cleanup          # preview eligible files and storage savings
+python -m src.cleanup --apply # delete eligible uploaded MP4s
+```
+
+Set `cleanup.enabled: false` to stop automatic cleanup. Set
+`cleanup.require_instagram: false` to delete after YouTube succeeds even when
+Instagram is enabled; this removes the local file needed for an Instagram retry.
+
 Wikimedia Commons supplies photos and archival clips without an API key; explicit
 storyboards also use NASA footage. Cache credited sources for reuse before rendering:
 

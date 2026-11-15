@@ -66,12 +66,8 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
     lines.append("")
     lines.append(shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", [])))
     desc = "\n".join(lines)
-    tags, total = [], 0
-    for t in script.get("tags", []) + ["technology", "tech history", "shorts"]:
-        t = t.strip().replace("<", "").replace(">", "")
-        if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 1 < 480:
-            tags.append(t)
-            total += len(t) + 1
+    keywords = shorts_playbook.keyword_tiers(script, cfg)
+    tags = shorts_playbook.tag_list(keywords)
     # Instagram caption (links are not clickable there -> "link in bio")
     ig_tags = shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", []))
     ig_lines = [script["title"].strip(), "", script.get("description", "").strip(), ""]
@@ -87,7 +83,8 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
                  + f" {cfg['channel']['handle']}", "", ig_tags]
     return {"title": _clean(title, 100), "description": _clean(desc, 4900), "tags": tags,
             "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link,
-            "pinned_comment": shorts_playbook.pinned_comment(script)}
+            "pinned_comment": shorts_playbook.pinned_comment(script),
+            "keyword_cluster": keywords, "title_alternatives": script.get("title_alternatives", [])}
 
 
 def upload_video(path, meta: dict, cfg: dict) -> str:

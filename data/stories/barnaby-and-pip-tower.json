@@ -1,0 +1,697 @@
+{
+  "name": "barnaby-and-pip-tower",
+  "title": "The Honey Tower Safety Net",
+  "logline": "A proud bear craftsman ignores a tiny mouse extra spares.",
+  "moral": "Backups save you when things break.",
+  "theme": "Preparation and Redundancy",
+  "cast": {
+    "barnaby": {
+      "name": "Barnaby",
+      "species": "bear",
+      "color": "#8b4513",
+      "voice": "bm_george",
+      "outfit": {
+        "fur": "#8b4513",
+        "skin": "#d2b48c",
+        "tunic": "#4682b4"
+      },
+      "pitch": -1.0,
+      "speed": 1.0
+    },
+    "pip": {
+      "name": "Pip",
+      "species": "mouse",
+      "color": "#808080",
+      "voice": "am_puck",
+      "outfit": {
+        "fur": "#808080",
+        "skin": "#ffc0cb",
+        "tunic": "#ff4500"
+      },
+      "pitch": 2.0,
+      "speed": 1.1
+    }
+  },
+  "narrator": {
+    "pitch": 0,
+    "speed": 1,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "barnaby",
+          "text": "Behold! A honey tower built so perfectly, gravity itself must ask permission!",
+          "emotion": "proud",
+          "pose": "up",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "One tower, two hands, but did you pack a spare support peg? Always bring a spare!",
+          "emotion": "worried",
+          "pose": "point",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "Nonsense! Precision requires no redundancy! Why carry two pegs when one does the work of one?",
+          "emotion": "happy",
+          "pose": "hip",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "Because if one peg becomes zero pegs, your honey pot takes a dive!",
+          "emotion": "scared",
+          "emote": "?",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby believed in absolute perfection. Pip believed in backpacks full of backup chaos.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Math will never betray me, my tiny nervous colleague!",
+          "emotion": "laugh",
+          "pose": "thumb",
+          "shot": "mid"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "clock",
+          "x": "farleft",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "forest",
+      "time": "day",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Out in the sunny glade, Barnaby erected his grandest honey tower yet.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Look at this seamless joinery! Not a single extra scrap of wood wasted on useless clutter!",
+          "emotion": "proud",
+          "pose": "reach",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "I brought one spare hammer, two extra nails, and three spare slices of Swiss cheese.",
+          "emotion": "thinking",
+          "pose": "temple",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "Structural cheese? Utter madness!",
+          "emotion": "surprised",
+          "emote": "!",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "Here, take this extra wooden peg just in case!",
+          "emotion": "excited",
+          "pose": "up",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "Clutter! Pure cowardice! True art uses exact measurements, not panic pegs!",
+          "emotion": "angry",
+          "pose": "cross",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby tossed the spare peg right into the dense bushes behind him.",
+          "emotion": "neutral",
+          "shot": "wide"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tree",
+          "x": "farleft",
+          "layer": "back"
+        },
+        {
+          "kind": "signpost",
+          "x": "farright",
+          "label": "Glade",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "FIRST TROUBLE",
+      "bg": "forest",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "A gentle afternoon breeze swept through the quiet forest.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "Did you hear that slight creak in the main support beam?",
+          "emotion": "worried",
+          "emote": "?",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "A mere whisper of wind! My calculations are absolute!",
+          "emotion": "proud",
+          "pose": "hip",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "One creak plus zero backup pegs equals total panic!",
+          "emotion": "scared",
+          "pose": "temple",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "I assure you, the tower is as solid as a mountain.",
+          "emotion": "happy",
+          "pose": "thumb",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "A tiny hairline crack appeared right across the main peg.",
+          "emotion": "neutral",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "That crack is not looking very mountainous, Barnaby!",
+          "emotion": "worried",
+          "pose": "point",
+          "shot": "mid"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tree",
+          "x": "farleft",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "IT GETS WORSE",
+      "bg": "forest",
+      "time": "sunset",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pip",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "As sunset painted the sky, a single pinecone fell gently from the tree overhead.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "A pinecone? That weighs less than a feather!",
+          "emotion": "laugh",
+          "pose": "wave",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "Impact in three, two, one!",
+          "emotion": "scared",
+          "emote": "!",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "It landed softly on the peak. See? Absolute stability!",
+          "emotion": "proud",
+          "pose": "up",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "The main peg snapped with a loud crunch.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "My calculated equilibrium! It is crunching!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "reach",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "My backpack has a backup strap! Hold on!",
+          "emotion": "excited",
+          "pose": "point",
+          "shot": "mid"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tree",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "forest",
+      "time": "sunset",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pip",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Barnaby did not run.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Running implies panic! I executed an orderly tactical retreat!",
+          "emotion": "angry",
+          "pose": "cross",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "Catch the top beam before the giant honey pot smashes!",
+          "emotion": "worried",
+          "pose": "reach",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "I am holding forty pounds of oak and honey with my bare paws!",
+          "emotion": "scared",
+          "pose": "lift",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "If only we had a spare peg to wedge the base!",
+          "emotion": "thinking",
+          "emote": "idea",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "Where is a spare peg when you actually need one?",
+          "emotion": "sad",
+          "pose": "hang",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby realized his flaw had left him completely defenseless.",
+          "emotion": "neutral",
+          "shot": "wide"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "farright",
+          "layer": "front"
+        }
+      ],
+      "transition": "curtain"
+    },
+    {
+      "label": "ROCK BOTTOM",
+      "bg": "forest",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Rain began to pour as Barnaby strength started to fail.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "My arms are shaking! My pride is crushed!",
+          "emotion": "sad",
+          "pose": "hang",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "Don't give up! I remember where you threw it!",
+          "emotion": "excited",
+          "pose": "point",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip darted into the dark bushes, searching frantically.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Gravity lied to me! Pip, I officially endorse clutter!",
+          "emotion": "worried",
+          "emote": "sad",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "Found it! The spare peg you tossed away!",
+          "emotion": "happy",
+          "pose": "up",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip ran back with the exact wooden peg Barnaby had discarded earlier.",
+          "emotion": "neutral",
+          "shot": "mid"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tree",
+          "x": "farleft",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "THE FIX",
+      "bg": "forest",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "pip",
+          "text": "Here, slide this spare under the main beam right now!",
+          "emotion": "excited",
+          "pose": "reach",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "Aligning the backup peg into slot A!",
+          "emotion": "thinking",
+          "pose": "temple",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip overstuffed backpack ruptured, launching emergency backup duck number two!",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "Whoops! That was my backup rubber duck!",
+          "emotion": "surprised",
+          "emote": "!",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "The rubber duck shot out and wedged perfectly under the tilting honey pot.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "The duck holds the pot while the spare peg locks the base!",
+          "emotion": "happy",
+          "pose": "up",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "Always bring a spare!",
+          "emotion": "proud",
+          "pose": "thumb",
+          "shot": "close"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "meadow",
+      "time": "day",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The next morning, the glade was bright and peaceful once more.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "I have updated my architectural philosophy, my small hero.",
+          "emotion": "happy",
+          "pose": "hip",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "How many spare pegs are we carrying today?",
+          "emotion": "thinking",
+          "emote": "?",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "Four spare pegs, two extra beams, and a structural duck! Redundancy is true precision!",
+          "emotion": "proud",
+          "pose": "thumb",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "Wait, that sounds remarkably wise!",
+          "emotion": "laugh",
+          "pose": "wave",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "And so Barnaby learned that backups save you when things break.",
+          "emotion": "happy",
+          "shot": "wide"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "flowerpot",
+          "x": "farright",
+          "layer": "front"
+        }
+      ],
+      "transition": "diamond"
+    }
+  ],
+  "review": {
+    "scores": {
+      "hook": 7,
+      "characters": 6,
+      "humor": 6,
+      "narrator": 7,
+      "stakes": 6,
+      "payoff": 7
+    },
+    "notes": [
+      "Scene 'THE HOOK', Beat 1: Trim Barnaby's opening line for punchier timing. Replacement: 'Behold! A honey tower built so perfectly, gravity itself must ask permission!'",
+      "Scene 'ONCE UPON A TIME', Beat 6: Avoid repeating the hook phrase so quickly. Replacement: 'Clutter! Pure cowardice! True art uses exact measurements, not panic pegs!'",
+      "Scene 'IT GETS WORSE', Beat 5: Make Barnaby's panic specific to his ego. Replacement: 'My calculated equilibrium! It is crunching!'",
+      "Scene 'THE TWIST', Beat 2: Punch up Barnaby arguing with the narrator. Replacement: 'Running implies panic! I executed an orderly tactical retreat!'",
+      "Scene 'ROCK BOTTOM', Beat 4: Make Barnaby's epiphanic turn less expository. Replacement: 'Gravity lied to me! Pip, I officially endorse clutter!'",
+      "Scene 'THE FIX', Beat 3: Connect duck punchline to Pip's backup obsession in narration. Replacement: 'Pip overstuffed backpack ruptured, launching emergency backup duck number two!'",
+      "Scene 'HAPPILY EVER AFTER', Beat 4: Fix Barnaby's summary line so it shows real character change rather than self-contradiction. Replacement: 'Four spare pegs, two extra beams, and a structural duck! Redundancy is true precision!'"
+    ]
+  },
+  "bible": {
+    "premise": "When Barnaby the grandiose bear craftsman refuses to keep spare pegs for his honey tower, a tiny accident snaps his only support beam, forcing him to learn from Pip the anxious mouse that backups save you when things break.",
+    "characters": [
+      {
+        "name": "Barnaby",
+        "species": "bear",
+        "want": "To construct the tallest, sleekest honey tower in the forest without a single wasted scrap.",
+        "flaw": "Arrogant perfectionism that rejects spare parts as useless clutter.",
+        "quirk": "Polishes a tiny brass monocle against his chest fur whenever he boasts.",
+        "catchphrase": "Precision requires no redundancy!",
+        "voice_style": "Grand, wordy, and endlessly theatrical.",
+        "arc": "Learns that real master craftspeople build safety nets, embracing Pip's extra supplies to save his creation."
+      },
+      {
+        "name": "Pip",
+        "species": "mouse",
+        "want": "To prevent structural disasters before they happen.",
+        "flaw": "Overwhelming worry that causes him to pack ridiculous amounts of redundant items.",
+        "quirk": "Twitches his whiskers rapidly while counting items on his tiny fingers.",
+        "catchphrase": "Always bring a spare!",
+        "voice_style": "Blunt, fast-paced, constantly counting and asking frantic questions.",
+        "arc": "Gains confidence when his diligent backup planning saves the day, learning his worry is actually a strength."
+      }
+    ],
+    "narrator_persona": "Warm, dry, and cheekily ironic storyteller who gets actively contradicted by the characters.",
+    "running_gag": "Pip's overstuffed backpack bursting open at dramatic moments to launch an absurdly specific spare object into Barnaby's face.",
+    "setups_and_payoffs": [
+      "Setup: Early on, Pip offers Barnaby a carved spare wooden anchor peg, which Barnaby tosses into the bushes as clutter. Payoff: During the climax, Pip retrieves that exact discarded spare to wedge the falling main beam.",
+      "Setup: Barnaby boasts that his tower is so mathematically balanced that gravity must ask permission to touch it. Payoff: A tiny pinecone drops onto the apex and immediately snaps the main support peg."
+    ],
+    "jokes": [
+      "Barnaby: 'Behold! A structure so pristine, so absolute, that gravity itself must ask permission!' [A single pinecone lands on top; the tower violently creaks].",
+      "Narrator: 'Barnaby calmly evaluated the structural crisis.' Barnaby: 'I am screaming both internally and externally!'",
+      "Pip: 'I brought one spare hammer, two spare nails, and three spare slices of Swiss cheese. You know, structural cheese.'",
+      "Barnaby: 'Why carry two pegs when one peg does the work of one peg? It is simple math!' Pip: 'And what happens when one peg becomes zero pegs?' Barnaby: 'Impossible! Math would never betray me!'",
+      "Narrator: 'Barnaby did not run.' Barnaby: 'I sprinted! There is a difference!'"
+    ],
+    "beat_outline": [
+      "Beat 1: Hook - Barnaby puts the finishing touches on a impossibly tall wooden honey tower, declaring it flawless, while Pip nervously counts three spare hammers.",
+      "Beat 2: Setup - Pip offers Barnaby an extra wooden anchor peg just in case, but Barnaby throws it into the bushes while shouting his catchphrase.",
+      "Beat 3: First Escalation - A gentle breeze sweeps through the forest; the single main peg creaks and develops a hairline fracture, but Barnaby insists precision requires no redundancy.",
+      "Beat 4: Second Escalation - A single pinecone falls from the canopy; the main peg violently snaps, sending the tower into a dramatic slow-motion tilt.",
+      "Beat 5: Low Point - The giant honey pot at the top begins to slide; Barnaby tries to hold the entire beam up by himself, realizing his lack of a backup plan will cost him everything.",
+      "Beat 6: Heart Beat - Seeing Barnaby struggle, Pip retrieves the discarded spare peg from the bushes and quietly reassures Barnaby that needing a backup is not a sign of failure.",
+      "Beat 7: Climax - Barnaby accepts the spare peg and drives it home, while Pip's backpack pops open to launch a rubber duck that perfectly wedges the tilted honey pot into place.",
+      "Beat 8: Resolution - The tower stands secure. Barnaby carves a dedicated shelf named 'Spares Only', Pip counts his remaining supplies with a smile, and the Narrator delivers the final moral."
+    ]
+  },
+  "length": "long"
+}

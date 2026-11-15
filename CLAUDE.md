@@ -27,7 +27,11 @@ upload refresh token does not have.
 
 `src/shorts_playbook.py` holds the numbers from the Shorts playbook, retention guide and SEO playbook:
 - `script_gen.py`: hook mechanism (5 types from the hook sub-skill) and Shorts rules go into the writer prompt; title length feeds `quality_score`
-- `upload.py`: title without `#shorts`, 1–5 hashtags within 60 characters, `pinned_comment` saved in the output JSON
+- `upload.py`: title without `#shorts`, at most 3 hashtags within 60 characters (broad `#shorts`, one niche topic tag, the series tag from `extra_hashtags`), `pinned_comment` saved in the output JSON
+- Titles: the writer also returns `title_variants` (curiosity gap / high stakes / contrarian). `shorts_playbook.choose_title` keeps the main title when it passes length + grounding (no number the narration doesn't say). Other valid titles go to `title_alternatives` in the output JSON for manual A/B tests. `title_style` is recorded in history
+- Tags: `keyword_tiers` (long_tail / niche / head / branded; head from `upload.head_tags`) and `tag_list` (500-character YouTube budget, quotes counted) replace the flat tag list; the cluster is saved as `keyword_cluster`
+- Multipart: every part except the last must end on an open question (`ending_is_cliffhanger`). `episodes.build_series` retries once, then falls back to the standalone. `predict` gives a tip, never a block, so a published series can't stall
+- Long-form: `cinema.retention_notes` (part cliffhangers + `open_loop_gaps`, a new question or "but" turn at least every 90 s) is appended to `beats.md`; `film.open_loop_notes` is logged and saved as `retention_notes` in the film JSON
 - `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
 
 ## Cinema films (`src/cinema.py`)

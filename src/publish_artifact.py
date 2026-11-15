@@ -73,6 +73,8 @@ def main():
         log(f"Instagram Reel published: {entry['ig_id']}")
     elif cfg.get("instagram", {}).get("enabled"):
         log("Instagram not posted: credentials are not configured.")
+    from .cleanup import after_upload
+    after_upload(history, cfg)
 
 
 if __name__ == "__main__":

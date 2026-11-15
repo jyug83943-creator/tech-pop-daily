@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import cartoon, music, render, tts
+from . import cartoon, film_cast, film_teasers, music, render, tts
 from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, run, save_history, slugify
 
 FPS = 30
@@ -294,34 +294,114 @@ STORY_SCHEMA = {
             "beats": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["who", "text", "emotion"], "properties": {
                 "who": {"type": "STRING"}, "text": {"type": "STRING"}, "emotion": {"type": "STRING"}, "emote": {"type": "STRING"},
                 "shot": {"type": "STRING"}, "pose": {"type": "STRING"},
+                "react": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["id", "emotion"], "properties": {
+                    "id": {"type": "STRING"}, "emotion": {"type": "STRING"}}}},
                 "move": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["id", "to"], "properties": {
                     "id": {"type": "STRING"}, "to": {"type": "STRING"}}}}}}}}}},
     },
 }
 
-STORY_BRIEF = f"""Write an ORIGINAL animated cartoon story for a vertical short film (about 70-110 seconds spoken).
+LENGTHS = {
+    # spoken seconds, scenes, beats in total, beats per scene
+    "short": {"seconds": "80-120", "scenes": "4 or 5", "beats": "16-24", "per_scene": "3-6"},
+    "long": {"seconds": "240-360 (a 4-6 minute episode)", "scenes": "7 to 10", "beats": "50-75", "per_scene": "5-9"},
+}
+
+CRAFT = """Craft (this is what separates a great cartoon from a filler one):
+- CHARACTERS. Each one has a WANT, a FLAW that blocks it, a QUIRK you can see or hear, and a CATCHPHRASE that comes back at
+  least twice and lands differently the last time. Give every character a different way of talking (one grand and wordy,
+  one blunt, one asks questions, one counts everything...). Pair opposites: a schemer with a worrier, a show-off with a realist.
+- NARRATOR. A personality, not a reader of captions: warm, dry and a little cheeky, like a storyteller who has seen it all.
+  The narrator may comment on a character's choice, gets contradicted by a character at least once ("I did NOT run." "He ran."),
+  and lands the final line before the moral. Narrator lines are short and rhythmic; dialogue carries the scenes.
+- HUMOR. At least 4 specific jokes in a short film, 10 or more in a long one, using different tools: rule of three (two normal,
+  third absurd), a running gag that pays off at the climax, a callback to an early line, deadpan understatement, a character
+  saying the confident wrong thing right before it goes wrong, and visual gags with emotes and moves. No mean jokes, no toilet humor.
+- STORY. Open on a funny or intriguing first line (hook first, not a plain "once upon a time"). Plant a detail early that
+  saves the day later. The flaw must cause the trouble, the trouble must escalate twice, the low point must cost something,
+  and the hero must choose to change (not get rescued). The lesson is shown in action, never preached before the end.
+- HEART. One quiet, sincere beat near the end so the moral feels earned."""
+
+LONG_EXTRA = """Long-episode structure (scenes in order, labels in capitals): THE HOOK, ONCE UPON A TIME, THE PLAN, FIRST TROUBLE,
+IT GETS WORSE, THE TWIST, ROCK BOTTOM, THE CHANGE, THE FIX, HAPPILY EVER AFTER (merge or drop scenes to fit 7-10).
+Give a side character a B-plot (a small goal of their own) that crosses the main story at THE TWIST.
+Vary backgrounds, times of day and weather across scenes so the episode travels."""
+
+
+def story_brief(length="short"):
+    n = LENGTHS[length]
+    structure = (LONG_EXTRA if length == "long" else
+                 "Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene "
+                 "(HAPPILY EVER AFTER, THE FIX or THE LESSON).")
+    return f"""Write an ORIGINAL animated cartoon story for a vertical film (about {n['seconds']} seconds spoken).
 It must teach one clear lesson, shown through what happens, never lectured at the start.
-Structure: 4 or 5 scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene (HAPPILY EVER AFTER, THE FIX or THE LESSON).
+{structure}
+{CRAFT}
 Rules:
-- 2 to 4 characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
+- 2 to {5 if length == 'long' else 4} characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
   Give each a short id (lowercase), name, a distinct #rrggbb caption colour and an outfit object.
   People: tunic and skin colours, optional hair, cap, dress, apron, beard, brows, moustache, toga, stout.
   Animals and robots: optional fur, belly, tunic (a vest colour), scarf, hat, glasses.
   Kokoro voice from: {' '.join(v for v in VOICES if v != 'bm_fable')}. No two characters share a voice; pitch -3..3 makes small
   characters higher and big ones deeper. Narrator voice: bm_fable.
-- 3-5 beats per scene, 14-20 beats in total. Each line is 6-30 words, plain spoken English, no stage directions, no emoji.
-- Mix narrator lines with dialogue. Characters in a beat must be on that scene's stage. Use slots {', '.join(SLOTS)}, unique per scene.
+- {n['scenes']} scenes, {n['per_scene']} beats per scene, {n['beats']} beats in total. Each line is 4-30 words, plain spoken
+  English, no stage directions, no emoji.
+- Mix narrator lines with dialogue (about 1 narrator line to 3 character lines). Characters in a beat must be on that
+  scene's stage. Use slots {', '.join(SLOTS)}, unique per scene.
 - Use movement: a beat may move characters ([{{"id","to"}}] where to is a slot or "off"). A stage entry with enter "later" starts off
   stage and needs a move to walk on; exit true walks them off at the end of the scene.
+- Listeners react: a beat may list react entries ({{"id","emotion"}} for on-stage characters who are not speaking), so the
+  straight man looks worried while the clown is excited.
 - Dress each scene with 0-3 props from: {', '.join(PROPS)}. x is a slot name; layer back or front; a signpost may have a short label.
-- Something must go wrong because of a believable flaw, the flaw must cost something, and the character must change.
-- Be funny at least twice with a specific joke, not a generic one.
 - bg is one of {', '.join(BACKGROUNDS)}; time one of {', '.join(TIMES)}; weather one of {', '.join(WEATHER)}; transition one of {', '.join(TRANSITIONS)}.
 - emotion one of {', '.join(EMOTIONS)}; optional emote one of {', '.join(EMOTES)}; optional shot one of {', '.join(SHOTS)};
-  optional pose one of {', '.join(POSES)}.
+  optional pose one of {', '.join(POSES)}. Use close shots on punchlines and wide shots on chaos.
 - Moral: one sentence under 14 words that a child could repeat.
 - Title under 6 words. Logline under 10 words and curiosity-first.
 - Do not retell a real person's life or invent facts about real events. Fiction only, nothing frightening beyond mild peril."""
+
+
+STORY_BRIEF = story_brief("short")
+
+BIBLE_SCHEMA = {
+    "type": "OBJECT",
+    "required": ["premise", "characters", "narrator_persona", "running_gag", "setups_and_payoffs", "jokes", "beat_outline"],
+    "properties": {
+        "premise": {"type": "STRING"},
+        "characters": {"type": "ARRAY", "items": {
+            "type": "OBJECT", "required": ["name", "species", "want", "flaw", "quirk", "catchphrase", "voice_style"],
+            "properties": {k: {"type": "STRING"} for k in ("name", "species", "want", "flaw", "quirk", "catchphrase", "voice_style", "arc")}}},
+        "narrator_persona": {"type": "STRING"},
+        "running_gag": {"type": "STRING"},
+        "setups_and_payoffs": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "jokes": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "beat_outline": {"type": "ARRAY", "items": {"type": "STRING"}},
+    },
+}
+
+CRITIC_SCORES = ("hook", "characters", "humor", "narrator", "stakes", "payoff")
+CRITIC_SCHEMA = {
+    "type": "OBJECT",
+    "required": [*CRITIC_SCORES, "notes"],
+    "properties": {**{k: {"type": "INTEGER"} for k in CRITIC_SCORES}, "notes": {"type": "ARRAY", "items": {"type": "STRING"}}},
+}
+CRITIC_PASS = 8  # every score must reach this, or the script gets one punch-up rewrite
+
+
+def bible_prompt(idea, length):
+    return (f"You run the writers' room for a cartoon series of original moral fables.\n{CRAFT}\n\n"
+            f"Plan a {'4-6 minute episode' if length == 'long' else '90 second short'} about: {idea}\n"
+            f"Species available: {', '.join(SPECIES)}. Return the story bible: premise, 2-{5 if length == 'long' else 4} "
+            "characters (want, flaw, quirk, catchphrase, voice_style, arc), the narrator's persona, one running gag, "
+            "the setups and their payoffs, the jokes written out word for word, and a scene-by-scene beat outline.")
+
+
+def critic_prompt(story):
+    return ("You are a tough head writer at an animation studio. Score this cartoon script 1-10 on: hook (first two lines), "
+            "characters (distinct voices, catchphrases paid off, real change), humor (specific, varied, funny out loud), "
+            "narrator (personality, interplay with the cast), stakes (escalation, cost), payoff (setups paid, earned moral). "
+            "Then give at most 8 concrete notes, each naming the scene and beat and the exact fix or replacement line.\n\n"
+            + json.dumps(story, ensure_ascii=False)[:40000])
 
 
 def _from_model(data):
@@ -339,34 +419,90 @@ def _from_model(data):
             if not x.get("exit"):
                 x.pop("exit", None)
         for b in s.get("beats", []):
+            if isinstance(b.get("react"), list):
+                b["react"] = {r["id"]: r["emotion"] for r in b["react"] if r.get("id") and r.get("emotion")}
+            if not b.get("react"):
+                b.pop("react", None)
             for k in ("emote", "shot", "pose"):
                 if not b.get(k) or b[k] == "none":
                     b.pop(k, None)
     return repair(data)
 
 
-def generate_story(idea, cfg, attempts=3, ask=None):
-    """Write a story with Gemini. Validation errors go back to the model so it can fix them (up to `attempts`)."""
+def generate_story(idea, cfg, attempts=3, ask=None, length="short", room=None, critic=None, cast_book=None):
+    """Write a story with Gemini in a writers'-room flow: bible (characters, narrator, gags, setups) -> script ->
+    head-writer critique -> one punch-up rewrite when any score is under CRITIC_PASS. Validation errors go back to the
+    model so it can fix them (up to `attempts`). With an injected `ask`, the bible and critique passes run only when
+    `room` / `critic` are injected too. `cast_book` (film_cast) offers returning characters and keeps their look."""
+    if length not in LENGTHS:
+        raise ValueError(f"length must be one of {', '.join(LENGTHS)}")
     if ask is None:
         from .script_gen import gemini_json
+        wait = 150 if length == "long" else 60
 
         def ask(prompt):
-            return gemini_json(prompt, STORY_SCHEMA, cfg, temperature=0.95)
-    prompt = f"{STORY_BRIEF}\n\nLesson or idea to build the story around: {idea}"
-    data, problem = None, None
-    for attempt in range(1, attempts + 1):
-        data = _from_model(ask(prompt))
+            return gemini_json(prompt, STORY_SCHEMA, cfg, temperature=0.95, timeout=wait)
+        room = room or (lambda prompt: gemini_json(prompt, BIBLE_SCHEMA, cfg, temperature=1.0, timeout=90))
+        critic = critic or (lambda prompt: gemini_json(prompt, CRITIC_SCHEMA, cfg, temperature=0.3, timeout=90))
+    returning = film_cast.brief(film_cast.regulars(cast_book)) if cast_book else ""
+    base = f"{story_brief(length)}\n\nLesson or idea to build the story around: {idea}"
+    bible = None
+    if room:
         try:
-            validate(data)
-            problem = None
-            break
-        except ValueError as error:
-            problem = error
-            log(f"Story draft {attempt} needs fixes; asking again")
-            prompt = (f"{STORY_BRIEF}\n\nLesson or idea: {idea}\n\nYour previous draft had these problems:\n{error}\n\n"
-                      f"Previous draft:\n{json.dumps(data, ensure_ascii=False)[:12000]}\n\nReturn the corrected full story.")
+            bible = room(bible_prompt(idea, length) + returning)
+            log(f"Story bible: {str(bible.get('premise', ''))[:100]}")
+        except Exception as e:  # noqa: BLE001  a missing bible weakens the script but should not stop it
+            log(f"Story bible skipped: {e}")
+    if bible:
+        base += ("\n\nFollow this writers'-room bible closely: keep every character's catchphrase, quirk and voice style, "
+                 "use the narrator persona, write the listed jokes in, and pay off every setup.\n"
+                 + json.dumps(bible, ensure_ascii=False))
+    elif returning:
+        base += returning
+
+    def draft(prompt):
+        data, problem = None, None
+        for attempt in range(1, attempts + 1):
+            data = _from_model(ask(prompt))
+            if cast_book:
+                film_cast.apply(data, cast_book)
+                data = repair(data)
+            try:
+                validate(data)
+                return data, None
+            except ValueError as error:
+                problem = error
+                log(f"Story draft {attempt} needs fixes; asking again")
+                prompt = (f"{base}\n\nYour previous draft had these problems:\n{error}\n\n"
+                          f"Previous draft:\n{json.dumps(data, ensure_ascii=False)[:40000]}\n\nReturn the corrected full story.")
+        return data, problem
+
+    data, problem = draft(base)
     if problem:
         raise problem
+    review = None
+    if critic:
+        try:
+            review = critic(critic_prompt(data))
+        except Exception as e:  # noqa: BLE001
+            log(f"Story critique skipped: {e}")
+    if review:
+        scores = {k: int(review.get(k) or 0) for k in CRITIC_SCORES}
+        log("Story scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
+        if min(scores.values()) < CRITIC_PASS:
+            notes = "\n".join(f"- {n}" for n in review.get("notes", []))
+            log("Punching up the script")
+            better, problem = draft(f"{base}\n\nA head writer scored your draft {scores}. Apply every note:\n{notes}\n\n"
+                                    f"Draft:\n{json.dumps(data, ensure_ascii=False)[:40000]}\n\n"
+                                    "Return the full improved story: funnier, sharper characters, same rules.")
+            if problem:
+                log("Punch-up draft failed validation; keeping the first draft")
+            else:
+                data = better
+        data["review"] = {"scores": scores, "notes": review.get("notes", [])}
+    if bible:
+        data["bible"] = bible
+    data["length"] = length
     GENERATED.mkdir(parents=True, exist_ok=True)
     target = GENERATED / f"{data['name']}.json"
     target.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -733,9 +869,20 @@ def engine_hash(spec, look=DEFAULT_LOOK):
     return digest.hexdigest()
 
 
+def open_loop_notes(spec, total):
+    """Stretches over 90 s where no line opens a new question or turn (matters for --long films)."""
+    from . import shorts_playbook
+    timed = [(b["a"] / FPS, b["text"]) for sc in spec["scenes"] for b in sc["beats"]]
+    return [f"no new question or turn from {g['from']:.0f}s to {g['to']:.0f}s ({g['seconds']:.0f}s)"
+            for g in shorts_playbook.open_loop_gaps(timed, total)]
+
+
 def produce(story, work, still_only=False, long_form=False, workers=None, look=DEFAULT_LOOK):
     voices = record_voices(story, work)
     spec, clips, total = build_timeline(story, voices)
+    retention = open_loop_notes(spec, total)
+    for note in retention:
+        log(f"  retention tip: {note}")
     if total > MAX_SECONDS and not long_form:
         raise ValueError(f"Film is {total:.0f}s, over the {MAX_SECONDS}s Shorts limit; pass --long for a regular upload")
     log(f"Film: {total:.1f}s, {len(spec['scenes'])} scenes, {spec['frames']} frames, {look} look")
@@ -768,6 +915,7 @@ def produce(story, work, still_only=False, long_form=False, workers=None, look=D
     meta["cover"] = str(cover)
     meta["levels"] = levels
     meta["look"] = look
+    meta["retention_notes"] = retention
     output.with_suffix(".json").write_text(json.dumps({"meta": meta, "story": story, "spec_file": str(work / "film_spec.json")},
                                                       indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"Ready for review: {output}")
@@ -778,12 +926,13 @@ def _posted_names(hist):
     return {r["name"] for r in hist.get("films", []) if r.get("film_id")}
 
 
-def next_story():
-    """Name of the first story (assets/stories, then data/stories) with no uploaded film, else None."""
+def next_story(length=None):
+    """Name of the first story (assets/stories, then data/stories) with no uploaded film, else None.
+    With `length`, only stories of that length count (stories without a `length` field are short)."""
     posted = _posted_names(load_history())
     for p, s in list_stories():
         name = s.get("name") or slugify(s.get("title", p.stem))
-        if name not in posted:
+        if name not in posted and (length is None or s.get("length", "short") == length):
             return p.stem
     return None
 
@@ -847,6 +996,8 @@ def main():
     parser.add_argument("--stills", action="store_true", help="only render a contact sheet of key moments")
     parser.add_argument("--generate", metavar="IDEA", help="write a new story with Gemini, then render it")
     parser.add_argument("--auto", action="store_true", help="next unposted story, else write a new one with Gemini")
+    parser.add_argument("--length", choices=("short", "long"), default="short",
+                        help="story length for --generate/--auto: short (a Short, under 2 min) or long (4-6 min episode)")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--all", action="store_true", help="render every story in assets/stories and data/stories")
     parser.add_argument("--long", action="store_true", help="allow films over the 3-minute Shorts limit")
@@ -860,15 +1011,15 @@ def main():
     if args.all:
         paths = [p for p, _ in list_stories()]
     elif args.generate:
-        paths = [generate_story(args.generate, load_config())]
+        paths = [generate_story(args.generate, load_config(), length=args.length, cast_book=film_cast.load())]
     elif args.auto:
-        pick = next_story()
+        pick = next_story(args.length)
         if pick:
             paths = [Path(pick)]
         else:
             idea = auto_idea()
-            log(f"No unposted story; writing one about: {idea}")
-            path = generate_story(idea, load_config())
+            log(f"No unposted story; writing a {args.length} one about: {idea}")
+            path = generate_story(idea, load_config(), length=args.length, cast_book=film_cast.load())
             data = json.loads(Path(path).read_text(encoding="utf-8"))
             data["idea"] = idea
             Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -887,10 +1038,25 @@ def main():
         story = load_story(path)
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
-        result, meta = produce(story, work, args.stills, args.long or args.upload, args.workers, args.look)
+        long_form = args.long or args.upload or story.get("length") == "long"
+        result, meta = produce(story, work, args.stills, long_form, args.workers, args.look)
         log(str(result))
-        if args.upload and meta:
-            upload_film(story, result, meta, load_config())
+        if not meta:
+            continue
+        teasers = []
+        if story.get("length") == "long":
+            spec = json.loads((work / "film_spec.json").read_text(encoding="utf-8"))
+            teasers = film_teasers.make(story, result, spec)
+        if args.upload:
+            cfg = load_config()
+            upload_film(story, result, meta, cfg)
+            book = film_cast.load()
+            film_cast.save(film_cast.remember(story, story.get("bible"), book, dt.date.today().isoformat()))
+            if teasers:
+                hist = load_history()
+                rec = next(r for r in hist["films"] if r["name"] == story["name"])
+                film_teasers.upload_all(story, teasers, rec, {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True}},
+                                        DISCLOSURE, lambda: save_history(hist))
 
 
 if __name__ == "__main__":

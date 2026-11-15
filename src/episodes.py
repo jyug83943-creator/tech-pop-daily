@@ -5,7 +5,7 @@ import hashlib
 import json
 import time
 
-from . import script_gen
+from . import script_gen, shorts_playbook
 from .common import DATA, log
 
 STATE = DATA / "episodes.json"
@@ -112,6 +112,14 @@ def build_series(cfg, history):
                   f"{opener}{ending} Keep it self-contained for first-time viewers. Do not retell other parts. "
                   "Humor must be wordplay or a subjective reaction, not a new factual claim.")
         draft = script_gen._try_write(cfg, article, category, fmt, teaser)
+        if draft and index + 1 < count and not _cliffhanger(draft):
+            # An open part must hand the viewer to the next one: one retry, then the standalone fallback.
+            log(f"Part {index+1} resolved its ending; asking for an open question that part {index+2} answers.")
+            draft = script_gen._try_write(cfg, article, category, fmt, teaser + (
+                " YOUR LAST DRAFT ENDED WITHOUT AN OPEN QUESTION. The final narration line must be a question "
+                f"that only part {index+2} answers, followed by the release line."))
+            if draft and not _cliffhanger(draft):
+                draft = None
         if not draft:
             log("Multipart draft did not pass; using the verified standalone story instead.")
             return None, base
@@ -119,12 +127,18 @@ def build_series(cfg, history):
         suffix = f" | P{index+1}"
         script["title"] = (script["title"] + suffix if len(script["title"] + suffix) <= 40
                            else base["label"].title() + f" Origins Part {index+1}")
+        if not script["title"].endswith(suffix):
+            script["title_style"] = "series"  # generated fallback title: keep it out of style learning
         script["label"] = base["label"][:16] + f" {index+1}/{count}"
         script["episode"] = {"series_id": identity, "part": index+1, "total_parts": count,
                              "gap_days": gap, "next_topic": briefs[index+1]["angle"] if index+1 < count else ""}
         script["topic"] = f"{article['title']} — Part {index+1}"
         parts.append({"script": script, "published_at": None, "video_url": None})
     return {"series_id": identity, "topic": article["title"], "gap_days": gap, "parts": parts}, base
+
+
+def _cliffhanger(draft):
+    return shorts_playbook.ending_is_cliffhanger([s.get("text", "") for s in draft.get("sentences", [])])
 
 
 def prepare_script(cfg, history, persist=False):

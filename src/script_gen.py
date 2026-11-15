@@ -41,7 +41,7 @@ def _cooldown_seconds(response) -> float:
     return min(max(wait, 60.0), 3600.0)
 
 
-def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) -> dict:
+def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9, timeout: float = 45) -> dict:
     key = os.environ.get("GEMINI_API_KEY", "").strip().lstrip("\ufeff")
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
@@ -62,7 +62,7 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9) 
     for model in ready:
         for attempt in range(2):
             try:
-                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=(15, 45),
+                r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=(15, timeout),
                                   headers={"x-goog-api-key": key})
             except requests.RequestException as e:
                 last = f"{model}: {e}"
@@ -437,6 +437,15 @@ SCRIPT_SCHEMA = {
         "tags": {"type": "ARRAY", "items": {"type": "STRING"}},
         "product": {"type": "STRING"},
         "discussion_question": {"type": "STRING"},
+        "title_variants": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"style": {"type": "STRING", "enum": list(shorts_playbook.TITLE_STYLES)},
+                               "title": {"type": "STRING"}},
+                "required": ["style", "title"],
+            },
+        },
     },
     "required": ["usable", "label", "title", "sentences", "claims", "description", "tags", "product"],
 }
@@ -600,13 +609,13 @@ SOURCE:
     return result
 
 
-def _normalize(s: dict) -> dict:
+def _normalize(s: dict, cfg: dict | None = None) -> dict:
     s["sentences"] = [
         {"text": copyedit.polish(clean_sentence(x["text"])), "visual": x.get("visual", ""), "emoji": x.get("emoji", ""),
          "onscreen": clean_sentence(x.get("onscreen", ""))[:32], "kind": x.get("kind", "fact")}
         for x in s.get("sentences", []) if clean_sentence(x.get("text", ""))
     ]
-    return s
+    return shorts_playbook.choose_title(s, (cfg or {}).get("_title_weights"))
 
 
 def _edit_prompt(cfg, article, draft, misses):
@@ -631,7 +640,7 @@ Edit like this:
 - Keep exactly one kind=humor sentence (if the draft has one), make it funnier through understatement or irony drawn from the facts.
 - HARD LENGTH LIMIT: the draft has {count} words. Your version must have {lo + 3}-{hi - 3} words in total (count them), 6-10 sentences, each 4-10 words. Tightening is fine, but replace every cut line with a concrete fact from the SOURCE so you stay inside the range. Keep kind=cta only if it exists.
 - Do not weaken accuracy: preserve dates, names, quantities and qualifiers. Do not invent quotes, motives or numbers.
-- Return the FULL script in the same JSON shape: usable=true, label, title ({shorts_playbook.TITLE_MIN}-{shorts_playbook.TITLE_MAX} chars), sentences with visual/emoji/onscreen/kind (keep 2-3 onscreen cards), claims (EVERY factual assertion with evidence copied word-for-word from the SOURCE, 8+ words), description, tags, product, discussion_question.
+- Return the FULL script in the same JSON shape: usable=true, label, title ({shorts_playbook.TITLE_MIN}-{shorts_playbook.TITLE_MAX} chars), sentences with visual/emoji/onscreen/kind (keep 2-3 onscreen cards), claims (EVERY factual assertion with evidence copied word-for-word from the SOURCE, 8+ words), description, tags, product, discussion_question, title_variants (3: {', '.join(shorts_playbook.TITLE_STYLES)}).
 - Keep the visual query for any sentence you did not change.
 
 {copyedit.prompt_block()}
@@ -656,12 +665,17 @@ def _editor_pass(cfg, art, draft, score, misses):
             return draft, score
         if not edited.get("usable", True):
             return draft, score
-        edited = _normalize(edited)
+        edited = _normalize(edited, cfg)
         problems = validate_script(edited, cfg, art["text"])
         new_score, _ = quality_score(edited)
         if not problems and new_score > score:
             for key in ("topic", "product", "hook_type"):
                 edited.setdefault(key, draft.get(key, ""))
+            if not edited.get("title_alternatives"):
+                # Editor returned no variants: keep the draft's, if they still fit the edited narration.
+                edited["title_alternatives"] = [
+                    a for a in draft.get("title_alternatives", [])
+                    if a["title"].lower() != edited["title"].lower() and shorts_playbook.title_grounded(a["title"], edited)]
             log(f"  Editor pass improved quality {score} -> {new_score}")
             return edited, new_score
         why = "; ".join(problems) if problems else f"score {new_score} <= {score}"
@@ -698,7 +712,7 @@ def _try_write(cfg, art, category, fmt, teaser):
         if not s.get("usable", False):
             log("  Writer said the article is not surprising enough")
             return None
-        s = _normalize(s)
+        s = _normalize(s, cfg)
         problems = validate_script(s, cfg, art["text"])
         score, creative_misses = quality_score(s)
         if not problems and score > best_score:
@@ -730,6 +744,7 @@ def _try_write(cfg, art, category, fmt, teaser):
 
 def online_script_for(cfg, history, offset):
     cfg["_hook_weights"] = learn.weights(history, "hook_type")
+    cfg["_title_weights"] = learn.weights(history, "title_style")
     category, fmt = pick_category_and_format(cfg, history, offset)
     log(f"Category: {category['name']} ({category.get('kind', 'wiki')}) | Format: {fmt['name']}")
     used = used_topics(history)

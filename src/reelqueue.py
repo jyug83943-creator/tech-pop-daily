@@ -153,6 +153,8 @@ def post(count: int) -> None:
             st["fails"][path.name] = st["fails"].get(path.name, 0) + 1
     _save_state(st)
     save_history(history)
+    from .cleanup import after_upload
+    after_upload(history, cfg)
     log(f"Posted {posted}. {len(waiting())} still waiting.")
     if posted < min(count, 1):
         sys.exit(1)

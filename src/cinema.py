@@ -216,6 +216,21 @@ def parts_of(beats):
     return [out[k] for k in sorted(out)]
 
 
+def retention_notes(beats, total):
+    """Review notes: every part but the last ends on an open question (each part is also posted as a
+    Short, so this is the click to the next one), and the film reopens a loop at least every 90 s."""
+    from . import shorts_playbook
+    notes = []
+    parts = parts_of(beats)
+    for p, pb in enumerate(parts[:-1]):
+        if not shorts_playbook.ending_is_cliffhanger([b["text"] for b in pb]):
+            notes.append(f"part {p + 1} ends resolved; close it on a question that part {p + 2} answers")
+    for g in shorts_playbook.open_loop_gaps([(b["a"], b["text"]) for b in beats], total):
+        notes.append(f"no new question or turn from {g['from']:.0f}s to {g['to']:.0f}s ({g['seconds']:.0f}s); "
+                     "add a source-backed 'but' or question in that stretch")
+    return notes
+
+
 def short_window(part_beats):
     t0 = max(0.0, part_beats[0]["a"] - 0.45)
     t1 = part_beats[-1]["b"] + SHORT_TAIL
@@ -595,6 +610,12 @@ def produce(slug, stills=False, beats_only=False, do_upload=False, workers=6, on
     beats, items = build_timeline(story, vo)
     beat_table(story, beats, out / "beats.md")
     log(f"Beat table: {out / 'beats.md'} ({vo['duration']:.1f}s)")
+    retention = retention_notes(beats, vo["duration"])
+    for note in retention:
+        log(f"  retention tip: {note}")
+    if retention:
+        with open(out / "beats.md", "a", encoding="utf-8") as f:
+            f.write("\n## Retention notes\n\n" + "\n".join(f"- {n}" for n in retention) + "\n")
     if beats_only:
         return
     total = vo["duration"]

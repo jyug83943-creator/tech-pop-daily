@@ -3,10 +3,15 @@ name: Post a Tech Pop Tales cartoon film
 # Animated story film (src/film.py), uploaded as a regular 16:9 video with the AI disclosure on.
 on:
   schedule:
-    - cron: "7 5 * * *"    # daily 10:37 IST
-    - cron: "7 13 * * *"   # daily 18:37 IST
+    - cron: "7 5 * * *"    # daily 10:37 IST: long episode (4-6 min)
+    - cron: "7 13 * * *"   # daily 18:37 IST: short film (posts as a Short)
   workflow_dispatch:
     inputs:
+      length:
+        description: "Length of a newly written story"
+        type: choice
+        options: [short, long]
+        default: short
       slug:
         description: "Story name under assets/stories or data/stories (blank = next unposted story)"
         type: string
@@ -81,7 +86,7 @@ jobs:
           exit 1
 
       - name: Check film engine
-        run: python -m unittest discover -s tests -p "test_film.py" -v
+        run: python -m unittest discover -s tests -p "test_film*.py" -v
 
       - name: Render (and upload) film
         env:
@@ -93,9 +98,12 @@ jobs:
         run: |
           up=""
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then up="--upload"; else up="--long"; fi
+          length="${{ inputs.length }}"
+          if [ "${{ github.event.schedule }}" = "7 5 * * *" ]; then length="long"; fi
+          if [ -z "$length" ]; then length="short"; fi
           target="--auto"
           if [ -n "$REQUESTED_SLUG" ]; then target="$REQUESTED_SLUG"; fi
-          python -m src.film $target --workers 4 $up
+          python -m src.film $target --length "$length" --workers 4 $up
 
       - name: Keep the film (7 days)
         if: always()

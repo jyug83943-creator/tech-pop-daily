@@ -3,6 +3,10 @@
 #  (original Mind Pop Facts config is saved in _original/)
 # ─────────────────────────────────────────────────────────────
 
+cleanup:
+  enabled: true                 # automatically free local storage after successful uploads
+  require_instagram: true        # keep MP4 until Instagram also succeeds when enabled
+
 channel:
   name: "Tech Pop Daily"
   handle: "@TechPopDaily"

@@ -158,6 +158,7 @@ def main():
     entry["category"] = script.get("category", "")
     entry["format"] = script.get("format", "")
     entry["hook_type"] = script.get("hook_type", "")
+    entry["title_style"] = script.get("title_style", "")
     entry["upload_blocked"] = quality_blocked
     entry["generation_run"] = os.environ.get("TECHPOP_GENERATION_RUN")
     entry["visual_check"] = visual_check["status"]
@@ -208,6 +209,9 @@ def main():
         episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
+    if want_upload:
+        from .cleanup import after_upload
+        after_upload(history, cfg)
     if requested_upload and quality_blocked:
         sys.exit(2)  # daily runner may try a different topic; nothing was uploaded
     if failed:
