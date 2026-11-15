@@ -34,6 +34,7 @@ jobs:
         run: python -m src.cloud_check
       - name: Keep browser check evidence
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: production-system-check
