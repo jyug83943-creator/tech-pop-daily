@@ -3,7 +3,8 @@ name: Post a Tech Pop Tales cartoon film
 # Animated story film (src/film.py), uploaded as a regular 16:9 video with the AI disclosure on.
 on:
   schedule:
-    - cron: "7 12 * * 3"   # Wednesdays 17:37 IST
+    - cron: "7 5 * * *"    # daily 10:37 IST
+    - cron: "7 13 * * *"   # daily 18:37 IST
   workflow_dispatch:
     inputs:
       slug:
@@ -29,7 +30,7 @@ env:
 jobs:
   make-film:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 240  # the 3D world look renders on CPU WebGL (SwiftShader)
     steps:
       - uses: actions/checkout@v7
 
@@ -82,33 +83,25 @@ jobs:
       - name: Check film engine
         run: python -m unittest discover -s tests -p "test_film.py" -v
 
-      - name: Pick story
-        id: pick
+      - name: Render (and upload) film
         env:
           REQUESTED_SLUG: ${{ inputs.slug }}
-        run: |
-          slug="$REQUESTED_SLUG"
-          if [ -z "$slug" ]; then slug=$(python -c "from src.film import next_story; print(next_story() or '')"); fi
-          echo "slug=$slug" >> "$GITHUB_OUTPUT"
-          if [ -z "$slug" ]; then echo "::notice title=No film this week::Every cartoon story is posted."; fi
-
-      - name: Render (and upload) film
-        if: steps.pick.outputs.slug != ''
-        env:
-          STORY_SLUG: ${{ steps.pick.outputs.slug }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          flag=""
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then flag="--upload"; else flag="--long"; fi
-          python -m src.film "$STORY_SLUG" --workers 4 $flag
+          up=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then up="--upload"; else up="--long"; fi
+          target="--auto"
+          if [ -n "$REQUESTED_SLUG" ]; then target="$REQUESTED_SLUG"; fi
+          python -m src.film $target --workers 4 $up
 
       - name: Keep the film (7 days)
-        if: always() && steps.pick.outputs.slug != ''
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: film-${{ steps.pick.outputs.slug }}-${{ github.run_number }}
+          name: film-${{ github.run_number }}
           path: |
             out/film_*.mp4
             out/film_*.json
@@ -117,11 +110,11 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save history
-        if: always() && steps.pick.outputs.slug != ''
+        if: always()
         run: |
           git config user.name "mindpop-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json
+          git add data/history.json data/stories
           if git diff --cached --quiet; then echo "No history change"; exit 0; fi
           git commit -m "Log cartoon film [skip ci]"
           for attempt in 1 2 3 4 5; do

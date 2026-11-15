@@ -766,6 +766,27 @@ def next_story():
     return None
 
 
+LESSON_IDEAS = [
+    "think before you click a link", "backups save you when things break", "update your apps before they break",
+    "strangers online are not always who they say", "take breaks from screens", "ask for help early",
+    "be kind in group chats", "double-check before you share news", "a strong password is a secret",
+    "patience beats rushing a build", "share credit with your team", "admit mistakes fast",
+    "curiosity beats fear of new tech", "small habits prevent big failures", "listen before you fix",
+    "do not trust a too-good-to-be-true offer", "protect your privacy online", "fail, learn, try again",
+    "teamwork beats a lone genius", "honesty even when it is hard", "slow down and read the fine print",
+    "an old tool can still be the best", "respect other people's work", "start small and keep going",
+    "do not copy, create your own", "save your work often", "screens are tools, not masters",
+    "say thank you to helpers", "test before you launch", "share what you know",
+]
+
+
+def auto_idea():
+    """First lesson idea not yet used by a saved story (recorded in its `idea` field); cycles when all used."""
+    stories = list_stories()
+    used = {s.get("idea") for _, s in stories}
+    return next((i for i in LESSON_IDEAS if i not in used), LESSON_IDEAS[len(stories) % len(LESSON_IDEAS)])
+
+
 def upload_film(story, output, meta, cfg):
     """Upload the film as a regular 16:9 video. Records the YouTube ID in history under `films`."""
     from . import upload
@@ -803,6 +824,7 @@ def main():
     parser.add_argument("--upload", action="store_true", help="upload the finished film to YouTube (implies --long)")
     parser.add_argument("--stills", action="store_true", help="only render a contact sheet of key moments")
     parser.add_argument("--generate", metavar="IDEA", help="write a new story with Gemini, then render it")
+    parser.add_argument("--auto", action="store_true", help="next unposted story, else write a new one with Gemini")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--all", action="store_true", help="render every story in assets/stories and data/stories")
     parser.add_argument("--long", action="store_true", help="allow films over the 3-minute Shorts limit")
@@ -816,6 +838,18 @@ def main():
         paths = [p for p, _ in list_stories()]
     elif args.generate:
         paths = [generate_story(args.generate, load_config())]
+    elif args.auto:
+        pick = next_story()
+        if pick:
+            paths = [Path(pick)]
+        else:
+            idea = auto_idea()
+            log(f"No unposted story; writing one about: {idea}")
+            path = generate_story(idea, load_config())
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            data["idea"] = idea
+            Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+            paths = [Path(path)]
     elif args.next:
         pick = next_story()
         if not pick:
