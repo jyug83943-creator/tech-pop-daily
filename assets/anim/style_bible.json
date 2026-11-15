@@ -1,0 +1,13 @@
+{
+  "name": "tech-pop-cel",
+  "aspect": "9:16",
+  "seed": 424242,
+  "lora": {"url": "", "trigger": "tpcel style", "scale": 0.9},
+  "style_prefix": "2D hand-drawn cel animation frame, clean ink outlines, flat two-tone cel shading, soft gouache backgrounds",
+  "style_suffix": "limited palette, consistent line weight, studio key light from upper left, high readability on a phone screen, no text",
+  "palette": {"ink": "#1B1B2F", "skin_warm": "#F2B28C", "accent": "#FF5E5B", "teal": "#2EC4B6", "cream": "#FFF4E0", "sky": "#8FD3FE"},
+  "negative_prompt": "3d render, photorealistic, extra fingers, extra limbs, deformed hands, blurry, smeared lines, gradient shading, text, watermark, logo, off-model face, inconsistent outfit, different art style, lowres, jpeg artifacts",
+  "i2v_negative_prompt": "morphing face, identity change, outfit change, flicker, jitter, melting lines, extra limbs, camera shake, text, watermark",
+  "turnaround_views": ["front view", "three-quarter view", "side profile", "back view"],
+  "expression_matrix": ["neutral", "happy", "excited", "surprised", "scared", "sad", "angry", "smug", "confused", "determined"]
+}

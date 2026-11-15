@@ -1,0 +1,159 @@
+{
+  "title": "Why Phones Get Warm",
+  "logline": "Your phone's heat is work you can feel.",
+  "ambient_bed": "soft room tone",
+  "cast": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "look": "a small round robot with a teal body, one big round eye and a red antenna",
+      "voice_hint": "bright young voice"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "s01",
+      "duration_seconds": 2.4,
+      "beat": "hook",
+      "narration_chunk": "Why does your phone get warm?",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "excited"
+      ],
+      "camera_motion": "push_in",
+      "shot_size": "close_up",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Pip points at a glowing phone",
+      "expression_state": "excited",
+      "visual_prompt_i2v": "Pip points at a glowing phone, exaggerated anticipation then snap",
+      "sound_fx_cues": [],
+      "transition": "dissolve",
+      "continues_previous": false
+    },
+    {
+      "shot_id": "s02",
+      "duration_seconds": 2.4,
+      "beat": "setup",
+      "narration_chunk": "Inside, tiny switches flip billions of times.",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "happy"
+      ],
+      "camera_motion": "pan_right",
+      "shot_size": "medium",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Pip waves at a swarm of tiny glowing switches",
+      "expression_state": "happy",
+      "visual_prompt_i2v": "Pip waves at a swarm of tiny glowing switches, exaggerated anticipation then snap",
+      "sound_fx_cues": [],
+      "transition": "cut",
+      "continues_previous": false
+    },
+    {
+      "shot_id": "s03",
+      "duration_seconds": 2.4,
+      "beat": "escalation",
+      "narration_chunk": "Each flip leaks a little energy as heat.",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "surprised"
+      ],
+      "camera_motion": "truck_in",
+      "shot_size": "medium",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Switches flip faster; orange sparks puff off them",
+      "expression_state": "surprised",
+      "visual_prompt_i2v": "Switches flip faster; orange sparks puff off them, exaggerated anticipation then snap",
+      "sound_fx_cues": [
+        {
+          "cue": "pop",
+          "at_seconds": 0.6,
+          "prompt": "cartoon pop"
+        }
+      ],
+      "transition": "whip",
+      "continues_previous": false
+    },
+    {
+      "shot_id": "s04",
+      "duration_seconds": 2.4,
+      "beat": "twist",
+      "narration_chunk": "Your charger is not the hot part. The chip is.",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "smug"
+      ],
+      "camera_motion": "whip_zoom",
+      "shot_size": "close_up",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Pip lifts the charger, then slowly turns to the glowing chip",
+      "expression_state": "smug",
+      "visual_prompt_i2v": "Pip lifts the charger, then slowly turns to the glowing chip, exaggerated anticipation then snap",
+      "sound_fx_cues": [
+        {
+          "cue": "pop",
+          "at_seconds": 0.6,
+          "prompt": "cartoon pop"
+        }
+      ],
+      "transition": "cut",
+      "continues_previous": false
+    },
+    {
+      "shot_id": "s05",
+      "duration_seconds": 2.4,
+      "beat": "payoff",
+      "narration_chunk": "So the warmth is just work, made visible.",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "happy"
+      ],
+      "camera_motion": "pull_out",
+      "shot_size": "wide",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Pip hugs the warm phone and sighs, steam curling up",
+      "expression_state": "happy",
+      "visual_prompt_i2v": "Pip hugs the warm phone and sighs, steam curling up, exaggerated anticipation then snap",
+      "sound_fx_cues": [],
+      "transition": "dissolve",
+      "continues_previous": false
+    },
+    {
+      "shot_id": "s06",
+      "duration_seconds": 2.4,
+      "beat": "loop",
+      "narration_chunk": "So, why is your phone warm?",
+      "speaker": "pip",
+      "voice_emotion_tags": [
+        "excited"
+      ],
+      "camera_motion": "push_in",
+      "shot_size": "close_up",
+      "characters": [
+        "pip"
+      ],
+      "setting": "cozy desk at night, warm lamp light",
+      "character_action": "Pip points at the phone again",
+      "expression_state": "excited",
+      "visual_prompt_i2v": "Pip points at the phone again, exaggerated anticipation then snap",
+      "sound_fx_cues": [],
+      "transition": "cut",
+      "continues_previous": false
+    }
+  ]
+}

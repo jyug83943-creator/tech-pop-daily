@@ -1,0 +1,189 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "title": {
+      "type": "STRING"
+    },
+    "logline": {
+      "type": "STRING"
+    },
+    "ambient_bed": {
+      "type": "STRING"
+    },
+    "cast": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "id": {
+            "type": "STRING"
+          },
+          "name": {
+            "type": "STRING"
+          },
+          "look": {
+            "type": "STRING"
+          },
+          "voice_hint": {
+            "type": "STRING"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "look",
+          "voice_hint"
+        ]
+      }
+    },
+    "shots": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "shot_id": {
+            "type": "STRING"
+          },
+          "duration_seconds": {
+            "type": "NUMBER"
+          },
+          "beat": {
+            "type": "STRING",
+            "enum": [
+              "hook",
+              "setup",
+              "escalation",
+              "twist",
+              "payoff",
+              "loop"
+            ]
+          },
+          "narration_chunk": {
+            "type": "STRING"
+          },
+          "speaker": {
+            "type": "STRING"
+          },
+          "voice_emotion_tags": {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING"
+            }
+          },
+          "camera_motion": {
+            "type": "STRING",
+            "enum": [
+              "static",
+              "pan_left",
+              "pan_right",
+              "truck_in",
+              "truck_out",
+              "push_in",
+              "pull_out",
+              "whip_zoom",
+              "dutch_tilt",
+              "crane_up",
+              "orbit"
+            ]
+          },
+          "shot_size": {
+            "type": "STRING",
+            "enum": [
+              "extreme_wide",
+              "wide",
+              "medium",
+              "close_up",
+              "extreme_close_up",
+              "over_shoulder"
+            ]
+          },
+          "characters": {
+            "type": "ARRAY",
+            "items": {
+              "type": "STRING"
+            }
+          },
+          "setting": {
+            "type": "STRING"
+          },
+          "character_action": {
+            "type": "STRING"
+          },
+          "expression_state": {
+            "type": "STRING",
+            "enum": [
+              "neutral",
+              "happy",
+              "excited",
+              "surprised",
+              "scared",
+              "sad",
+              "angry",
+              "smug",
+              "confused",
+              "determined"
+            ]
+          },
+          "visual_prompt_i2v": {
+            "type": "STRING"
+          },
+          "sound_fx_cues": {
+            "type": "ARRAY",
+            "items": {
+              "type": "OBJECT",
+              "properties": {
+                "cue": {
+                  "type": "STRING"
+                },
+                "at_seconds": {
+                  "type": "NUMBER"
+                },
+                "prompt": {
+                  "type": "STRING"
+                }
+              },
+              "required": [
+                "cue",
+                "at_seconds",
+                "prompt"
+              ]
+            }
+          },
+          "transition": {
+            "type": "STRING",
+            "enum": [
+              "cut",
+              "dissolve",
+              "whip"
+            ]
+          },
+          "continues_previous": {
+            "type": "BOOLEAN"
+          }
+        },
+        "required": [
+          "shot_id",
+          "duration_seconds",
+          "beat",
+          "narration_chunk",
+          "speaker",
+          "camera_motion",
+          "shot_size",
+          "characters",
+          "setting",
+          "character_action",
+          "expression_state",
+          "visual_prompt_i2v",
+          "transition",
+          "continues_previous"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "logline",
+    "cast",
+    "shots"
+  ]
+}
