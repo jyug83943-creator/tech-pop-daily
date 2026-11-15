@@ -15,7 +15,8 @@ from .common import DATA, load_history, log
 FIELDS = ["video_id", "title", "topic", "snapshot_hours", "engaged_views",
           "stayed_to_watch_percent", "average_percentage_viewed", "subscribers_gained",
           "experiment", "variant", "test_variable", "duration_seconds", "hook_seconds",
-          "likes", "comments", "shares", "retention_drop_second", "notes"]
+          "likes", "comments", "shares", "retention_drop_second", "notes",
+          "average_view_seconds", "measured_by"]
 
 
 def next_edit_actions(row):
@@ -103,7 +104,7 @@ def learning_section(history):
     """Which hook mechanisms and formats the engine now favours, from measured views per day."""
     lines = ["", "## Learning weights (views per day vs. channel median)", ""]
     found = False
-    for key in ("hook_type", "format"):
+    for key in ("hook_type", "format", "title_style"):
         weights = learn.weights(history, key)
         if weights:
             found = True
@@ -133,6 +134,11 @@ def main():
                 rows.append({"video_id": key[0], "snapshot_hours": age,
                              "title": video.get("title", ""), "topic": video.get("topic", "")})
                 known.add(key)
+    from . import analytics
+    if analytics.credentials_present():
+        log(f"Analytics: filled {analytics.fill_rows(rows, load_history())} snapshot rows")
+    else:
+        log("Analytics token not set; fill metrics from YouTube Studio or run get_refresh_token.py --analytics")
     with sheet.open("w", encoding="utf-8-sig", newline="") as target:
         extra = sorted({key for row in rows for key in row if key not in FIELDS})
         writer = csv.DictWriter(target, fieldnames=FIELDS + extra)

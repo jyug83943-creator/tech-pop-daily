@@ -44,3 +44,7 @@
   Until then, download videos from Artifacts and upload to Instagram by hand.
 - Affiliate: Amazon Associates India -> put your tag in config.yaml (amazon_in_tag).
 - Put your own channel name/handle/email in config.yaml.
+- Measurements: run `python get_refresh_token.py --analytics` (read-only YouTube Analytics access) and add
+  YT_ANALYTICS_CLIENT_ID, YT_ANALYTICS_CLIENT_SECRET, YT_ANALYTICS_REFRESH_TOKEN as secrets. The daily
+  "Measure published Shorts" workflow then fills data/performance/metrics.csv. "Stayed to watch" still comes from Studio.
+  If Google refuses the consent screen, add the YouTube Analytics API to your Google Cloud project first.
