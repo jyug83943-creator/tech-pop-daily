@@ -293,12 +293,15 @@ The three daily publishing slots keep their existing schedule and review gates.
 
 ## Cartoon films (Tech Pop Tales)
 
-Fully animated story films with a lesson, separate from the sourced news Shorts.
+Fully animated story films with a lesson, separate from the sourced news Shorts. The default `world` look uses the
+cartoon kit's inked 3D world (three.js sets, painted textures, ink outlines, depth of field, gliding camera) with the
+cast as 2D cards; `--look flat` renders the painted 2D stage.
 
 ```bash
 python -m src.film --list
 python -m src.film fox-password --stills        # look check of key moments
 python -m src.film fox-password                 # out/film_fox-password.mp4 + .json + cover
+python -m src.film fox-password --look flat     # the older flat 2D stage instead of the inked 3D world
 python -m src.film --all                        # render every story
 python -m src.film --generate "why checking before sharing matters"   # needs GEMINI_API_KEY
 ```
@@ -307,7 +310,7 @@ A story is JSON:
 - `cast`: name, caption colour, Kokoro `voice`, `speed`, `pitch`, `species` (`human` default, or cat, fox, bear,
   rabbit, dog, mouse, owl, robot) and `outfit` (people: tunic, skin, hair, cap, dress, apron, beard, toga, stout;
   animals and robots: fur, belly, tunic as a vest, scarf, hat, glasses).
-- `scenes`: `bg` (meadow, forest, town, workshop, desert, shore, mountain), `time` (day, dawn, sunset, night,
+- `scenes`: `bg` (meadow, forest, town, workshop, desert, shore, mountain, space, castle, library, farm, underwater), `time` (day, dawn, sunset, night,
   storm), `weather` (rain, snow, fireflies, leaves, sparkles, lightning), `transition` (fade, iris, wipe, slide),
   `props` (20 kinds such as clock, chest, computer, phone, campfire, signpost with a label; `layer` back/front),
   `stage` (who stands in which slot; `"enter": "later"` waits off stage, `"exit": true` walks off at the end).

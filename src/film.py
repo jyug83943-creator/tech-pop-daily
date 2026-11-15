@@ -4,11 +4,16 @@ python -m src.film assets/stories/clocktower-bo.json            # voice + animat
 python -m src.film assets/stories/clocktower-bo.json --stills   # contact sheet of key moments only
 python -m src.film --generate "why asking for help is a strength"   # new story via Gemini -> data/stories/
 python -m src.film --list
+python -m src.film assets/stories/clocktower-bo.json --look flat  # the older flat 2D look
 
 A story file is original fiction: a cast (outfit + voice per character), scenes (background, time of
 day, weather, who stands where) and beats (one spoken line each, with emotion, emote and camera shot).
 The film is title card -> acts -> "THE MORAL". Nothing is published from here; the command writes the
 MP4, a cover still, a contact sheet and a metadata JSON for review.
+
+Looks: "world" (default) is the cartoon kit's inked 3D world (assets/cartoon-kit/film3d: three.js sets, toon
+materials, ink + lens + grade passes, beat-driven camera); "flat" is the painted 2D stage (assets/cartoon-kit/film).
+Both share staging, acting, captions and cards through film/stage.js.
 """
 import argparse
 import datetime as dt
@@ -29,7 +34,22 @@ from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, ru
 
 FPS = 30
 KIT = ASSETS / "cartoon-kit"
-ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js")
+ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js", "stage.js")
+LOOKS = ("world", "flat")
+DEFAULT_LOOK = "world"
+
+
+def engine_sources(look=DEFAULT_LOOK):
+    """(source path, name in the web folder) for every file the chosen look renders with."""
+    if look not in LOOKS:
+        raise ValueError(f"look must be one of {', '.join(LOOKS)}")
+    own = KIT / ("film3d" if look == "world" else "film")
+    files = [(own / "index.html", "index.html"), (own / "main.js", "main.js")]
+    files += [(KIT / "film" / n, n) for n in ENGINE_FILES if n not in ("index.html", "main.js")]
+    files.append((KIT / "engine/motion.js", "motion.js"))
+    if look == "world":
+        files += [(KIT / "engine/paint.js", "paint.js"), (KIT / "runtime/lib/three.module.js", "lib/three.module.js")]
+    return files
 STORIES = ASSETS / "stories"
 GENERATED = ROOT / "data" / "stories"
 EMOTIONS = ("neutral", "happy", "proud", "sad", "worried", "angry", "surprised", "laugh",
@@ -604,12 +624,12 @@ def mix_audio(spec, clips, voices, total, work, seed):
 
 
 # ───────────────────────── frames ─────────────────────────
-def prepare_web(spec, work):
+def prepare_web(spec, work, look=DEFAULT_LOOK):
     web = Path(work) / "film_web"
     (web / "fonts").mkdir(parents=True, exist_ok=True)
-    for name in ENGINE_FILES:
-        shutil.copy2(KIT / "film" / name, web / name)
-    shutil.copy2(KIT / "engine/motion.js", web / "motion.js")
+    (web / "lib").mkdir(exist_ok=True)
+    for src, name in engine_sources(look):
+        shutil.copy2(src, web / name)
     for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf"):
         shutil.copy2(FONTS / name, web / "fonts" / name)
     node = shutil.which("node")
@@ -645,9 +665,9 @@ def chunks(frames, workers):
     return out
 
 
-def draw_frames(spec, work, frame_list, folder, workers=None):
+def draw_frames(spec, work, frame_list, folder, workers=None, look=DEFAULT_LOOK):
     """Render frames with several headless browsers at once; every frame is pure, so the split is invisible."""
-    web = prepare_web(spec, work)
+    web = prepare_web(spec, work, look)
     frames = Path(work) / folder
     if frames.exists() and len(frame_list) == spec["frames"]:
         shutil.rmtree(frames)
@@ -673,10 +693,10 @@ def key_moments(spec):
     return marks
 
 
-def stills(spec, work):
+def stills(spec, work, look=DEFAULT_LOOK, workers=None):
     from PIL import Image
     marks = key_moments(spec)
-    frames = draw_frames(spec, work, sorted(set(marks)), "film_stills")
+    frames = draw_frames(spec, work, sorted(set(marks)), "film_stills", workers, look)
     cols = 4
     rows = (len(marks) + cols - 1) // cols
     sheet = Image.new("RGB", (270 * cols, 480 * rows), "#14243c")
@@ -705,34 +725,35 @@ def metadata(story, spec, total):
 
 
 # ───────────────────────── pipeline ─────────────────────────
-def engine_hash(spec):
+def engine_hash(spec, look=DEFAULT_LOOK):
     digest = hashlib.sha256(json.dumps(spec, sort_keys=True).encode())
-    for name in ENGINE_FILES:
-        digest.update((KIT / "film" / name).read_bytes())
+    digest.update(look.encode())
+    for src, _ in engine_sources(look):
+        digest.update(src.read_bytes())
     return digest.hexdigest()
 
 
-def produce(story, work, still_only=False, long_form=False, workers=None):
+def produce(story, work, still_only=False, long_form=False, workers=None, look=DEFAULT_LOOK):
     voices = record_voices(story, work)
     spec, clips, total = build_timeline(story, voices)
     if total > MAX_SECONDS and not long_form:
         raise ValueError(f"Film is {total:.0f}s, over the {MAX_SECONDS}s Shorts limit; pass --long for a regular upload")
-    log(f"Film: {total:.1f}s, {len(spec['scenes'])} scenes, {spec['frames']} frames")
+    log(f"Film: {total:.1f}s, {len(spec['scenes'])} scenes, {spec['frames']} frames, {look} look")
     (work / "film_spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
     if still_only:
-        return stills(spec, work), None
+        return stills(spec, work, look, workers), None
     seed = int(hashlib.sha256(story["name"].encode()).hexdigest()[:8], 16)
     mix, gain, levels = mix_audio(spec, clips, voices, total, work, seed)
     frames = Path(work) / "film_frames"
     marker = frames / "spec.json"
-    web_hash = engine_hash(spec)
+    web_hash = engine_hash(spec, look)
     if (marker.exists() and marker.read_text() == web_hash
             and len(list(frames.glob("f*.jpg"))) == spec["frames"]):
         log("Using the matching rendered frames")
     else:
         n = workers or default_workers()
         log(f"Drawing {spec['frames']} frames with {n} browser workers…")
-        frames = draw_frames(spec, work, list(range(spec["frames"])), "film_frames", n)
+        frames = draw_frames(spec, work, list(range(spec["frames"])), "film_frames", n, look)
         marker.write_text(web_hash)
     OUT.mkdir(exist_ok=True)
     output = OUT / f"film_{slugify(story['name'])}.mp4"
@@ -746,6 +767,7 @@ def produce(story, work, still_only=False, long_form=False, workers=None):
     meta = metadata(story, spec, total)
     meta["cover"] = str(cover)
     meta["levels"] = levels
+    meta["look"] = look
     output.with_suffix(".json").write_text(json.dumps({"meta": meta, "story": story, "spec_file": str(work / "film_spec.json")},
                                                       indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"Ready for review: {output}")
@@ -828,6 +850,7 @@ def main():
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--all", action="store_true", help="render every story in assets/stories and data/stories")
     parser.add_argument("--long", action="store_true", help="allow films over the 3-minute Shorts limit")
+    parser.add_argument("--look", choices=LOOKS, default=DEFAULT_LOOK, help="world = inked 3D world (default), flat = 2D stage")
     parser.add_argument("--workers", type=int, help=f"parallel browser renderers (default {default_workers()})")
     args = parser.parse_args()
     if args.list:
@@ -864,7 +887,7 @@ def main():
         story = load_story(path)
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
-        result, meta = produce(story, work, args.stills, args.long or args.upload, args.workers)
+        result, meta = produce(story, work, args.stills, args.long or args.upload, args.workers, args.look)
         log(str(result))
         if args.upload and meta:
             upload_film(story, result, meta, load_config())

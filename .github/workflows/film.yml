@@ -30,7 +30,7 @@ env:
 jobs:
   make-film:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240  # the 3D world look renders on CPU WebGL (SwiftShader)
+    timeout-minutes: 330  # 4-6 min episodes in the 3D world look render on CPU WebGL (SwiftShader)
     steps:
       - uses: actions/checkout@v7
 

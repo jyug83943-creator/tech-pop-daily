@@ -25,7 +25,7 @@ try{
  const page=await browser.newPage({viewport:{width:1080,height:1920}});
  page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
- await page.waitForFunction(()=>window.ready||window.err,null,{timeout:90000});
+ await page.waitForFunction(()=>window.ready||window.err,null,{timeout:240000});
  const error=await page.evaluate(()=>window.err);if(error)throw new Error(error);
  let done=0;
  for(const f of frames){

@@ -1,5 +1,6 @@
 import copy
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -152,10 +153,12 @@ class FilmRenderPlanTests(unittest.TestCase):
         s = story()
         spec, _, _ = film.build_timeline(s, voices(s))
         source = (film.KIT / "film/main.js").read_text(encoding="utf-8")
+        shared = (film.KIT / "film/stage.js").read_text(encoding="utf-8")
         # Execute the renderer's actual frame-selection and camera functions,
         # without requiring a browser for this timeline regression.
-        selection = source[source.index("function segmentAt("):source.index("// Where a character stands")]
-        camera = source[source.index("function speakerX("):source.index("function propsLayer(")]
+        selection = shared[shared.index("function segmentAt("):shared.index("// Where a character stands")]
+        camera = (shared[shared.index("function speakerX("):shared.index("// ───────────── acting")]
+                  + source[source.index("function camera("):source.index("function propsLayer(")])
         script = """
 const assert = require('node:assert/strict');
 const spec = SPEC;
@@ -174,8 +177,35 @@ for (let f = sc.b; f < spec.moral.a; f++) {
   assert.equal(after.x, before.x, 'camera returned to the first speaker');
   assert.ok(Math.abs(after.z-before.z) < .01, 'camera zoom jumped in the pause');
 }
-""".replace("SPEC", json.dumps(spec)).replace("SELECTION", selection).replace("CAMERA", camera)
+""".replace("SPEC", json.dumps(spec)).replace("SELECTION", selection).replace("CAMERA", camera).replace("export function", "function")
         subprocess.run([shutil.which("node"), "-e", script], check=True, capture_output=True, text=True)
+
+    def test_world_look_is_default_and_ships_the_3d_engine(self):
+        self.assertEqual(film.DEFAULT_LOOK, "world")
+        world = {name: src for src, name in film.engine_sources("world")}
+        flat = {name: src for src, name in film.engine_sources("flat")}
+        self.assertEqual(world["main.js"], film.KIT / "film3d/main.js")
+        self.assertEqual(flat["main.js"], film.KIT / "film/main.js")
+        for name in ("lib/three.module.js", "paint.js", "stage.js", "critters.js", "props.js", "motion.js"):
+            self.assertTrue(world[name].exists(), name)
+        self.assertNotIn("lib/three.module.js", flat)
+        self.assertEqual(world["stage.js"], flat["stage.js"])  # one source of staging, captions and cards
+        with self.assertRaises(ValueError):
+            film.engine_sources("watercolor")
+
+    def test_frame_cache_is_keyed_by_look(self):
+        spec, _, _ = film.build_timeline(story(), voices(story()))
+        self.assertNotEqual(film.engine_hash(spec, "world"), film.engine_hash(spec, "flat"))
+
+    def test_prepared_world_folder_holds_every_module_the_engine_imports(self):
+        if not shutil.which("node"):
+            self.skipTest("Node is required to build toon.js")
+        spec, _, _ = film.build_timeline(story(), voices(story()))
+        with tempfile.TemporaryDirectory() as tmp:
+            web = film.prepare_web(spec, Path(tmp), "world")
+            for js in web.glob("*.js"):
+                for dep in re.findall(r"from '\./([^']+)'", js.read_text(encoding="utf-8")):
+                    self.assertTrue((web / dep).exists(), f"{js.name} imports missing {dep}")
 
     def test_frames_split_into_contiguous_worker_runs_covering_everything(self):
         parts = film.chunks(list(range(100)), 4)
