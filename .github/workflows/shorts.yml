@@ -136,8 +136,9 @@ jobs:
           fi
           python -m src.comments --apply --first-only
 
-      - name: Keep a copy of the video (7 days)
+      - name: Keep a copy of the video (1 day)
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: short-${{ github.run_number }}
@@ -146,7 +147,7 @@ jobs:
             out/*.json
             out/*.jpg
             out/*.md
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
 
       - name: Summarize actual master reviews

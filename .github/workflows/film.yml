@@ -105,8 +105,9 @@ jobs:
           if [ -n "$REQUESTED_SLUG" ]; then target="$REQUESTED_SLUG"; fi
           python -m src.film $target --length "$length" --workers 4 $up
 
-      - name: Keep the film (7 days)
+      - name: Keep the film (1 day)
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: film-${{ github.run_number }}
@@ -114,7 +115,7 @@ jobs:
             out/film_*.mp4
             out/film_*.json
             out/film_*.jpg
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
 
       - name: Save history
