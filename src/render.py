@@ -217,7 +217,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
             z = camera_zoom(media, frames, .025 if media.get("preserve_frame") else .04)
             if z != "1":
                 pan = camera_pan(media, frames) or "iw/2-iw/zoom/2"
-                archive_motion = (f",scale={W * 2}:{H * 2}:flags=lanczos,"
+                archive_motion = (f",scale={W * 3}:{H * 3}:flags=lanczos,"
                                   f"zoompan=z='{z}':x='{pan}':y='ih/2-ih/zoom/2'"
                                   f":d=1:s={W}x{H}:fps={FPS}")
         pre = []
@@ -266,7 +266,7 @@ def render_scene(media, dur, idx, workdir, style_seed=0, template_id=0):
         y = "(ih-ih/zoom)*(1-on/{})".format(max(frames, 1)) if motion == "rise" else "ih/2-(ih/zoom/2)"
         if directed_motion is not None:
             x = camera_pan(media, frames) or x
-        vf = (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}'"
+        vf = (f"scale={W * 3}:{H * 3}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}'"
               f":d=1:s={W}x{H}:fps={FPS},eq=saturation={rng.uniform(1.02, 1.15):.2f}:contrast=1.04"
               f"{scene_effect}{scene_fade},setsar=1,format=yuv420p")
         cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(media["path"]),
@@ -337,7 +337,7 @@ def transition_parts(parts, scenes, durations, workdir):
                        "[0:v][incoming]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]")
         else:
             sign = "" if style == "slide-left" else "-"
-            x = f"{sign}W*max(0,1-t/{seconds:.6f})"
+            x = f"{sign}W*(1-(0.5-0.5*cos(PI*min(t/{seconds:.6f},1))))"  # eased slide
             filters = f"[0:v][1:v]overlay=x='{x}':y=0:shortest=1:format=auto,format=yuv420p[v]"
         target = workdir / f"joined_{i:02d}.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), *hold, "-i", str(still),
