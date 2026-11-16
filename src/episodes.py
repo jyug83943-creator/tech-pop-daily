@@ -141,11 +141,26 @@ def _cliffhanger(draft):
     return shorts_playbook.ending_is_cliffhanger([s.get("text", "") for s in draft.get("sentences", [])])
 
 
+MAX_BLOCKED_ATTEMPTS = 2
+
+
+def _blocked_attempts(history, topic):
+    return sum(1 for v in history["videos"] if v.get("topic") == topic and v.get("upload_blocked")
+               and not v.get("video_id"))
+
+
 def prepare_script(cfg, history, persist=False):
     if not cfg.get("episodes", {}).get("enabled"):
         return script_gen.get_script(cfg, history)
     state = load_state()
     ready = next_ready(state)
+    if ready and _blocked_attempts(history, ready["topic"]) >= MAX_BLOCKED_ATTEMPTS:
+        # A part that keeps failing review wastes a slot every run and stalls the
+        # series. Drop the series so fresh topics can publish.
+        log(f"Part failed review {MAX_BLOCKED_ATTEMPTS}x; abandoning series '{state['active']['topic']}'.")
+        state["active"] = None
+        save_state(state)
+        ready = None
     if ready and ready["topic"].split(" — Part ")[0].lower() in script_gen.rejected_topics(history):
         log("This episode failed quality review in this slot; trying a standalone without advancing the series.")
         return script_gen.get_script(cfg, history)
