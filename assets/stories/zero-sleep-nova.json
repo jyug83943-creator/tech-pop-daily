@@ -1,0 +1,531 @@
+{
+ "name": "zero-sleep-nova",
+ "title": "What If You Had Zero Need For Sleep?",
+ "logline": "Nova never sleeps. One night, everyone else does, and that is the problem.",
+ "moral": "Alarms save lives. Test yours, and look after the people who are asleep.",
+ "theme": "sleep, smoke alarms, looking out for others",
+ "cast": {
+  "nova": {
+   "name": "Nova",
+   "color": "#ffcf5a",
+   "voice": "af_nova",
+   "speed": 1.0,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#2f8f83",
+    "skin": "#c99067",
+    "hair": "#1e1714"
+   }
+  },
+  "sam": {
+   "name": "Sam",
+   "color": "#7ec8ff",
+   "voice": "am_puck",
+   "speed": 1.05,
+   "pitch": 1.5,
+   "outfit": {
+    "tunic": "#e0a33c",
+    "skin": "#e8b98f",
+    "hair": "#5a3b2a"
+   }
+  },
+  "mom": {
+   "name": "Mom",
+   "color": "#ff9ec4",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#8a5ab0",
+    "skin": "#e8b98f",
+    "hair": "#5a3b2a",
+    "dress": "#b0507a"
+   }
+  },
+  "wu": {
+   "name": "Mr. Wu",
+   "color": "#9fe0b0",
+   "voice": "bm_george",
+   "speed": 0.95,
+   "pitch": -2,
+   "outfit": {
+    "tunic": "#6b7f59",
+    "skin": "#f3d6bb",
+    "hair": "#e8e8e8"
+   }
+  }
+ },
+ "narrator": {
+  "voice": "bm_fable",
+  "speed": 1.0,
+  "pitch": -1
+ },
+ "scenes": [
+  {
+   "label": "NIGHT SHIFT",
+   "bg": "town",
+   "time": "night",
+   "weather": "fireflies",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "sam",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Midnight. The whole building is asleep. Every window is dark... except yours. You are wide awake. You are always wide awake.",
+     "emotion": "neutral",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Two nights ago, you finished a novel. Last night, you learned the cello. Tonight, you are teaching your little brother a magic trick.",
+     "emotion": "happy"
+    },
+    {
+     "who": "sam",
+     "text": "Nova, it is midnight. Mom says I need sleep. You do not?",
+     "emotion": "worried",
+     "emote": "zzz"
+    },
+    {
+     "who": "nova",
+     "text": "Not even a little. Zero. Never again.",
+     "emotion": "proud",
+     "pose": "hip"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lamp",
+     "x": "farleft"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "label": "THE RULE",
+   "bg": "library",
+   "time": "night",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "wu",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Your name is Nova. Most adults need seven to nine hours of sleep. That is about a third of your life, gone. You? Zero.",
+     "emotion": "neutral",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Here is the rule. You never get tired. But everyone else still sleeps. So your best hours are the quietest ones, and you spend them alone.",
+     "emotion": "thinking"
+    },
+    {
+     "who": "narrator",
+     "text": "So what if you had zero need for sleep?",
+     "emotion": "thinking",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "left"
+    },
+    {
+     "kind": "globe",
+     "x": "farright"
+    }
+   ],
+   "transition": "curtain"
+  },
+  {
+   "label": "EXTRA HOURS",
+   "bg": "workshop",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "left"
+    },
+    {
+     "id": "sam",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Do the math. Eight extra hours a day is nearly three thousand a year. That is a full year of work, every year, for free.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "You pass every exam. You build a robot. You read the whole library. Plus: you're a genius. Minus: you have nobody to talk to at three a.m.",
+     "emotion": "happy"
+    },
+    {
+     "who": "sam",
+     "text": "Nova, can we build something together? Please? I am awake now.",
+     "emotion": "happy",
+     "emote": "star"
+    },
+    {
+     "who": "nova",
+     "text": "Always, little man.",
+     "emotion": "relieved",
+     "emote": "heart"
+    }
+   ],
+   "props": [
+    {
+     "kind": "robotarm",
+     "x": "right"
+    },
+    {
+     "kind": "table",
+     "x": "farleft"
+    }
+   ],
+   "transition": "slide"
+  },
+  {
+   "label": "THE CATCH",
+   "bg": "library",
+   "time": "night",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "wu",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The catch? Sleep is not wasted time. During sleep, the brain clears waste and stores memories. Your fiction cannot skip that.",
+     "emotion": "worried",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "So the power comes with a deal. You cannot waste one hour. Your brain keeps pace by itself, quietly, like a night janitor you never meet.",
+     "emotion": "thinking"
+    },
+    {
+     "who": "wu",
+     "text": "Young lady, do you know the record for staying awake? Randy Gardner, 1964. Eleven days. He was a wreck.",
+     "emotion": "worried"
+    },
+    {
+     "who": "nova",
+     "text": "I feel perfect, Mr. Wu. That is what scares me.",
+     "emotion": "sad",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lamp",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "GOODNIGHT KNOCK",
+   "bg": "farm",
+   "time": "night",
+   "weather": "fireflies",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "mom",
+     "slot": "left"
+    },
+    {
+     "id": "sam",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Every night, Sam knocks three times on the wall between your rooms. Knock, knock, knock. Goodnight, Nova.",
+     "emotion": "happy",
+     "shot": "mid"
+    },
+    {
+     "who": "sam",
+     "text": "Three knocks means I love you. Two means I am scared.",
+     "emotion": "happy",
+     "emote": "heart"
+    },
+    {
+     "who": "narrator",
+     "text": "You knock back three times. Then you sit in the dark... and watch the stars, and listen to the whole building breathe.",
+     "emotion": "relieved",
+     "shot": "close"
+    },
+    {
+     "who": "mom",
+     "text": "Nova, try to rest your eyes, sweetheart. Even if you cannot sleep.",
+     "emotion": "worried"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "farleft"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "SMOKE",
+   "bg": "town",
+   "time": "night",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "sam",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Three in the morning. You smell it first. Smoke. Thin, grey, and creeping under the door.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Here is a real, scary fact. A sleeping brain barely smells smoke. People in their beds can breathe it in without waking up. Smoke, not flames, is what hurts most people.",
+     "emotion": "worried",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "And the smoke alarm? Silent. The battery died months ago. You are the only alarm this building has.",
+     "emotion": "scared",
+     "react": {
+      "nova": "scared"
+     }
+    }
+   ],
+   "props": [
+    {
+     "kind": "lamp",
+     "x": "farleft"
+    }
+   ],
+   "transition": "diamond"
+  },
+  {
+   "label": "THE CHOICE",
+   "bg": "town",
+   "time": "night",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "left"
+    },
+    {
+     "id": "wu",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Forty people live here. You can run. You can bang one door at a time. Each door takes ten seconds. Forty doors is... seven minutes you do not have.",
+     "emotion": "scared",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "And on the third floor, Sam is breathing smoke while he sleeps. Wake him first... or wake the whole building?",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "wu",
+     "text": "Nova! What is that smell? Is it smoke?",
+     "emotion": "scared",
+     "emote": "!"
+    }
+   ],
+   "props": [
+    {
+     "kind": "mailbox",
+     "x": "farright"
+    }
+   ]
+  },
+  {
+   "label": "THREE KNOCKS",
+   "bg": "town",
+   "time": "dawn",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "sam",
+     "slot": "left"
+    },
+    {
+     "id": "wu",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "You do not pick one. You pick everyone. You grab a metal pot and a spoon, and you bang on every pipe and every wall. Knock, knock, knock.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Three knocks. Sam hears it in his sleep. He knows that sound. He wakes up, and he screams, and every door in the building opens.",
+     "emotion": "relieved"
+    },
+    {
+     "who": "sam",
+     "text": "Nova! I heard the knocks! I knew it was you!",
+     "emotion": "relieved",
+     "emote": "heart"
+    },
+    {
+     "who": "wu",
+     "text": "Forty people. Out safe. All because one kid never sleeps.",
+     "emotion": "proud"
+    }
+   ],
+   "props": [
+    {
+     "kind": "banner",
+     "x": "farright"
+    }
+   ],
+   "transition": "wipe"
+  },
+  {
+   "label": "WHY SHE STAYS UP",
+   "bg": "farm",
+   "time": "dawn",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "nova",
+     "slot": "center"
+    },
+    {
+     "id": "mom",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The firefighters say the fire started in a tiny kitchen. They also say something else. A working smoke alarm would have woken everyone.",
+     "emotion": "neutral",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "So the next day, you go door to door with a box of fresh batteries. Test yours every month. It takes ten seconds.",
+     "emotion": "proud"
+    },
+    {
+     "who": "mom",
+     "text": "You saved us. And now you are finally... asleep?",
+     "emotion": "happy",
+     "emote": "zzz"
+    },
+    {
+     "who": "narrator",
+     "text": "Not yet. But for the first time, you are not alone in the night. Someone is listening for the knocks.",
+     "emotion": "relieved",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "IS ANY OF THIS REAL",
+   "bg": "library",
+   "time": "day",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "wu",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Is any of this real? Nobody can skip sleep. In 1964, a student named Randy Gardner stayed awake for eleven days, and his memory, mood and focus all fell apart.",
+     "emotion": "thinking",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Sleep also cleans the brain. In 2013, researchers reported that waste is cleared faster in sleeping mouse brains. So could a brain ever be rested... without sleep?",
+     "emotion": "thinking",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "What do you think? Tell us in the comments, and tell us which superpower we should do next. Hit like, and subscribe for more What Ifs.",
+     "emotion": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "left"
+    }
+   ]
+  }
+ ]
+}

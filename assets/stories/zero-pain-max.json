@@ -1,0 +1,828 @@
+{
+ "name": "zero-pain-max",
+ "title": "What If You Had Zero Sense Of Pain?",
+ "logline": "Max can't feel pain. A frozen lake shows what that really costs.",
+ "moral": "Pain is a messenger. Listen to it, and to the people who care.",
+ "theme": "pain as an alarm, trusting others",
+ "cast": {
+  "max": {
+   "name": "Max",
+   "color": "#ffcf5a",
+   "voice": "am_liam",
+   "speed": 1.02,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#d0533c",
+    "skin": "#e8b98f",
+    "hair": "#3a2a20"
+   }
+  },
+  "leo": {
+   "name": "Leo",
+   "color": "#7ec8ff",
+   "voice": "am_eric",
+   "speed": 1.05,
+   "pitch": 0.5,
+   "outfit": {
+    "tunic": "#3f7fbf",
+    "skin": "#c99067",
+    "hair": "#1e1714"
+   }
+  },
+  "mom": {
+   "name": "Mom",
+   "color": "#ff9ec4",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#8a5ab0",
+    "skin": "#e8b98f",
+    "hair": "#5a3b2a",
+    "dress": "#b0507a"
+   }
+  },
+  "lee": {
+   "name": "Dr. Lee",
+   "color": "#9fe0b0",
+   "voice": "bm_george",
+   "speed": 0.97,
+   "pitch": -2,
+   "outfit": {
+    "tunic": "#e8eef2",
+    "skin": "#f3d6bb",
+    "hair": "#2a2a30",
+    "brows": "#2a2a30"
+   }
+  }
+ },
+ "narrator": {
+  "voice": "bm_fable",
+  "speed": 1.0,
+  "pitch": -1
+ },
+ "scenes": [
+  {
+   "label": "BLACK ICE",
+   "bg": "shore",
+   "time": "storm",
+   "weather": "snow",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "left"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Black ice. Dark water. Your best friend is sinking... and you can't feel the cold. Not a shiver. Not a sting. Nothing.",
+     "emotion": "scared",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Leo reaches up. His lips are blue. Your arms are slowing... and you don't even know.",
+     "emotion": "worried",
+     "react": {
+      "leo": "scared"
+     },
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Three weeks earlier, you thought this was a gift. Three weeks earlier, you slammed your hand in a car door... and asked what was for dinner.",
+     "emotion": "thinking"
+    }
+   ],
+   "props": [
+    {
+     "kind": "rock",
+     "x": "farright"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "label": "THE RULE",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "lee",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Your name is Max. A normal person feels pain through nerves that carry signals at up to thirty meters per second. Touch a hot pan? Your brain yells before you finish the thought.",
+     "emotion": "neutral",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "You? Zero. The signal never arrives. Here's the rule. Your body still gets hurt. It just stops telling you.",
+     "emotion": "surprised",
+     "react": {
+      "max": "surprised"
+     }
+    },
+    {
+     "who": "narrator",
+     "text": "Pain isn't the injury. It's the alarm... and yours is unplugged. So what if you had zero sense of pain?",
+     "emotion": "thinking",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "signpost",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "MONDAY",
+   "bg": "workshop",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "left"
+    },
+    {
+     "id": "lee",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Monday. Dr. Lee picks up the dental drill. Most people get a numbing shot first. You? You ask about his weekend.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "lee",
+     "text": "Max, I have not even numbed you yet. Does that not hurt?",
+     "emotion": "worried",
+     "emote": "?"
+    },
+    {
+     "who": "max",
+     "text": "Nope. So, how was your weekend?",
+     "emotion": "happy",
+     "pose": "thumb"
+    },
+    {
+     "who": "narrator",
+     "text": "He laughs. Then... he stops laughing.",
+     "emotion": "surprised",
+     "react": {
+      "lee": "scared"
+     },
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": "farright"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "TUESDAY",
+   "bg": "meadow",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Tuesday. Soccer. Your ankle twists in the first minute. A normal player limps off. You play all ninety.",
+     "emotion": "excited",
+     "shot": "wide",
+     "move": {
+      "max": "left"
+     }
+    },
+    {
+     "who": "leo",
+     "text": "Mate. Look at your foot. It's purple. It's the size of a grapefruit.",
+     "emotion": "scared",
+     "emote": "!"
+    },
+    {
+     "who": "max",
+     "text": "Is it? Huh. I thought it felt a bit heavy.",
+     "emotion": "thinking",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fence",
+     "x": "farleft"
+    }
+   ]
+  },
+  {
+   "label": "WEDNESDAY",
+   "bg": "workshop",
+   "time": "dawn",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "mom",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Wednesday. You flip pancakes with your bare hand on the pan. Water above sixty degrees can burn skin in seconds. Your fingertips go white.",
+     "emotion": "neutral",
+     "shot": "close"
+    },
+    {
+     "who": "mom",
+     "text": "Max! Your hand is steaming!",
+     "emotion": "scared",
+     "emote": "!",
+     "move": {
+      "mom": "center",
+      "max": "left"
+     }
+    },
+    {
+     "who": "max",
+     "text": "Is it? Huh. Anyone want syrup?",
+     "emotion": "thinking"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": "farleft"
+    },
+    {
+     "kind": "bread",
+     "x": "farright",
+     "layer": "front"
+    }
+   ],
+   "transition": "slide"
+  },
+  {
+   "label": "THURSDAY",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "left"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Thursday. A boy dares you to eat a Carolina Reaper. Heat is a pain signal. Without it, it's just fruit. You finish three. The whole school films it.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "leo",
+     "text": "Dude. You're a legend. Are you okay though? Seriously, are you okay?",
+     "emotion": "worried",
+     "emote": "?"
+    },
+    {
+     "who": "narrator",
+     "text": "Plus: you're a legend. Minus: nobody asks if you're okay... and you stop noticing.",
+     "emotion": "sad",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "banner",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "label": "FRIDAY AND SATURDAY",
+   "bg": "mountain",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "lee",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Friday. Track meet. A normal sprinter feels muscles burn and slows down. You don't. Your thigh tears halfway... and you win by a meter. Coach frowns and asks why you're limping.",
+     "emotion": "proud",
+     "shot": "wide"
+    },
+    {
+     "who": "max",
+     "text": "Am I? Huh. I had not noticed.",
+     "emotion": "thinking",
+     "emote": "?"
+    },
+    {
+     "who": "narrator",
+     "text": "Saturday. Your wrist hits the climbing wall wrong. Crack. An adult body has two hundred and six bones. You just broke one. You carry your backpack on it... for two days.",
+     "emotion": "worried"
+    },
+    {
+     "who": "lee",
+     "text": "Max, I am looking at your scan. How... how are you even holding that backpack?",
+     "emotion": "scared",
+     "emote": "!"
+    },
+    {
+     "who": "max",
+     "text": "Easily. Why, is that bad?",
+     "emotion": "happy",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Easily... and that's the problem.",
+     "emotion": "sad"
+    }
+   ],
+   "props": [
+    {
+     "kind": "rock",
+     "x": "left"
+    }
+   ],
+   "transition": "wipe"
+  },
+  {
+   "label": "SUNDAY",
+   "bg": "library",
+   "time": "night",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "left"
+    },
+    {
+     "id": "lee",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Then Sunday... a quiet one. Your stomach feels nothing. Appendicitis normally announces itself with pain. For you? Silence. So Dr. Lee orders scans every month.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "narrator",
+     "text": "Plus: you never get headaches. Minus: neither does anything trying to hurt you.",
+     "emotion": "worried",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "farright"
+    },
+    {
+     "kind": "lamp",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "label": "THE CATCH",
+   "bg": "town",
+   "time": "sunset",
+   "weather": "leaves",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The catch? Pain doesn't just hurt. It teaches. A child touches a stove once. Never again. You touch it ten times.",
+     "emotion": "thinking",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Real people born without pain often wreck their joints, because nothing tells them to rest, shift or stop.",
+     "emotion": "worried"
+    },
+    {
+     "who": "narrator",
+     "text": "And there's a second price. Your team stops passing to you. Coach benches you. They aren't scared of what hurts you. They're scared of what doesn't.",
+     "emotion": "sad",
+     "react": {
+      "max": "sad"
+     }
+    },
+    {
+     "who": "narrator",
+     "text": "You become a ticking clock. Careless. Lonely. Louder every week.",
+     "emotion": "sad",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bench",
+     "x": "farleft"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "label": "CHECK IN",
+   "bg": "farm",
+   "time": "night",
+   "weather": "fireflies",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "mom",
+     "slot": "left"
+    },
+    {
+     "id": "leo",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Every night, Mom sits on your bed. She taps your wrist twice. Two quick taps. Check in.",
+     "emotion": "happy",
+     "shot": "mid"
+    },
+    {
+     "who": "mom",
+     "text": "Check in. Head? Fine. Hands? Fine. Knees? Fine.",
+     "emotion": "happy",
+     "emote": "heart"
+    },
+    {
+     "who": "narrator",
+     "text": "You roll your eyes. Leo steals the move at school. Two taps on your shoulder.",
+     "emotion": "happy"
+    },
+    {
+     "who": "leo",
+     "text": "Check in, Max.",
+     "emotion": "laugh",
+     "pose": "thumb"
+    },
+    {
+     "who": "narrator",
+     "text": "He grins. You hate it. You also... never forget it.",
+     "emotion": "relieved",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Dr. Lee tells you quietly that pain isn't your enemy. It's a messenger. You just need a new one.",
+     "emotion": "thinking"
+    },
+    {
+     "who": "narrator",
+     "text": "So you make a promise. Nothing hurts. Everything counts.",
+     "emotion": "proud",
+     "emote": "star"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "farleft"
+    },
+    {
+     "kind": "fence",
+     "x": "farright",
+     "layer": "front"
+    }
+   ],
+   "transition": "curtain"
+  },
+  {
+   "label": "THE LAKE",
+   "bg": "shore",
+   "time": "dawn",
+   "weather": "snow",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "January. The frozen lake. Leo skates ahead. Safe ice needs about ten centimeters. This ice has three.",
+     "emotion": "worried",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Crack... Leo drops through. You hit the surface flat and slide... right to the hole.",
+     "emotion": "scared",
+     "react": {
+      "leo": "scared"
+     }
+    },
+    {
+     "who": "narrator",
+     "text": "The water is three degrees. It steals heat about twenty-five times faster than air. Cold shock steals his breath in the first minute. After ten, arms simply stop working.",
+     "emotion": "scared",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "rock",
+     "x": "farleft"
+    }
+   ],
+   "transition": "diamond"
+  },
+  {
+   "label": "NO ALARM",
+   "bg": "shore",
+   "time": "dawn",
+   "weather": "snow",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "left"
+    },
+    {
+     "id": "leo",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Leo grabs your wrists. His grip is iron... and you can't feel it. Your hands are in the water. You can't feel them freezing.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Here's the rule. No alarm. If your fingers fail, you won't know until Leo slips.",
+     "emotion": "worried"
+    },
+    {
+     "who": "narrator",
+     "text": "Normal body temperature is thirty-seven. Drop below thirty-five, and thinking slows. Help is... eleven minutes away.",
+     "emotion": "scared"
+    },
+    {
+     "who": "narrator",
+     "text": "Keep your hands... or keep your best friend?",
+     "emotion": "scared",
+     "shot": "close"
+    }
+   ],
+   "props": []
+  },
+  {
+   "label": "TWO TAPS",
+   "bg": "shore",
+   "time": "dawn",
+   "weather": "snow",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "left"
+    },
+    {
+     "id": "leo",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Then something taps your wrist. Two taps. Leo's free hand. Check in. You almost laugh.",
+     "emotion": "surprised",
+     "shot": "close"
+    },
+    {
+     "who": "max",
+     "text": "Leo, are you still...?",
+     "emotion": "worried",
+     "emote": "?"
+    },
+    {
+     "who": "leo",
+     "text": "Tap, tap. Still here.",
+     "emotion": "relieved"
+    },
+    {
+     "who": "narrator",
+     "text": "And suddenly you understand. You can't feel the grip. But he can. Two taps mean hold. No taps mean change.",
+     "emotion": "happy"
+    },
+    {
+     "who": "narrator",
+     "text": "So you count. Every ten seconds, two taps. Minutes crawl... slowly. At six, his taps wobble. You shift your weight and pull. At nine, you hear sirens. Mom. Neighbors. A rope.",
+     "emotion": "excited",
+     "shot": "wide"
+    }
+   ],
+   "props": []
+  },
+  {
+   "label": "HOME",
+   "bg": "town",
+   "time": "sunset",
+   "weather": "petals",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "leo",
+     "slot": "left"
+    },
+    {
+     "id": "lee",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "max",
+     "text": "Nothing hurts. Everything counts.",
+     "emotion": "relieved",
+     "shot": "close"
+    },
+    {
+     "who": "leo",
+     "text": "Told you so, mate!",
+     "emotion": "laugh",
+     "emote": "heart"
+    },
+    {
+     "who": "narrator",
+     "text": "The crowd cheers as the paramedics pull you both out. Dr. Lee checks your hands. Frostbite on the fingertips. They'll heal. You could have let go. You didn't.",
+     "emotion": "proud",
+     "shot": "wide"
+    }
+   ],
+   "props": [
+    {
+     "kind": "banner",
+     "x": "farright"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "CHECK IN AGAIN",
+   "bg": "farm",
+   "time": "night",
+   "weather": "fireflies",
+   "stage": [
+    {
+     "id": "max",
+     "slot": "center"
+    },
+    {
+     "id": "mom",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "That night, Mom taps your wrist twice. Check in. And for the first time, you don't say fine. You say cold. Tired. Scared.",
+     "emotion": "sad"
+    },
+    {
+     "who": "narrator",
+     "text": "She hugs you. You can't feel pain. But you feel this... every second.",
+     "emotion": "relieved",
+     "emote": "heart",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "IS ANY OF THIS REAL",
+   "bg": "library",
+   "time": "day",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "lee",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Is any of this real? Nobody can switch pain off like this. But some people are born without it.",
+     "emotion": "thinking",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "In 2006, researchers led by James Cox linked a change in a gene called S C N nine A to a family who felt no pain. Many such children break bones, burn themselves or bite their tongues without noticing.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "narrator",
+     "text": "Pain isn't a flaw. It's a bodyguard. So could a body ever stay safe... with no alarm at all?",
+     "emotion": "thinking",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "What do you think? Tell us in the comments, and tell us which superpower we should do next. Hit like, and subscribe for more What Ifs.",
+     "emotion": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "left"
+    },
+    {
+     "kind": "globe",
+     "x": "right"
+    }
+   ]
+  }
+ ]
+}

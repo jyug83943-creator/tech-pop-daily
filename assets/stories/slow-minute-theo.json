@@ -1,0 +1,464 @@
+{
+ "name": "slow-minute-theo",
+ "title": "What If One Minute Felt Like An Hour?",
+ "logline": "Theo's minutes stretch into hours. The world does not wait.",
+ "moral": "Time you cannot rush is time to be present. Spend it on people.",
+ "theme": "time perception, patience, being present",
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "color": "#ffcf5a",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#4f7fb8",
+    "skin": "#e8b98f",
+    "hair": "#3a2a20"
+   }
+  },
+  "nana": {
+   "name": "Nana",
+   "color": "#ff9ec4",
+   "voice": "af_sarah",
+   "speed": 0.95,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#b86a8a",
+    "skin": "#f3d6bb",
+    "hair": "#e8e8e8",
+    "dress": "#8a3f66"
+   }
+  },
+  "mia": {
+   "name": "Mia",
+   "color": "#9fe0b0",
+   "voice": "af_bella",
+   "speed": 1.05,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#e0a33c",
+    "skin": "#c99067",
+    "hair": "#1e1714"
+   }
+  },
+  "coach": {
+   "name": "Coach Reed",
+   "color": "#7ec8ff",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "pitch": -2,
+   "outfit": {
+    "tunic": "#3f7fbf",
+    "skin": "#c99067",
+    "hair": "#1e1714"
+   }
+  }
+ },
+ "narrator": {
+  "voice": "bm_fable",
+  "speed": 1.0,
+  "pitch": -1
+ },
+ "scenes": [
+  {
+   "label": "THE LONG MINUTE",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "center"
+    },
+    {
+     "id": "mia",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The clock says one minute. To you, it just lasted an hour. You counted every tick. You watched a pigeon walk ten meters. It took forever.",
+     "emotion": "neutral",
+     "shot": "wide"
+    },
+    {
+     "who": "mia",
+     "text": "Theo, you are staring at the traffic light again. It is only red for forty seconds.",
+     "emotion": "worried",
+     "emote": "?"
+    },
+    {
+     "who": "theo",
+     "text": "Forty seconds? That was forty minutes!",
+     "emotion": "surprised",
+     "emote": "sweat"
+    }
+   ],
+   "props": [
+    {
+     "kind": "signpost",
+     "x": "left"
+    },
+    {
+     "kind": "lamp",
+     "x": "farright"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "label": "THE RULE",
+   "bg": "library",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "center"
+    },
+    {
+     "id": "coach",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Your name is Theo. A normal minute is sixty seconds. You feel it as sixty minutes. So a school day feels like sixty days.",
+     "emotion": "thinking",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Here is the rule. Your feeling of time stretches. The real clock does not. You still move at normal speed. You just wait a very, very long time inside it.",
+     "emotion": "worried"
+    },
+    {
+     "who": "narrator",
+     "text": "So what if one minute felt like an hour?",
+     "emotion": "thinking",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "farleft"
+    },
+    {
+     "kind": "clock",
+     "x": "right"
+    }
+   ],
+   "transition": "curtain"
+  },
+  {
+   "label": "PLUS AND MINUS",
+   "bg": "workshop",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "left"
+    },
+    {
+     "id": "mia",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Plus: you think a hundred thoughts before anyone else finishes one. You finish a puzzle while Mia is still reading the rules.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "mia",
+     "text": "How did you solve that already? I just read the first line!",
+     "emotion": "surprised",
+     "emote": "!"
+    },
+    {
+     "who": "narrator",
+     "text": "Minus: a ten-minute bus ride feels like ten hours. Homework feels like a prison sentence. Waiting is the worst thing in the world.",
+     "emotion": "sad",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": "farright"
+    }
+   ],
+   "transition": "slide"
+  },
+  {
+   "label": "THE COST",
+   "bg": "meadow",
+   "time": "sunset",
+   "weather": "leaves",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "center"
+    },
+    {
+     "id": "nana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Here is the price. You feel the future crawl. A summer holiday feels like sixty summers. But your grandmother? She only has the real clock.",
+     "emotion": "worried",
+     "shot": "mid"
+    },
+    {
+     "who": "nana",
+     "text": "Theo, darling, a lifetime goes fast. Don't wish the minutes away.",
+     "emotion": "happy",
+     "emote": "heart"
+    },
+    {
+     "who": "narrator",
+     "text": "Nana has a habit. Whenever you wait too long, she puts a hand on your shoulder and says, breathe. One minute. Breathe.",
+     "emotion": "relieved",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bench",
+     "x": "left"
+    },
+    {
+     "kind": "flowerpot",
+     "x": "farright"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "THE HILL",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "left"
+    },
+    {
+     "id": "mia",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Saturday. A steep street. A skateboard slips loose at the top, and a stroller sits at the bottom. A real skateboard rolls about five meters per second down that hill.",
+     "emotion": "scared",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "The fall takes three seconds. To you, it stretches into three minutes. You see everything. Every wheel. Every crack. Every face. You think perfectly clearly.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "But your legs? Normal speed. In real research, in 2007, scientists studying people who dropped from a tall tower found they remembered time stretching. They were not actually faster.",
+     "emotion": "worried"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fence",
+     "x": "farright"
+    }
+   ],
+   "transition": "diamond"
+  },
+  {
+   "label": "THE CHOICE",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "left"
+    },
+    {
+     "id": "mia",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The skateboard heads for the stroller. Mia stands between them, frozen. You have three real seconds, and three minutes to think.",
+     "emotion": "scared",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Save the board... or save the baby? No. That is not the choice. The choice is who you reach first.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "mia",
+     "text": "Theo! The stroller!",
+     "emotion": "scared",
+     "emote": "!"
+    }
+   ],
+   "props": [
+    {
+     "kind": "mailbox",
+     "x": "farright"
+    }
+   ]
+  },
+  {
+   "label": "BREATHE",
+   "bg": "town",
+   "time": "day",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "center"
+    },
+    {
+     "id": "mia",
+     "slot": "left"
+    },
+    {
+     "id": "nana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "You hear Nana's voice. Breathe. One minute. And you use your long minute the way she taught you. You do not rush. You choose.",
+     "emotion": "proud",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "You step, and you pull Mia's arm, and the two of you roll the stroller sideways. The skateboard flies past. Clack. Clack. Gone.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "mia",
+     "text": "Theo... how did you know exactly where to go?",
+     "emotion": "surprised",
+     "emote": "?"
+    },
+    {
+     "who": "theo",
+     "text": "I had an hour to think about it. Or three seconds. I never know which.",
+     "emotion": "relieved",
+     "emote": "heart"
+    }
+   ],
+   "props": [
+    {
+     "kind": "banner",
+     "x": "farright"
+    }
+   ],
+   "transition": "wipe"
+  },
+  {
+   "label": "NANA'S MINUTE",
+   "bg": "farm",
+   "time": "sunset",
+   "weather": "petals",
+   "stage": [
+    {
+     "id": "theo",
+     "slot": "center"
+    },
+    {
+     "id": "nana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "That night, you sit with Nana. You say nothing. She says nothing. And for the first time, one minute with her feels exactly like one minute.",
+     "emotion": "relieved",
+     "shot": "mid"
+    },
+    {
+     "who": "nana",
+     "text": "See? You finally have time, Theo.",
+     "emotion": "happy",
+     "emote": "heart"
+    },
+    {
+     "who": "narrator",
+     "text": "You laugh, right on time. Some minutes are worth an hour. Spend them on the ones you love.",
+     "emotion": "proud",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "IS ANY OF THIS REAL",
+   "bg": "library",
+   "time": "day",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "coach",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Is any of this real? Time did not slow down. Your memory did. In 2007, neuroscientist David Eagleman had people fall backwards into a net from a high tower.",
+     "emotion": "thinking",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "They remembered the fall as longer, but they could not read faster. Fear makes memories denser, so the moment feels stretched. So could the brain ever really make time run slow?",
+     "emotion": "thinking",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "What do you think? Tell us in the comments, and tell us which superpower we should do next. Hit like, and subscribe for more What Ifs.",
+     "emotion": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "x": "left"
+    }
+   ]
+  }
+ ]
+}

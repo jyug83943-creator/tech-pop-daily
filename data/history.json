@@ -4034,5 +4034,51 @@
    "film_id": "tf2Cl_lX-l0",
    "complete": true
   }
+ ],
+ "presenter": [
+  {
+   "slug": "porygon-banned-episode",
+   "id": "rasJWJfF_Xo",
+   "title": "The Pokémon Episode That Sent 685 Kids to Hospital",
+   "format": "short",
+   "publish_at": "2026-11-18T14:37:00Z",
+   "pinned_comment": "Which banned episode should I cover next?",
+   "uploaded": "2026-11-17T08:10:47+00:00"
+  },
+  {
+   "slug": "walt-disney-frozen-myth",
+   "id": "fHb9K205VQg",
+   "title": "Is Walt Disney Really Frozen?",
+   "format": "short",
+   "publish_at": "2026-11-19T14:37:00Z",
+   "pinned_comment": "Drop the next conspiracy you want checked 👇",
+   "uploaded": "2026-11-17T08:12:15+00:00"
+  },
+  {
+   "slug": "three-banned-cartoon-episodes",
+   "id": "XZPVtMjtbks",
+   "title": "3 Cartoon Episodes That Got BANNED (and the real reasons)",
+   "format": "long",
+   "publish_at": "2026-11-20T14:37:00Z",
+   "pinned_comment": "Which banned episode should get its own deep dive?",
+   "uploaded": "2026-11-17T08:15:57+00:00"
+  },
+  {
+   "slug": "laugh-tale-name",
+   "id": "Ee9tBdOhDhg",
+   "title": "One Piece Hid the Final Island's Real Name for 20 Years",
+   "format": "short",
+   "publish_at": "2026-11-21T14:37:00Z",
+   "pinned_comment": "What did Roger laugh at? Best theory gets pinned.",
+   "uploaded": "2026-11-17T08:17:02+00:00"
+  }
+ ],
+ "films": [
+  {
+   "name": "zero-pain-max",
+   "title": "What If You Had Zero Sense Of Pain?",
+   "date": "2026-11-17",
+   "film_id": "N2CJI7waU7o"
+  }
  ]
 }
