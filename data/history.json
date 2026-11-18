@@ -4453,6 +4453,77 @@
    "title": "The Fox Who Shared The Password",
    "date": "2026-11-16",
    "film_id": "LTDQ9Vie9bY"
+  },
+  {
+   "name": "zero-pain-max",
+   "title": "What If You Had Zero Sense Of Pain?",
+   "date": "2026-11-17",
+   "film_id": "N2CJI7waU7o"
+  },
+  {
+   "name": "lighthouse-pip",
+   "title": "The Lighthouse Shortcut",
+   "date": "2026-11-18",
+   "publish_at": null,
+   "file": "film_lighthouse-pip.mp4",
+   "review_sha256": "79bb163695fbfd2be6b7df83518092a5adcc1d1ecadd82c5b49b48ee0c592cd7",
+   "film_id": "LVd0ifJI_II"
+  },
+  {
+   "name": "rumor-town-dax-flow-v2",
+   "title": "The Rumor That Ate The Town",
+   "date": "2026-11-18",
+   "publish_at": "2026-11-18T13:07:00Z",
+   "file": "film_rumor-town-dax-flow-v2.mp4",
+   "review_sha256": "ef928a6233764b29da64b6ac1af89c637faea4c259419fb969f30f9e662a1b77",
+   "film_id": "K_f6i0nAfM8"
+  },
+  {
+   "name": "barnaby-and-pip-tower",
+   "title": "The Honey Tower Safety Net",
+   "date": "2026-11-18",
+   "publish_at": "2026-11-19T05:07:00Z",
+   "file": "film_barnaby-and-pip-tower.mp4",
+   "review_sha256": "a20ef8de80d833b173dec8f5fdde09cd3feeea929e3f6e7b708db12318accb1a",
+   "film_id": "gGdR17PeoZY"
+  }
+ ],
+ "presenter": [
+  {
+   "slug": "porygon-banned-episode",
+   "id": "rasJWJfF_Xo",
+   "title": "The Pokémon Episode That Sent 685 Kids to Hospital",
+   "format": "short",
+   "publish_at": "2026-11-18T14:37:00Z",
+   "pinned_comment": "Which banned episode should I cover next?",
+   "uploaded": "2026-11-17T08:10:47+00:00"
+  },
+  {
+   "slug": "walt-disney-frozen-myth",
+   "id": "fHb9K205VQg",
+   "title": "Is Walt Disney Really Frozen?",
+   "format": "short",
+   "publish_at": "2026-11-19T14:37:00Z",
+   "pinned_comment": "Drop the next conspiracy you want checked 👇",
+   "uploaded": "2026-11-17T08:12:15+00:00"
+  },
+  {
+   "slug": "three-banned-cartoon-episodes",
+   "id": "XZPVtMjtbks",
+   "title": "3 Cartoon Episodes That Got BANNED (and the real reasons)",
+   "format": "long",
+   "publish_at": "2026-11-20T14:37:00Z",
+   "pinned_comment": "Which banned episode should get its own deep dive?",
+   "uploaded": "2026-11-17T08:15:57+00:00"
+  },
+  {
+   "slug": "laugh-tale-name",
+   "id": "Ee9tBdOhDhg",
+   "title": "One Piece Hid the Final Island's Real Name for 20 Years",
+   "format": "short",
+   "publish_at": "2026-11-21T14:37:00Z",
+   "pinned_comment": "What did Roger laugh at? Best theory gets pinned.",
+   "uploaded": "2026-11-17T08:17:02+00:00"
   }
  ]
 }
