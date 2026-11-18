@@ -1,6 +1,7 @@
 out/
 models/
 .runtime/
+.worktrees/
 __pycache__/
 *.pyc
 *.part
