@@ -851,7 +851,9 @@ def metadata(story, spec, total):
         chapters.append(f"{int(sc['a'] / FPS // 60)}:{int(sc['a'] / FPS % 60):02d} {sc['label'].title()}")
         acts.append(sc["label"])
     cast = ", ".join(c["name"] for c in story["cast"].values())
-    tags = ["cartoon", "animated story", "story for kids", "moral story", "bedtime story", "life lessons"] + \
+    kids = story.get("audience", "kids") == "kids"  # "general" stories skip the kids tags
+    tags = ["cartoon", "animated story", *(["story for kids"] if kids else ["what if"]), "moral story",
+            *(["bedtime story"] if kids else ["science explained"]), "life lessons"] + \
         [t.strip() for t in story.get("theme", "").split(",") if t.strip()]
     return {"title": f"{story['title']} | Animated Story with a Moral", "description":
             f"{story['logline']}\n\nStarring {cast}.\n\nThe moral: {story['moral']}\n\n" +

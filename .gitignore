@@ -20,3 +20,10 @@ data/plan/
 assets/references/*.mp4
 assets/references/*.mov
 data/reference/
+
+# Local presenter face/voice references and extracted frames.
+assets/presenter/*.mp4
+assets/presenter/*.wav
+assets/presenter/*.jpg
+assets/presenter/*.png
+assets/presenter/voice_sample.txt

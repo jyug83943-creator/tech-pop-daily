@@ -162,6 +162,7 @@ def main():
     entry["upload_blocked"] = quality_blocked
     entry["generation_run"] = os.environ.get("TECHPOP_GENERATION_RUN")
     entry["visual_check"] = visual_check["status"]
+    entry["block_reasons"] = (check.get("risks") or []) + visual_check["risks"]         + [str(r) for r in (master_check.get("risks") or master_check.get("issues") or [])]
     if script.get("episode"):
         entry["episode"] = script["episode"]
     if args.queue:

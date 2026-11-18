@@ -556,6 +556,7 @@ SUSPENSE MODE (every reel): treat the story like a mini thriller. Open a questio
     prompt = f"""Write the voiceover for a vertical YouTube Short on the channel "{cfg['channel']['name']}".{mode_rules}
 Use ONLY facts stated in the SOURCE (an article from {src_name}: "{article['title']}"). Never add outside facts or numbers.
 Series promise: {series}. A viewer should know what related discovery subscribing will bring.
+TITLE EVIDENCE (this channel's own view counts, ~1000 vs ~100): the best titles name ONE concrete physical object and a surprising, specific claim, e.g. "Your IBM PC keyboard hides a calculator", "MagSafe Came From Deep Fryers", "The first computer mouse was made of wood". Weak titles are vague: "The Hidden History of X", "X Origin Revealed", "X Origin Story". Always put the object plus the odd detail in the title, and address the viewer ("Your ...") when the fact is true of a device they own. Never use "Hidden History", "Origin Revealed" or "Origin Story" in a title.
 Tone: deep-voiced, conversational, curious and lightly witty. Use natural contractions and punctuation.
 Target runtime is 22-30 seconds with a four-part arc: immediate hook (0-3s), context and tension,
 the main reveal, then a short callback that flows into the opening. Timings are editorial targets,

@@ -1,0 +1,487 @@
+{
+ "name": "sharp-ears-kai",
+ "title": "What If Your Hearing Was 10x Sharper?",
+ "logline": "Kai hears everything. One whisper in a collapsed cellar changes the day.",
+ "moral": "Protect your ears, and listen for the people who need you.",
+ "theme": "hearing, noise, listening",
+ "cast": {
+  "kai": {
+   "name": "Kai",
+   "color": "#ffcf5a",
+   "voice": "am_echo",
+   "speed": 1.0,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#d0533c",
+    "skin": "#c99067",
+    "hair": "#1e1714"
+   }
+  },
+  "dad": {
+   "name": "Dad",
+   "color": "#7ec8ff",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "pitch": -2,
+   "outfit": {
+    "tunic": "#3f7fbf",
+    "skin": "#e8b98f",
+    "hair": "#3a2a20"
+   }
+  },
+  "ana": {
+   "name": "Ana",
+   "color": "#ff9ec4",
+   "voice": "af_nova",
+   "speed": 1.05,
+   "pitch": 0,
+   "outfit": {
+    "tunic": "#8a5ab0",
+    "skin": "#e8b98f",
+    "hair": "#5a3b2a"
+   }
+  },
+  "lee": {
+   "name": "Dr. Lee",
+   "color": "#9fe0b0",
+   "voice": "bm_george",
+   "speed": 1.0,
+   "pitch": -2,
+   "outfit": {
+    "tunic": "#e8eef2",
+    "skin": "#f3d6bb",
+    "hair": "#2a2a30"
+   }
+  }
+ },
+ "narrator": {
+  "voice": "bm_fable",
+  "speed": 1.0,
+  "pitch": -1
+ },
+ "scenes": [
+  {
+   "label": "EVERYTHING",
+   "bg": "town",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "ana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "A bird lands on a roof three blocks away. You hear its claws scratch the tiles. Your best friend whispers a secret across the street... and you hear every word.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "ana",
+     "text": "Kai, why are you staring at me? I did not say anything.",
+     "emotion": "worried",
+     "emote": "?"
+    },
+    {
+     "who": "kai",
+     "text": "You said you like my new jacket. Thanks.",
+     "emotion": "happy",
+     "pose": "thumb"
+    }
+   ],
+   "props": [
+    {
+     "kind": "signpost",
+     "x": "farleft"
+    }
+   ],
+   "transition": "fade"
+  },
+  {
+   "label": "THE RULE",
+   "bg": "library",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "lee",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Your name is Kai. Most people hear sounds between twenty and twenty thousand hertz. A normal conversation is about sixty decibels. You? Ten times sharper.",
+     "emotion": "neutral",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Here is the rule. Your ears got sharper. Your brain did not get a better filter. You hear everything, all at once, all the time.",
+     "emotion": "worried"
+    },
+    {
+     "who": "narrator",
+     "text": "So what if your hearing was ten times sharper?",
+     "emotion": "thinking",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "left"
+    },
+    {
+     "kind": "lamp",
+     "x": "farright"
+    }
+   ],
+   "transition": "curtain"
+  },
+  {
+   "label": "PLUS AND MINUS",
+   "bg": "meadow",
+   "time": "day",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "left"
+    },
+    {
+     "id": "ana",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Plus: you hear a violin string slip half a note flat. You hear a rainstorm coming from ten kilometers away. You hear your own heartbeat, thump, thump, thump.",
+     "emotion": "excited",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "Minus: the school bell. The canteen. A bus. Ten times louder. Every ordinary sound is a shout.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "ana",
+     "text": "Kai, you are covering your ears again. Are you okay?",
+     "emotion": "worried",
+     "emote": "?"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tree",
+     "x": "right"
+    }
+   ],
+   "transition": "slide"
+  },
+  {
+   "label": "THE COST",
+   "bg": "farm",
+   "time": "night",
+   "weather": "fireflies",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "dad",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Nights are the worst. The fridge hums. A neighbor snores. A clock ticks like a hammer. You cannot sleep. You lie there, listening to the whole street.",
+     "emotion": "sad",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "And here is a real warning. Noise above eighty-five decibels, for long enough, can damage hearing. A concert is about one hundred. Your sharp ears have no extra armor.",
+     "emotion": "worried"
+    },
+    {
+     "who": "dad",
+     "text": "Kai, remember the whistle. Two short, one long. Whenever you need me, I will hear it.",
+     "emotion": "happy",
+     "emote": "heart"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "farleft"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "THE WHISTLE",
+   "bg": "farm",
+   "time": "dawn",
+   "weather": "none",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "dad",
+     "slot": "left"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Dad has a habit. Two short whistles and one long one. Every morning, on the porch. It is the sound of home.",
+     "emotion": "relieved",
+     "shot": "close"
+    },
+    {
+     "who": "dad",
+     "text": "Two short, one long. That is how I say, I am here.",
+     "emotion": "proud",
+     "pose": "thumb"
+    },
+    {
+     "who": "kai",
+     "text": "I hear it from the other side of town, Dad.",
+     "emotion": "laugh",
+     "emote": "music"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fence",
+     "x": "farright"
+    }
+   ],
+   "transition": "wipe"
+  },
+  {
+   "label": "THE COLLAPSE",
+   "bg": "town",
+   "time": "storm",
+   "weather": "rain",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "left"
+    },
+    {
+     "id": "ana",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "A rainy afternoon. Somewhere, a wall gives way. A cellar roof falls in. Dust. Silence. Rescue crews arrive with drills, saws and engines. Very loud engines.",
+     "emotion": "scared",
+     "shot": "wide"
+    },
+    {
+     "who": "narrator",
+     "text": "You can hear it. Deep under the rubble, tap, tap, tap. A tiny sound. A phone case on pipe. Someone is alive down there.",
+     "emotion": "surprised",
+     "emote": "!"
+    },
+    {
+     "who": "ana",
+     "text": "Kai, the crews cannot hear anything over the engines. Can you?",
+     "emotion": "worried",
+     "emote": "?"
+    }
+   ],
+   "props": [
+    {
+     "kind": "crate",
+     "x": "farright"
+    }
+   ],
+   "transition": "diamond"
+  },
+  {
+   "label": "THE CHOICE",
+   "bg": "town",
+   "time": "storm",
+   "weather": "rain",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "ana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The only way to hear is to lean in, close to the machines, with no ear protection. A drill is over one hundred decibels. Your sharp ears would take ten times that.",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "Keep your hearing... or keep a stranger alive?",
+     "emotion": "scared",
+     "shot": "close"
+    },
+    {
+     "who": "kai",
+     "text": "Tell them to switch the engines off for thirty seconds. Please. I can hear someone.",
+     "emotion": "scared",
+     "emote": "!"
+    }
+   ],
+   "props": []
+  },
+  {
+   "label": "TWO SHORT, ONE LONG",
+   "bg": "town",
+   "time": "dawn",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "dad",
+     "slot": "left"
+    },
+    {
+     "id": "ana",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "The engines stop. Silence. You close your eyes. You listen. Tap, tap, tap. Then a whistle. Weak. Two short, one long.",
+     "emotion": "surprised",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "It is Dad's whistle. His old friend Mr. Kim is down there, and he learned it years ago. You point exactly. Four meters left. Under the beam.",
+     "emotion": "excited"
+    },
+    {
+     "who": "dad",
+     "text": "Kai! You found him! You heard him through all of that!",
+     "emotion": "proud",
+     "emote": "star"
+    },
+    {
+     "who": "narrator",
+     "text": "The crew digs. Mr. Kim climbs out alive. Your ears ring all night, a high thin whine. But in a week, it fades.",
+     "emotion": "relieved",
+     "shot": "wide"
+    }
+   ],
+   "props": [
+    {
+     "kind": "banner",
+     "x": "farright"
+    }
+   ],
+   "transition": "iris"
+  },
+  {
+   "label": "QUIET",
+   "bg": "farm",
+   "time": "sunset",
+   "weather": "petals",
+   "stage": [
+    {
+     "id": "kai",
+     "slot": "center"
+    },
+    {
+     "id": "dad",
+     "slot": "right"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "That evening, Dad sits on the porch with you. No words. He whistles, two short, one long. And you hear it, soft and warm, the way it should always sound.",
+     "emotion": "relieved",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Some sounds are worth the noise. Wear ear protection at loud places. Turn it down at the end of the day. Your ears get only one set.",
+     "emotion": "proud",
+     "shot": "close"
+    }
+   ],
+   "props": [
+    {
+     "kind": "lantern",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "label": "IS ANY OF THIS REAL",
+   "bg": "library",
+   "time": "day",
+   "weather": "sparkles",
+   "stage": [
+    {
+     "id": "lee",
+     "slot": "center"
+    }
+   ],
+   "beats": [
+    {
+     "who": "narrator",
+     "text": "Is any of this real? Human hearing runs from about twenty to twenty thousand hertz. Each ten decibels is ten times more sound energy, and long exposure above eighty-five can harm hearing.",
+     "emotion": "thinking",
+     "shot": "mid"
+    },
+    {
+     "who": "narrator",
+     "text": "Nobody hears ten times better, but a quiet room can feel eerily loud, because the brain turns its own volume up. So could your ears ever hear too much?",
+     "emotion": "thinking",
+     "shot": "close"
+    },
+    {
+     "who": "narrator",
+     "text": "What do you think? Tell us in the comments, and tell us which superpower we should do next. Hit like, and subscribe for more What Ifs.",
+     "emotion": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "books",
+     "x": "left"
+    }
+   ]
+  }
+ ],
+ "audience": "general"
+}

@@ -44,6 +44,14 @@ in `assets/cinema/<slug>/story.json`. Rules and workflow: `.claude/skills/techpo
 `.github/workflows/cinema.yml` posts the next unposted story on Saturdays (film live, Shorts scheduled
 one per day). Posted films are recorded under `cinema` in `data/history.json`.
 
+## Presenter videos (`src/presenter/`)
+
+Face-cam Shorts + long videos with the creator's own face and cloned voice (conspiracy, banned
+cartoons, cancelled shows, mysteries, anime / One Piece, movie recs, reviews). Run with
+`models/avatar/venv/Scripts/python` (F5-TTS + Wav2Lip live in `models/avatar/`, gitignored).
+Source material is only `assets/presenter/webcam_ref.mp4` (12 s, 720p) and `me.jpg`. Per-clip fixes
+live in `assets/presenter/presenter.json`. Full guide: `docs/presenter.md`. Tests: `tests/test_presenter.py`.
+
 ## Offline tools (no network, no API keys)
 
 Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube skill) routes to:

@@ -1,0 +1,24 @@
+{
+  "title": "Is Walt Disney Really Frozen?",
+  "format": "short",
+  "bg": "conspiracy",
+  "chip": "Conspiracy Check",
+  "beats": [
+    {"say": "People say Walt Disney is frozen in a secret vault under Disneyland. Waiting to come back.",
+     "card": {"kicker": "The theory", "big": "Frozen Walt?", "sub": "a cryo vault under the park"}},
+    {"say": "So let's check the records. Walt Disney died on December fifteenth, nineteen sixty six.",
+     "card": {"kicker": "Fact 1", "big": "15 Dec 1966", "sub": "Walt Disney dies in Los Angeles"}},
+    {"say": "Two days later, he was cremated. His ashes are at Forest Lawn cemetery in Glendale, California.",
+     "card": {"kicker": "Fact 2", "big": "Cremated", "sub": "Forest Lawn, Glendale"}},
+    {"say": "So where did the rumour come from? Just one month after he died, the first human was ever cryonically frozen. A man named James Bedford.",
+     "bg": "mystery",
+     "card": {"kicker": "Jan 1967", "big": "The first frozen man", "sub": "James Bedford, not Walt Disney"}},
+    {"say": "Same time. Famous name. A very quiet funeral. And the internet did the rest.",
+     "card": {"kicker": "Verdict", "big": "Myth", "sub": "busted by the records"}},
+    {"say": "Which conspiracy should I check next? Comment it."}
+  ],
+  "description": "Walt Disney died on 15 December 1966 and was cremated on 17 December 1966; his ashes are interred at Forest Lawn Memorial Park, Glendale. The first person cryonically preserved was James Bedford in January 1967, which is likely where the myth got its timing.",
+  "tags": ["walt disney", "conspiracy theory", "frozen walt disney", "myth busted", "disney facts", "cryonics"],
+  "sources": ["https://en.wikipedia.org/wiki/Walt_Disney", "https://en.wikipedia.org/wiki/James_Bedford"],
+  "pinned_comment": "Drop the next conspiracy you want checked 👇"
+}

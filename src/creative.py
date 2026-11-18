@@ -22,7 +22,7 @@ XFADE_TRANSITIONS = {"wipe": "wipeleft", "zoom": "zoomin", "iris": "circleopen",
                      "diamond": "diagtl", "rect": "rectcrop"}
 TRANSITIONS = ("cut", "fade-in", "dip", "slide-left", "slide-right", "dissolve", *XFADE_TRANSITIONS)
 EDIT_DEFAULTS = {"zoom_amount": .04, "fade_every": 3, "transition_cycle": [], "transition_seconds": .18,
-                 "camera_curve": "linear"}
+                 "camera_curve": "ease"}
 CAPTION_DEFAULTS = {"theme": 0, "max_words": 3, "max_chars": 14, "width": 860, "y": 1380,
                     "font_name": "", "accent_hex": "", "entrance": 0, "pattern": "outline",
                     "layout": "center", "casing": "upper", "headline_style": "filled", "headline_seconds": 2.4}
