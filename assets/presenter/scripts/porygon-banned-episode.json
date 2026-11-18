@@ -1,0 +1,23 @@
+{
+  "title": "The Pokémon Episode That Sent 685 Kids to Hospital",
+  "format": "short",
+  "bg": "banned",
+  "chip": "Banned Episode",
+  "beats": [
+    {"say": "This Pokémon episode put six hundred and eighty five kids in hospital. In one night.",
+     "card": {"kicker": "Japan · 16 Dec 1997", "big": "685 kids", "sub": "taken to hospital after one episode"}},
+    {"say": "It was called Electric Soldier Porygon. Pikachu stops a missile with a Thunderbolt, and the screen flashes red and blue, about twelve times a second.",
+     "card": {"kicker": "The scene", "big": "12 flashes / sec", "sub": "red and blue strobe for about 4 seconds"}},
+    {"say": "Kids across Japan got dizzy, had blurred vision, and some had seizures. Ambulances everywhere.",
+     "bg": "conspiracy"},
+    {"say": "The show went off air for four months. And that episode? Never shown again. Anywhere.",
+     "card": {"kicker": "After", "big": "Never aired again", "sub": "Pokémon paused for 4 months"}},
+    {"say": "But here's the twist. Pikachu fired the attack. Yet Porygon took the blame, and it has barely appeared in the anime ever since.",
+     "card": {"kicker": "The twist", "big": "Porygon took the blame"}},
+    {"say": "Would you have kept watching? Tell me below, and follow for more banned episodes."}
+  ],
+  "description": "On 16 December 1997, Pokémon episode 38 'Electric Soldier Porygon' aired in Japan. A strobing red-blue effect sent 685 viewers, mostly children, to hospital. The show paused for four months and the episode was never broadcast again.",
+  "tags": ["pokemon", "banned episode", "porygon", "electric soldier porygon", "banned cartoons", "anime history"],
+  "sources": ["https://en.wikipedia.org/wiki/Denn%C5%8D_Senshi_Porygon"],
+  "pinned_comment": "Which banned episode should I cover next?"
+}

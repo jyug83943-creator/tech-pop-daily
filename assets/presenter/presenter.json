@@ -1,0 +1,7 @@
+{
+ "_note": "Per-recording cleanup for webcam_ref.mp4 (frame numbers at 25 fps, coordinates in the 1280x720 source). 'keep' = stretches used for lip-sync (skips the camera settling at the start and the hand over the face at ~6.2-7.7 s). 'exclude' removes the wall clock behind the head.",
+ "keep": [[20, 152], [196, 299]],
+ "exclude": [
+  {"circle": [810, 217, 62], "pad": 10, "diff": 24}
+ ]
+}
