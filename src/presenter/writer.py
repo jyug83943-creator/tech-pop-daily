@@ -13,6 +13,7 @@ import argparse
 import json
 from pathlib import Path
 
+from src import shorts_playbook
 from src.common import ASSETS, load_config, log, slugify
 from src.presenter.sets import STYLES
 
@@ -68,13 +69,18 @@ SCHEMA = {
 }
 
 
-def _prompt(niche: str, topic: str | None, long: bool, notes: str, avoid: list[str]) -> str:
+def _prompt(niche: str, topic: str | None, long: bool, notes: str, avoid: list[str],
+            outcome: dict | None = None) -> str:
     n = NICHES[niche]
     sets = ", ".join(STYLES)
+    outcome = outcome or shorts_playbook.viewer_outcome(f"{niche}|{topic or ''}")
     if long:
         size = ("LONG-FORM video, 6 to 10 minutes: 900 to 1500 spoken words in 25 to 45 beats. Structure: "
-                "cold-open hook (what is at stake), a promise of what the viewer will get, then chapters. "
+                "cold-open hook (what is at stake for the viewer), a promise of the outcome the viewer will "
+                "walk away with, then chapters. Open with an OLD WAY vs NEW WAY contrast when the topic allows "
+                "(what most people think or do, then what actually works or is true). "
                 "Every 60 to 90 seconds open a new question or a 'but' turn so viewers keep watching. "
+                "Each chapter ends on what the viewer gains from it. "
                 "End with a clear payoff, then one line asking for a comment and subscribe.")
     else:
         size = ("YOUTUBE SHORT, 35 to 55 seconds: 90 to 140 spoken words in 5 to 7 beats. Beat 1 is the hook: "
@@ -87,6 +93,9 @@ Format: {size}
 
 Write like a person talking: short sentences, contractions, numbers spoken as words in "say"
 (e.g. "nineteen ninety seven") but as digits on cards. One idea per beat.
+{shorts_playbook.outcome_block(outcome)}
+  For entertainment niches the outcome can also be the feeling the viewer leaves with (finally knowing
+  the truth, being the friend who knows the real story), as long as it maps to the outcome above.
 
 HARD RULES
 - Only state facts that are in the public record and that you are confident of. If unsure, leave it out.
@@ -115,7 +124,10 @@ def write(niche: str, topic: str | None = None, long: bool = False, notes: str =
             avoid.append(json.loads(p.read_text(encoding="utf-8"))["title"])
         except Exception:  # noqa: BLE001
             pass
-    data = gemini_json(_prompt(niche, topic, long, notes, avoid), SCHEMA, load_config(), temperature=0.8, timeout=120)
+    outcome = shorts_playbook.viewer_outcome(f"{niche}|{topic or len(avoid)}")
+    data = gemini_json(_prompt(niche, topic, long, notes, avoid, outcome), SCHEMA, load_config(),
+                       temperature=0.8, timeout=120)
+    data["viewer_outcome"] = outcome["name"]
     n = NICHES[niche]
     for b in data["beats"]:
         if b.get("bg") not in STYLES:

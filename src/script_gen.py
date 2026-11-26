@@ -514,6 +514,7 @@ def _write_from_article(cfg, article, category, fmt, teaser, direction, feedback
     margin = min(5, max(0, (hi - lo - 8) // 2))
     target_lo, target_hi = lo + margin, hi - margin
     hook = shorts_playbook.hook_mechanism(f"{article['title']}|{fmt['name']}", cfg.get("_hook_weights"))
+    outcome = shorts_playbook.viewer_outcome(article['title'], cfg.get("_outcome_weights"))
     series = cfg.get("content_strategy", {}).get("series", "technology history")
     humor_rule = ("Include exactly one short, original, topic-specific joke or playful aside. "
                   "Mark that sentence kind=humor. Prefer wordplay or an obviously subjective reaction. "
@@ -594,7 +595,9 @@ Writing rules:
   "onscreen": usually an empty string. For EXACTLY 2 or 3 of the strongest sentences, provide a 2-5 word knowledge card (max 32 characters) containing its key number, contrast, mechanism, or takeaway. It must add learning value, not repeat the headline.
 - "label": an ALL-CAPS on-screen headline of 2-4 words (max 22 characters), e.g. "NEW CHIP LEAK".
 {shorts_playbook.prompt_block(hook)}
+{shorts_playbook.outcome_block(outcome)}
 {copyedit.prompt_block()}
+{_storytelling_rules(cfg)}
 - "tags": 8-12 lowercase search tags.
 - "discussion_question": one specific, friendly choice or redesign question about this story, ending in a question mark. No invented release dates or promises about another part.
 {extra_rules}
@@ -607,6 +610,7 @@ SOURCE:
     result = gemini_json(prompt, SCRIPT_SCHEMA, cfg, temperature=0.65)
     if isinstance(result, dict):
         result["hook_type"] = hook["name"]
+        result["viewer_outcome"] = outcome["name"]
     return result
 
 
@@ -617,6 +621,12 @@ def _normalize(s: dict, cfg: dict | None = None) -> dict:
         for x in s.get("sentences", []) if clean_sentence(x.get("text", ""))
     ]
     return shorts_playbook.choose_title(s, (cfg or {}).get("_title_weights"))
+
+
+def _storytelling_rules(cfg):
+    """Shared editorial direction for writing and revising, within existing fact gates."""
+    return chr(10).join(f"- {rule}" for rule in
+                       cfg.get("content_strategy", {}).get("storytelling_rules", []))
 
 
 def _edit_prompt(cfg, article, draft, misses):
@@ -645,6 +655,7 @@ Edit like this:
 - Keep the visual query for any sentence you did not change.
 
 {copyedit.prompt_block()}
+{_storytelling_rules(cfg)}
 SOURCE:
 \"\"\"{article['text']}\"\"\""""
 
@@ -670,7 +681,7 @@ def _editor_pass(cfg, art, draft, score, misses):
         problems = validate_script(edited, cfg, art["text"])
         new_score, _ = quality_score(edited)
         if not problems and new_score > score:
-            for key in ("topic", "product", "hook_type"):
+            for key in ("topic", "product", "hook_type", "viewer_outcome"):
                 edited.setdefault(key, draft.get(key, ""))
             if not edited.get("title_alternatives"):
                 # Editor returned no variants: keep the draft's, if they still fit the edited narration.
@@ -746,6 +757,7 @@ def _try_write(cfg, art, category, fmt, teaser):
 def online_script_for(cfg, history, offset):
     cfg["_hook_weights"] = learn.weights(history, "hook_type")
     cfg["_title_weights"] = learn.weights(history, "title_style")
+    cfg["_outcome_weights"] = learn.weights(history, "viewer_outcome")
     category, fmt = pick_category_and_format(cfg, history, offset)
     log(f"Category: {category['name']} ({category.get('kind', 'wiki')}) | Format: {fmt['name']}")
     used = used_topics(history)

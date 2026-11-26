@@ -30,6 +30,14 @@ content_strategy:
   follow_message: "Follow for the hidden history of everyday tech."
   minimum_quality_score: 80
   editor_pass: true  # second Gemini pass sharpens valid drafts; kept only if claims stay source-backed and score rises
+  reference_channel: "https://www.youtube.com/@PlainPaisa"
+  storytelling_rules:
+    - "Open with a familiar object and one concrete question; show what the answer changes for an everyday user."
+    - "Follow cause and effect: setup, first guess, source-backed complication, explanation, specific payoff. Use only the beats that fit the word budget."
+    - "Answer smaller questions along the way. Reserve the main reframe for the payoff without hiding facts needed to understand the explanation."
+    - "Use a recurring object or clearly hypothetical everyday example to make an abstract mechanism visible. Never present fictional people, dialogue or outcomes as evidence."
+    - "Use counterfactuals only when supported by the source; state assumptions and uncertainty, and never turn a scenario into a prediction."
+    - "Keep Tech Pop Daily's own words, technology focus and device-specific humor. Treat the reference as craft guidance, not a source of factual claims."
   series_tag: "TECH CURIOSITIES"
   formats: ["the twist", "myth versus reality", "tiny timeline", "hidden reason", "then versus now", "surprising tech origin", "explain it simply", "example first"]
   priority_angles:
@@ -192,13 +200,14 @@ affiliate:
 # ── Visual sources, tried in this order for every scene ──
 visuals:
   fullscreen: true  # full-bleed 9:16 visuals for every new render
-  order: ["library", "commons_video", "commons", "pexels_video", "pexels_photo", "pixabay_video", "pixabay_photo", "unsplash", "wiki_article"]
+  order: ["library", "commons_video", "commons", "openverse", "pexels_video", "pexels_photo", "pixabay_video", "pixabay_photo", "unsplash", "wiki_article"]
   documentary_layout: true
   animated_edit: true  # automatic push/pull, fade rhythm, focus effect and one reveal accent
   min_real_media_ratio: 0.85
   min_unique_media_ratio: 0.70
   show_end_logo: false
   # keys: PEXELS_API_KEY, UNSPLASH_ACCESS_KEY, PIXABAY_API_KEY (optional; add pixabay_video / pixabay_photo to `order` to use). Wikimedia Commons needs none.
+  # openverse: CC0 / PD / CC BY / CC BY-SA photos (no NC, no ND), keyless; OPENVERSE_CLIENT_ID + OPENVERSE_CLIENT_SECRET raise the rate limit.
 
 # When the online writer fails, post a hand-written evergreen tech fact (true) or skip the slot.
 fallback:

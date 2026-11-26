@@ -13,7 +13,11 @@ MP4, a cover still, a contact sheet and a metadata JSON for review.
 
 Looks: "world" (default) is the cartoon kit's inked 3D world (assets/cartoon-kit/film3d: three.js sets, toon
 materials, ink + lens + grade passes, beat-driven camera); "flat" is the painted 2D stage (assets/cartoon-kit/film).
-Both share staging, acting, captions and cards through film/stage.js.
+Both share staging, acting, captions and cards through film/stage.js. "explainer" is the flat stage under a
+muted warm grade with a narrated, data-backed layer (film/explainer.js): place/date cards, era badges, a
+SPECULATION tag, myth-check verdict stamps, big-number cards and question/answer cards. Stories with
+`"format": "explainer"` pick it by default; they are narrator-only, cite `sources` and end on THE ANSWER.
+See docs/plainpaisa-direction.md for the storytelling recipe.
 """
 import argparse
 import datetime as dt
@@ -34,9 +38,25 @@ from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, ru
 
 FPS = 30
 KIT = ASSETS / "cartoon-kit"
-ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js", "stage.js")
-LOOKS = ("world", "flat")
+ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js", "stage.js", "explainer.js")
+LOOKS = ("world", "flat", "explainer")
 DEFAULT_LOOK = "world"
+# explainer format (narrated, source-backed what-if / myth-check stories in the PlainPaisa-inspired style)
+TAGS = ("SPECULATION", "THOUGHT EXPERIMENT", "ESTIMATE", "DEBATED")
+VERDICTS = ("TRUE", "MOSTLY TRUE", "HALF TRUE", "MOSTLY FALSE", "FALSE")
+EXPLAINER_SERIES = "TECH POP EXPLAINS"
+EXPLAINER_CTA = "TELL US IN THE COMMENTS"
+EXPLAINER_NOTE = ("Education only. Facts come from the sources below; estimates and speculation are labelled on screen. "
+                  "Real people are shown as illustrations and are not quoted.")
+
+
+def is_explainer(story):
+    return story.get("format") == "explainer"
+
+
+def look_for(story, asked=None):
+    """The look to render: the one asked for on the command line, else the story's own, else by format."""
+    return asked or story.get("look") or ("explainer" if is_explainer(story) else DEFAULT_LOOK)
 
 
 def engine_sources(look=DEFAULT_LOOK):
@@ -52,6 +72,7 @@ def engine_sources(look=DEFAULT_LOOK):
     return files
 STORIES = ASSETS / "stories"
 GENERATED = ROOT / "data" / "stories"
+EXPLAINERS = ASSETS / "explainers"  # loaded by name, kept out of --next/--all so the weekly tale job never posts them
 EMOTIONS = ("neutral", "happy", "proud", "sad", "worried", "angry", "surprised", "laugh",
             "thinking", "excited", "scared", "relieved")
 SLOTS = ("farleft", "left", "center", "right", "farright")
@@ -121,8 +142,21 @@ def validate(story):
     scenes = story.get("scenes") or []
     if len(scenes) < 3:
         errors.append("a story needs at least 3 scenes (setup, trouble, resolution)")
+    if story.get("look") not in (None, *LOOKS):
+        errors.append(f"look must be one of {', '.join(LOOKS)}")
+    if is_explainer(story):
+        sources = story.get("sources") or []
+        if not sources or any(not str(x.get("url", "")).startswith("http") or not x.get("title") for x in sources):
+            errors.append("an explainer needs sources, each with a title and an http(s) url")
+        if any(b.get("who") != "narrator" for s in scenes for b in s.get("beats") or []):
+            errors.append("an explainer is narrator-only: real people appear as illustrations and are never quoted")
     for i, s in enumerate(scenes):
         where = f"scene {i + 1}"
+        if s.get("tag") not in (None, *TAGS):
+            errors.append(f"{where}: tag must be one of {', '.join(TAGS)}")
+        for field, limit in (("place", 40), ("era", 10), ("era_sub", 24)):
+            if s.get(field) is not None and not (isinstance(s[field], str) and 0 < len(s[field]) <= limit):
+                errors.append(f"{where}: {field} must be text of at most {limit} characters")
         for field, allowed in (("bg", BACKGROUNDS), ("time", TIMES), ("weather", WEATHER), ("transition", TRANSITIONS)):
             if field in s and s[field] not in allowed:
                 errors.append(f"{where}: {field} must be one of {', '.join(allowed)}")
@@ -160,6 +194,12 @@ def validate(story):
             for cid, mood in (b.get("react") or {}).items():
                 if cid not in on or mood not in EMOTIONS:
                     errors.append(f"{tag}: bad reaction {cid}={mood}")
+            if b.get("verdict") not in (None, *VERDICTS):
+                errors.append(f"{tag}: verdict must be one of {', '.join(VERDICTS)}")
+            stat = b.get("stat")
+            if stat is not None and not (isinstance(stat, dict) and isinstance(stat.get("value"), str)
+                                         and 0 < len(stat["value"]) <= 10 and len(stat.get("label", "")) <= 40):
+                errors.append(f"{tag}: stat must be {{value: up to 10 characters, label: up to 40}}")
             try:
                 for cid, target in moves_of(b).items():
                     if cid not in on or target not in (*SLOTS, "off"):
@@ -250,7 +290,7 @@ def repair(story):
 def load_story(path):
     path = Path(path)
     if not path.exists():
-        for folder in (STORIES, GENERATED):
+        for folder in (STORIES, GENERATED, EXPLAINERS):
             if (folder / f"{path.stem}.json").exists():
                 path = folder / f"{path.stem}.json"
                 break
@@ -539,9 +579,14 @@ def speak(text, who, story, work, tag):
     return _pitch(audio, sr, v["pitch"], work, tag), sr
 
 
+def _ending_line(story):
+    """What the narrator says over the closing card: the answer for an explainer, the moral for a tale."""
+    return ("So, the answer. " if is_explainer(story) else "The moral of the story. ") + story["moral"]
+
+
 def _signature(story):
     keep = {"cast": {k: [c.get("voice"), c.get("speed"), c.get("pitch")] for k, c in story["cast"].items()},
-            "narrator": story.get("narrator"), "lines": [story["title"], story["moral"]] +
+            "narrator": story.get("narrator"), "lines": [story["title"], _ending_line(story)] +
             [(b["who"], b["text"]) for s in story["scenes"] for b in s["beats"]]}
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 
@@ -559,7 +604,7 @@ def record_voices(story, work):
     for i, s in enumerate(story["scenes"]):
         for j, b in enumerate(s["beats"]):
             lines.append((f"s{i}b{j}", b["who"], b["text"]))
-    lines.append(("moral", "narrator", "The moral of the story. " + story["moral"]))
+    lines.append(("moral", "narrator", _ending_line(story)))
     files, durations = {}, {}
     for key, who, text in lines:
         log(f"Recording {who}: {text[:48]}")
@@ -628,17 +673,22 @@ def build_timeline(story, voices):
             at, to = positions[n][k]
             item = {"a": ba, "b": bb, "who": bt["who"], "text": bt["text"], "emotion": bt.get("emotion", "neutral"),
                     "words": _words(bt["text"], va, vb), "at": at, "to": to}
-            for opt in ("emote", "shot", "pose", "react", "emote_who"):
+            for opt in ("emote", "shot", "pose", "react", "emote_who", "verdict", "stat"):
                 if bt.get(opt):
                     item[opt] = bt[opt]
             beats.append(item)
-        spec_scenes.append({"a": a, "b": b, "label": sc["scene"].get("label", ""), "bg": sc["scene"].get("bg", "meadow"),
-                            "time": sc["scene"].get("time", "day"), "weather": sc["scene"].get("weather", "none"),
-                            "transition": sc["scene"].get("transition", TRANSITIONS[n % len(TRANSITIONS)]),
-                            "props": sc["scene"].get("props", []), "stage": stage, "beats": beats})
+        scene = {"a": a, "b": b, "label": sc["scene"].get("label", ""), "bg": sc["scene"].get("bg", "meadow"),
+                 "time": sc["scene"].get("time", "day"), "weather": sc["scene"].get("weather", "none"),
+                 "transition": sc["scene"].get("transition", TRANSITIONS[n % len(TRANSITIONS)]),
+                 "props": sc["scene"].get("props", []), "stage": stage, "beats": beats}
+        scene.update({k: sc["scene"][k] for k in ("place", "era", "era_sub", "tag") if sc["scene"].get(k)})
+        spec_scenes.append(scene)
+    explainer = is_explainer(story)
     spec = {"frames": frames, "fps": FPS,
-            "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"], "series": SERIES},
-            "moral": {"a": f(moral_start - .2), "b": frames, "label": "THE MORAL", "text": story["moral"], "cta": CTA},
+            "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"],
+                      "series": story.get("series") or (EXPLAINER_SERIES if explainer else SERIES)},
+            "moral": {"a": f(moral_start - .2), "b": frames, "label": "THE ANSWER" if explainer else "THE MORAL",
+                      "text": story["moral"], "cta": story.get("cta") or (EXPLAINER_CTA if explainer else CTA)},
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
@@ -706,6 +756,13 @@ def effects(spec, total):
                 _place(sfx, _tone(110, .4, 5, kind="sq"), at)
             elif e == "zzz":
                 _place(sfx, _tone(260, 1.0, 2.5, sweep=-90), at)
+            if b.get("stat"):  # soft two-note ping as the number card rises
+                phrase([1047, 1568], at, .08, 8)
+            if b.get("verdict"):  # stamp thud as the verdict lands near the end of the line
+                words = b.get("words") or []
+                hit = words[max(0, len(words) - 3)]["a"] / FPS if words else at
+                t = np.arange(round(.3 * SR)) / SR
+                _place(sfx, _tone(85, .3, 11) * 1.3 +(rng.normal(0, .25, len(t)) * np.exp(-t * 30)).astype(np.float32), hit)
         if sc["weather"] == "rain":
             a, b = sc["a"] / FPS, sc["b"] / FPS
             k = round((b - a) * SR)
@@ -845,11 +902,30 @@ def stills(spec, work, look=DEFAULT_LOOK, workers=None):
 
 
 # ───────────────────────── metadata ─────────────────────────
+def explainer_metadata(story, spec, total, chapters, acts):
+    """Title, description and tags in the explainer layout: question title, chapters, key numbers, sources."""
+    numbers = [f"{b['stat']['value']} {b['stat'].get('label', '').lower()}".strip()
+               for sc in spec["scenes"] for b in sc["beats"] if b.get("stat")]
+    sources = [f"{x['title']}: {x['url']}" for x in story["sources"]]
+    tags = [t.strip() for t in story.get("theme", "").split(",") if t.strip()] + \
+        ["tech history", "what if", "explained", "myth check", "animated explainer"]
+    question = story.get("question") or "What do you think? Tell us in the comments."
+    description = "\n\n".join(part for part in (
+        story["logline"], "CHAPTERS\n" + "\n".join(chapters),
+        "KEY NUMBERS\n" + "\n".join(numbers) if numbers else "", "SOURCES\n" + "\n".join(sources),
+        f"{question}\n\n{EXPLAINER_NOTE}\n{DISCLOSURE.replace('Original story. ', '')}", "#techhistory #explained #whatif") if part)
+    return {"title": story["title"][:100], "description": description, "tags": tags[:12], "moral": story["moral"],
+            "seconds": round(total, 1), "acts": acts, "ai_disclosure": DISCLOSURE, "pinned_comment": question,
+            "sources": story["sources"]}
+
+
 def metadata(story, spec, total):
     chapters, acts = ["0:00 Intro"], []
     for sc in spec["scenes"]:
         chapters.append(f"{int(sc['a'] / FPS // 60)}:{int(sc['a'] / FPS % 60):02d} {sc['label'].title()}")
         acts.append(sc["label"])
+    if is_explainer(story):
+        return explainer_metadata(story, spec, total, chapters, acts)
     cast = ", ".join(c["name"] for c in story["cast"].values())
     kids = story.get("audience", "kids") == "kids"  # "general" stories skip the kids tags
     tags = ["cartoon", "animated story", *(["story for kids"] if kids else ["what if"]), "moral story",
@@ -882,6 +958,7 @@ def open_loop_notes(spec, total):
 def produce(story, work, still_only=False, long_form=False, workers=None, look=DEFAULT_LOOK):
     voices = record_voices(story, work)
     spec, clips, total = build_timeline(story, voices)
+    spec["look"] = look  # the flat engine switches to the explainer grade and cards on this
     retention = open_loop_notes(spec, total)
     for note in retention:
         log(f"  retention tip: {note}")
@@ -1003,7 +1080,8 @@ def main():
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--all", action="store_true", help="render every story in assets/stories and data/stories")
     parser.add_argument("--long", action="store_true", help="allow films over the 3-minute Shorts limit")
-    parser.add_argument("--look", choices=LOOKS, default=DEFAULT_LOOK, help="world = inked 3D world (default), flat = 2D stage")
+    parser.add_argument("--look", choices=LOOKS, help="world = inked 3D world (default), flat = 2D stage, "
+                        "explainer = muted 2D stage with data cards (default for format: explainer stories)")
     parser.add_argument("--workers", type=int, help=f"parallel browser renderers (default {default_workers()})")
     args = parser.parse_args()
     if args.list:
@@ -1041,7 +1119,7 @@ def main():
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
         long_form = args.long or args.upload or story.get("length") == "long"
-        result, meta = produce(story, work, args.stills, long_form, args.workers, args.look)
+        result, meta = produce(story, work, args.stills, long_form, args.workers, look_for(story, args.look))
         log(str(result))
         if not meta:
             continue

@@ -5,9 +5,11 @@ import * as T from './toon.js';
 import { M } from './motion.js';
 import { drawProp } from './props.js';
 import * as S from './stage.js';
+import * as X from './explainer.js';
 import { W, H, GY, INK, clamp, lerp, rnd, mix, SLOT, segmentAt, beatAt, speakerX, actorStates, cardFor, headY, emote, weather, cover, overlays } from './stage.js';
 
 const spec = await (await fetch('./spec.json')).json();
+const EXPLAINER = spec.look === 'explainer'; // muted grade + information cards instead of the storybook overlays
 await Promise.all(['800 40px FilmBold', '600 40px FilmSemi', '40px FilmTitle'].map(f => document.fonts.load(f)));
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 S.init(spec, g, T);
@@ -239,6 +241,7 @@ function drawWorld(seg, f) {
   propsLayer(sc, f, 'front');
   g.restore();
   weather(sc.weather, f); grade(sc.time || 'day');
+  if (EXPLAINER) X.grade(g);
 }
 
 window.renderFrame = (f) => {
@@ -252,7 +255,7 @@ window.renderFrame = (f) => {
   }
   drawWorld(seg, f);
   if (incoming) cover(seg.sc.transition || 'fade', clamp((f - seg.a) / transitionFrames), g.createPattern(outgoing, 'no-repeat'));
-  overlays(seg, f);
+  if (EXPLAINER) X.overlays(g, spec, seg, f); else overlays(seg, f);
   return true;
 };
 window.renderFrame(0); window.ready = true;

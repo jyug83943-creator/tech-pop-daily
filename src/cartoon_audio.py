@@ -9,7 +9,33 @@ import soundfile as sf
 from .common import ASSETS, run
 
 
-def build_mix(voice, music, total, work, transitions=None):
+def _peak(clip, level):
+    top = float(np.abs(clip).max()) if len(clip) else 0.0
+    return clip * (level / top) if top > 0 else clip
+
+
+def _real_cue(i, last_reveal, style):
+    """Real recordings from assets/sfx (python -m src.sfx_library); None keeps the synthesized cue."""
+    from . import sfx_library
+    whoosh = sfx_library.pick("whoosh", i, max_s=.6)
+    if whoosh is None:
+        return None
+    layers = [_peak(whoosh, .45)]
+    if last_reveal:
+        chime = sfx_library.pick("chime", i, max_s=1.2)
+        if chime is not None:
+            layers.append(_peak(chime, .22))
+    if style in ("flash", "iris", "pixelize", "zoom"):
+        hit = sfx_library.pick("impact", i, max_s=.8)
+        if hit is not None:
+            layers.append(_peak(hit, .32))
+    out = np.zeros(max(len(x) for x in layers), np.float32)
+    for x in layers:
+        out[:len(x)] += x
+    return out
+
+
+def build_mix(voice, music, total, work, transitions=None, real_sfx=True):
     sr = 48000
     size = round(total * sr)
     rng = np.random.default_rng(196911)
@@ -18,6 +44,12 @@ def build_mix(voice, music, total, work, transitions=None):
         if not i:
             continue
         start = max(0, round((sentence["start"] - .06) * sr))
+        style = transitions[i] if transitions and i < len(transitions) else None
+        real = _real_cue(i, i == len(voice["sentences"]) - 2, style) if real_sfx else None
+        if real is not None:
+            end = min(size, start + len(real))
+            sfx[start:end] += real[:end-start]
+            continue
         length = round(.32 * sr)
         t = np.arange(length) / sr
         noise = rng.normal(0, .15, length)

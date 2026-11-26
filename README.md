@@ -1,5 +1,11 @@
 # Tech Pop Daily – hidden history of everyday tech
 
+PlainPaisa is the requested storytelling reference for original technology
+explainers: concrete questions, everyday consequences, visible mechanisms and
+earned payoffs. See [the reference and production direction](docs/plainpaisa-direction.md)
+and [long-video concepts with standalone Short angles](assets/plainpaisa_concepts.json).
+The automatic writer and editor use `content_strategy.storytelling_rules`.
+
 Every new render uses the shared creative package by default: full-screen 9:16
 imagery, animated host/props, captions, image/camera motion, transitions, visual
 effects and narration-timed sound. Both the normal pipeline and storyboards use

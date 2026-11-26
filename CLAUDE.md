@@ -30,11 +30,30 @@ upload refresh token does not have.
 - `upload.py`: title without `#shorts`, at most 3 hashtags within 60 characters (broad `#shorts`, one niche topic tag, the series tag from `extra_hashtags`), `pinned_comment` saved in the output JSON
 - Titles: the writer also returns `title_variants` (curiosity gap / high stakes / contrarian). `shorts_playbook.choose_title` keeps the main title when it passes length + grounding (no number the narration doesn't say). Other valid titles go to `title_alternatives` in the output JSON for manual A/B tests. `title_style` is recorded in history
 - Tags: `keyword_tiers` (long_tail / niche / head / branded; head from `upload.head_tags`) and `tag_list` (500-character YouTube budget, quotes counted) replace the flat tag list; the cluster is saved as `keyword_cluster`
+- Viewer outcome: every Short and presenter video (short and `--long`) is framed around ONE of six viewer outcomes (`shorts_playbook.VIEWER_OUTCOMES`: make money, save money, save time, reduce effort, earn status, mitigate risk). The hook and title promise that outcome, plus one "why this matters to you" line; each outcome has a guard so it never adds facts, promises or advice. Stable pick per topic, tilted by `learn.weights(history, "viewer_outcome")`; recorded in history. Presenter long videos also open OLD WAY vs NEW WAY and end each chapter on the viewer's gain
 - Multipart: every part except the last must end on an open question (`ending_is_cliffhanger`). `episodes.build_series` retries once, then falls back to the standalone. `predict` gives a tip, never a block, so a published series can't stall
 - Title learning: `choose_title` makes a stable weighted pick among the valid titles. The main title has weight 2, each variant 1, both multiplied by `learn.weights(history, "title_style")` (`cfg["_title_weights"]`). Variants must win sometimes, or no style data builds up
 - Measurement: `src/analytics.py` fills blank `metrics.csv` snapshot rows from the YouTube Analytics API. It uses its own read-only token (`get_refresh_token.py --analytics`, secrets `YT_ANALYTICS_*`) and waits until a window's days are final. Hand-typed Studio values are kept; refused or missing metrics stay blank. "Stayed to watch" is Studio-only. `.github/workflows/performance.yml` runs `src.performance` daily
 - Long-form: `cinema.retention_notes` (part cliffhangers + `open_loop_gaps`, a new question or "but" turn at least every 90 s) is appended to `beats.md`; `film.open_loop_notes` is logged and saved as `retention_notes` in the film JSON
 - `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
+
+## Openverse, real SFX, earshot
+
+- `src/openverse.py`: client for the Openverse API (WordPress/openverse). Keyless; `OPENVERSE_CLIENT_ID` +
+  `OPENVERSE_CLIENT_SECRET` raise the rate limit. Anonymous `page_size` max is 20 (above that: 401).
+- `visuals.openverse_photo` (provider `openverse` in `visuals.order`): CC0 / PDM / CC BY / CC BY-SA only (no NC, no ND,
+  no mature), Wikimedia excluded (the `commons` provider covers it). Tags are loose, so the title must carry a query word.
+  Flickr throttles bursts with 403; the Openverse `/thumb/?full_size=true` proxy is the fallback.
+- `python -m src.sfx_library [--kinds whoosh,pop] [--register]`: `assets/sfx/openverse/` holds CC0 / PDM recordings
+  found through Openverse (Freesound), `assets/sfx/earshot/` holds fallback takes rendered by earshot. Both carry a
+  real-sfx `catalog.json` and `CREDITS.md`. `--register` adds them to `.claude/skills/real-sfx/config.json` (main /
+  extra tier) and rebuilds the skill's index.
+- `cartoon_audio.build_mix` uses real whoosh / chime / impact from that library (`sfx_library.pick`) and falls back to
+  the synthesized cues when it is empty; `cartoon.real_sfx: false` forces the synth.
+- Skills: `/real-sfx` (Clipwing, sound-design a finished MP4 from the library), `/real-sound` and `/earshot`
+  (Leonxlnx/earshot). Upstream clones: `vendor/clipwing-skills/`, `vendor/earshot/` (gitignored). earshot is installed
+  with `pip install -e vendor/earshot` (base only; the 2 GB listening models come with `earshot[listen]`). Run it as
+  `python -m earshot`, the `earshot.exe` script dir is not on PATH.
 
 ## Cinema films (`src/cinema.py`)
 
@@ -44,7 +63,9 @@ in `assets/cinema/<slug>/story.json`. Rules and workflow: `.claude/skills/techpo
 `.github/workflows/cinema.yml` posts the next unposted story on Saturdays (film live, Shorts scheduled
 one per day). Posted films are recorded under `cinema` in `data/history.json`.
 
-## Presenter videos (`src/presenter/`)
+## Presenter videos (`src/presenter/`) — DISABLED
+
+Owner asked to stop making videos with their face (2026-11-26). Do not run this module or plan presenter content. No workflow calls it; it stays manual-only and unused. Info below is kept for reference.
 
 Face-cam Shorts + long videos with the creator's own face and cloned voice (conspiracy, banned
 cartoons, cancelled shows, mysteries, anime / One Piece, movie recs, reviews). Run with
@@ -64,3 +85,4 @@ Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube 
 - Main and queue posting both check media coverage, uniqueness and source credits. Recorded failed reviews block publishing.
 - Run `python -m unittest discover -s tests -v` before changing topic, media or upload retry behavior.
 - Cartoon films (Tech Pop Tales): `python -m src.film <story>` renders a fully animated original story (title card, acts, per-character voices, "THE MORAL" card). Cast can be people or `species` cat/fox/bear/rabbit/dog/mouse/owl/robot; scenes take `props`, `transition`, stage `enter: later`/`exit`; beats take `move`. `--stills` contact sheet, `--all` every story, `--long` lifts the 175 s Shorts cap, `--workers N` parallel browsers, `--generate "<lesson>"` writes a Gemini story (auto-repaired, errors fed back up to 3 tries). Engines: `--look world` (default) renders the cartoon kit's inked 3D world in `assets/cartoon-kit/film3d/main.js` (three.js sets for all 12 `bg`s, toon materials + paint.js textures, ink/DOF/grade passes, beat-driven camera); `--look flat` keeps the 2D stage in `assets/cartoon-kit/film/main.js`. Both share staging, acting, captions and cards via `film/stage.js` (critters.js, props.js draw the cards). `--upload` posts the film (16:9, AI disclosure on) and records it under `films` in history; `--next` picks the first unposted story. `.github/workflows/film.yml` posts the next one on Wednesdays.
+- Explainer films (PlainPaisa-inspired, `docs/plainpaisa-direction.md`): `python -m src.film <name>` on a story in `assets/explainers/` with `"format": "explainer"` renders `--look explainer` (flat stage + muted warm grade + `film/explainer.js` cards: scene `place`/`era`/`era_sub`/`tag`, beat `stat`/`verdict`, question title, THE ANSWER ending). Narrator-only and `sources` are enforced. `assets/explainers/` is not in `--next`/`--all`, so the Wednesday job never posts explainers. Tests: `tests/test_film_explainer.py`.

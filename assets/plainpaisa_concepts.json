@@ -1,0 +1,853 @@
+{
+  "reference_channel": "https://www.youtube.com/@PlainPaisa",
+  "created": "2026-11-21",
+  "channel": "Tech Pop Daily",
+  "status": "Original concept briefs; not verified narration or render-ready storyboards",
+  "reference_scope": "Question-led packaging and consequence-led storytelling; all concepts and visuals are original.",
+  "concepts": [
+    {
+      "id": "qr-code",
+      "status": "research_lead",
+      "topic": "QR code",
+      "long_video": {
+        "working_title": "Why Does a QR Code Have Three Eyes?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "Why do QR codes need those squares?",
+        "angle": "A familiar square becomes a design puzzle: capacity, fast detection, then widespread adoption.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Start on a clearly labelled schematic payment placard; zoom into a corner."
+          },
+          {
+            "order": 2,
+            "story_task": "Compare a one-dimensional barcode and two-dimensional grid."
+          },
+          {
+            "order": 3,
+            "story_task": "Animate a scanning frame looking for position markers."
+          },
+          {
+            "order": 4,
+            "story_task": "Reveal the documented design process and distinctive black-white ratio."
+          },
+          {
+            "order": 5,
+            "story_task": "Follow adoption from industrial labels to phone scanning."
+          },
+          {
+            "order": 6,
+            "story_task": "Return to the opening placard and identify what the corner pattern does."
+          }
+        ],
+        "payoff": "Return to the opening placard and identify what the corner pattern does.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "Why are the corner patterns squares?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "What does quick response actually mean?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why did DENSO let people use QR codes freely?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.qrcode.com/en/history/",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "gps-day-off",
+      "status": "research_lead",
+      "topic": "Global Positioning System",
+      "long_video": {
+        "working_title": "What If GPS Took a Day Off?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "What would break if GPS stopped working?",
+        "angle": "Follow a hypothetical delivery through positioning and timing dependencies; distinguish GPS from mobile data.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Open on an illustrative delivery pin that cannot update."
+          },
+          {
+            "order": 2,
+            "story_task": "Separate satellite positioning, maps and the data connection."
+          },
+          {
+            "order": 3,
+            "story_task": "Show signals travelling from several satellites to a receiver."
+          },
+          {
+            "order": 4,
+            "story_task": "Investigate timing uses with an authoritative source for each sector."
+          },
+          {
+            "order": 5,
+            "story_task": "Distinguish a local receiver fault from an assumed worldwide outage."
+          },
+          {
+            "order": 6,
+            "story_task": "Resolve which functions depend on GPS and which have alternatives."
+          }
+        ],
+        "payoff": "Resolve which functions depend on GPS and which have alternatives.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "Does GPS need mobile data?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "How does a receiver estimate position?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why is time part of the GPS story?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.gps.gov/",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "delete-button",
+      "status": "research_lead",
+      "topic": "Flash memory",
+      "long_video": {
+        "working_title": "Where Does a Deleted File Actually Go?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "What happens after you press delete?",
+        "angle": "Follow a fictional photo through file metadata, storage and device-specific deletion behavior.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Drop an illustrative photo into a trash icon."
+          },
+          {
+            "order": 2,
+            "story_task": "Separate the directory entry from stored content."
+          },
+          {
+            "order": 3,
+            "story_task": "Contrast relevant storage mechanisms without universal recovery promises."
+          },
+          {
+            "order": 4,
+            "story_task": "Investigate SSD discard and encryption using device documentation."
+          },
+          {
+            "order": 5,
+            "story_task": "Explain why deleting locally does not establish cloud-copy deletion."
+          },
+          {
+            "order": 6,
+            "story_task": "Return to the photo and state precisely what the button promised."
+          }
+        ],
+        "payoff": "Return to the photo and state precisely what the button promised.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "Does deleting a name erase every copy?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why do SSDs complicate the story?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why is emptying the trash a different operation?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "usb-shape",
+      "status": "research_lead",
+      "topic": "USB",
+      "long_video": {
+        "working_title": "Why Did USB Take So Long to Flip?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "Why was plugging in USB so annoying?",
+        "angle": "Turn the familiar connector joke into a story about compatibility, design constraints and changing standards.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Host tries a clearly schematic older connector twice."
+          },
+          {
+            "order": 2,
+            "story_task": "Identify the connector and standard separately."
+          },
+          {
+            "order": 3,
+            "story_task": "Use official design records for the documented constraints."
+          },
+          {
+            "order": 4,
+            "story_task": "Show the Type-C connector orientation mechanically."
+          },
+          {
+            "order": 5,
+            "story_task": "Separate supported data, display and power features by specification."
+          },
+          {
+            "order": 6,
+            "story_task": "Resolve the opening annoyance without claiming one cable does everything."
+          }
+        ],
+        "payoff": "Resolve the opening annoyance without claiming one cable does everything.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "Why is USB Type-C reversible?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Can one connector imply every capability?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why can similar cables behave differently?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.usb.org/documents",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "internet-address",
+      "status": "research_lead",
+      "topic": "Domain Name System",
+      "long_video": {
+        "working_title": "What If the Internet Forgot Every Name?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "What if websites forgot their own names?",
+        "angle": "Follow one browser request from a typed name to resolution, caching and failure.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "A fictional browser request meets an address book with blank entries."
+          },
+          {
+            "order": 2,
+            "story_task": "Separate the site name, address and hosting machine."
+          },
+          {
+            "order": 3,
+            "story_task": "Animate a simplified labelled resolver path."
+          },
+          {
+            "order": 4,
+            "story_task": "Introduce caching and its limits from technical sources."
+          },
+          {
+            "order": 5,
+            "story_task": "Contrast a single resolver failure with a hypothetical wider loss."
+          },
+          {
+            "order": 6,
+            "story_task": "Return to the browser and explain what was missing."
+          }
+        ],
+        "payoff": "Return to the browser and explain what was missing.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "What does DNS actually look up?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why can cached answers change an outage?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why is a domain different from a website?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.icann.org/resources/pages/what-2012-02-25-en",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "battery-clock",
+      "status": "research_lead",
+      "topic": "Lithium-ion battery",
+      "long_video": {
+        "working_title": "Why Your Battery Has a Second Clock",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "Why does battery life fade over time?",
+        "angle": "Follow an illustrative phone through a day and a year; distinguish charge level from capacity.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Put a charge gauge beside a separate capacity gauge."
+          },
+          {
+            "order": 2,
+            "story_task": "Visualize the basic ion movement as a schematic."
+          },
+          {
+            "order": 3,
+            "story_task": "Compare short-term discharge with long-term aging."
+          },
+          {
+            "order": 4,
+            "story_task": "Investigate degradation mechanisms and device operating limits."
+          },
+          {
+            "order": 5,
+            "story_task": "Test common claims against manufacturer guidance without universal tips."
+          },
+          {
+            "order": 6,
+            "story_task": "Return to the two gauges and answer why both can read differently."
+          }
+        ],
+        "payoff": "Return to the two gauges and answer why both can read differently.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "What is moving inside a battery?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why is charge level different from health?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why do battery estimates change?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.energy.gov/energysaver/articles/how-lithium-ion-batteries-work",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "bluetooth-crowd",
+      "status": "research_lead",
+      "topic": "Bluetooth",
+      "long_video": {
+        "working_title": "How Does Bluetooth Find Your Earbuds?",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "How does Bluetooth find the right earbuds?",
+        "angle": "A crowded imaginary bus becomes a clear explanation of discovery, pairing and interference.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Show several labelled devices on an illustrative bus."
+          },
+          {
+            "order": 2,
+            "story_task": "Separate discovery, pairing and an active connection."
+          },
+          {
+            "order": 3,
+            "story_task": "Visualize radios exchanging messages without literal invisible beams."
+          },
+          {
+            "order": 4,
+            "story_task": "Explain the relevant profile using official material."
+          },
+          {
+            "order": 5,
+            "story_task": "Investigate interference without blaming every dropout on one cause."
+          },
+          {
+            "order": 6,
+            "story_task": "Resolve how the intended pair communicates."
+          }
+        ],
+        "payoff": "Resolve how the intended pair communicates.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "What is the difference between discovery and pairing?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why do some devices need different profiles?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why can a crowded radio environment matter?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    },
+    {
+      "id": "web-birth",
+      "status": "research_lead",
+      "topic": "World Wide Web",
+      "long_video": {
+        "working_title": "The Web Is Younger Than the Internet",
+        "target_minutes": [
+          6,
+          10
+        ],
+        "aspect_ratio": "16:9",
+        "draft_hook": "Why are the web and internet different?",
+        "angle": "Follow one request backwards to the design choices that made linked documents useful.",
+        "chapters": [
+          {
+            "order": 1,
+            "story_task": "Open on two labelled objects: network and linked document."
+          },
+          {
+            "order": 2,
+            "story_task": "Define internet and web separately using authoritative sources."
+          },
+          {
+            "order": 3,
+            "story_task": "Introduce the documented CERN problem and chronology."
+          },
+          {
+            "order": 4,
+            "story_task": "Show a minimal hyperlink joining original illustrated documents."
+          },
+          {
+            "order": 5,
+            "story_task": "Explain public release decisions only from primary records."
+          },
+          {
+            "order": 6,
+            "story_task": "Return to the opening pair with a clear distinction."
+          }
+        ],
+        "payoff": "Return to the opening pair with a clear distinction.",
+        "thumbnail_brief": "One original hero object, one visible problem, at most four words; no copied reference artwork."
+      },
+      "shorts": [
+        {
+          "question": "What did the first web browser do?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Why does a link matter?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        },
+        {
+          "question": "Is every internet service part of the web?",
+          "target_seconds": [
+            22,
+            30
+          ],
+          "structure": "question -> concrete clue -> explanation -> specific payoff; one device-specific joke",
+          "standalone": true
+        }
+      ],
+      "research_starting_points": [
+        {
+          "url": "https://home.cern/topics/birth-web",
+          "status": "candidate; fetch and verify before drafting claims"
+        }
+      ],
+      "production": {
+        "engine": "shared Python/FFmpeg pipeline and src.creative recipes",
+        "visual_beats_seconds": [
+          1.5,
+          3
+        ],
+        "host_and_props": true,
+        "word_timed_captions": true,
+        "measured_voice_led_audio": true,
+        "vary_each_reel": true
+      },
+      "claim_gate": "Every factual claim needs fetched supporting evidence. Thought experiments must name assumptions; no invented predictions, statistics or motives."
+    }
+  ],
+  "pilot_short": {
+    "status": "Source-read editorial draft; needs licensed media, measured narration and render review",
+    "concept_id": "qr-code",
+    "working_title": "QR Codes: Why Those Square Eyes?",
+    "source": "https://www.qrcode.com/en/history/",
+    "source_checked": "2026-11-21",
+    "spoken_words": 62,
+    "beats": [
+      {
+        "text": "Why do QR codes have square eyes?",
+        "kind": "fact",
+        "visual": "Open on an original QR illustration; host points at a corner.",
+        "support_note": "Question based on the square position patterns described by DENSO.",
+        "camera": "push",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "Those corner patterns help scanners find the code.",
+        "kind": "fact",
+        "visual": "Highlight a position pattern as a scanning frame finds the illustration.",
+        "support_note": "DENSO history, development section: positional information and high-speed reading.",
+        "camera": "pull",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "Their creators needed speed, alongside more information.",
+        "kind": "fact",
+        "visual": "Compare a barcode strip with a square grid, then a speed symbol.",
+        "support_note": "DENSO history, development section: information capacity and fast reading.",
+        "camera": "push",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "DENSO released the QR Code in nineteen ninety-four.",
+        "kind": "fact",
+        "visual": "Show a simple original 1994 timeline card.",
+        "support_note": "DENSO history, release section.",
+        "camera": "hold",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "The team studied patterns in everyday printed material.",
+        "kind": "fact",
+        "visual": "Illustrated paper samples move under a magnifying glass.",
+        "support_note": "DENSO history, survey of printed materials.",
+        "camera": "push",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "They chose a distinctive black and white ratio.",
+        "kind": "fact",
+        "visual": "Enlarge an original finder-pattern schematic.",
+        "support_note": "DENSO history, development section: least-used black-white ratio.",
+        "camera": "hold",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "That helps identify orientation across different scanning angles.",
+        "kind": "fact",
+        "visual": "Rotate the schematic and keep the corner highlights visible.",
+        "support_note": "DENSO history, development section: orientation independent of scanning angle.",
+        "camera": "push",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "point",
+          "expression": "neutral"
+        }
+      },
+      {
+        "text": "Your scanner gets landmarks; I still need directions.",
+        "kind": "humor",
+        "visual": "Host turns the wrong way, smiles, then points back to the opening square.",
+        "support_note": "Original subjective joke; landmarks is an explanatory metaphor.",
+        "camera": "pull",
+        "transition": "cut",
+        "effect": "none",
+        "cartoon": {
+          "prop": "screen",
+          "pose": "temple",
+          "expression": "grin"
+        }
+      }
+    ],
+    "timing": "Do not invent timings; use measured narration and add visual sub-beats where needed. Evidence text requires a readable hold.",
+    "media": "Original schematic illustrations are illustrative. Fetch any historic images with source and license records. This brief does not grant rights to DENSO page images."
+  }
+}

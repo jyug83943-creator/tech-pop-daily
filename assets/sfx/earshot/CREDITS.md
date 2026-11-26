@@ -1,0 +1,32 @@
+# earshot sound effects
+
+- `camera/earshot_camera_1.flac` (camera): earshot design camera/shutter - earshot (MIT), MIT / own render
+- `camera/earshot_camera_2.flac` (camera): earshot design camera/shutter - earshot (MIT), MIT / own render
+- `camera/earshot_camera_3.flac` (camera): earshot design camera/shutter - earshot (MIT), MIT / own render
+- `chime/earshot_chime_1.flac` (chime): earshot design notify/pair - earshot (MIT), MIT / own render
+- `chime/earshot_chime_2.flac` (chime): earshot design notify/pair - earshot (MIT), MIT / own render
+- `chime/earshot_chime_3.flac` (chime): earshot design notify/pair - earshot (MIT), MIT / own render
+- `click/earshot_click_1.flac` (click): earshot design click/mouse - earshot (MIT), MIT / own render
+- `click/earshot_click_2.flac` (click): earshot design click/mouse - earshot (MIT), MIT / own render
+- `click/earshot_click_3.flac` (click): earshot design click/mouse - earshot (MIT), MIT / own render
+- `glitch/earshot_glitch_1.flac` (glitch): earshot design glitch/short - earshot (MIT), MIT / own render
+- `glitch/earshot_glitch_2.flac` (glitch): earshot design glitch/short - earshot (MIT), MIT / own render
+- `glitch/earshot_glitch_3.flac` (glitch): earshot design glitch/short - earshot (MIT), MIT / own render
+- `impact/earshot_impact_1.flac` (impact): earshot design boom/deep - earshot (MIT), MIT / own render
+- `impact/earshot_impact_2.flac` (impact): earshot design boom/deep - earshot (MIT), MIT / own render
+- `impact/earshot_impact_3.flac` (impact): earshot design boom/deep - earshot (MIT), MIT / own render
+- `paper/earshot_paper_1.flac` (paper): earshot design page/turn - earshot (MIT), MIT / own render
+- `paper/earshot_paper_2.flac` (paper): earshot design page/turn - earshot (MIT), MIT / own render
+- `paper/earshot_paper_3.flac` (paper): earshot design page/turn - earshot (MIT), MIT / own render
+- `pop/earshot_pop_1.flac` (pop): earshot design pop/soft - earshot (MIT), MIT / own render
+- `pop/earshot_pop_2.flac` (pop): earshot design pop/soft - earshot (MIT), MIT / own render
+- `pop/earshot_pop_3.flac` (pop): earshot design pop/soft - earshot (MIT), MIT / own render
+- `riser/earshot_riser_1.flac` (riser): earshot design rise/tension - earshot (MIT), MIT / own render
+- `riser/earshot_riser_2.flac` (riser): earshot design rise/tension - earshot (MIT), MIT / own render
+- `riser/earshot_riser_3.flac` (riser): earshot design rise/tension - earshot (MIT), MIT / own render
+- `typing/earshot_typing_1.flac` (typing): earshot design keyboard/mechanical - earshot (MIT), MIT / own render
+- `typing/earshot_typing_2.flac` (typing): earshot design keyboard/mechanical - earshot (MIT), MIT / own render
+- `typing/earshot_typing_3.flac` (typing): earshot design keyboard/mechanical - earshot (MIT), MIT / own render
+- `whoosh/earshot_whoosh_1.flac` (whoosh): earshot design whoosh/blade - earshot (MIT), MIT / own render
+- `whoosh/earshot_whoosh_2.flac` (whoosh): earshot design whoosh/blade - earshot (MIT), MIT / own render
+- `whoosh/earshot_whoosh_3.flac` (whoosh): earshot design whoosh/blade - earshot (MIT), MIT / own render

@@ -1,0 +1,365 @@
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - button "Guide" [ref=e9] [cursor=pointer]
+        - generic [ref=e13]:
+          - link "YouTube Home" [ref=e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e20]: IN
+        - button "Skip navigation" [ref=e24] [cursor=pointer]
+      - generic [ref=e28]:
+        - search [ref=e29]:
+          - generic [ref=e31]:
+            - combobox "Search" [ref=e34]
+            - button "Search" [ref=e35] [cursor=pointer]
+        - generic [ref=e40]:
+          - button "Search with your voice" [ref=e42] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=e47]:
+        - button "Settings" [ref=e52] [cursor=pointer]
+        - link "Sign in" [ref=e58] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252F%2540PlainPaisa%252Fvideos&hl=en&ec=65620
+  - navigation [ref=e62]:
+    - generic [ref=e63]:
+      - link "Home" [ref=e65] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=e71] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=e77] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=e83] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=e88]:
+    - main [ref=e89]:
+      - generic [ref=e96]:
+        - generic [ref=e113]:
+          - heading "Plain Paisa" [level=1] [ref=e115]
+          - generic [ref=e116]:
+            - group [ref=e117]:
+              - generic [ref=e118]: "@PlainPaisa"
+            - generic [aria-hidden] [ref=e119]: •
+            - group [ref=e120]:
+              - generic "2.06 thousand subscribers" [ref=e121]: 2.06K subscribers
+              - generic [aria-hidden] [ref=e122]: •
+              - generic [ref=e123]: 38 videos
+          - generic [ref=e125] [cursor=pointer]:
+            - generic [ref=e126]: Plain Paisa explains India's money, trade and power in plain words.
+            - button "Description. Plain Paisa explains India's money, trade and power in plain...tap for more." [ref=e127]:
+              - generic [ref=e128]: ...more
+          - link "Discord" [ref=e134] [cursor=pointer]:
+            - /url: https://www.youtube.com/redirect?event=channel_header&redir_token=QUlxb01IYm1TczF1LUpzQzV1YlFfUXY2UG1MVXxBQnJ0NjltU0tRczFfQVRyeXhPOTFaV0FrUHdfWVZqYzVxY2lvRDdBV3FSaHkxRUlnZEdJcllaOUF0eFJTRmZEWUhsMjZXb1ZxdjA1N2VIbVRfWEdBTGxvOFBCSW45b1E3YUZz&q=https%3A%2F%2Fdiscord.gg%2FfQXxXEGrMp
+          - button "Subscribe" [ref=e142] [cursor=pointer]
+        - tablist [ref=e149]:
+          - tablist [ref=e153]:
+            - tab "Videos" [selected] [ref=e154] [cursor=pointer]
+            - tab "Shorts" [ref=e156] [cursor=pointer]
+            - tab "Posts" [ref=e158] [cursor=pointer]
+            - button "Search" [ref=e163] [cursor=pointer]
+      - generic [ref=e171]:
+        - tablist [ref=e174]:
+          - tab "Latest" [selected] [ref=e175] [cursor=pointer]
+          - tab "Popular" [ref=e178] [cursor=pointer]
+          - tab "Oldest" [ref=e181] [cursor=pointer]
+        - generic [ref=e184]:
+          - generic [ref=e188] [cursor=pointer]:
+            - link [aria-hidden] [ref=e189]:
+              - /url: /watch?v=3Dq-bfiY-jQ
+              - img [ref=e195]:
+                - generic [aria-hidden] [ref=e196]: 11:20
+            - generic [ref=e198]:
+              - generic [ref=e199]:
+                - heading [level=3] [ref=e200]:
+                  - link "When Will India Be the World's Biggest Economy? 11 minutes, 20 seconds" [ref=e201]:
+                    - /url: /watch?v=3Dq-bfiY-jQ
+                    - text: When Will India Be the World's Biggest Economy?
+                - group [ref=e204]:
+                  - generic "3 thousand views" [ref=e208]: 3K
+                  - generic "16 hours ago" [ref=e209]: 16h ago
+              - button "More actions" [ref=e212]
+          - generic [ref=e219] [cursor=pointer]:
+            - link [aria-hidden] [ref=e220]:
+              - /url: /watch?v=RYWRRuLzcaU
+              - img [ref=e226]:
+                - generic [aria-hidden] [ref=e227]: 8:16
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - heading [level=3] [ref=e231]:
+                  - link "Would a Hindu Rashtra Make India Richer? 8 minutes, 16 seconds" [ref=e232]:
+                    - /url: /watch?v=RYWRRuLzcaU
+                    - text: Would a Hindu Rashtra Make India Richer?
+                - group [ref=e235]:
+                  - generic "4.8 thousand views" [ref=e239]: 4.8K
+                  - generic "1 day ago" [ref=e240]: 1d ago
+              - button "More actions" [ref=e243]
+          - generic [ref=e250] [cursor=pointer]:
+            - link [aria-hidden] [ref=e251]:
+              - /url: /watch?v=TbGGtYq8XBg
+              - img [ref=e257]:
+                - generic [aria-hidden] [ref=e258]: 8:59
+            - generic [ref=e260]:
+              - generic [ref=e261]:
+                - heading [level=3] [ref=e262]:
+                  - link "What If India Was Never Partitioned? 8 minutes, 59 seconds" [ref=e263]:
+                    - /url: /watch?v=TbGGtYq8XBg
+                    - text: What If India Was Never Partitioned?
+                - group [ref=e266]:
+                  - generic "4.7 thousand views" [ref=e270]: 4.7K
+                  - generic "2 days ago" [ref=e271]: 2d ago
+              - button "More actions" [ref=e274]
+          - generic [ref=e281] [cursor=pointer]:
+            - link [aria-hidden] [ref=e282]:
+              - /url: /watch?v=-3nY2_Pdg9I
+              - img [ref=e288]:
+                - generic [aria-hidden] [ref=e289]: 8:39
+            - generic [ref=e291]:
+              - generic [ref=e292]:
+                - heading [level=3] [ref=e293]:
+                  - link "What If 1 Rupee Became 1 Dollar Tomorrow? 8 minutes, 39 seconds" [ref=e294]:
+                    - /url: /watch?v=-3nY2_Pdg9I
+                    - text: What If 1 Rupee Became 1 Dollar Tomorrow?
+                - group [ref=e297]:
+                  - generic "172 thousand views" [ref=e301]: 172K
+                  - generic "3 days ago" [ref=e302]: 3d ago
+              - button "More actions" [ref=e305]
+          - generic [ref=e312] [cursor=pointer]:
+            - link [aria-hidden] [ref=e313]:
+              - /url: /watch?v=2JNczZ_JE_4
+              - img [ref=e319]:
+                - generic [aria-hidden] [ref=e320]: 11:08
+            - generic [ref=e322]:
+              - generic [ref=e323]:
+                - heading [level=3] [ref=e324]:
+                  - link "What If the British Never Ruled India? 11 minutes, 8 seconds" [ref=e325]:
+                    - /url: /watch?v=2JNczZ_JE_4
+                    - text: What If the British Never Ruled India?
+                - group [ref=e328]:
+                  - generic "219 thousand views" [ref=e332]: 219K
+                  - generic "4 days ago" [ref=e333]: 4d ago
+              - button "More actions" [ref=e336]
+          - generic [ref=e343] [cursor=pointer]:
+            - link [aria-hidden] [ref=e344]:
+              - /url: /watch?v=HDsp_l1rwuY
+              - img [ref=e350]:
+                - generic [aria-hidden] [ref=e351]: 8:59
+            - generic [ref=e353]:
+              - generic [ref=e354]:
+                - heading [level=3] [ref=e355]:
+                  - link "What If India and Russia Cut ALL Trade? 8 minutes, 59 seconds" [ref=e356]:
+                    - /url: /watch?v=HDsp_l1rwuY
+                    - text: What If India and Russia Cut ALL Trade?
+                - group [ref=e359]:
+                  - generic "790 views" [ref=e363]: "790"
+                  - generic "5 days ago" [ref=e364]: 5d ago
+              - button "More actions" [ref=e367]
+          - generic [ref=e374] [cursor=pointer]:
+            - link [aria-hidden] [ref=e375]:
+              - /url: /watch?v=gemDezNKYO4
+              - img [ref=e381]:
+                - generic [aria-hidden] [ref=e382]: 10:43
+            - generic [ref=e384]:
+              - generic [ref=e385]:
+                - heading [level=3] [ref=e386]:
+                  - link "What If India Became a DICTATORSHIP Like China? 10 minutes, 43 seconds" [ref=e387]:
+                    - /url: /watch?v=gemDezNKYO4
+                    - text: What If India Became a DICTATORSHIP Like China?
+                - group [ref=e390]:
+                  - generic "79 thousand views" [ref=e394]: 79K
+                  - generic "6 days ago" [ref=e395]: 6d ago
+              - button "More actions" [ref=e398]
+          - generic [ref=e405] [cursor=pointer]:
+            - link [aria-hidden] [ref=e406]:
+              - /url: /watch?v=UuW0xEOb6HY
+              - img [ref=e412]:
+                - generic [aria-hidden] [ref=e413]: 9:11
+            - generic [ref=e415]:
+              - generic [ref=e416]:
+                - heading [level=3] [ref=e417]:
+                  - link "Why India Boomed and Pakistan Didn't 9 minutes, 11 seconds" [ref=e418]:
+                    - /url: /watch?v=UuW0xEOb6HY
+                    - text: Why India Boomed and Pakistan Didn't
+                - group [ref=e421]:
+                  - generic "27 thousand views" [ref=e425]: 27K
+                  - generic "7 days ago" [ref=e426]: 7d ago
+              - button "More actions" [ref=e429]
+          - generic [ref=e436] [cursor=pointer]:
+            - link [aria-hidden] [ref=e437]:
+              - /url: /watch?v=08jCWy9tU6c&pp=0gcJCRAIAYcqIYzv
+              - img [ref=e443]:
+                - generic [aria-hidden] [ref=e444]: 7:08
+            - generic [ref=e446]:
+              - generic [ref=e447]:
+                - heading [level=3] [ref=e448]:
+                  - link "America Owes $40 Trillion. Why India Should Care 7 minutes, 8 seconds" [ref=e449]:
+                    - /url: /watch?v=08jCWy9tU6c&pp=0gcJCRAIAYcqIYzv
+                    - text: America Owes $40 Trillion. Why India Should Care
+                - group [ref=e452]:
+                  - generic "360 views" [ref=e456]: "360"
+                  - generic "8 days ago" [ref=e457]: 8d ago
+              - button "More actions" [ref=e460]
+          - generic [ref=e467] [cursor=pointer]:
+            - link [aria-hidden] [ref=e468]:
+              - /url: /watch?v=ejU_DkG8Lcw
+              - img [ref=e474]:
+                - generic [aria-hidden] [ref=e475]: 9:30
+            - generic [ref=e477]:
+              - generic [ref=e478]:
+                - heading [level=3] [ref=e479]:
+                  - link "The Real Reason China Is 5x Richer Than India 9 minutes, 30 seconds" [ref=e480]:
+                    - /url: /watch?v=ejU_DkG8Lcw
+                    - text: The Real Reason China Is 5x Richer Than India
+                - group [ref=e483]:
+                  - generic "54 thousand views" [ref=e487]: 54K
+                  - generic "10 days ago" [ref=e488]: 10d ago
+              - button "More actions" [ref=e491]
+          - generic [ref=e498] [cursor=pointer]:
+            - link [aria-hidden] [ref=e499]:
+              - /url: /watch?v=i4FvUve9tsg
+              - img [ref=e505]:
+                - generic [aria-hidden] [ref=e506]: 9:52
+            - generic [ref=e508]:
+              - generic [ref=e509]:
+                - heading [level=3] [ref=e510]:
+                  - link "Did Modi LOSE to Manmohan on the Economy? 9 minutes, 52 seconds" [ref=e511]:
+                    - /url: /watch?v=i4FvUve9tsg
+                    - text: Did Modi LOSE to Manmohan on the Economy?
+                - group [ref=e514]:
+                  - generic "907 views" [ref=e518]: "907"
+                  - generic "11 days ago" [ref=e519]: 11d ago
+              - button "More actions" [ref=e522]
+          - generic [ref=e529] [cursor=pointer]:
+            - link [aria-hidden] [ref=e530]:
+              - /url: /watch?v=J2vVgTi4Kyk
+              - img [ref=e536]:
+                - generic [aria-hidden] [ref=e537]: 5:44
+            - generic [ref=e539]:
+              - generic [ref=e540]:
+                - heading [level=3] [ref=e541]:
+                  - link "What If India and America Cut ALL Trade? 5 minutes, 44 seconds" [ref=e542]:
+                    - /url: /watch?v=J2vVgTi4Kyk
+                    - text: What If India and America Cut ALL Trade?
+                - group [ref=e545]:
+                  - generic "12 thousand views" [ref=e549]: 12K
+                  - generic "12 days ago" [ref=e550]: 12d ago
+              - button "More actions" [ref=e553]
+          - generic [ref=e560] [cursor=pointer]:
+            - link [aria-hidden] [ref=e561]:
+              - /url: /watch?v=8N7DYO9kaMs
+              - img [ref=e567]:
+                - generic [aria-hidden] [ref=e568]: 9:57
+            - generic [ref=e570]:
+              - generic [ref=e571]:
+                - heading [level=3] [ref=e572]:
+                  - link "THE AI BUBBLE HAS CRACKED !! 9 minutes, 57 seconds" [ref=e573]:
+                    - /url: /watch?v=8N7DYO9kaMs
+                    - text: THE AI BUBBLE HAS CRACKED !!
+                - group [ref=e576]:
+                  - generic "1.3 thousand views" [ref=e580]: 1.3K
+                  - generic "2 weeks ago" [ref=e581]: 2w ago
+              - button "More actions" [ref=e584]
+          - generic [ref=e591] [cursor=pointer]:
+            - link [aria-hidden] [ref=e592]:
+              - /url: /watch?v=RGHDSaiFpjo
+              - img [ref=e598]:
+                - generic [aria-hidden] [ref=e599]: 9:41
+            - generic [ref=e601]:
+              - generic [ref=e602]:
+                - heading [level=3] [ref=e603]:
+                  - link "Who Really Controls Your Money? 9 minutes, 41 seconds" [ref=e604]:
+                    - /url: /watch?v=RGHDSaiFpjo
+                    - text: Who Really Controls Your Money?
+                - group [ref=e607]:
+                  - generic "504 views" [ref=e611]: "504"
+                  - generic "2 weeks ago" [ref=e612]: 2w ago
+              - button "More actions" [ref=e615]
+          - generic [ref=e622] [cursor=pointer]:
+            - link [aria-hidden] [ref=e623]:
+              - /url: /watch?v=eS6r2fzNvL0&pp=0gcJCRAIAYcqIYzv
+              - img [ref=e629]:
+                - generic [aria-hidden] [ref=e630]: 7:39
+            - generic [ref=e632]:
+              - generic [ref=e633]:
+                - heading [level=3] [ref=e634]:
+                  - link "Trump Lost. What Happens to India's Market? 7 minutes, 39 seconds" [ref=e635]:
+                    - /url: /watch?v=eS6r2fzNvL0&pp=0gcJCRAIAYcqIYzv
+                    - text: Trump Lost. What Happens to India's Market?
+                - group [ref=e638]:
+                  - generic "535 views" [ref=e642]: "535"
+                  - generic "2 weeks ago" [ref=e643]: 2w ago
+              - button "More actions" [ref=e646]
+          - generic [ref=e653] [cursor=pointer]:
+            - link [aria-hidden] [ref=e654]:
+              - /url: /watch?v=6s7qyxXATjI
+              - img [ref=e660]:
+                - generic [aria-hidden] [ref=e661]: 8:08
+            - generic [ref=e663]:
+              - generic [ref=e664]:
+                - heading [level=3] [ref=e665]:
+                  - link "What If India and China Cut All Trade Tomorrow? 8 minutes, 8 seconds" [ref=e666]:
+                    - /url: /watch?v=6s7qyxXATjI
+                    - text: What If India and China Cut All Trade Tomorrow?
+                - group [ref=e669]:
+                  - generic "22 thousand views" [ref=e673]: 22K
+                  - generic "2 weeks ago" [ref=e674]: 2w ago
+              - button "More actions" [ref=e677]
+          - generic [ref=e684] [cursor=pointer]:
+            - link [aria-hidden] [ref=e685]:
+              - /url: /watch?v=s9fagWF-d7M
+              - img [ref=e691]:
+                - generic [aria-hidden] [ref=e692]: 8:27
+            - generic [ref=e694]:
+              - generic [ref=e695]:
+                - heading [level=3] [ref=e696]:
+                  - link "The real numbers behind Indias biggest IPO 8 minutes, 27 seconds" [ref=e697]:
+                    - /url: /watch?v=s9fagWF-d7M
+                    - text: The real numbers behind Indias biggest IPO
+                - group [ref=e700]:
+                  - generic "384 views" [ref=e704]: "384"
+                  - generic "2 weeks ago" [ref=e705]: 2w ago
+              - button "More actions" [ref=e708]
+          - generic [ref=e715] [cursor=pointer]:
+            - link [aria-hidden] [ref=e716]:
+              - /url: /watch?v=As5892ai8Ss
+              - img [ref=e722]:
+                - generic [aria-hidden] [ref=e723]: 8:52
+            - generic [ref=e725]:
+              - generic [ref=e726]:
+                - heading [level=3] [ref=e727]:
+                  - 'link "China''s AI Bubble Just Burst: $2.4 Trillion Gone. Is America Next? 8 minutes, 52 seconds" [ref=e728]':
+                    - /url: /watch?v=As5892ai8Ss
+                    - text: "China's AI Bubble Just Burst: $2.4 Trillion Gone. Is America Next?"
+                - group [ref=e731]:
+                  - generic "4.2 thousand views" [ref=e735]: 4.2K
+                  - generic "2 weeks ago" [ref=e736]: 2w ago
+              - button "More actions" [ref=e739]
+          - generic [ref=e746] [cursor=pointer]:
+            - link [aria-hidden] [ref=e747]:
+              - /url: /watch?v=MMgE5lDr3BE
+              - img [ref=e753]:
+                - generic [aria-hidden] [ref=e754]: 9:11
+            - generic [ref=e756]:
+              - generic [ref=e757]:
+                - heading [level=3] [ref=e758]:
+                  - link "What Happens to the Rupee If Modi Loses in 2029? 9 minutes, 11 seconds" [ref=e759]:
+                    - /url: /watch?v=MMgE5lDr3BE
+                    - text: What Happens to the Rupee If Modi Loses in 2029?
+                - group [ref=e762]:
+                  - generic "12 thousand views" [ref=e766]: 12K
+                  - generic "3 weeks ago" [ref=e767]: 3w ago
+              - button "More actions" [ref=e770]
+          - generic [ref=e777] [cursor=pointer]:
+            - link [aria-hidden] [ref=e778]:
+              - /url: /watch?v=iAfKkI7zibY
+              - img [ref=e784]:
+                - generic [aria-hidden] [ref=e785]: 8:02
+            - generic [ref=e787]:
+              - generic [ref=e788]:
+                - heading [level=3] [ref=e789]:
+                  - link "₹100 Crore Won. ₹39 Crore Gone. Now What? 8 minutes, 2 seconds" [ref=e790]:
+                    - /url: /watch?v=iAfKkI7zibY
+                    - text: ₹100 Crore Won. ₹39 Crore Gone. Now What?
+                - group [ref=e793]:
+                  - generic "759 views" [ref=e797]: "759"
+                  - generic "3 weeks ago" [ref=e798]: 3w ago
+              - button "More actions" [ref=e801]
+    - text: •

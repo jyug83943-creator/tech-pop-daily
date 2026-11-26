@@ -379,7 +379,8 @@ def render_video(scenes, scene_durs, tts, music, ass_path, total, cfg, workdir, 
         cartoon_input = ["-i", str(overlay)]
         cartoon_filter = f"[5:v]settb=1/{FPS},setpts=N[toon];[v0b][toon]overlay=0:0:eof_action=repeat:format=auto[vbase];"
         voice_path, mix_gain, _ = cartoon_audio.build_mix(tts, music, total, workdir,
-                                                        [m.get("transition", "cut") for m in scenes])
+                                                        [m.get("transition", "cut") for m in scenes],
+                                                        real_sfx=cfg.get("cartoon", {}).get("real_sfx", True))
     vol = float(cfg["music"].get("volume", 0.16))
     music_in = ["-i", str(music["path"])] if music.get("generated") else ["-stream_loop", "-1", "-i", str(music["path"])]
     T = f"{total:.3f}"

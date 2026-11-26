@@ -1,0 +1,352 @@
+{
+  "name": "xerox-parc-what-if",
+  "format": "explainer",
+  "title": "What If Xerox Never Let Apple In?",
+  "logline": "A copier company built the future first. Then it opened the door.",
+  "moral": "Probably the same clicks, a few years later. The visit sped Apple up, but PARC's ideas were already leaving with its people.",
+  "question": "If you ran Xerox in 1979, would you have opened the door? Tell us in the comments.",
+  "theme": "xerox parc, apple, macintosh, gui, computer mouse",
+  "review": "Facts checked against the listed sources on 2026-11-22. Re-check before upload.",
+  "cast": {
+    "researcher": {
+      "name": "Lab researcher",
+      "color": "#c98a1e",
+      "voice": "am_eric",
+      "outfit": {
+        "tunic": "#6f8fa8",
+        "skin": "#e8b48c"
+      }
+    },
+    "visitor": {
+      "name": "Apple visitor",
+      "color": "#8e2f22",
+      "voice": "am_liam",
+      "outfit": {
+        "tunic": "#3d3a46",
+        "skin": "#f0c8a4"
+      }
+    }
+  },
+  "narrator": {
+    "voice": "am_michael",
+    "speed": 1.08,
+    "pitch": 0
+  },
+  "sources": [
+    {
+      "title": "Xerox Alto (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Xerox_Alto"
+    },
+    {
+      "title": "Xerox Star launch, $16,595 per workstation (1981 press release)",
+      "url": "https://tech-insider.org/star/research/1981/0427.html"
+    },
+    {
+      "title": "Xerox PARC and the Apple visit (Computer History Museum)",
+      "url": "https://www.computerhistory.org/revolution/input-output/14/348"
+    },
+    {
+      "title": "The Xerox PARC visit (Stanford, Making the Macintosh)",
+      "url": "https://web.stanford.edu/dept/SUL/sites/mac/parc.html"
+    },
+    {
+      "title": "Computer mouse (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Computer_mouse"
+    },
+    {
+      "title": "Apple v. Microsoft, including Xerox v. Apple (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Apple_Computer,_Inc._v._Microsoft_Corp."
+    },
+    {
+      "title": "Larry Tesler (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Larry_Tesler"
+    },
+    {
+      "title": "Bravo editor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bravo_(editor)"
+    },
+    {
+      "title": "Macintosh 128K (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Macintosh_128K"
+    },
+    {
+      "title": "Laser printing, Xerox 9700 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Laser_printing"
+    },
+    {
+      "title": "Windows 1.0 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Windows_1.0"
+    }
+  ],
+  "scenes": [
+    {
+      "label": "THE LAB THAT HAD IT FIRST",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "place": "PALO ALTO, CALIFORNIA",
+      "era": "1973",
+      "era_sub": "XEROX PARC",
+      "props": [
+        {
+          "kind": "computer",
+          "x": "right"
+        }
+      ],
+      "stage": [
+        {
+          "id": "researcher",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In 1973, a copier company built a computer with windows, a mouse, and a printer that printed what you saw.",
+          "shot": "wide",
+          "react": {
+            "researcher": "proud"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Eleven years later, the computer people remember for those ideas came from Apple, for 2,495 dollars.",
+          "stat": {
+            "value": "$2,495",
+            "label": "MACINTOSH, JANUARY 1984"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "So what if Xerox had never let Apple in? Would we still click on windows?",
+          "react": {
+            "researcher": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "One December afternoon, computing could have switched tracks. Later, we go back and close that door.",
+          "emote": "?",
+          "emote_who": "researcher"
+        }
+      ]
+    },
+    {
+      "label": "WHY A COPIER COMPANY?",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "transition": "wipe",
+      "place": "XEROX PARC · PALO ALTO",
+      "era": "1970",
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "farright",
+          "label": "PARC"
+        }
+      ],
+      "stage": [
+        {
+          "id": "researcher",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Xerox made its money from copiers. In 1970 it opened PARC, a lab to invent the office of the future.",
+          "shot": "wide"
+        },
+        {
+          "who": "narrator",
+          "text": "Think of a bakery that hires inventors to design tomorrow's kitchen. They build it. Xerox never sold the Alto.",
+          "react": {
+            "researcher": "sad"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Here's the twist. The same lab gave Xerox the laser printer, and Xerox sold plenty of those.",
+          "react": {
+            "researcher": "surprised"
+          }
+        }
+      ]
+    },
+    {
+      "label": "THE VISIT",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "slide",
+      "place": "XEROX PARC",
+      "era": "1979",
+      "era_sub": "DECEMBER",
+      "props": [
+        {
+          "kind": "computer",
+          "x": "center"
+        }
+      ],
+      "stage": [
+        {
+          "id": "researcher",
+          "slot": "left"
+        },
+        {
+          "id": "visitor",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In December 1979, Steve Jobs and a small Apple team came to see the Alto.",
+          "shot": "wide",
+          "emote": "idea",
+          "emote_who": "visitor",
+          "react": {
+            "visitor": "excited"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "It was not a break-in. Xerox got to buy 100,000 Apple shares before the IPO, for about one million dollars.",
+          "stat": {
+            "value": "100,000",
+            "label": "APPLE SHARES FOR XEROX"
+          }
+        }
+      ]
+    },
+    {
+      "label": "MYTH CHECK",
+      "bg": "library",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "props": [
+        {
+          "kind": "books",
+          "x": "farleft"
+        }
+      ],
+      "stage": [
+        {
+          "id": "researcher",
+          "slot": "left"
+        },
+        {
+          "id": "visitor",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "But wait. Did Xerox invent the mouse? Did Apple steal it? Let's check, one claim at a time.",
+          "shot": "wide"
+        },
+        {
+          "who": "narrator",
+          "text": "Myth one: Xerox invented the mouse. Douglas Engelbart's team at Stanford Research Institute built it in the 1960s.",
+          "react": {
+            "researcher": "worried"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "PARC made it better. It did not make it first. Verdict: false.",
+          "verdict": "FALSE"
+        },
+        {
+          "who": "narrator",
+          "text": "Myth two: did Apple steal it? Xerox invited Apple in for a share deal, and the Lisa and Mac projects had already started.",
+          "react": {
+            "visitor": "relieved"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Xerox did sue Apple in December 1989. Most of the case was thrown out in 1990. Verdict: mostly false.",
+          "verdict": "MOSTLY FALSE"
+        },
+        {
+          "who": "narrator",
+          "text": "Myth three: did Xerox just ignore it? In 1981 Xerox sold the Star, an office computer with icons and windows.",
+          "stat": {
+            "value": "$16,595",
+            "label": "XEROX STAR, PER DESK, 1981"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Few offices paid that. Xerox tried, at a price most people never could. Verdict: half true.",
+          "verdict": "HALF TRUE",
+          "react": {
+            "researcher": "sad"
+          }
+        }
+      ]
+    },
+    {
+      "label": "CLOSE THE DOOR",
+      "bg": "town",
+      "time": "sunset",
+      "weather": "none",
+      "transition": "iris",
+      "tag": "SPECULATION",
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "farleft",
+          "label": "TRACK 1"
+        },
+        {
+          "kind": "signpost",
+          "x": "farright",
+          "label": "TRACK 2"
+        }
+      ],
+      "stage": [
+        {
+          "id": "visitor",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Now, the experiment. Back to December 1979. What if Xerox says no?",
+          "shot": "wide",
+          "react": {
+            "visitor": "worried"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Track one, the slow case. Windows and mice stay in pricey office machines for years.",
+          "react": {
+            "visitor": "sad"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Track two, the fast case. The ideas leak anyway, because people move. Larry Tesler, Apple's PARC tour guide, joined Apple in 1980.",
+          "react": {
+            "visitor": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Charles Simonyi, who co-wrote PARC's Bravo editor, joined Microsoft in 1981. Windows shipped in 1985. Nobody can know which track wins.",
+          "react": {
+            "visitor": "surprised"
+          }
+        }
+      ]
+    }
+  ]
+}

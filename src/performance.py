@@ -104,7 +104,7 @@ def learning_section(history):
     """Which hook mechanisms and formats the engine now favours, from measured views per day."""
     lines = ["", "## Learning weights (views per day vs. channel median)", ""]
     found = False
-    for key in ("hook_type", "format", "title_style"):
+    for key in ("hook_type", "format", "title_style", "viewer_outcome"):
         weights = learn.weights(history, key)
         if weights:
             found = True

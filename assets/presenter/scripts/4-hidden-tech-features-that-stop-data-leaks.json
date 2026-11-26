@@ -1,0 +1,186 @@
+{
+ "title": "4 Hidden Tech Features That Stop Data Leaks",
+ "beats": [
+  {
+   "say": "Every single day, your smartphone is quietly broadcasting personal information about you that you never intended to share.",
+   "bg": "mystery"
+  },
+  {
+   "say": "You post a simple photo of your pet, send a routine document, or connect to coffee shop Wi-Fi, thinking nothing of it.",
+   "bg": "mystery"
+  },
+  {
+   "say": "Most people think protecting their personal privacy requires complicated software or giving up modern convenience.",
+   "bg": "mystery"
+  },
+  {
+   "say": "But hidden deep inside iOS and Android are built-in features specifically designed to block data leaks, if you know where to look.",
+   "bg": "neon"
+  },
+  {
+   "say": "By the end of this video, you will know four hidden features that instantly mitigate your risk of location tracking, credential leaks, and data harvesting.",
+   "bg": "neon"
+  },
+  {
+   "say": "Let's start with something you probably do every single day: taking and sharing photos.",
+   "bg": "neon"
+  },
+  {
+   "say": "When you snap a picture, your phone attaches invisible metadata called EXIF data.",
+   "bg": "mystery"
+  },
+  {
+   "say": "That metadata can include your exact GPS coordinates, the altitude, the time, and your phone model.",
+   "card": {"kicker": "EXIF data", "big": "GPS + time", "sub": "hidden inside the photo file"},
+   "bg": "mystery"
+  },
+  {
+   "say": "Many big apps strip it, but send the original file by email or a file link, and anyone who downloads it can read where it was taken.",
+   "bg": "mystery"
+  },
+  {
+   "say": "The old way to fix this was buying third-party scrubbing apps or taking screenshots of your own photos.",
+   "bg": "studio"
+  },
+  {
+   "say": "The hidden feature is built right into your phone share menu.",
+   "bg": "neon"
+  },
+  {
+   "say": "On iPhone, tap Options at the top of the share sheet and turn off Location. On Android, turn off location tags in your camera settings.",
+   "card": {"kicker": "Feature #1", "big": "Location OFF", "sub": "Share sheet, Options"},
+   "bg": "neon"
+  },
+  {
+   "say": "Five seconds, and your photos stop giving away where you live.",
+   "bg": "neon"
+  },
+  {
+   "say": "But what happens when you simply walk around your city with Wi-Fi turned on?",
+   "bg": "mystery"
+  },
+  {
+   "say": "Even when you are not connected to a network, your phone constantly searches for familiar Wi-Fi routers.",
+   "bg": "mystery"
+  },
+  {
+   "say": "Some retail tracking systems have used those signals to follow phones from store to store.",
+   "bg": "mystery"
+  },
+  {
+   "say": "So how do you stop stores from tracking your every step?",
+   "bg": "studio"
+  },
+  {
+   "say": "Both Apple and Google built a hidden feature called MAC Address Randomization.",
+   "bg": "neon"
+  },
+  {
+   "say": "Instead of broadcasting its real hardware address, your phone uses a different private address for each network.",
+   "bg": "neon"
+  },
+  {
+   "say": "On iPhone, set Private Wi-Fi Address to Fixed or Rotating, not Off. On Android, set the MAC address type to randomized.",
+   "card": {"kicker": "Feature #2", "big": "Private Wi-Fi", "sub": "Fixed or Rotating, never Off"},
+   "bg": "neon"
+  },
+  {
+   "say": "That one setting makes your phone much harder to follow, and you stay online.",
+   "bg": "neon"
+  },
+  {
+   "say": "Here is a question: how often do you copy and paste passwords or credit card numbers?",
+   "bg": "mystery"
+  },
+  {
+   "say": "For years, apps could quietly read whatever text was sitting on your clipboard.",
+   "bg": "mystery"
+  },
+  {
+   "say": "So the password you just copied could be seen by an app that had no reason to see it.",
+   "bg": "mystery"
+  },
+  {
+   "say": "But newer versions of iOS and Android added a guard that most people never notice.",
+   "bg": "studio"
+  },
+  {
+   "say": "Clipboard alerts.",
+   "card": {"kicker": "Feature #3", "big": "Paste alerts", "sub": "who is reading your clipboard"},
+   "bg": "neon"
+  },
+  {
+   "say": "When an app reads your clipboard, your phone now shows a small notice, and iPhone can ask you first.",
+   "bg": "neon"
+  },
+  {
+   "say": "On iPhone, open an app's settings and set Paste from Other Apps to Ask. If a notice pops up when you didn't paste, ask why.",
+   "bg": "neon"
+  },
+  {
+   "say": "Now you can see who is reading what you copy.",
+   "bg": "neon"
+  },
+  {
+   "say": "What about your digital footprint stored directly on tech company servers?",
+   "bg": "mystery"
+  },
+  {
+   "say": "Accounts like Google can keep your searches, videos watched and places visited, and use them for personalized ads.",
+   "bg": "mystery"
+  },
+  {
+   "say": "If someone ever gets into that account, years of history are sitting there waiting.",
+   "bg": "mystery"
+  },
+  {
+   "say": "The hidden fix is Auto-Delete and Activity Pausing inside your account privacy controls.",
+   "bg": "neon"
+  },
+  {
+   "say": "In Google's activity controls you can auto-delete anything older than three months, or pause the history completely.",
+   "card": {"kicker": "Feature #4", "big": "Auto-delete", "sub": "older than 3 months"},
+   "bg": "neon"
+  },
+  {
+   "say": "Less history stored means less to lose if a password ever leaks.",
+   "bg": "neon"
+  },
+  {
+   "say": "Protecting your digital life does not mean living offline. It just means turning off the dangerous default settings.",
+   "bg": "neon"
+  },
+  {
+   "say": "In about five minutes you've locked down photo locations, Wi-Fi tracking, clipboard snooping and old account history.",
+   "bg": "neon"
+  },
+  {
+   "say": "Which of these four features are you turning on first? Tell me in the comments below, and subscribe for more practical tech advice.",
+   "bg": "studio"
+  }
+ ],
+ "description": "Discover four hidden smartphone and cloud settings designed to keep your personal data private. Learn how to turn off EXIF photo tracking, Wi-Fi location probes, clipboard snooping, and permanent web history recording. Protect your privacy in under five minutes with these built-in controls.",
+ "tags": [
+  "tech privacy tips",
+  "hidden smartphone features",
+  "iphone privacy settings",
+  "android security features",
+  "stop location tracking",
+  "exif photo location",
+  "wifi mac randomization",
+  "tech security guide"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Exif",
+  "https://support.apple.com/en-us/102509",
+  "https://en.wikipedia.org/wiki/MAC_address"
+ ],
+ "pinned_comment": "Which of these four hidden privacy settings did you check first on your phone? Let me know in the comments!",
+ "thumb_text": "Turn Off These 4 Settings",
+ "viewer_outcome": "mitigate risk",
+ "format": "long",
+ "bg": "neon",
+ "chip": "Did You Know",
+ "niche": "knowledge",
+ "speed": 1.2
+}

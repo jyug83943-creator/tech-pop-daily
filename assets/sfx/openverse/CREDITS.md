@@ -1,0 +1,42 @@
+# openverse sound effects
+
+- `camera/camera-shutter-analogue-film-slr-1-4-02_657756c5.flac` (camera): Camera shutter analogue film SLR 1/4 02 - cabled_mess, CC0 1.0 https://freesound.org/people/cabled_mess/sounds/338219
+- `camera/camera-shutter-in-sony-a55_caa2b182.flac` (camera): Camera shutter in Sony A55 - matthiastidlund, CC0 1.0 https://freesound.org/people/matthiastidlund/sounds/249750
+- `camera/camera-shutter_3290f0e3.flac` (camera): Camera Shutter - roachpowder, CC0 1.0 https://freesound.org/people/roachpowder/sounds/170229
+- `camera/huawei-p20-pro-camera-shutter-sound_59df5740.flac` (camera): Huawei P20 Pro Camera Shutter Sound - michx123, CC0 1.0 https://freesound.org/people/michx123/sounds/483382
+- `chime/chime-notification_adb6e260.flac` (chime): Chime Notification - Jofae, CC0 1.0 https://freesound.org/people/Jofae/sounds/380482
+- `chime/loading-chime_b342d766.flac` (chime): Loading chime - Raclure, CC0 1.0 https://freesound.org/people/Raclure/sounds/405546
+- `chime/ship-bell-two-chimes_11ae4062.flac` (chime): Ship Bell Two Chimes - Sojan, CC0 1.0 https://freesound.org/people/Sojan/sounds/353232
+- `chime/subway-mta-door-close-chime_dfbe68c9.flac` (chime): Subway MTA Door Close Chime - Ccomics88, CC0 1.0 https://freesound.org/people/Ccomics88/sounds/434085
+- `click/left-mouse-click_e32158a0.flac` (click): left mouse click - Gee-Jay, CC0 1.0 https://freesound.org/people/Gee-Jay/sounds/172503
+- `click/mouse-click-2_13447f14.flac` (click): Mouse Click 2 - deleted_user_4772965, CC0 1.0 https://freesound.org/people/deleted_user_4772965/sounds/256456
+- `click/mouse-click_18d9feb0.flac` (click): mouse click - Weak_Hero, CC0 1.0 https://freesound.org/people/Weak_Hero/sounds/790532
+- `click/mouse-click_69f154e0.flac` (click): Mouse Click - Sillyslimeball, CC0 1.0 https://freesound.org/people/Sillyslimeball/sounds/333575
+- `glitch/glitch-01_52980dee.flac` (glitch): Glitch 01 - JacksonMiller0, CC0 1.0 https://freesound.org/people/JacksonMiller0/sounds/237607
+- `glitch/glitch_54c713b1.flac` (glitch): Glitch - smokevhstapes, CC0 1.0 https://freesound.org/people/smokevhstapes/sounds/347180
+- `glitch/glitched-sound-1-wav_631d365d.flac` (glitch): glitched sound 1.wav - Elnosos, CC0 1.0 https://freesound.org/people/Elnosos/sounds/424375
+- `glitch/glitched-sound-2-wav_91d66f4e.flac` (glitch): glitched sound 2.wav - Elnosos, CC0 1.0 https://freesound.org/people/Elnosos/sounds/424374
+- `impact/cinematic-impact_2e291c8c.flac` (impact): Cinematic Impact - Rizzard, CC0 1.0 https://freesound.org/people/Rizzard/sounds/559387
+- `impact/punch-boxing-01-wav_b7744130.flac` (impact): PUNCH-BOXING-01.wav - newagesoup, CC0 1.0 https://freesound.org/people/newagesoup/sounds/348244
+- `impact/punch-boxing-04-wav_bc316ab4.flac` (impact): PUNCH-BOXING-04.wav - newagesoup, CC0 1.0 https://freesound.org/people/newagesoup/sounds/348241
+- `impact/punch-boxing-06-reverb-wav_332ea54e.flac` (impact): PUNCH-BOXING-06-REVERB.wav - newagesoup, CC0 1.0 https://freesound.org/people/newagesoup/sounds/348245
+- `paper/crumpling-paper_85f55895.flac` (paper): Crumpling Paper - aldenroth2, CC0 1.0 https://freesound.org/people/aldenroth2/sounds/272015
+- `paper/paper-rustle_315cf9b9.flac` (paper): Paper Rustle - OozerName, CC0 1.0 https://freesound.org/people/OozerName/sounds/677255
+- `paper/paper-rustle_910aa4c0.flac` (paper): Paper Rustle - BenjaminNelan, CC0 1.0 https://freesound.org/people/BenjaminNelan/sounds/353125
+- `paper/rustle-paper-tear-9-aif_72646164.flac` (paper): rustle.paper_Tear_9.aif - batchku, CC0 1.0 https://freesound.org/people/batchku/sounds/10428
+- `pop/cartoon-pop-or-drip_784e2334.flac` (pop): cartoon pop or drip - AlaskaRobotics, CC0 1.0 https://freesound.org/people/AlaskaRobotics/sounds/221091
+- `pop/pop-01-wav_b71550f1.flac` (pop): Pop 01.wav - MATRIXXX_, CC0 1.0 https://freesound.org/people/MATRIXXX_/sounds/506546
+- `pop/pop-2_7b1f829e.flac` (pop): Pop 2 - greenvwbeetle, CC0 1.0 https://freesound.org/people/greenvwbeetle/sounds/244654
+- `pop/pop-5_6ff2d0e8.flac` (pop): Pop 5 - greenvwbeetle, CC0 1.0 https://freesound.org/people/greenvwbeetle/sounds/244657
+- `riser/energy-riser_dd07153a.flac` (riser): Energy Riser - magnuswaker, CC0 1.0 https://freesound.org/people/magnuswaker/sounds/522095
+- `riser/metallic-horror-riser-fx-wav_7549f802.flac` (riser): Metallic Horror Riser FX.wav - eldiariosonoro_, CC0 1.0 https://freesound.org/people/eldiariosonoro_/sounds/545798
+- `riser/reversed-riser-wav_707a3106.flac` (riser): reversed riser .wav - NOTOTO84, CC0 1.0 https://freesound.org/people/NOTOTO84/sounds/275512
+- `riser/riser_96a9062b.flac` (riser): Riser - Rizzard, CC0 1.0 https://freesound.org/people/Rizzard/sounds/561207
+- `typing/keyboard-typing-001-wav_4e2f59d9.flac` (typing): Keyboard Typing 001.wav - ristooooo1, CC0 1.0 https://freesound.org/people/ristooooo1/sounds/539146
+- `typing/keyboard-typing-on-windows-pc_b4fb7ac5.flac` (typing): Keyboard typing on Windows PC - praxis_bard, CC0 1.0 https://freesound.org/people/praxis_bard/sounds/380066
+- `typing/keyboard-typing-tapping-wav_39e8de14.flac` (typing): Keyboard Typing Tapping.wav - Psykophobia, CC0 1.0 https://freesound.org/people/Psykophobia/sounds/250390
+- `typing/keyboard-typing_2b568547.flac` (typing): Keyboard Typing - danlucaz, CC0 1.0 https://freesound.org/people/danlucaz/sounds/517762
+- `whoosh/13th-whoosh-swing-sound_416a411f.flac` (whoosh): 13th Whoosh Swing Sound - qubodup, CC0 1.0 https://freesound.org/people/qubodup/sounds/60000
+- `whoosh/backwards-whoosh_99eb6767.flac` (whoosh): Backwards Whoosh - SlavicMagic, CC0 1.0 https://freesound.org/people/SlavicMagic/sounds/446010
+- `whoosh/swipe-whoosh_b7ae7822.flac` (whoosh): Swipe Whoosh - qubodup, CC0 1.0 https://freesound.org/people/qubodup/sounds/60007
+- `whoosh/swosh-swoosh-whoosh-air-sound-free-high-_f1dc6045.flac` (whoosh): Swosh swoosh whoosh air sound, free, high quality - qubodup, CC0 1.0 https://freesound.org/people/qubodup/sounds/60026

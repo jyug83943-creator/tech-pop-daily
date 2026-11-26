@@ -53,6 +53,55 @@ def hook_mechanism(seed_text: str, weight_map: dict | None = None) -> dict:
     return random.Random(seed).choice(HOOK_TYPES)
 
 
+# Viewer-outcome lens: the six reasons people watch or buy anything online. Viewers care
+# about the outcome they get, not the value the creator thinks they are giving. Each reel
+# frames its source-backed fact as a payoff for ONE of these desires. The lens only picks the
+# angle and the "why this matters to you" line; it never permits a new fact, promise or advice.
+VIEWER_OUTCOMES = [
+    {"name": "make money",
+     "angle": "show how the fact connects to earning, a career skill, or how a company or person made money from it",
+     "guard": "describe what happened only; never promise the viewer income and never give investment advice"},
+    {"name": "save money",
+     "angle": "show the cost the viewer can avoid or understand: why a device is priced the way it is, what it really costs, what to skip",
+     "guard": "use only prices and costs the SOURCE gives; never invent a saving"},
+    {"name": "save time",
+     "angle": "show the shortcut, the faster way, or the reason something is slow, so the viewer gets minutes back",
+     "guard": "only shortcuts or mechanisms the SOURCE documents"},
+    {"name": "reduce effort",
+     "angle": "show the easier way: the hidden feature, the design that does work for you, or why a task is harder than it should be",
+     "guard": "only features or designs the SOURCE documents"},
+    {"name": "earn status",
+     "angle": "give the viewer a fact that makes them look smart when they repeat it to a friend; the insider detail most people get wrong",
+     "guard": "the 'most people think' belief must be a common assumption, not an invented statistic"},
+    {"name": "mitigate risk",
+     "angle": "show the danger, mistake, scam, failure or privacy risk the viewer can now avoid, and the one thing to watch for",
+     "guard": "no fear-mongering; state the risk at the size the SOURCE gives it"},
+]
+
+
+def viewer_outcome(seed_text: str, weight_map: dict | None = None) -> dict:
+    """Stable per-topic pick of the viewer-outcome lens, tilted by measured views like hook_mechanism."""
+    seed = int(hashlib.sha256(f"outcome|{seed_text}".encode()).hexdigest()[:12], 16)
+    if weight_map:
+        from . import learn
+        return learn.pick(VIEWER_OUTCOMES, lambda o: o["name"], weight_map, seed)
+    return random.Random(seed).choice(VIEWER_OUTCOMES)
+
+
+def outcome_block(outcome: dict) -> str:
+    """Writer rule: sell the outcome, not the information."""
+    names = ", ".join(o["name"] for o in VIEWER_OUTCOMES)
+    return (
+        f"- Viewer outcome (psychology lens): people watch for one of six outcomes ({names}). "
+        "They don't care about the information you think you're giving; they care about what they get. "
+        f"This video's outcome is \"{outcome['name']}\": {outcome['angle']}. "
+        "Make the hook and title promise that outcome, and add one plain 'why this matters to you' line "
+        "that names what the viewer gains. "
+        f"Guard: {outcome['guard']}. If the SOURCE cannot honestly support this outcome, use the closest "
+        "one it does support instead of stretching the facts."
+    )
+
+
 def prompt_block(hook: dict) -> str:
     """Rules appended to the writer prompt."""
     return (

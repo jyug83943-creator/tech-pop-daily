@@ -1,0 +1,22 @@
+{
+  "libraries": [
+    {
+      "name": "openverse",
+      "path": "C:\\Users\\yugj3\\Downloads\\mindpop-shorts\\assets\\sfx\\openverse",
+      "tier": "main"
+    },
+    {
+      "name": "earshot",
+      "path": "C:\\Users\\yugj3\\Downloads\\mindpop-shorts\\assets\\sfx\\earshot",
+      "tier": "extra"
+    }
+  ],
+  "uisfx": {
+    "path": "vendor/node_modules/uisfx",
+    "default_pack": "studio"
+  },
+  "skip_dir_names": [
+    "_mister horse previews"
+  ],
+  "index_path": "library_index.json"
+}

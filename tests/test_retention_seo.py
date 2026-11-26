@@ -127,6 +127,32 @@ class TitleVariantTest(unittest.TestCase):
             self.assertIn(style, block)
 
 
+class ViewerOutcomeTest(unittest.TestCase):
+    def test_six_outcomes_stable_pick(self):
+        self.assertEqual(len(sp.VIEWER_OUTCOMES), 6)
+        self.assertEqual(sp.viewer_outcome("Mouse"), sp.viewer_outcome("Mouse"))
+        names = {sp.viewer_outcome(f"t{i}")["name"] for i in range(200)}
+        self.assertEqual(names, {o["name"] for o in sp.VIEWER_OUTCOMES})
+
+    def test_weights_tilt_pick(self):
+        heavy = {"mitigate risk": 50.0}
+        picks = [sp.viewer_outcome(f"s{i}", heavy)["name"] for i in range(300)]
+        self.assertGreater(picks.count("mitigate risk"), 150)
+
+    def test_block_names_outcome_and_guard(self):
+        o = sp.VIEWER_OUTCOMES[0]
+        block = sp.outcome_block(o)
+        self.assertIn(o["name"], block)
+        self.assertIn(o["guard"], block)
+
+    def test_presenter_prompts_carry_lens(self):
+        from src.presenter import writer
+        o = sp.VIEWER_OUTCOMES[5]
+        for long in (False, True):
+            self.assertIn(o["angle"], writer._prompt("knowledge", "x", long, "", [], o))
+        self.assertIn("OLD WAY vs NEW WAY", writer._prompt("knowledge", "x", True, "", [], o))
+
+
 class TieredTagTest(unittest.TestCase):
     s = {"topic": "Harvard Mark II — Part 1", "title": "The Moth In Relay 70", "description": "",
          "tags": ["harvard mark ii", "computer bug", "moth", "relay", "grace hopper"], "sentences": []}

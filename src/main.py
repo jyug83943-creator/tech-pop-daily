@@ -159,6 +159,7 @@ def main():
     entry["format"] = script.get("format", "")
     entry["hook_type"] = script.get("hook_type", "")
     entry["title_style"] = script.get("title_style", "")
+    entry["viewer_outcome"] = script.get("viewer_outcome", "")
     entry["upload_blocked"] = quality_blocked
     entry["generation_run"] = os.environ.get("TECHPOP_GENERATION_RUN")
     entry["visual_check"] = visual_check["status"]

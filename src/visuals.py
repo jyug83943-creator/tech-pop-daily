@@ -469,6 +469,55 @@ def commons_photo(queries, cfg, workdir, idx, used_ids, style=0):
     return None
 
 
+def openverse_photo(queries, cfg, workdir, idx, used_ids, style=0):
+    """CC0 / public-domain / CC BY / CC BY-SA photos from Openverse (Flickr, museums, ...); no key needed.
+
+    Wikimedia is excluded because the `commons` provider already searches it with richer metadata.
+    """
+    from . import openverse
+    max_up = cfg.get("visuals", {}).get("max_upscale", MAX_UPSCALE)
+    for q in queries:
+        q = (q or "").strip()
+        if not q:
+            continue
+        try:
+            results = openverse.search("images", q, cfg, license_type="commercial,modification",
+                                       excluded_source="wikimedia", category="photograph")
+        except Exception as e:  # noqa: BLE001
+            log(f"  Openverse search failed for '{q}': {e}")
+            continue
+        for item in sorted(results, key=lambda x: upscale_factor(x) > max_up):
+            if not openverse.reusable(item) or not item.get("url"):
+                continue
+            tags = " ".join(t.get("name", "") for t in item.get("tags") or [] if isinstance(t, dict))
+            title = item.get("title") or ""
+            # Tags on Openverse are loose (a Met "box with cover" is tagged computer mouse), so the
+            # title must carry at least one of the query's own words too.
+            title_words = set(re.findall(r"[a-z0-9]+", title.lower()))
+            if not media_matches(q, title, tags) or not title_words & set(re.findall(r"[a-z0-9]{2,}", q.lower())) - {"the", "and", "vintage", "old"}:
+                continue
+            if (item.get("width") or 0) < 600 or any(b in title.lower() for b in ("logo", "icon", "flag", "map", "diagram")):
+                continue
+            pid = f"ov{item['id']}"
+            if pid in used_ids:
+                continue
+            path = workdir / f"openverse_{idx}.jpg"
+            try:
+                _save_photo(item["url"], path, headers={"User-Agent": user_agent(cfg)})
+            except Exception:  # noqa: BLE001
+                # Hosts like Flickr throttle bursts; Openverse proxies the same file.
+                try:
+                    _save_photo(f"{openverse.API}/images/{item['id']}/thumb/?full_size=true&compressed=false",
+                                path, headers={"User-Agent": user_agent(cfg)})
+                except Exception:  # noqa: BLE001
+                    continue
+            used_ids.add(pid)
+            return {"kind": "image", "path": compose_still(path, workdir / f"still_{idx}.jpg", style), "id": pid,
+                    "query": q, "provider": "openverse", "source_url": item.get("foreign_landing_url", ""),
+                    "license": openverse.license_name(item), "credit": openverse.credit(item)}
+    return None
+
+
 # ───────────────────────── Orchestration ─────────────────────────
 def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visual_seed=0, template_id=0):
     pex_key = os.environ.get("PEXELS_API_KEY", "").strip()
@@ -521,6 +570,8 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
                 media = unsplash_photo(queries, workdir, i, uns_key, used | this_video, scene_style)
             elif prov == "commons":
                 media = commons_photo(queries, cfg, workdir, i, used | this_video, scene_style)
+            elif prov == "openverse":
+                media = openverse_photo(queries, cfg, workdir, i, used | this_video, scene_style)
             elif prov == "wiki_article":
                 if wiki_pool is None:
                     wiki_pool = wiki_images(script.get("wiki_title") or script.get("topic"), cfg, workdir)

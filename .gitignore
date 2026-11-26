@@ -28,3 +28,9 @@ assets/presenter/*.wav
 assets/presenter/*.jpg
 assets/presenter/*.png
 assets/presenter/voice_sample.txt
+
+# real-sfx skill: machine-local index, taste and npm vendor folder
+.claude/skills/real-sfx/library_index.json
+.claude/skills/real-sfx/vendor/
+.claude/skills/real-sfx/work/
+.claude/skills/real-sfx/result/
