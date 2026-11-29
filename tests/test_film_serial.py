@@ -71,6 +71,20 @@ class SerialTimelineTests(unittest.TestCase):
         self.assertGreater(float(np.abs(sfx_d[hit:hit + film.SR // 4]).max()), 0.05)
 
 
+class FormatRulesTests(unittest.TestCase):
+    def test_story_brief_unchanged(self):
+        fixtures = Path(__file__).parent / "fixtures"
+        for length in ("short", "long"):
+            expected = (fixtures / f"story_brief_{length}.txt").read_text(encoding="utf-8")
+            self.assertEqual(film.story_brief(length), expected)
+
+    def test_format_rules_carries_counts(self):
+        rules = film.format_rules({"seconds": "60-100", "scenes": "3 or 4", "beats": "12-20", "per_scene": "3-6"}, 4)
+        self.assertIn("3 or 4 scenes, 3-6 beats per scene, 12-20 beats in total", rules)
+        self.assertIn("2 to 4 characters", rules)
+        self.assertNotIn("Moral:", rules)
+
+
 class FreezeFrameTests(unittest.TestCase):
     def test_apply_freeze_copies_frames(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -369,17 +369,10 @@ Give a side character a B-plot (a small goal of their own) that crosses the main
 Vary backgrounds, times of day and weather across scenes so the episode travels."""
 
 
-def story_brief(length="short"):
-    n = LENGTHS[length]
-    structure = (LONG_EXTRA if length == "long" else
-                 "Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene "
-                 "(HAPPILY EVER AFTER, THE FIX or THE LESSON).")
-    return f"""Write an ORIGINAL animated cartoon story for a vertical film (about {n['seconds']} seconds spoken).
-It must teach one clear lesson, shown through what happens, never lectured at the start.
-{structure}
-{CRAFT}
-Rules:
-- 2 to {5 if length == 'long' else 4} characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
+def format_rules(n, max_cast):
+    """The cast, stage and beat rules every generated film story follows (enums come from the renderer).
+    `n` holds the scene/beat counts (see LENGTHS); `max_cast` caps the number of characters."""
+    return f"""- 2 to {max_cast} characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
   Give each a short id (lowercase), name, a distinct #rrggbb caption colour and an outfit object.
   People: tunic and skin colours, optional hair, cap, dress, apron, beard, brows, moustache, toga, stout.
   Animals and robots: optional fur, belly, tunic (a vest colour), scarf, hat, glasses.
@@ -396,7 +389,20 @@ Rules:
 - Dress each scene with 0-3 props from: {', '.join(PROPS)}. x is a slot name; layer back or front; a signpost may have a short label.
 - bg is one of {', '.join(BACKGROUNDS)}; time one of {', '.join(TIMES)}; weather one of {', '.join(WEATHER)}; transition one of {', '.join(TRANSITIONS)}.
 - emotion one of {', '.join(EMOTIONS)}; optional emote one of {', '.join(EMOTES)}; optional shot one of {', '.join(SHOTS)};
-  optional pose one of {', '.join(POSES)}. Use close shots on punchlines and wide shots on chaos.
+  optional pose one of {', '.join(POSES)}. Use close shots on punchlines and wide shots on chaos."""
+
+
+def story_brief(length="short"):
+    n = LENGTHS[length]
+    structure = (LONG_EXTRA if length == "long" else
+                 "Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene "
+                 "(HAPPILY EVER AFTER, THE FIX or THE LESSON).")
+    return f"""Write an ORIGINAL animated cartoon story for a vertical film (about {n['seconds']} seconds spoken).
+It must teach one clear lesson, shown through what happens, never lectured at the start.
+{structure}
+{CRAFT}
+Rules:
+{format_rules(n, 5 if length == 'long' else 4)}
 - Moral: one sentence under 14 words that a child could repeat.
 - Title under 6 words. Logline under 10 words and curiosity-first.
 - Do not retell a real person's life or invent facts about real events. Fiction only, nothing frightening beyond mild peril."""
