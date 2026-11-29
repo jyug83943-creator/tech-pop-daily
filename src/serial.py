@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import json
 import shutil
+import time
 from pathlib import Path
 
 from . import film, shorts_playbook
@@ -276,9 +277,26 @@ def critic_prompt(story, bible):
             + json.dumps(bible, ensure_ascii=False)[:12000] + "\n\nPart:\n" + json.dumps(story, ensure_ascii=False)[:30000])
 
 
+QUOTA_WAITS = (30, 60, 120)  # seconds to wait out free-tier rate limits before giving up on a call
+
+
+def _patient(call, sleep=time.sleep):
+    """Retry `call` after a pause when every Gemini model is rate limited (HTTP 429); other errors pass through."""
+    def wrapped(prompt):
+        for wait in (*QUOTA_WAITS, None):
+            try:
+                return call(prompt)
+            except RuntimeError as error:
+                if wait is None or "429" not in str(error):
+                    raise
+                log(f"  Gemini rate limited; waiting {wait}s")
+                sleep(wait)
+    return wrapped
+
+
 def _gemini(schema, cfg, temperature, timeout):
     from .script_gen import gemini_json
-    return lambda prompt: gemini_json(prompt, schema, cfg, temperature=temperature, timeout=timeout)
+    return _patient(lambda prompt: gemini_json(prompt, schema, cfg, temperature=temperature, timeout=timeout))
 
 
 def _unique_slug(title, root):
@@ -317,7 +335,7 @@ def _write_part(bible, n, previous, slug, tint, ask, critic, attempts):
             problems = check_part(story, n, total)
             if not problems:
                 return story, []
-            log(f"Part {n} draft {attempt} needs fixes")
+            log(f"Part {n} draft {attempt} needs fixes: {'; '.join(problems[:3])}")
             prompt = (f"{base}\n\nYour previous draft had these problems:\n- " + "\n- ".join(problems)
                       + f"\n\nPrevious draft:\n{json.dumps(story, ensure_ascii=False)[:40000]}\n\nReturn the corrected full part.")
         return story, problems
@@ -336,9 +354,13 @@ def _write_part(bible, n, previous, slug, tint, ask, critic, attempts):
         log(f"Part {n} scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
         if min(scores.values()) < film.CRITIC_PASS:
             notes = "\n".join(f"- {x}" for x in review.get("notes", []))
-            better, problems = draft(f"{base}\n\nA head writer scored your draft {scores}. Apply every note:\n{notes}\n\n"
-                                     f"Draft:\n{json.dumps(story, ensure_ascii=False)[:40000]}\n\n"
-                                     "Return the full improved part: sharper secret, fairer twist, stronger cliffhanger, same rules.")
+            try:
+                better, problems = draft(f"{base}\n\nA head writer scored your draft {scores}. Apply every note:\n{notes}\n\n"
+                                         f"Draft:\n{json.dumps(story, ensure_ascii=False)[:40000]}\n\n"
+                                         "Return the full improved part: sharper secret, fairer twist, stronger cliffhanger, same rules.")
+            except Exception as e:  # noqa: BLE001  the punch-up is optional: a failed call keeps the checked first draft
+                log(f"Part {n} punch-up skipped: {e}")
+                better, problems = None, ["punch-up call failed"]
             if problems:
                 log(f"Part {n} punch-up failed checks; keeping the first draft")
             else:

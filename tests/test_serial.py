@@ -247,6 +247,48 @@ class WriteSeasonTests(unittest.TestCase):
                 self.write(fake, Path(tmp))
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
+    def test_write_season_punch_up_error_keeps_first_draft(self):
+        fake = Room(scores=[{"twist": 5}])
+        calls = {"n": 0}
+        real_ask = fake.ask
+
+        def ask(prompt):
+            if "head writer" in prompt:
+                raise RuntimeError("Gemini failed: gemini-x: HTTP 429")
+            calls["n"] += 1
+            return real_ask(prompt)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = serial.write_season("tech_mystery", "x", {}, root=Path(tmp), room=fake.room, ask=ask,
+                                         critic=fake.critic)
+            self.assertTrue((folder / "part-4.json").exists())
+        self.assertEqual(calls["n"], 4)
+
+    def test_patient_retries_quota_errors(self):
+        waits, replies = [], [RuntimeError("Gemini failed: m: HTTP 429"), RuntimeError("Gemini failed: m: HTTP 429"), {"ok": 1}]
+
+        def call(prompt):
+            reply = replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        self.assertEqual(serial._patient(call, sleep=waits.append)("p"), {"ok": 1})
+        self.assertEqual(waits, list(serial.QUOTA_WAITS[:2]))
+
+    def test_patient_gives_up_and_passes_other_errors(self):
+        def quota(prompt):
+            raise RuntimeError("Gemini failed: m: HTTP 429")
+
+        def broken(prompt):
+            raise RuntimeError("Gemini failed: m: HTTP 400 bad schema")
+        waits = []
+        with self.assertRaises(RuntimeError):
+            serial._patient(quota, sleep=waits.append)("p")
+        self.assertEqual(waits, list(serial.QUOTA_WAITS))
+        waits.clear()
+        with self.assertRaises(RuntimeError):
+            serial._patient(broken, sleep=waits.append)("p")
+        self.assertEqual(waits, [])
+
     def test_bible_retry_feeds_back_problems(self):
         prompts, bad = [], bible()
         bad["twists"] = bad["twists"][:1]
