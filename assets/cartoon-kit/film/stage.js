@@ -174,10 +174,11 @@ export function titleCard(f) {
 export function moralCard(f) {
   const m = spec.moral, l = f - m.a, p = clamp(l / 22); g.fillStyle = `rgba(8,10,28,${.62 * M.smooth(clamp(l / 12))})`; g.fillRect(0, 0, W, H);
   g.save(); g.textAlign = 'center'; const s = M.back(p); g.translate(540, 400); g.scale(s, s);
-  g.fillStyle = '#ffe259'; rrect(-300, -62, 600, 124, 24); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.font = '90px FilmTitle'; g.textBaseline = 'middle'; g.fillStyle = INK; g.fillText(m.label, 0, 6); g.restore();
+  const drama = spec.grade === 'drama'; g.font = '90px FilmTitle'; const bw = Math.max(600, g.measureText(m.label).width + 90);
+  g.fillStyle = drama ? '#e8453c' : '#ffe259'; rrect(-bw / 2, -62, bw, 124, 24); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.textBaseline = 'middle'; g.fillStyle = drama ? '#ffffff' : INK; g.fillText(m.label, 0, 6); g.restore();
   g.save(); g.globalAlpha = clamp((l - 14) / 14); g.textAlign = 'center'; const lines = wrap(m.text, '800 64px FilmBold', 880); g.font = '800 64px FilmBold';
   lines.forEach((ln, i) => outlined(ln, 540, 560 + i * 90, '#ffffff', 12)); g.restore();
-  g.save(); g.globalAlpha = clamp((l - (m.b - m.a - 60)) / 20); g.textAlign = 'center'; g.font = '800 44px FilmBold'; outlined(m.cta, 540, 1560, '#ffe259', 9); g.restore();
+  g.save(); g.globalAlpha = clamp((l - (m.b - m.a - 60)) / 20); g.textAlign = 'center'; g.font = '800 44px FilmBold'; const cl = wrap(m.cta, '800 44px FilmBold', 920); cl.forEach((ln, i) => outlined(ln, 540, 1560 - (cl.length - 1 - i) * 60, '#ffe259', 9)); g.restore();
 }
 export function cover(kind, p, picture) { // p: 0 = outgoing picture, 1 = fully open
   if (p >= 1) return; g.fillStyle = picture;
@@ -188,9 +189,21 @@ export function cover(kind, p, picture) { // p: 0 = outgoing picture, 1 = fully 
   else if (kind === 'diamond') { const d = M.easeOut(p) * 2200; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(540, 960 - d); g.lineTo(540 - d, 960); g.lineTo(540, 960 + d); g.lineTo(540 + d, 960); g.closePath(); g.fill('evenodd'); }
   else { g.globalAlpha = 1 - p; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
 }
+/** Serial drama grade over the picture: season tint, darker frame, vignette, film grain and letterbox bars. */
+export const BAR = 110;
+export function dramaPass(f) {
+  g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .35; g.fillStyle = spec.tint || '#3a5a9a'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, W, H);
+  const v = g.createRadialGradient(540, 960, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const r = rnd(f * 7919 + 1); g.globalAlpha = .06;
+  for (let i = 0; i < 1400; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#000000'; g.fillRect(r() * W, r() * H, 2, 2); }
+  g.globalAlpha = 1; g.fillStyle = '#000000'; g.fillRect(0, 0, W, BAR); g.fillRect(0, H - BAR, W, BAR); g.restore();
+}
 /** Everything drawn over the picture: title / moral cards, captions, act chip and the progress bar. */
 export function overlays(seg, f) {
-  if (seg.kind === 'title') titleCard(f); if (seg.kind === 'moral') { moralCard(f); weather('sparkles', f); }
+  if (spec.grade === 'drama') dramaPass(f);
+  if (seg.kind === 'title') titleCard(f); if (seg.kind === 'moral') { moralCard(f); if (spec.grade !== 'drama') weather('sparkles', f); }
   caption(seg, f); actChip(seg, f);
   g.fillStyle = '#ffe259'; g.fillRect(0, 0, W * f / spec.frames, 10);
 }

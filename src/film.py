@@ -902,6 +902,15 @@ def draw_frames(spec, work, frame_list, folder, workers=None, look=DEFAULT_LOOK)
     return frames
 
 
+def apply_freeze(frames_dir, freeze):
+    """Copy the first frame of the freeze window over the rest of it, so the cliffhanger holds still."""
+    frames_dir = Path(frames_dir)
+    held = (frames_dir / f"f{freeze['a']:04d}.jpg").read_bytes()
+    for i in range(freeze["a"] + 1, freeze["b"]):
+        (frames_dir / f"f{i:04d}.jpg").write_bytes(held)
+    return freeze["b"] - freeze["a"]
+
+
 def key_moments(spec):
     marks = [min(spec["frames"] - 1, spec["title"]["b"] // 2)]
     for sc in spec["scenes"]:
@@ -1005,6 +1014,8 @@ def produce(story, work, still_only=False, long_form=False, workers=None, look=D
         log(f"Drawing {spec['frames']} frames with {n} browser workers…")
         frames = draw_frames(spec, work, list(range(spec["frames"])), "film_frames", n, look)
         marker.write_text(web_hash)
+    if spec.get("freeze"):
+        apply_freeze(frames, spec["freeze"])
     OUT.mkdir(exist_ok=True)
     output = OUT / f"film_{slugify(story['name'])}.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.jpg"), "-i", str(mix),
