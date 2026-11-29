@@ -196,10 +196,11 @@ def part_prompt(bible, n, previous):
     opening = ("The first line is the hook: something strange is already happening." if n == 1 else
                f"The FIRST beat is the narrator's recap, starting with \"Last time\", at most {RECAP_MAX_WORDS} words. "
                "The first scene then answers the previous part's cliffhanger.")
-    closing = (f"The LAST beat is the cliffhanger line (close to: \"{plan['cliffhanger']}\"); it must leave a question "
-               "open (a question mark, or a 'but' turn). Do not resolve it." if n < total else
+    closing = (f"The LAST beat is the cliffhanger line (close to: \"{plan['cliffhanger']}\"). Its text ends with a "
+               "question mark, or starts with \"But\". Do not resolve it. Count your beats: 12-20 beats in total, "
+               "at least 3 per scene." if n < total else
                "This is the finale: reveal the secret, pay off every twist and show how each character changed. "
-               "The last line lands the ending.")
+               "The last line lands the ending. Count your beats: 12-20 beats in total, at least 3 per scene.")
     return (f"Write part {n} of {total} of the animated serial \"{bible['title']}\" as a vertical film "
             f"(about {PART_SIZE['seconds']} seconds spoken).\n{CRAFT}\n{GENRE_NOTES[bible['genre']]}\n\n"
             f"Rules:\n{film.format_rules(PART_SIZE, 4)}\n"
@@ -287,7 +288,8 @@ def _patient(call, sleep=time.sleep):
             try:
                 return call(prompt)
             except RuntimeError as error:
-                if wait is None or "429" not in str(error):
+                busy = "429" in str(error) or "model not available" in str(error)  # last fallback missing, others limited
+                if wait is None or not busy:
                     raise
                 log(f"  Gemini rate limited; waiting {wait}s")
                 sleep(wait)

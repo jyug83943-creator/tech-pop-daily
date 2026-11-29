@@ -274,6 +274,24 @@ class WriteSeasonTests(unittest.TestCase):
         self.assertEqual(serial._patient(call, sleep=waits.append)("p"), {"ok": 1})
         self.assertEqual(waits, list(serial.QUOTA_WAITS[:2]))
 
+    def test_patient_retries_when_last_model_is_missing(self):
+        # every model rate limited, the last fallback missing: script_gen reports the missing model
+        replies = [RuntimeError("Gemini failed: gemini-2.5-flash-lite: model not available"), {"ok": 1}]
+
+        def call(prompt):
+            reply = replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        waits = []
+        self.assertEqual(serial._patient(call, sleep=waits.append)("p"), {"ok": 1})
+        self.assertEqual(waits, [serial.QUOTA_WAITS[0]])
+
+    def test_part_prompt_states_exact_cliffhanger_rule(self):
+        prompt = serial.part_prompt(bible(), 2, [serial.normalize_part(draft(1), bible(), 1, "s", "#3a5a9a", None)])
+        self.assertIn("ends with a question mark", prompt)
+        self.assertIn("12-20 beats", prompt)
+
     def test_patient_gives_up_and_passes_other_errors(self):
         def quota(prompt):
             raise RuntimeError("Gemini failed: m: HTTP 429")
