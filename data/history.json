@@ -3860,6 +3860,47 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-11-29 19:23",
+   "topic": "Williams tube",
+   "title": "Your early computer RAM was not silicon",
+   "origin": "gemini",
+   "file": "20261129_190214_williams-tube.mp4",
+   "video_id": "Ut0A1p0nv0I",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Williams_tube",
+   "quality_score": 82,
+   "creative_id": 26,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Poppins Black",
+    "palette": 0,
+    "entrance": 4,
+    "pattern": "box",
+    "humor": "a relatable everyday comparison",
+    "grade": "faded-print",
+    "frame": "inset",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20261129_190214-26",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Was using glowing cathode ray tubes for computer memory brilliant or a risky mistake?",
+   "shorts_check": "PASS",
+   "seconds": 26.9,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "tiny timeline",
+   "hook_type": "curiosity gap",
+   "title_style": "contrarian",
+   "viewer_outcome": "mitigate risk",
+   "upload_blocked": false,
+   "generation_run": null,
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "recent_clip_ids": [
@@ -4462,7 +4503,15 @@
   "cm46703653",
   "cm61113875",
   "cm80092143",
-  "cm99618818"
+  "cm99618818",
+  "cm104324191",
+  "cm116190357",
+  "cm136145526",
+  "cm153995677",
+  "cm154911805",
+  "cm18340174",
+  "cm24467391",
+  "cm88423263"
  ],
  "recent_creatives": [
   34,
@@ -4670,6 +4719,21 @@
    "seed": "20261129_135524-12",
    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Poppins Black",
+   "palette": 0,
+   "entrance": 4,
+   "pattern": "box",
+   "humor": "a relatable everyday comparison",
+   "grade": "faded-print",
+   "frame": "inset",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20261129_190214-26",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "British storyteller"
   }
  ],
  "cinema": [
