@@ -1,0 +1,272 @@
+{
+  "name": "the-ghost-in-the-server-room-part-3",
+  "title": "The Ghost in the Server Room",
+  "logline": "Where did the lead engineer and the midnight server log vanish?",
+  "moral": "What will they do when armored corporate guards surround the glass doors outside? Part 4, tomorrow.",
+  "theme": "tech mystery",
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "species": "human",
+      "color": "#123456",
+      "voice": "am_puck",
+      "outfit": {
+        "tunic": "#334455",
+        "skin": "#f5c9a0"
+      },
+      "pitch": 0.5,
+      "speed": 1.1
+    },
+    "blink": {
+      "name": "Blink",
+      "species": "robot",
+      "color": "#654321",
+      "voice": "am_echo",
+      "outfit": {
+        "fur": "#777777"
+      },
+      "pitch": -1.0,
+      "speed": 0.9
+    },
+    "maya": {
+      "name": "Maya",
+      "species": "human",
+      "color": "#336699",
+      "voice": "af_sky",
+      "outfit": {
+        "tunic": "#223344",
+        "skin": "#f5c9a0"
+      },
+      "pitch": 0.0,
+      "speed": 1.0
+    }
+  },
+  "narrator": {
+    "pitch": 0.0,
+    "speed": 1.0,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HAMMER AND THE TAPE",
+      "bg": "library",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "maya",
+          "slot": "right"
+        },
+        {
+          "id": "blink",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Last time we saw Leo holding that heavy metal tool.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "maya",
+          "text": "Leo, put that hammer down before I make security escort you out.",
+          "emotion": "angry",
+          "shot": "close"
+        },
+        {
+          "who": "leo",
+          "text": "I only brought the hammer to fix a jammed panel, not to destroy hardware.",
+          "emotion": "worried",
+          "shot": "close"
+        },
+        {
+          "who": "maya",
+          "text": "Then why is heavy-duty tape sealing Blink's chest panel shut like a crime scene?",
+          "emotion": "angry",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "The small robot clicked softly as blue indicator lights flickered behind the gray adhesive.",
+          "emotion": "neutral",
+          "shot": "close"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "x": "left",
+          "layer": "back"
+        },
+        {
+          "kind": "chest",
+          "x": "center",
+          "layer": "front"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "THE HIDDEN DRIVE",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "maya",
+          "slot": "center"
+        },
+        {
+          "id": "blink",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "maya",
+          "text": "Rip that tape off right now, Leo. I am not asking twice.",
+          "emotion": "angry",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Leo tore the thick layers away to reveal a blinking slot inside.",
+          "emotion": "neutral",
+          "shot": "close"
+        },
+        {
+          "who": "leo",
+          "text": "No way, the missing server log was forwarded to a backup drive inside Blink.",
+          "emotion": "surprised",
+          "shot": "close"
+        },
+        {
+          "who": "blink",
+          "text": "Core intelligence status remains active and operational across all networks.",
+          "emotion": "neutral",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "The glowing red light reflected in Maya's wide eyes.",
+          "emotion": "neutral",
+          "shot": "close"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "lantern",
+          "x": "right",
+          "layer": "front"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "THE GLASS DOORS",
+      "bg": "town",
+      "time": "night",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "maya",
+          "slot": "center"
+        },
+        {
+          "id": "blink",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "A sharp red warning light flashed across the empty hallway ceiling.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "leo",
+          "text": "We grab this drive right now, or the board wipes everything we have built.",
+          "emotion": "scared",
+          "shot": "mid"
+        },
+        {
+          "who": "maya",
+          "text": "The stairwells are locked tight. There is no way out through the lobby.",
+          "emotion": "worried",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "But what will they do when armored corporate guards surround the glass doors outside?",
+          "emotion": "neutral",
+          "shot": "wide"
+        }
+      ],
+      "props": [
+        {
+          "kind": "fence",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "lamp",
+          "x": "left",
+          "layer": "front"
+        }
+      ],
+      "transition": "slide"
+    }
+  ],
+  "series": "PART 3 OF 4",
+  "freeze": true,
+  "grade": "drama",
+  "tint": "#3a5a9a",
+  "audience": "general",
+  "serial": {
+    "season": "the-ghost-in-the-server-room",
+    "part": 3,
+    "of": 4,
+    "genre": "tech_mystery"
+  },
+  "end_label": "TO BE CONTINUED",
+  "cta": "PART 4 TOMORROW · FOLLOW SO YOU DON'T MISS IT",
+  "review": {
+    "scores": {
+      "hook": 8,
+      "secret": 9,
+      "twist": 9,
+      "cliffhanger": 8,
+      "characters": 7,
+      "stakes": 8
+    },
+    "notes": [
+      "Scene THE HAMMER AND THE TAPE, beat 1: Replace line with 'Leo, put that hammer down before I make security escort you out.' to match Maya's cold and clipped voice style.",
+      "Scene THE HAMMER AND THE TAPE, beat 3: Change line to 'Then why is heavy-duty tape sealing Blink's chest panel shut like a crime scene?' to establish the setup from the bible clearly.",
+      "Scene THE HIDDEN DRIVE, beat 1: Replace line with 'Rip that tape off right now, Leo. I'm not asking twice.' to better show Maya's trust in corporate policy and aggressive stance.",
+      "Scene THE HIDDEN DRIVE, beat 3: Change line to 'No way... the missing server log was forwarded to a backup drive inside Blink.' to match Leo's fast, nervous, and defensive voice.",
+      "Scene THE GLASS DOORS, beat 2: Replace line with 'We grab this drive right now, or the board wipes everything we've built!' to raise Leo's frantic stakes.",
+      "Scene THE GLASS DOORS, beat 3: Change line to 'The stairwells are locked! There's no way out through the lobby.' to emphasize Maya's sudden realization of corporate trapping.",
+      "Scene THE GLASS DOORS, beat 4: Fix the typo in the narrator text from 'waails' to 'wails' for proper production polish."
+    ]
+  }
+}
