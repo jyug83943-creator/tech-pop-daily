@@ -1,0 +1,248 @@
+{
+  "name": "the-ghost-in-the-server-room-part-1",
+  "title": "The Ghost in the Server Room",
+  "logline": "Where did the lead engineer and the midnight server log vanish?",
+  "moral": "What does this warning mean? Part 2, tomorrow.",
+  "theme": "tech mystery",
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "species": "human",
+      "color": "#123456",
+      "voice": "am_puck",
+      "outfit": {
+        "tunic": "#334455",
+        "skin": "#f5c9a0"
+      },
+      "pitch": 0.5,
+      "speed": 1.1
+    },
+    "blink": {
+      "name": "Blink",
+      "species": "robot",
+      "color": "#654321",
+      "voice": "am_echo",
+      "outfit": {
+        "fur": "#777777"
+      },
+      "pitch": -1.0,
+      "speed": 0.9
+    },
+    "maya": {
+      "name": "Maya",
+      "species": "human",
+      "color": "#336699",
+      "voice": "af_sky",
+      "outfit": {
+        "tunic": "#223344",
+        "skin": "#f5c9a0"
+      },
+      "pitch": 0.0,
+      "speed": 1.0
+    }
+  },
+  "narrator": {
+    "pitch": -1.0,
+    "speed": 0.9,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE MIDNIGHT FLICKER",
+      "bg": "library",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "blink",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "leo",
+          "text": "The main server is wiped clean and Sarah's chair is still warm.",
+          "emotion": "worried",
+          "emote": "!",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "The digital clock on the desk read midnight while every file vanished from the main screen.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "blink",
+          "text": "Directory empty. Last access user: Leo.",
+          "emotion": "neutral",
+          "react": {
+            "leo": "worried"
+          }
+        },
+        {
+          "who": "leo",
+          "text": "Where is the backup copy we saved this morning?",
+          "emotion": "angry",
+          "emote": "?"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "THE SEALED ROBOT",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "blink",
+          "slot": "center"
+        },
+        {
+          "id": "maya",
+          "slot": "right",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "leo",
+          "text": "Blink, why is your chest panel taped shut with heavy silver tape?",
+          "emotion": "neutral",
+          "move": {
+            "maya": "right"
+          }
+        },
+        {
+          "who": "blink",
+          "text": "Physical access is restricted by internal protocol.",
+          "emotion": "neutral",
+          "emote": "sweat"
+        },
+        {
+          "who": "narrator",
+          "text": "The robot stepped back into the shadows while thick gray tape held its secret drive tightly sealed.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "maya",
+          "text": "The auditors are in the lobby, Leo. Where are the files?",
+          "emotion": "angry",
+          "pose": "cross",
+          "react": {
+            "leo": "worried"
+          }
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "THE UNKNOWN MESSAGE",
+      "bg": "library",
+      "time": "night",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "leo",
+          "slot": "left"
+        },
+        {
+          "id": "maya",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "leo",
+          "text": "She left her desk in a hurry without locking her computer.",
+          "emotion": "worried"
+        },
+        {
+          "who": "narrator",
+          "text": "A sudden crack of thunder shook the glass windows while the room grew freezing cold.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "maya",
+          "text": "She wouldn't just leave her desk like this without telling anyone first.",
+          "emotion": "neutral",
+          "emote": "!"
+        },
+        {
+          "who": "narrator",
+          "text": "The locked phone on the desk suddenly lights up with a text from the missing engineer saying do not trust the backup.",
+          "emotion": "neutral",
+          "shot": "close"
+        },
+        {
+          "who": "leo",
+          "text": "What does this warning mean?",
+          "emotion": "surprised",
+          "emote": "?"
+        }
+      ],
+      "props": [
+        {
+          "kind": "phone",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    }
+  ],
+  "series": "PART 1 OF 4",
+  "freeze": true,
+  "grade": "drama",
+  "tint": "#3a5a9a",
+  "audience": "general",
+  "serial": {
+    "season": "the-ghost-in-the-server-room",
+    "part": 1,
+    "of": 4,
+    "genre": "tech_mystery"
+  },
+  "end_label": "TO BE CONTINUED",
+  "cta": "PART 2 TOMORROW · FOLLOW SO YOU DON'T MISS IT",
+  "review": {
+    "scores": {
+      "hook": 6,
+      "secret": 7,
+      "twist": 8,
+      "cliffhanger": 7,
+      "characters": 6,
+      "stakes": 7
+    },
+    "notes": [
+      "Scene 1, Beat 1: Replace Leo's opening line with 'The main server is wiped clean and Sarah's chair is still warm.' to establish the missing partner immediately.",
+      "Scene 1, Beat 3: Change Blink's line to 'Directory empty. Last access user: Leo.' to make Leo's panic feel justified and immediate.",
+      "Scene 2, Beat 1: Have Leo physically try to peel the tape off Blink's chest to make the setup for the Part 3 twist active rather than passive observation.",
+      "Scene 2, Beat 4: Make Maya's entrance sharper with the line 'The auditors are in the lobby, Leo. Where are the files?' to elevate the corporate pressure.",
+      "Scene 3, Beat 3: Add Maya's reaction line 'She wouldn't just leave her desk like this' to deepen the personal mystery of the disappearance.",
+      "Scene 3, Beat 4: Replace narrator beat with a concrete phone light flash revealing the exact cliffhanger text: 'Do not trust the backup.'",
+      "Scene 3, add a final beat where Leo reaches for the glowing phone to set up the precise handoff into Part 2."
+    ]
+  }
+}

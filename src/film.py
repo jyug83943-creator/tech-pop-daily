@@ -92,6 +92,7 @@ VOICES = ("am_puck", "am_eric", "am_adam", "am_michael", "am_fenrir", "am_liam",
           "af_river", "bf_emma", "bf_isabella", "bf_alice", "bf_lily")
 SERIES = "TECH POP TALES"
 MAX_SECONDS = 175  # YouTube Shorts allows up to 3 minutes; --long lifts this for regular uploads
+FREEZE_SECONDS = 1.0  # serial parts hold the cliffhanger frame this long before the end card
 CTA = "FOLLOW FOR MORE TALES"
 DISCLOSURE = "Original story. Narration and animation are AI-generated."
 
@@ -368,17 +369,10 @@ Give a side character a B-plot (a small goal of their own) that crosses the main
 Vary backgrounds, times of day and weather across scenes so the episode travels."""
 
 
-def story_brief(length="short"):
-    n = LENGTHS[length]
-    structure = (LONG_EXTRA if length == "long" else
-                 "Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene "
-                 "(HAPPILY EVER AFTER, THE FIX or THE LESSON).")
-    return f"""Write an ORIGINAL animated cartoon story for a vertical film (about {n['seconds']} seconds spoken).
-It must teach one clear lesson, shown through what happens, never lectured at the start.
-{structure}
-{CRAFT}
-Rules:
-- 2 to {5 if length == 'long' else 4} characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
+def format_rules(n, max_cast):
+    """The cast, stage and beat rules every generated film story follows (enums come from the renderer).
+    `n` holds the scene/beat counts (see LENGTHS); `max_cast` caps the number of characters."""
+    return f"""- 2 to {max_cast} characters. species is one of {', '.join(SPECIES)}. Mixing people, animals and a robot is welcome.
   Give each a short id (lowercase), name, a distinct #rrggbb caption colour and an outfit object.
   People: tunic and skin colours, optional hair, cap, dress, apron, beard, brows, moustache, toga, stout.
   Animals and robots: optional fur, belly, tunic (a vest colour), scarf, hat, glasses.
@@ -395,7 +389,20 @@ Rules:
 - Dress each scene with 0-3 props from: {', '.join(PROPS)}. x is a slot name; layer back or front; a signpost may have a short label.
 - bg is one of {', '.join(BACKGROUNDS)}; time one of {', '.join(TIMES)}; weather one of {', '.join(WEATHER)}; transition one of {', '.join(TRANSITIONS)}.
 - emotion one of {', '.join(EMOTIONS)}; optional emote one of {', '.join(EMOTES)}; optional shot one of {', '.join(SHOTS)};
-  optional pose one of {', '.join(POSES)}. Use close shots on punchlines and wide shots on chaos.
+  optional pose one of {', '.join(POSES)}. Use close shots on punchlines and wide shots on chaos."""
+
+
+def story_brief(length="short"):
+    n = LENGTHS[length]
+    structure = (LONG_EXTRA if length == "long" else
+                 "Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene "
+                 "(HAPPILY EVER AFTER, THE FIX or THE LESSON).")
+    return f"""Write an ORIGINAL animated cartoon story for a vertical film (about {n['seconds']} seconds spoken).
+It must teach one clear lesson, shown through what happens, never lectured at the start.
+{structure}
+{CRAFT}
+Rules:
+{format_rules(n, 5 if length == 'long' else 4)}
 - Moral: one sentence under 14 words that a child could repeat.
 - Title under 6 words. Logline under 10 words and curiosity-first.
 - Do not retell a real person's life or invent facts about real events. Fiction only, nothing frightening beyond mild peril."""
@@ -580,7 +587,10 @@ def speak(text, who, story, work, tag):
 
 
 def _ending_line(story):
-    """What the narrator says over the closing card: the answer for an explainer, the moral for a tale."""
+    """What the narrator says over the closing card: the answer for an explainer, the moral for a tale.
+    A story with its own `end_label` (serial parts) speaks its closing line as written."""
+    if story.get("end_label"):
+        return story["moral"]
     return ("So, the answer. " if is_explainer(story) else "The moral of the story. ") + story["moral"]
 
 
@@ -653,6 +663,10 @@ def build_timeline(story, voices):
             t = end
         scenes.append({"a_s": a, "b_s": t, "ids": ids, "scene": s, "beats": beats, "previous": set(previous)})
         previous = set(ids)
+    freeze_a = None
+    if story.get("freeze"):  # hold the cliffhanger frame before the end card (frames copied after drawing)
+        freeze_a = t
+        t += FREEZE_SECONDS
     moral_start = t + .9
     t_moral = moral_start
     clips.append({"key": "moral", "start": t_moral})
@@ -687,11 +701,17 @@ def build_timeline(story, voices):
     spec = {"frames": frames, "fps": FPS,
             "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"],
                       "series": story.get("series") or (EXPLAINER_SERIES if explainer else SERIES)},
-            "moral": {"a": f(moral_start - .2), "b": frames, "label": "THE ANSWER" if explainer else "THE MORAL",
+            "moral": {"a": f(moral_start - .2), "b": frames,
+                      "label": story.get("end_label") or ("THE ANSWER" if explainer else "THE MORAL"),
                       "text": story["moral"], "cta": story.get("cta") or (EXPLAINER_CTA if explainer else CTA)},
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
+    for key in ("grade", "tint"):
+        if story.get(key):
+            spec[key] = story[key]
+    if freeze_a is not None:
+        spec["freeze"] = {"a": f(freeze_a), "b": f(freeze_a) + round(FREEZE_SECONDS * FPS)}
     return spec, clips, total
 
 
@@ -775,7 +795,17 @@ def effects(spec, total):
                     length = 1.6
                     t = np.arange(round(length * SR)) / SR
                     _place(sfx, (rng.normal(0, .5, len(t)) * np.exp(-t * 2.2) * np.sin(2 * np.pi * 45 * t)).astype(np.float32) * 1.4, f0 / FPS)
-    phrase([523, 659, 784, 1047, 1319], spec["moral"]["a"] / FPS + .05, .13, 4)
+    if spec.get("freeze"):  # the cliffhanger hit as the frame freezes
+        t = np.arange(round(.5 * SR)) / SR
+        _place(sfx, _tone(70, .5, 6) * 1.4 + (rng.normal(0, .3, len(t)) * np.exp(-t * 25)).astype(np.float32),
+               spec["freeze"]["a"] / FPS)
+    if spec.get("grade") == "drama":  # low boom with a short riser into it instead of the happy chime
+        at = spec["moral"]["a"] / FPS + .05
+        t = np.arange(round(.6 * SR)) / SR
+        _place(sfx, (rng.normal(0, .25, len(t)) * (t / .6) ** 2).astype(np.float32), max(0.0, at - .6))
+        _place(sfx, _tone(55, 2.2, 3) * 1.5, at)
+    else:
+        phrase([523, 659, 784, 1047, 1319], spec["moral"]["a"] / FPS + .05, .13, 4)
     return sfx, ambient
 
 
@@ -876,6 +906,15 @@ def draw_frames(spec, work, frame_list, folder, workers=None, look=DEFAULT_LOOK)
     if missing:
         raise RuntimeError(f"Film rendering skipped {len(missing)} frames, first {missing[0]}")
     return frames
+
+
+def apply_freeze(frames_dir, freeze):
+    """Copy the first frame of the freeze window over the rest of it, so the cliffhanger holds still."""
+    frames_dir = Path(frames_dir)
+    held = (frames_dir / f"f{freeze['a']:04d}.jpg").read_bytes()
+    for i in range(freeze["a"] + 1, freeze["b"]):
+        (frames_dir / f"f{i:04d}.jpg").write_bytes(held)
+    return freeze["b"] - freeze["a"]
 
 
 def key_moments(spec):
@@ -981,6 +1020,8 @@ def produce(story, work, still_only=False, long_form=False, workers=None, look=D
         log(f"Drawing {spec['frames']} frames with {n} browser workers…")
         frames = draw_frames(spec, work, list(range(spec["frames"])), "film_frames", n, look)
         marker.write_text(web_hash)
+    if spec.get("freeze"):
+        apply_freeze(frames, spec["freeze"])
     OUT.mkdir(exist_ok=True)
     output = OUT / f"film_{slugify(story['name'])}.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.jpg"), "-i", str(mix),

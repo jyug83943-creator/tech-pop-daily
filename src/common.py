@@ -50,6 +50,11 @@ def load_history() -> dict:
     return h
 
 
+def published(h: dict) -> list:
+    """Every posted video record: the daily Shorts (videos) plus serial story parts (serials)."""
+    return list(h.get("videos", [])) + list(h.get("serials", []))
+
+
 def save_history(h: dict) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     h["videos"] = h["videos"][-3000:]

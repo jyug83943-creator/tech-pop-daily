@@ -15,7 +15,7 @@ import datetime as dt
 import math
 import os
 
-from .common import log
+from .common import log, published
 
 SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 LAG_DAYS = 2
@@ -78,10 +78,15 @@ def _fmt(value):
     return f"{value:g}" if isinstance(value, float) else str(value)
 
 
+def published_dates(history: dict) -> dict:
+    """video_id -> publish date for every posted Short and serial part."""
+    return {v["video_id"]: v.get("date") for v in published(history) if v.get("video_id")}
+
+
 def fill_rows(rows: list[dict], history: dict, api=None, today: dt.date | None = None) -> int:
     """Fill blank metric columns of due snapshot rows. Best effort; returns rows filled."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
-    published = {v["video_id"]: v.get("date") for v in history.get("videos", []) if v.get("video_id")}
+    published = published_dates(history)
     filled = 0
     for row in rows:
         stamp = published.get(row.get("video_id"))

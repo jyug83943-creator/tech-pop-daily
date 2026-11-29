@@ -10,7 +10,7 @@ import math
 from collections import defaultdict
 
 from . import learn
-from .common import DATA, load_history, log
+from .common import DATA, load_history, log, published
 
 FIELDS = ["video_id", "title", "topic", "snapshot_hours", "engaged_views",
           "stayed_to_watch_percent", "average_percentage_viewed", "subscribers_gained",
@@ -125,7 +125,7 @@ def main():
         with sheet.open(encoding="utf-8-sig", newline="") as source:
             rows = list(csv.DictReader(source))
     known = {(row["video_id"], row["snapshot_hours"]) for row in rows}
-    for video in load_history()["videos"]:
+    for video in published(load_history()):
         if not video.get("video_id"):
             continue
         for age in ("48", "72", "168"):

@@ -8,6 +8,10 @@ class PlaylistTests(unittest.TestCase):
         v = {"topic": "Pointing stick — Part 2", "episode": {"series_id": "x"}}
         self.assertEqual(playlists.playlist_title(v), "Pointing stick: the full story" + playlists.SUFFIX)
 
+    def test_playlist_title_for_serial(self):
+        v = {"topic": "The Vanished Log — Part 2", "episode": {"series_id": "the-vanished-log", "part": 2}, "kind": "serial"}
+        self.assertEqual(playlists.playlist_title(v), "The Vanished Log: the full story" + playlists.SUFFIX)
+
     def test_category_title_and_fallback(self):
         self.assertTrue(playlists.playlist_title({"category": "tech history"}).startswith("Tech history"))
         self.assertTrue(playlists.playlist_title({}).startswith("Hidden tech history"))

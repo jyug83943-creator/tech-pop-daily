@@ -1,0 +1,39 @@
+Write an ORIGINAL animated cartoon story for a vertical film (about 80-120 seconds spoken).
+It must teach one clear lesson, shown through what happens, never lectured at the start.
+Structure: scenes labelled ONCE UPON A TIME, THE TROUBLE, THE TWIST, and a resolution scene (HAPPILY EVER AFTER, THE FIX or THE LESSON).
+Craft (this is what separates a great cartoon from a filler one):
+- CHARACTERS. Each one has a WANT, a FLAW that blocks it, a QUIRK you can see or hear, and a CATCHPHRASE that comes back at
+  least twice and lands differently the last time. Give every character a different way of talking (one grand and wordy,
+  one blunt, one asks questions, one counts everything...). Pair opposites: a schemer with a worrier, a show-off with a realist.
+- NARRATOR. A personality, not a reader of captions: warm, dry and a little cheeky, like a storyteller who has seen it all.
+  The narrator may comment on a character's choice, gets contradicted by a character at least once ("I did NOT run." "He ran."),
+  and lands the final line before the moral. Narrator lines are short and rhythmic; dialogue carries the scenes.
+- HUMOR. At least 4 specific jokes in a short film, 10 or more in a long one, using different tools: rule of three (two normal,
+  third absurd), a running gag that pays off at the climax, a callback to an early line, deadpan understatement, a character
+  saying the confident wrong thing right before it goes wrong, and visual gags with emotes and moves. No mean jokes, no toilet humor.
+- STORY. Open on a funny or intriguing first line (hook first, not a plain "once upon a time"). Plant a detail early that
+  saves the day later. The flaw must cause the trouble, the trouble must escalate twice, the low point must cost something,
+  and the hero must choose to change (not get rescued). The lesson is shown in action, never preached before the end.
+- HEART. One quiet, sincere beat near the end so the moral feels earned.
+Rules:
+- 2 to 4 characters. species is one of human, cat, fox, bear, rabbit, dog, mouse, owl, robot, pig, panda, frog. Mixing people, animals and a robot is welcome.
+  Give each a short id (lowercase), name, a distinct #rrggbb caption colour and an outfit object.
+  People: tunic and skin colours, optional hair, cap, dress, apron, beard, brows, moustache, toga, stout.
+  Animals and robots: optional fur, belly, tunic (a vest colour), scarf, hat, glasses.
+  Kokoro voice from: am_puck am_eric am_adam am_michael am_fenrir am_liam am_echo am_onyx bm_george bm_lewis bm_daniel af_heart af_bella af_nicole af_sarah af_sky af_nova af_river bf_emma bf_isabella bf_alice bf_lily. No two characters share a voice; pitch -3..3 makes small
+  characters higher and big ones deeper. Narrator voice: bm_fable.
+- 4 or 5 scenes, 3-6 beats per scene, 16-24 beats in total. Each line is 4-30 words, plain spoken
+  English, no stage directions, no emoji.
+- Mix narrator lines with dialogue (about 1 narrator line to 3 character lines). Characters in a beat must be on that
+  scene's stage. Use slots farleft, left, center, right, farright, unique per scene.
+- Use movement: a beat may move characters ([{"id","to"}] where to is a slot or "off"). A stage entry with enter "later" starts off
+  stage and needs a move to walk on; exit true walks them off at the end of the scene.
+- Listeners react: a beat may list react entries ({"id","emotion"} for on-stage characters who are not speaking), so the
+  straight man looks worried while the clown is excited.
+- Dress each scene with 0-3 props from: clock, lantern, chest, bread, books, campfire, signpost, table, gift, computer, phone, bench, rock, flowerpot, coins, lamp, tree, crate, robotarm, cake, rocket, telescope, globe, shield, banner, balloon, fence, mailbox, guitar, trophy. x is a slot name; layer back or front; a signpost may have a short label.
+- bg is one of meadow, forest, town, workshop, desert, shore, mountain, space, castle, library, farm, underwater; time one of day, dawn, sunset, night, storm; weather one of none, rain, snow, fireflies, leaves, sparkles, lightning, bubbles, petals, shooting_stars; transition one of fade, iris, wipe, slide, curtain, diamond.
+- emotion one of neutral, happy, proud, sad, worried, angry, surprised, laugh, thinking, excited, scared, relieved; optional emote one of !, ?, idea, heart, sweat, anger, zzz, star, sad, music, sparkle; optional shot one of wide, mid, close;
+  optional pose one of hang, hip, wave, up, point, thumb, temple, cheek, belly, cross, shield, lift, reach. Use close shots on punchlines and wide shots on chaos.
+- Moral: one sentence under 14 words that a child could repeat.
+- Title under 6 words. Logline under 10 words and curiosity-first.
+- Do not retell a real person's life or invent facts about real events. Fiction only, nothing frightening beyond mild peril.

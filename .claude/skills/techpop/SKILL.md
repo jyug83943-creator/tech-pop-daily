@@ -42,6 +42,7 @@ for anything the repo can answer offline.
 | Audit setup and output | `sub-skills/review.md` | `python -m src.review` |
 | Title, description, hashtags, pinned comment | `sub-skills/metadata.md` | reads `src/upload.py`, `src/shorts_playbook.py` |
 | Long film drawn in code + Shorts cut from it | `sub-skills/cinema.md` | `python -m src.cinema <slug> --beats` → `--stills` → render → `--upload` |
+| Serial cliffhanger story seasons (Part 1, 2, 3...) | `sub-skills/serial.md` | `python -m src.serial --write` → `<season> --part 1 --stills` → `--next --upload` |
 
 If the request is about views, retention, CTR, competitors or Studio settings, say it needs live data and route to `/youtube analyze`, `/youtube audit` or `/youtube competitor`.
 

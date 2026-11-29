@@ -81,6 +81,22 @@ in `assets/cinema/<slug>/story.json`. Rules and workflow: `.claude/skills/techpo
 `.github/workflows/cinema.yml` posts the next unposted story on Saturdays (film live, Shorts scheduled
 one per day). Posted films are recorded under `cinema` in `data/history.json`.
 
+## Serial stories (`src/serial.py`)
+
+Multi-part cliffhanger story seasons (owner asked for a Kahani Motion Studio style, 2026-11-29). A season is
+planned first (Gemini bible: a secret, 2+ twists set up in earlier parts, characters who hide something and
+change), then 3-5 parts (default 4) are written and checked: 60-100 s each, 3-4 scenes, 12-20 beats, recap
+"Last time..." from part 2, a cliffhanger last line on every part but the finale, the season cast forced on
+every part, and a head-writer score pass (rewrite under 8). Genres alternate `tech_mystery` / `drama`; names
+are invented, content 13+ safe. Parts render through `film.produce` with opt-in story fields (`series` chip,
+`end_label` card, `freeze` hold + sting, `grade: drama` letterbox/tint/grain from `film/stage.js`).
+`python -m src.serial --write`, `--list`, `<season> --part N [--stills]`, `--next [--upload]`.
+State: `data/serials/<slug>/season.json` (+ `part-<n>.json`); posted parts go to `serials` in history and
+reach playlists/performance through `common.published`. `film.yml` 13:07 UTC (18:37 IST) posts the next part
+(category Film & Animation, AI disclosure on); the 05:07 UTC long tale is unchanged. A `pending_upload` part
+stops the run until its video ID is reconciled. Guide: `.claude/skills/techpop/sub-skills/serial.md`.
+Tests: `tests/test_serial.py`, `tests/test_film_serial.py`.
+
 ## Presenter videos (`src/presenter/`) — DISABLED
 
 Owner asked to stop making videos with their face (2026-11-26). Do not run this module or plan presenter content. No workflow calls it; it stays manual-only and unused. Info below is kept for reference.
