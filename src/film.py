@@ -92,6 +92,7 @@ VOICES = ("am_puck", "am_eric", "am_adam", "am_michael", "am_fenrir", "am_liam",
           "af_river", "bf_emma", "bf_isabella", "bf_alice", "bf_lily")
 SERIES = "TECH POP TALES"
 MAX_SECONDS = 175  # YouTube Shorts allows up to 3 minutes; --long lifts this for regular uploads
+FREEZE_SECONDS = 1.0  # serial parts hold the cliffhanger frame this long before the end card
 CTA = "FOLLOW FOR MORE TALES"
 DISCLOSURE = "Original story. Narration and animation are AI-generated."
 
@@ -580,7 +581,10 @@ def speak(text, who, story, work, tag):
 
 
 def _ending_line(story):
-    """What the narrator says over the closing card: the answer for an explainer, the moral for a tale."""
+    """What the narrator says over the closing card: the answer for an explainer, the moral for a tale.
+    A story with its own `end_label` (serial parts) speaks its closing line as written."""
+    if story.get("end_label"):
+        return story["moral"]
     return ("So, the answer. " if is_explainer(story) else "The moral of the story. ") + story["moral"]
 
 
@@ -653,6 +657,10 @@ def build_timeline(story, voices):
             t = end
         scenes.append({"a_s": a, "b_s": t, "ids": ids, "scene": s, "beats": beats, "previous": set(previous)})
         previous = set(ids)
+    freeze_a = None
+    if story.get("freeze"):  # hold the cliffhanger frame before the end card (frames copied after drawing)
+        freeze_a = t
+        t += FREEZE_SECONDS
     moral_start = t + .9
     t_moral = moral_start
     clips.append({"key": "moral", "start": t_moral})
@@ -687,11 +695,17 @@ def build_timeline(story, voices):
     spec = {"frames": frames, "fps": FPS,
             "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"],
                       "series": story.get("series") or (EXPLAINER_SERIES if explainer else SERIES)},
-            "moral": {"a": f(moral_start - .2), "b": frames, "label": "THE ANSWER" if explainer else "THE MORAL",
+            "moral": {"a": f(moral_start - .2), "b": frames,
+                      "label": story.get("end_label") or ("THE ANSWER" if explainer else "THE MORAL"),
                       "text": story["moral"], "cta": story.get("cta") or (EXPLAINER_CTA if explainer else CTA)},
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
+    for key in ("grade", "tint"):
+        if story.get(key):
+            spec[key] = story[key]
+    if freeze_a is not None:
+        spec["freeze"] = {"a": f(freeze_a), "b": f(freeze_a) + round(FREEZE_SECONDS * FPS)}
     return spec, clips, total
 
 
@@ -775,7 +789,17 @@ def effects(spec, total):
                     length = 1.6
                     t = np.arange(round(length * SR)) / SR
                     _place(sfx, (rng.normal(0, .5, len(t)) * np.exp(-t * 2.2) * np.sin(2 * np.pi * 45 * t)).astype(np.float32) * 1.4, f0 / FPS)
-    phrase([523, 659, 784, 1047, 1319], spec["moral"]["a"] / FPS + .05, .13, 4)
+    if spec.get("freeze"):  # the cliffhanger hit as the frame freezes
+        t = np.arange(round(.5 * SR)) / SR
+        _place(sfx, _tone(70, .5, 6) * 1.4 + (rng.normal(0, .3, len(t)) * np.exp(-t * 25)).astype(np.float32),
+               spec["freeze"]["a"] / FPS)
+    if spec.get("grade") == "drama":  # low boom with a short riser into it instead of the happy chime
+        at = spec["moral"]["a"] / FPS + .05
+        t = np.arange(round(.6 * SR)) / SR
+        _place(sfx, (rng.normal(0, .25, len(t)) * (t / .6) ** 2).astype(np.float32), max(0.0, at - .6))
+        _place(sfx, _tone(55, 2.2, 3) * 1.5, at)
+    else:
+        phrase([523, 659, 784, 1047, 1319], spec["moral"]["a"] / FPS + .05, .13, 4)
     return sfx, ambient
 
 
