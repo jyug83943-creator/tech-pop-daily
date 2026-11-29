@@ -1,0 +1,677 @@
+{
+  "name": "the-glowing-tap",
+  "title": "The Glowing Tap",
+  "logline": "A greedy fox clicks shiny links and glitches the forest.",
+  "moral": "Always stop and think before you click a mysterious link.",
+  "theme": "Digital Safety and Caution",
+  "cast": {
+    "barnaby": {
+      "name": "Barnaby",
+      "species": "fox",
+      "color": "#d95d18",
+      "voice": "am_puck",
+      "outfit": {
+        "fur": "#e66012",
+        "scarf": "#336699",
+        "tunic": "#f7eed7"
+      },
+      "pitch": 1.0,
+      "speed": 1.0
+    },
+    "pixel": {
+      "name": "Pixel",
+      "species": "robot",
+      "color": "#4a90e2",
+      "voice": "am_michael",
+      "outfit": {
+        "belly": "#d8d8d8",
+        "glasses": true
+      },
+      "pitch": -1.0,
+      "speed": 1.0
+    }
+  },
+  "narrator": {
+    "pitch": 0,
+    "speed": 1,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "bg": "forest",
+      "time": "day",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Welcome to the woods, where absolute chaos usually begins with a shiny screen.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Behold! My sharp fox eyes can spot a scam from three whole miles away!",
+          "emotion": "excited",
+          "emote": "idea",
+          "pose": "point"
+        },
+        {
+          "who": "pixel",
+          "text": "There is a ninety-eight point four percent probability that statement is entirely inaccurate.",
+          "emotion": "thinking",
+          "emote": "?",
+          "pose": "temple"
+        },
+        {
+          "who": "barnaby",
+          "text": "Nonsense! Look at this marvelous glowing box I found sitting under a toadstool!",
+          "emotion": "proud",
+          "pose": "thumb"
+        },
+        {
+          "who": "narrator",
+          "text": "It was a tablet displaying a massive, pulsating button that promised instant woodland royalty.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "center",
+          "label": "Warning",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "meadow",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Barnaby the fox possessed a grand ambition to wear a crown without doing any actual work.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Why rule tomorrow when I can be crowned supreme monarch of the forest right this second?",
+          "emotion": "happy",
+          "pose": "wave"
+        },
+        {
+          "who": "pixel",
+          "text": "Did you verify the domain? My internal sensors detect suspicious digital anomalies.",
+          "emotion": "worried",
+          "emote": "sweat",
+          "pose": "cross"
+        },
+        {
+          "who": "barnaby",
+          "text": "A free golden acorn tower? Click! Premium tail-fluffing polish? Double click!",
+          "emotion": "laugh",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "A message from a royal hedgehog prince asking for my bank details? Tricky, but clicked!",
+          "emotion": "excited",
+          "pose": "up"
+        },
+        {
+          "who": "narrator",
+          "text": "A cheerful kazoo fanfare blared from the device every single time he tapped.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bench",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "THE PLAN",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "pixel",
+          "slot": "center"
+        },
+        {
+          "id": "barnaby",
+          "slot": "farleft",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "pixel",
+          "text": "My diagnostic goal is simple: maintain zero percent network latency across the entire forest.",
+          "emotion": "proud",
+          "pose": "point"
+        },
+        {
+          "who": "narrator",
+          "text": "Pixel liked orderly data, while Barnaby preferred immediate shiny gratification.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Look, Pixel! The screen says I am just one tap away from a diamond throne!",
+          "emotion": "excited",
+          "move": {
+            "barnaby": "right"
+          },
+          "pose": "reach"
+        },
+        {
+          "who": "pixel",
+          "text": "Wait! The URL clearly reads Definitely-Not-A-Trap-Trust-Us dot exe!",
+          "emotion": "worried",
+          "emote": "!",
+          "pose": "shield"
+        },
+        {
+          "who": "barnaby",
+          "text": "If it sparkles, it is mine!",
+          "emotion": "happy",
+          "pose": "wave"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby paused, carefully weighed the cyber risks, and pondered thoughtfully.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "I did NOT ponder! I mashed it like mashed potatoes!",
+          "emotion": "angry",
+          "emote": "anger",
+          "pose": "hip",
+          "react": {
+            "pixel": "scared"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "He certainly mashed it hard.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "x": "left",
+          "layer": "back"
+        },
+        {
+          "kind": "robotarm",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "FIRST TROUBLE",
+      "bg": "forest",
+      "time": "sunset",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The instant the screen flashed, the sky shifted to a deep amber hue.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "Warning! Neon glitch-locusts are currently downloading into our oak trees at high speed!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "temple"
+        },
+        {
+          "who": "barnaby",
+          "text": "Good heavens! The leaves are turning into jagged green pixels!",
+          "emotion": "surprised",
+          "emote": "!",
+          "pose": "cheek"
+        },
+        {
+          "who": "pixel",
+          "text": "Did you verify the domain before clicking? This is a textbook phishing disaster!",
+          "emotion": "worried",
+          "pose": "cross"
+        },
+        {
+          "who": "barnaby",
+          "text": "Fear not! Another pop-up offers free instant antivirus cleaner for only one simple tap!",
+          "emotion": "excited",
+          "pose": "point"
+        },
+        {
+          "who": "pixel",
+          "text": "Do not tap that secondary unknown hyperlink, Barnaby!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "shield"
+        },
+        {
+          "who": "barnaby",
+          "text": "If it sparkles, it is mine!",
+          "emotion": "proud",
+          "pose": "up"
+        }
+      ],
+      "props": [
+        {
+          "kind": "tree",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "curtain"
+    },
+    {
+      "label": "IT GETS WORSE",
+      "bg": "town",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The secondary tap did not clean the system. It unleashed complete digital pandemonium.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Why is the mailbox floating, and why is the ground covered in error code?",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "cheek"
+        },
+        {
+          "who": "pixel",
+          "text": "Statistical upside: zero latency! Minor downside: reality itself has uninstalled.",
+          "emotion": "thinking",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "A cheerful kazoo fanfare echoed through the stormy downpour, mocking their misfortune.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "My sharp fox eyes somehow failed to spot this catastrophe from three miles away!",
+          "emotion": "worried",
+          "pose": "hang"
+        },
+        {
+          "who": "pixel",
+          "text": "My diagnostic system requires an analog manual override before my circuits freeze completely!",
+          "emotion": "worried",
+          "pose": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "mailbox",
+          "x": "center",
+          "layer": "front"
+        }
+      ],
+      "transition": "diamond"
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "mountain",
+      "time": "storm",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "pixel",
+          "slot": "center"
+        },
+        {
+          "id": "barnaby",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "At the peak of the mountain, the master server tower glitched uncontrollably.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "System Error 404! Wisdom not found! Buffering... buffering...",
+          "emotion": "scared",
+          "emote": "zzz",
+          "pose": "hang"
+        },
+        {
+          "who": "barnaby",
+          "text": "Pixel! Do not freeze on me! Who will give me statistical percentages?",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "reach"
+        },
+        {
+          "who": "narrator",
+          "text": "The screen on Barnaby's royal gizmo displayed a new glowing golden chest.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "Listen... inside my chest panel... lies an analog wooden emergency hand-crank key...",
+          "emotion": "thinking",
+          "emote": "idea",
+          "pose": "point"
+        },
+        {
+          "who": "narrator",
+          "text": "Pixel's eyes went dim as the buffer wheel spun endlessly.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "ROCK BOTTOM",
+      "bg": "meadow",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Barnaby stood alone in the dark, surrounded by pixelated grass and silent trees.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Look at what my foolish impatience has done to my best friend and our home.",
+          "emotion": "sad",
+          "emote": "sad",
+          "pose": "hang"
+        },
+        {
+          "who": "narrator",
+          "text": "His glowing crown on the screen suddenly transformed into a giant digital trash icon.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "I wanted to be a king instantly, but I only made myself a supreme fool.",
+          "emotion": "sad",
+          "pose": "cheek"
+        },
+        {
+          "who": "narrator",
+          "text": "For the first time all day, the fox stopped jumping and truly paused to think.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "rock",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "THE FIX",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "fireflies",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Barnaby knelt beside Pixel and opened the robot's analog chest panel.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Hold on... if it sparkles, it's a digital trap!",
+          "emotion": "thinking",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "He ignored the tempting neon button flashing on the device.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Instead of tapping screen links, I am pulling the physical plug!",
+          "emotion": "relieved",
+          "pose": "lift"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby gripped the wooden hand-crank and turned it counterclockwise with all his strength.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "System rebooted! Analog override successful! Glitch swarm terminating!",
+          "emotion": "surprised",
+          "emote": "!",
+          "pose": "up"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "meadow",
+      "time": "day",
+      "weather": "petals",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pixel",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Sunlight returned to the meadow, and the pixelated trees morphed back into leafy oaks.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "Network security fully restored! Risk factor currently sits at zero point zero percent.",
+          "emotion": "happy",
+          "emote": "sparkle",
+          "pose": "wave"
+        },
+        {
+          "who": "narrator",
+          "text": "Suddenly, Barnaby's tablet chimed with a flashy pop-up promising free royal crowns.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pixel",
+          "text": "Did you verify the domain, Barnaby?",
+          "emotion": "worried",
+          "emote": "?",
+          "pose": "cross"
+        },
+        {
+          "who": "barnaby",
+          "text": "If it sparkles... I am swiping it straight into the trash!",
+          "emotion": "proud",
+          "emote": "idea",
+          "pose": "thumb"
+        },
+        {
+          "who": "narrator",
+          "text": "And so, our theatrical fox learned that a moment of caution saves a forest of trouble.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flowerpot",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "curtain"
+    }
+  ],
+  "review": {
+    "scores": {
+      "hook": 8,
+      "characters": 8,
+      "humor": 7,
+      "narrator": 8,
+      "stakes": 8,
+      "payoff": 8
+    },
+    "notes": [
+      "Scene 'ONCE UPON A TIME', Beat 4: Replace Barnaby's line 'A free golden acorn tower? Clicked! A shiny polish for my tail? Double clicked!' with 'A free golden acorn tower? Click! Premium tail-fluffing polish? Double click!' for better comedic rhythm.",
+      "Scene 'THE PLAN', Beat 6: Change Narrator's line 'And so, Barnaby calmly pondered the mysterious glowing hyperlink.' to 'Barnaby paused, carefully weighed the cyber risks, and pondered thoughtfully.' to heighten the comedic contrast with Barnaby's cut-in.",
+      "Scene 'IT GETS WORSE', Beat 3: Replace Pixel's line 'On the bright side, network latency is down to zero percent, mostly because the network no longer exists.' with 'Statistical upside: zero latency! Minor downside: reality itself has uninstalled.' to sharpen the deadpan punchline.",
+      "Scene 'THE TWIST', Beat 2: Change Pixel's line 'Critical error! System overload! I am freezing into a loading wheel animation!' to 'System Error 404! Wisdom not found! Buffering... buffering...' to lean harder into vintage tech humor.",
+      "Scene 'THE FIX', Beat 2: Replace Barnaby's line 'Wait a minute... if it sparkles, it is probably a malicious malware payload!' with 'Hold on... if it sparkles, it's a digital trap!' so his realization sounds organic instead of overly technical."
+    ]
+  },
+  "bible": {
+    "premise": "When an overly ambitious fox gets hooked on mysterious glowing links promising instant woodland royalty, his impatient clicking unleashes a digital glitch swarm upon the forest, forcing him to learn caution before consequence.",
+    "characters": [
+      {
+        "name": "Barnaby",
+        "species": "fox",
+        "want": "To become the undisputed king of the forest instantly.",
+        "flaw": "Impatient vanity that drives him to click without reading warnings.",
+        "quirk": "Double-clicks his heels and winks whenever a screen flashes.",
+        "catchphrase": "If it sparkles, it's mine!",
+        "voice_style": "Grand, wordy, theatrical, and excessively theatrical.",
+        "arc": "Moves from reckless greed to disciplined caution after realizing shiny promises often hide traps."
+      },
+      {
+        "name": "Pixel",
+        "species": "robot",
+        "want": "To keep the forest Wi-Fi network secure and error-free.",
+        "flaw": "Over-analyzing security threats to the point of freeze-frame anxiety.",
+        "quirk": "Emits a toaster-ding and puffs a cloud of blue steam when nervous.",
+        "catchphrase": "Did you verify the domain?",
+        "voice_style": "Speaks in precise numerical percentages, blunt statistical countdowns, and technical jargon.",
+        "arc": "Learns to take immediate physical action to help a friend instead of relying purely on warning readouts."
+      }
+    ],
+    "narrator_persona": "A warm, dry, and slightly sarcastic storyteller who sounds like a wise old woodland historian continuously unimpressed by modern technology.",
+    "running_gag": "Barnaby's handheld device plays an overly cheerful, ear-splitting kazoo fanfare every single time a fake spam pop-up appears on screen.",
+    "setups_and_payoffs": [
+      "Setup: Pixel reveals an analog wooden emergency hand-crank magnet inside his chest panel for non-digital overrides. Payoff: When all screen buttons become glitch traps, Barnaby uses Pixel's analog crank to physically sever the main power source.",
+      "Setup: Barnaby boasts that his sharp fox eyes can spot a scam from three miles away. Payoff: Barnaby fails to notice that the link URL literally reads 'Definitely-Not-A-Trap-Trust-Us.exe' directly in front of his face."
+    ],
+    "jokes": [
+      "Barnaby reads his notifications with escalating delight: 'A free golden acorn tower? Clicked! A shiny polish for my tail? Double clicked! A message from a royal hedgehog prince asking for my squirrel bank account details? Tricky, but clicked!'",
+      "Narrator: 'And so, Barnaby calmly pondered the mysterious glowing hyperlink.' Barnaby: 'I did NOT ponder! I mashed it like mashed potatoes!' Narrator: 'He mashed it.'",
+      "As neon glitch-locusts consume the canopy and pixelate the oak trees, Pixel observes: 'On the bright side, network latency is down to zero percent, mostly because the network no longer exists.'",
+      "Barnaby pauses at the climax before a glowing prompt: 'Wait a minute... if it sparkles, it is probably a malicious malware payload!'"
+    ],
+    "beat_outline": [
+      "Beat 1 (The Hook): Barnaby finds a glowing magical gizmo in the woods displaying a flashing link that promises instant coronation as Forest King.",
+      "Beat 2 (First Escalation): Pixel warns Barnaby with 99.4 percent certainty that the link is suspicious, but Barnaby shouts his catchphrase and clicks anyway, summoning a cloud of neon glitch-locusts.",
+      "Beat 3 (Second Escalation): Desperate to fix the bug, Barnaby impulsively clicks a second pop-up claiming to be a free antivirus cleaner, which instead doubles the glitch swarm and turns the trees into pixelated blocks.",
+      "Beat 4 (The Low Point): Pixel gets frozen in a loading wheel animation, and Barnaby's golden crown morphs into a giant digital trash icon. Barnaby realizes his reckless clicking caused total disaster.",
+      "Beat 5 (The Sincere Choice): Barnaby sits beside his frozen friend, apologizes sincerely, and carefully reads a final glowing screen; instead of clicking, he reaches for Pixel's analog wooden hand-crank key and physically pulls the plug.",
+      "Beat 6 (Resolution and Moral): The digital swarm dissolves, the forest restores to normal, and Pixel unfreezes; when a new shiny link pops up on the device, Barnaby quietly swipes it away into the trash. The Narrator delivers the closing lesson."
+    ]
+  },
+  "length": "long",
+  "idea": "think before you click a link"
+}
