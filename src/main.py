@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, creative, effects, episodes, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, creative, effects, episodes, hindi, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -25,6 +25,9 @@ def main():
     ap.add_argument("--keep-work", action="store_true")
     ap.add_argument("--queue", action="store_true",
                     help="evergreen topics only, no fallback facts, save into queue/ for later upload")
+    ap.add_argument("--lang", choices=["en", "hi"], default="en",
+                    help="hi = Hinglish script (Devanagari + English tech names), Hindi voice and captions")
+    ap.add_argument("--voice-gender", choices=["male", "female"], default="male", help="Hindi voice (--lang hi)")
     args = ap.parse_args()
 
     cfg = creative.configure(load_config())
@@ -67,11 +70,17 @@ def main():
     else:
         script = script_gen.get_script(cfg, history, offline=args.offline, fact_id=args.fact_id)
     log(f"Topic: {script['topic']} ({script['origin']}) – {script['title']}")
+    if args.lang == "hi":
+        log("Rewriting script as Hinglish…")
+        script = hindi.localize(script, cfg)
+        log(f"Hinglish title: {script['title']}")
     sentences = [s["text"] for s in script["sentences"]]
     cfg["cartoon"].update(creative.cartoon_settings(cfg, script))
 
     # 2. voice
     cfg = tts.select_profile(cfg, script.get("episode", {}).get("series_id") or script["topic"])
+    if args.lang == "hi":
+        cfg = hindi.apply_voice(cfg, args.voice_gender)
     log(f"Narrator: {cfg['voice'].get('profile_name', cfg['voice']['kokoro_voice'])}")
     log("Recording voiceover…")
     voice = tts.synthesize(sentences, cfg, work)
@@ -106,7 +115,9 @@ def main():
 
     # 5. captions
     ass = captions.build_ass(voice["words"], script.get("label", ""), cfg["channel"].get("handle", ""),
-                             total, work / "captions.ass", **creative.caption_options(cfg),
+                             total, work / "captions.ass",
+                             **{**creative.caption_options(cfg),
+                                **({"font_name": hindi.CAPTION_FONT, "casing": "none"} if args.lang == "hi" else {})},
                              sentence_timings=voice["sentences"], script_sentences=script["sentences"],
                              end_overlay=creative.closing_line(cfg, script),
                              overlay_y=600 if cfg.get("cartoon", {}).get("enabled") else 1570,
@@ -151,6 +162,7 @@ def main():
              "origin": script["origin"], "file": out_path.name, "video_id": None, "ig_id": None,
              "source_url": script.get("source_url", ""), "quality_score": script.get("quality_score")}
     entry["creative_id"] = creative_id
+    entry["lang"] = args.lang
     entry["style_recipe"] = cfg.get("creative", {}).get("recipe")
     entry["discussion_question"] = meta.get("pinned_comment", "")
     entry["shorts_check"] = check["status"]
@@ -184,7 +196,8 @@ def main():
                 vid = upload.upload_video(out_path, meta, cfg)
                 entry["video_id"] = vid
                 save_history(history)
-                episodes.mark_published(script, video_id=vid)
+                if args.lang == "en":  # Hindi edition never advances the English series
+                    episodes.mark_published(script, video_id=vid)
                 log(f"Published: https://youtube.com/shorts/{vid}")
             except Exception as e:  # noqa: BLE001
                 entry["upload_error"] = str(e)[:300]
@@ -195,7 +208,8 @@ def main():
             try:
                 entry["ig_id"] = upload.upload_instagram(out_path, meta, cfg)
                 save_history(history)
-                episodes.mark_published(script, ig_id=entry["ig_id"])
+                if args.lang == "en":  # Hindi edition never advances the English series
+                    episodes.mark_published(script, ig_id=entry["ig_id"])
                 log(f"Instagram Reel published (id {entry['ig_id']})")
             except Exception as e:  # noqa: BLE001
                 entry["ig_error"] = str(e)[:300]
@@ -208,7 +222,8 @@ def main():
     # Preview renders must not rotate the live calendar or mark a topic used.
     if requested_upload or args.queue:
         save_history(history)
-        episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
+        if args.lang == "en":  # Hindi edition never advances the English series
+            episodes.mark_published(script, entry.get("video_id"), entry.get("ig_id"))
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     if want_upload:

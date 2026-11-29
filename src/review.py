@@ -22,9 +22,12 @@ def _scripts() -> list[tuple[str, dict, float]]:
     for folder in (OUT, QUEUE):
         for js in sorted(folder.glob("*.json")) if folder.exists() else []:
             try:
-                script = json.loads(js.read_text(encoding="utf-8")).get("script")
+                data = json.loads(js.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
+            if not isinstance(data, dict):
+                continue
+            script = data.get("script")
             mp4 = js.with_suffix(".mp4")
             secs = ffprobe_duration(mp4) if mp4.exists() else 0.0
             if script and script.get("sentences"):

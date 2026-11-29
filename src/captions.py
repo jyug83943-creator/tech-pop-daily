@@ -45,6 +45,18 @@ def _fit_size(text, name, size, width, spacing=1, scale=1.12):
     return fitted
 
 
+_DEV_RUN = re.compile("[ऀ-ॿ]+|[^ऀ-ॿ]+")
+
+
+def _mixed_fonts(text: str, dev_font: str, latin_font: str = "Poppins ExtraBold") -> str:
+    """Devanagari fonts have no Latin letters: switch font per script run so mixed Hinglish stays one look."""
+    out = []
+    for run in _DEV_RUN.findall(text):
+        name = dev_font if "ऀ" <= run[0] <= "ॿ" else latin_font
+        out.append(run if run.isspace() or run.startswith("{") else f"{{\\fn{name}}}{run}")
+    return "".join(out)
+
+
 def _display(token: str, uppercase=True) -> str:
     t = token.strip()
     t = re.sub(r"^[\"'(]+|[\"')]+$", "", t)
@@ -190,7 +202,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts = []
             for wj, x in enumerate(g):
                 col = accent if wj == wi else WHITE
-                parts.append(f"{{\\c{col}}}{x['disp']}")
+                disp = _mixed_fonts(x["disp"], font) if "Devanagari" in font else x["disp"]
+                parts.append(f"{{\\c{col}}}{disp}")
             text = " ".join(parts)
             anim = f"\\fs{group_size}"
             if wi == 0:

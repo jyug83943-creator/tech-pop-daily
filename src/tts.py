@@ -45,8 +45,10 @@ def year_words(n: int) -> str:
 _YEAR_RE = re.compile(r"(?<![\d,.])(1[0-9]\d\d|20\d\d)(s?)(?!\d|,\d|\.\d)")
 
 
-def spoken(text: str) -> str:
+def spoken(text: str, lang: str = "en") -> str:
     """Make text easier for the voice: say years like a narrator (1969 -> nineteen sixty-nine)."""
+    if lang == "hi":  # Hindi voices read digits natively; English year words would be wrong
+        return re.sub(r"\s+", " ", text.replace("&", " और ").replace("%", " प्रतिशत")).strip()
     def rep(m):
         w = year_words(int(m.group(1)))
         if m.group(2):
@@ -77,6 +79,8 @@ def _syllables(token: str, lang: str) -> float:
     core = re.sub(r"[^\w'.,-]", "", token)
     if not core:
         return 0.3
+    if re.search("[ऀ-ॿ]", core):  # Devanagari: roughly one syllable per consonant/vowel letter
+        return max(1, len(re.findall("[ऄ-ह]", core))) * 0.9 + 0.35
     try:
         ph = _kokoro().tokenizer.phonemize(spoken(core), lang)
         n = len(_VOWELS.findall(ph))
@@ -140,7 +144,7 @@ def _kokoro_sentences(sentences, cfg):
     k = _kokoro()
     vc = cfg["voice"]
     voice = vc.get("kokoro_voice", "af_heart")
-    lang = "en-gb" if voice.startswith("b") else "en-us"
+    lang = "hi" if vc.get("lang") == "hi" else "en-gb" if voice.startswith("b") else "en-us"
     speed = float(vc.get("speed", 1.05))
     pause = np.zeros(int(float(vc.get("clause_gap", 0.06)) * SR), dtype=np.float32)
     chunks, timings = [], []
@@ -151,7 +155,7 @@ def _kokoro_sentences(sentences, cfg):
         s_speed = speed * hook_boost if si == 0 else speed
         for ci, toks in enumerate(clauses(s.split())):
             text = " ".join(x for x in toks if re.search(r"\w", x))
-            samples, sr = k.create(spoken(text), voice=voice, speed=s_speed, lang=lang)
+            samples, sr = k.create(spoken(text, lang), voice=voice, speed=s_speed, lang=lang)
             assert sr == SR, sr
             a = _trim(np.asarray(samples, dtype=np.float32), sr)
             if ci:
@@ -187,7 +191,7 @@ def _edge_sentences(sentences, cfg, workdir):
     rate = f"{pct:+d}%"
     chunks, all_bounds = [], []
     for i, s in enumerate(sentences):
-        mp3, bounds = asyncio.run(_edge_one(spoken(s), vc.get("edge_voice", "en-US-AndrewMultilingualNeural"), rate))
+        mp3, bounds = asyncio.run(_edge_one(spoken(s, vc.get("lang", "en")), vc.get("edge_voice", "en-US-AndrewMultilingualNeural"), rate))
         mp3_path = workdir / f"edge_{i}.mp3"
         mp3_path.write_bytes(mp3)
         wav_path = workdir / f"edge_{i}.wav"
@@ -227,7 +231,7 @@ def synthesize(sentences: list[str], cfg: dict, workdir) -> dict:
     if engine == "edge":
         try:
             chunks, bounds = _edge_sentences(sentences, cfg, workdir)
-            lang = "en-us"
+            lang = "hi" if cfg["voice"].get("lang") == "hi" else "en-us"
         except Exception as e:  # noqa: BLE001
             log(f"Edge voice failed ({e}); switching to Kokoro")
             chunks, ktimes, lang = _kokoro_sentences(sentences, cfg)

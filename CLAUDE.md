@@ -13,7 +13,13 @@ Channel context for the skill's context-gathering step (do not ask the user agai
 - Niche: AI-voiced tech news, gadget launches, rumours and tech-history facts, vertical Shorts only, 3 per day
 - Format type: Shorts-first channel (`templates/shorts-first-channel.md`)
 - Size tier: New (< 1K subscribers) – confirm in YouTube Studio before tier-specific advice
-- Goal: Growth first, then YouTube Partner Program monetisation
+- Goal: Growth first, then YouTube Partner Program monetisation. Owner targets (2026-11-26), double the standard YPP bar:
+  - 10,000 subscribers (headline goal)
+  - Monetisation bar x2 (owner's own figures doubled): 2,000 subscribers AND (16,000 public watch hours in the last 365 days OR 40 million public Shorts views in the last 90 days)
+  - YouTube's official bar for new creators from 2027-02-01 is 8,000 qualified watch hours/365 d OR 20M qualified Shorts views/90 d (YouTube blog, 2026-08-10; subscriber rule not stated there, confirm in Studio). The owner's doubled numbers are an internal stretch target on top of that.
+  - Baseline 2026-11-26: 14 subs, about 10k views per 28 days (about 120 per Short). Per-video goal: 10-20k views, judged by the median of 10-Short batches.
+  - Long-form: owner approved faceless videos, 1 per week first, then 2-3 per week. Presenter videos stay off.
+  - Plans: `data/plan/growth_plan.md`, `data/plan/content_playbook.md`.
 - Handle: @TechPopDaily
 - Hard limits: source-backed facts only, no invented quotes, no financial advice, AI-voice disclosure stays on
 
@@ -36,6 +42,18 @@ upload refresh token does not have.
 - Measurement: `src/analytics.py` fills blank `metrics.csv` snapshot rows from the YouTube Analytics API. It uses its own read-only token (`get_refresh_token.py --analytics`, secrets `YT_ANALYTICS_*`) and waits until a window's days are final. Hand-typed Studio values are kept; refused or missing metrics stay blank. "Stayed to watch" is Studio-only. `.github/workflows/performance.yml` runs `src.performance` daily
 - Long-form: `cinema.retention_notes` (part cliffhangers + `open_loop_gaps`, a new question or "but" turn at least every 90 s) is appended to `beats.md`; `film.open_loop_notes` is logged and saved as `retention_notes` in the film JSON
 - `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
+
+## Deep dives (`src/deepdive.py`)
+
+`python -m src.deepdive` lists winning Shorts (measured views, no deep dive yet). `--video-id ID` (or `--topic "<Wikipedia title>" --short-id ID`) has Gemini write a 3-5 minute narrator-only explainer from the Short's own Wikipedia article: 6-10 scenes, 450-780 words, every number must appear in the article (retries feed problems back, 3 tries). Story lands in `assets/explainers/deepdive-<topic>.json` (outside `--next`/`--all`). `--render` renders it with the explainer look; `--upload` posts it, links the Short in the description, records `deepdives` in history and writes `out/deepdive_<name>.md` (the API cannot set "Related video", so that Studio step is manual). Tests: `tests/test_deepdive.py`.
+
+## Hindi / Hinglish edition (`--lang hi`)
+
+`python -m src.main --lang hi [--voice-gender female] [--no-upload]` makes the same Short in Hinglish: `src/hindi.py` has Gemini
+rewrite the script (Devanagari, English tech names kept in Latin; `hindi.check` rejects changed sentence count, lost or added
+numbers, or non-Devanagari lines, 3 tries). Voice is Edge `hi-IN-MadhurNeural` / `SwaraNeural` (falls back to Kokoro `hm_omega`),
+captions use bundled Noto Sans Devanagari with Poppins for Latin runs (`captions._mixed_fonts`), upload language is `hi`.
+The Hindi edition never advances the English series (`episodes.mark_published` is skipped). Tests: `tests/test_hindi.py`.
 
 ## Openverse, real SFX, earshot
 

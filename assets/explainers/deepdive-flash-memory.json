@@ -1,0 +1,465 @@
+{
+  "name": "deepdive-flash-memory",
+  "format": "explainer",
+  "length": "long",
+  "title": "Why Does Flash Memory Wear Out? The 100-Cycle Trap",
+  "logline": "Flash keeps your data with no power, yet every block has a limit on how often it can be rewritten.",
+  "moral": "Flash keeps data without power, but its oxides wear out, which limits how many times each block can be rewritten.",
+  "question": "How old is the oldest USB drive or SD card you still use? Tell us in the comments.",
+  "theme": "flash memory, nand, ssd, usb drive, storage",
+  "cast": {
+    "guide": {
+      "name": "Guide",
+      "color": "#c98a1e",
+      "voice": "am_eric",
+      "outfit": {
+        "tunic": "#6f8fa8",
+        "skin": "#e8b48c"
+      }
+    }
+  },
+  "narrator": {
+    "voice": "am_michael",
+    "speed": 1.08,
+    "pitch": 0
+  },
+  "sources": [
+    {
+      "title": "Flash memory (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Flash_memory"
+    }
+  ],
+  "short_id": "7EZTg4jEyGs",
+  "scenes": [
+    {
+      "label": "THE MEMORY THAT WEARS OUT",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Every flash drive you own is slowly wearing out, and some flash chips can survive as few as 100 erase cycles.",
+          "react": {
+            "guide": "surprised"
+          },
+          "stat": {
+            "value": "100",
+            "label": "ERASE CYCLES AT THE LOW END"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "How can storage that keeps your photos for years die from being rewritten? The answer starts with one engineer in 1980.",
+          "react": {
+            "guide": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Fujio Masuoka invented flash memory at Toshiba in 1980. Its big idea was programming and erasing in blocks instead of one byte at a time.",
+          "react": {
+            "guide": "proud"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "But first, what did engineers use before flash, and why was it so painful?",
+          "react": {
+            "guide": "thinking"
+          }
+        }
+      ],
+      "place": "TOSHIBA LAB",
+      "era": "1980",
+      "era_sub": "FLASH IS INVENTED"
+    },
+    {
+      "label": "BEFORE FLASH",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In the 1970s, early floating-gate memory such as EPROM and EEPROM needed engineers to build a separate memory cell for each bit of data.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "That was cumbersome, slow and expensive, so it stayed in niche jobs, such as military equipment and the earliest experimental mobile phones.",
+          "react": {
+            "guide": "sad"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "EPROMs had another problem. They had to be erased completely before they could be rewritten, like wiping a whole whiteboard to fix one word.",
+          "react": {
+            "guide": "worried"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Flash fixed that by working in blocks. So what is actually inside a flash cell that makes this possible?",
+          "react": {
+            "guide": "thinking"
+          }
+        }
+      ],
+      "place": "THE 1970S",
+      "era": "1970S",
+      "era_sub": "EPROM AND EEPROM"
+    },
+    {
+      "label": "THE FLOATING GATE",
+      "bg": "library",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The trick goes back to the floating-gate transistor, developed by Dawon Kahng and Simon Min Sze at Bell Labs in 1967.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Picture a normal transistor, but with two gates instead of one. Flash memory stores information in a big array of these cells.",
+          "react": {
+            "guide": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "In single-level cell devices, called SLC, each cell stores only one bit of information.",
+          "react": {
+            "guide": "neutral"
+          },
+          "stat": {
+            "value": "1 BIT",
+            "label": "PER SLC CELL"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Multi-level cells store more than one bit each. That squeezing is how drives got big, and it comes with a price.",
+          "react": {
+            "guide": "worried"
+          }
+        }
+      ],
+      "place": "BELL LABS",
+      "era": "1967",
+      "era_sub": "THE FLOATING GATE"
+    },
+    {
+      "label": "TWO FLAVOURS: NOR AND NAND",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Masuoka and colleagues presented NOR flash in 1984, and then NAND flash at a conference in San Francisco in 1987.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Toshiba launched NAND commercially in 1987. Intel introduced the first commercial NOR flash chip in 1988.",
+          "react": {
+            "guide": "proud"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "NOR gives random access to any byte, so it suits program code, like a computer's BIOS. NAND reads in blocks, but needs less chip area per cell.",
+          "react": {
+            "guide": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Less area means lower cost per bit. That is why NAND ended up in memory cards, USB drives and solid-state drives. Then it overtook its rival.",
+          "react": {
+            "guide": "excited"
+          }
+        }
+      ],
+      "place": "SAN FRANCISCO",
+      "era": "1987",
+      "era_sub": "NAND IS LAUNCHED"
+    },
+    {
+      "label": "NAND TAKES OVER",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "NOR flash was the most common type sold until 2005, when NAND overtook it in sales.",
+          "react": {
+            "guide": "surprised"
+          },
+          "stat": {
+            "value": "2005",
+            "label": "NAND OVERTAKES NOR"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "The first NAND-based removable memory card, SmartMedia, arrived in 1995. MultiMediaCard, Secure Digital and Memory Stick followed.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Then cards shrank. A microSD card has an area of just over 1.5 cm2 and is less than 1 mm thick.",
+          "react": {
+            "guide": "happy"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Solid-state drives made since 2009 use NAND too. But the better the storage got, the more one weakness mattered.",
+          "react": {
+            "guide": "worried"
+          }
+        }
+      ],
+      "place": "EVERY POCKET",
+      "era": "2005",
+      "era_sub": "NAND PASSES NOR"
+    },
+    {
+      "label": "CRAMMING IN MORE BITS",
+      "bg": "space",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "In 2009, Toshiba and SanDisk introduced NAND chips with QLC technology, storing 4 bits per cell.",
+          "react": {
+            "guide": "excited"
+          },
+          "stat": {
+            "value": "4 BITS",
+            "label": "PER QLC CELL"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Samsung brought triple-level cell, or TLC, storing 3 bits per cell, and began mass-producing those chips in 2010.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Then engineers went vertical. Samsung commercialized the first 3D V-NAND device, with 24 layers, in 2013.",
+          "react": {
+            "guide": "proud"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "By 2019, Samsung made a 1024 GB package from eight stacked 96-layer chips. A terabyte in one package. So where is the catch?",
+          "react": {
+            "guide": "thinking"
+          }
+        }
+      ],
+      "place": "SANDISK AND SAMSUNG",
+      "era": "2009",
+      "era_sub": "FOUR BITS PER CELL"
+    },
+    {
+      "label": "THE CATCH",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The catch is the oxide. A flash cell has a tunneling oxide and a blocking layer, and both can be damaged in the usual ways.",
+          "react": {
+            "guide": "worried"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Degradation of the oxides is the reason flash memory has limited endurance. As they degrade, they lose their insulating power.",
+          "react": {
+            "guide": "sad"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Then data retention goes down, because the oxides were what stopped electrons from leaking. Leakage gets worse at high temperatures.",
+          "react": {
+            "guide": "scared"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "So how many erases can flash take? The range is huge.",
+          "react": {
+            "guide": "thinking"
+          }
+        }
+      ],
+      "place": "INSIDE THE CELL"
+    },
+    {
+      "label": "HOW MANY ERASES?",
+      "bg": "library",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Its endurance may be as little as 100 erase cycles for an on-chip flash memory. A more typical figure is 10,000 or 100,000.",
+          "react": {
+            "guide": "surprised"
+          },
+          "stat": {
+            "value": "100",
+            "label": "ERASE CYCLES, WORST CASE"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "The best can reach 1,000,000 erase cycles. That gap is why the same technology can look indestructible or fragile.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Charge trap flash helps. It replaces the polysilicon floating gate with silicon nitride, which allows smaller cells and higher endurance.",
+          "react": {
+            "guide": "happy"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "It has a limit too, since electrons can accumulate in the nitride and cause degradation. Nothing here is free.",
+          "react": {
+            "guide": "worried"
+          }
+        }
+      ],
+      "place": "THE NUMBERS"
+    },
+    {
+      "label": "THE ANSWER",
+      "bg": "library",
+      "time": "day",
+      "weather": "none",
+      "transition": "fade",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "So why does storage that holds data without power still wear out? Because wear of the oxides is what limits how many times a block can be rewritten.",
+          "react": {
+            "guide": "thinking"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "When you compare flash storage, capacity is only half the story. Its key disadvantage is a limited number of write cycles in a block.",
+          "react": {
+            "guide": "neutral"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "And the field keeps moving. In 2025, researchers announced experimental success with a device with a 400-picosecond write time.",
+          "react": {
+            "guide": "excited"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "The answer: flash remembers without power, but its oxides wear out, which caps how many times each block can be rewritten.",
+          "react": {
+            "guide": "relieved"
+          }
+        }
+      ],
+      "place": "WHY IT WEARS OUT",
+      "era": "2025",
+      "era_sub": "FASTER WRITES"
+    }
+  ]
+}

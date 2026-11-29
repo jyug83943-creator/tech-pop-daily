@@ -446,6 +446,18 @@
       "article": "Domain Name System",
       "angle": "explain simply with an everyday example: how a web name turns into an address",
       "format": "explain it simply"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Apollo Guidance Computer",
+      "angle": "compare its recorded memory and clock speed with a modern smartwatch, using only figures the article states",
+      "format": "then versus now"
+    },
+    {
+      "category": "surprising origins",
+      "article": "Concorde",
+      "angle": "find what flight-control or navigation computing Concorde actually used; drop the angle if the article gives no figures to compare with a smartwatch",
+      "format": "numbers that break your brain"
     }
   ]
 }
