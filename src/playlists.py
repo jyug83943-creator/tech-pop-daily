@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 
-from .common import DATA, load_history, log
+from .common import DATA, load_history, log, published
 
 STATE = DATA / "playlist_state.json"
 SUFFIX = " | Tech Pop Daily"
@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
-    todo = plan(load_history()["videos"], state)
+    todo = plan(published(load_history()), state)
     log(f"Playlist adds pending: {len(todo)} ({'apply' if args.apply else 'dry run'})")
     if not args.apply:
         for vid, title in todo[:MAX_ADDS_PER_RUN]:

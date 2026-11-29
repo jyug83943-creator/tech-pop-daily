@@ -1,12 +1,18 @@
 name: Post a Tech Pop Tales cartoon film
 
-# Animated story film (src/film.py), uploaded as a regular 16:9 video with the AI disclosure on.
+# Animated story film (src/film.py), uploaded with the AI disclosure on. The evening slot posts the next part of
+# the active serial season (src/serial.py: multi-part cliffhanger stories, one part per day).
 on:
   schedule:
     - cron: "7 5 * * *"    # daily 10:37 IST: long episode (4-6 min)
-    - cron: "7 13 * * *"   # daily 18:37 IST: short film (posts as a Short)
+    - cron: "7 13 * * *"   # daily 18:37 IST: next serial story part (posts as a Short)
   workflow_dispatch:
     inputs:
+      mode:
+        description: "tale = one cartoon film, serial = next part of the serial season"
+        type: choice
+        options: [tale, serial]
+        default: tale
       length:
         description: "Length of a newly written story"
         type: choice
@@ -86,7 +92,9 @@ jobs:
           exit 1
 
       - name: Check film engine
-        run: python -m unittest discover -s tests -p "test_film*.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_film*.py" -v
+          python -m unittest discover -s tests -p "test_serial.py" -v
 
       - name: Render (and upload) film
         env:
@@ -98,6 +106,10 @@ jobs:
         run: |
           up=""
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.upload }}" = "true" ]; then up="--upload"; else up="--long"; fi
+          if [ "${{ github.event.schedule }}" = "7 13 * * *" ] || [ "${{ inputs.mode }}" = "serial" ]; then
+            if [ "$up" = "--upload" ]; then python -m src.serial --next --upload --workers 4; else python -m src.serial --next --workers 4; fi
+            exit 0
+          fi
           length="${{ inputs.length }}"
           if [ "${{ github.event.schedule }}" = "7 5 * * *" ]; then length="long"; fi
           if [ -z "$length" ]; then length="short"; fi
@@ -123,9 +135,9 @@ jobs:
         run: |
           git config user.name "mindpop-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json data/stories
+          git add data/history.json data/stories data/serials
           if git diff --cached --quiet; then echo "No history change"; exit 0; fi
-          git commit -m "Log cartoon film [skip ci]"
+          git commit -m "Log cartoon film or serial part [skip ci]"
           for attempt in 1 2 3 4 5; do
             if git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main; then exit 0; fi
             git rebase --abort 2>/dev/null || true

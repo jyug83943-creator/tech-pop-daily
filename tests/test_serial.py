@@ -439,5 +439,18 @@ class PostNextTests(unittest.TestCase):
         self.assertIn("Part 1: https://youtu.be/vid1", meta["description"])
 
 
+class PublishedTests(unittest.TestCase):
+    def test_published_includes_serials(self):
+        from src import common
+        hist = {"videos": [{"video_id": "a"}], "serials": [{"video_id": "b", "kind": "serial"}]}
+        self.assertEqual([v["video_id"] for v in common.published(hist)], ["a", "b"])
+        self.assertEqual([v["video_id"] for v in common.published({"videos": [{"video_id": "a"}]})], ["a"])
+
+    def test_analytics_knows_serial_publish_dates(self):
+        from src import analytics
+        hist = {"videos": [{"video_id": "a", "date": "2026-11-01"}], "serials": [{"video_id": "b", "date": "2026-11-30"}]}
+        self.assertEqual(analytics.published_dates(hist), {"a": "2026-11-01", "b": "2026-11-30"})
+
+
 if __name__ == "__main__":
     unittest.main()
