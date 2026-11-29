@@ -216,6 +216,18 @@ class PartTests(unittest.TestCase):
         self.assertEqual(p["scenes"][1]["beats"][0]["text"], "I broke it and I hid it.")
         self.assertEqual(p["scenes"][1]["beats"][1]["text"], "The gears went quiet.")
 
+    def test_normalize_drops_moves_into_taken_slots(self):
+        d = draft(1)
+        scene = d["scenes"][0]
+        taken = {x["id"]: x["slot"] for x in scene["stage"]}
+        mover, other = list(taken)[:2]
+        scene["beats"][1] = dict(scene["beats"][1], move={mover: taken[other]})
+        with self.assertRaises(ValueError):
+            film.validate(film.repair(film._from_model(copy.deepcopy(d))))
+        p = serial.normalize_part(d, bible(), 1, "s", "#3a5a9a", None)
+        film.validate(p)
+        self.assertNotIn(mover, (p["scenes"][0]["beats"][1].get("move") or {}))
+
     def test_normalize_uppercases_scene_labels(self):
         d = draft(1)
         d["scenes"][0]["label"] = "ControlRoom"

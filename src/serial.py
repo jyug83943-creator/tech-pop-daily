@@ -261,7 +261,34 @@ def normalize_part(data, bible, n, slug, tint, cast):
                  freeze=n < total, grade="drama", tint=tint, audience="general", theme=bible["genre"].replace("_", " "),
                  serial={"season": slug, "part": n, "of": total, "genre": bible["genre"]}, **end_card(n, total, question))
     story.pop("look", None)
-    return film.repair(story)
+    return _drop_colliding_moves(film.repair(story))
+
+
+def _drop_colliding_moves(story):
+    """Remove moves that would put two characters on one slot (a common model slip the renderer rejects)."""
+    for _ in range(50):
+        clash = None
+        for i, rows in enumerate(film.blocking(story)):
+            for j, (_, to) in enumerate(rows):
+                taken = [v for v in to.values() if v != "off"]
+                if len(taken) != len(set(taken)):
+                    clash = (i, j, {v for v in taken if taken.count(v) > 1})
+                    break
+            if clash:
+                break
+        if not clash:
+            return story
+        i, j, slots = clash
+        beat = story["scenes"][i]["beats"][j]
+        moves = film.moves_of(beat)
+        kept = {cid: to for cid, to in moves.items() if to not in slots}
+        if kept == moves:  # the clash comes from staging, not a move: leave it to validation
+            return story
+        if kept:
+            beat["move"] = kept
+        else:
+            beat.pop("move", None)
+    return story
 
 
 def check_part(story, n, total):
