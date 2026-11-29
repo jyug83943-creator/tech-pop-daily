@@ -24,6 +24,8 @@ def bible(parts=4):
              "voice_style": "clipped", "arc": ["guarded", "cornered", "cracking", "honest"][:parts]},
             {"name": "Bolt", "species": "robot", "want": "find the truth", "flaw": "trusts data only", "hides": "nothing",
              "voice_style": "flat", "arc": ["cold", "curious", "doubting", "loyal"][:parts]},
+            {"name": "Rook", "species": "human", "want": "the guard job", "flaw": "silent", "hides": "he is Nia's brother",
+             "voice_style": "slow", "arc": ["quiet", "nervous", "exposed", "grateful"][:parts]},
         ],
         "part_plan": [{"part": n, "events": f"part {n} events", "question": f"Who did it in part {n}?",
                        "cliffhanger": "" if n == parts else f"But the drive was still blinking in part {n}?",
@@ -80,9 +82,15 @@ class BibleTests(unittest.TestCase):
         b["part_plan"] = b["part_plan"][:3]
         self.assertTrue(any("part_plan" in p for p in serial.check_bible(b)))
 
+    def test_check_bible_needs_three_characters(self):
+        b = bible()
+        b["characters"] = b["characters"][:2]
+        self.assertTrue(any("3-4 characters" in p for p in serial.check_bible(b)))
+
     def test_bible_prompt_mentions_rules(self):
         prompt = serial.bible_prompt("drama", "a stranger returns to the village", 4)
-        for needle in ("drama", "a stranger returns to the village", "invented", "13+", "4 parts"):
+        for needle in ("drama", "a stranger returns to the village", "invented", "13+", "4 parts", "3-4 characters",
+                       "robot or an animal"):
             self.assertIn(needle, prompt)
 
     def test_ideas_per_genre(self):
@@ -199,6 +207,40 @@ class PartTests(unittest.TestCase):
     def test_check_part_final_needs_no_cliffhanger(self):
         p = serial.normalize_part(no_cliffhanger(4), bible(), 4, "s", "#3a5a9a", self.part1["cast"])
         self.assertEqual(serial.check_part(p, 4, 4), [])
+
+    def test_normalize_strips_speaker_prefix(self):
+        d = draft(2)
+        d["scenes"][1]["beats"][0] = dict(d["scenes"][1]["beats"][0], who="bo", text="Bo: I broke it and I hid it.")
+        d["scenes"][1]["beats"][1] = dict(d["scenes"][1]["beats"][1], who="narrator", text="Narrator: The gears went quiet.")
+        p = serial.normalize_part(d, bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertEqual(p["scenes"][1]["beats"][0]["text"], "I broke it and I hid it.")
+        self.assertEqual(p["scenes"][1]["beats"][1]["text"], "The gears went quiet.")
+
+    def test_normalize_uppercases_scene_labels(self):
+        d = draft(1)
+        d["scenes"][0]["label"] = "ControlRoom"
+        p = serial.normalize_part(d, bible(), 1, "s", "#3a5a9a", None)
+        self.assertEqual(p["scenes"][0]["label"], "CONTROLROOM")
+
+    def test_check_part_rejects_narrator_statement_with_question_mark(self):
+        d = draft(2)
+        d["scenes"][-1]["beats"][-1]["text"] = "The heavy steel door slams shut and locks itself automatically?"
+        p = serial.normalize_part(d, bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertTrue(any("cliffhanger" in x for x in serial.check_part(p, 2, 4)))
+
+    def test_check_part_accepts_spoken_question_and_but_turn(self):
+        for who, text in (("narrator", "But someone had already copied the log."),
+                          ("bo", "You were in the tower all night?"),
+                          ("narrator", "So who left the door open?")):
+            d = draft(2)
+            d["scenes"][-1]["beats"][-1] = dict(d["scenes"][-1]["beats"][-1], who=who, text=text)
+            p = serial.normalize_part(d, bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+            self.assertEqual(serial.check_part(p, 2, 4), [], text)
+
+    def test_part_prompt_quotes_previous_last_line_for_recap(self):
+        prev = serial.normalize_part(draft(1), bible(), 1, "s", "#3a5a9a", None)
+        prompt = serial.part_prompt(bible(), 2, [prev])
+        self.assertIn('Part 1 ended on: "But who opened the tower door that night?"', prompt)
 
     def test_check_part_beat_count(self):
         d = draft(1)

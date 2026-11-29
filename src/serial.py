@@ -14,6 +14,7 @@ Spec: docs/superpowers/specs/2026-11-29-serial-stories-design.md
 import argparse
 import datetime as dt
 import json
+import re
 import shutil
 import time
 from pathlib import Path
@@ -111,8 +112,9 @@ def bible_prompt(genre, idea, parts):
             "Return the season bible: a title under 6 words, genre, a curiosity-first logline under 12 words, parts, "
             "the central secret (what, who knows it, who hides it and why, the part it is revealed in: the last or the "
             "second-to-last), at least 2 twists (each with its reveal part and the EARLIER part where its setup is "
-            "planted), 2-4 characters (name, species, want, flaw, what they hide, voice style, and an arc with one entry "
-            "per part), a part_plan entry per part (events, the question it opens, the exact cliffhanger line, "
+            "planted), 3-4 characters with clearly different personalities, at least one of them a robot or an animal "
+            f"(species from: {', '.join(film.SPECIES)}; give each name, species, want, flaw, what they hide, voice style, "
+            "and an arc with one entry per part), a part_plan entry per part (events, the question it opens, the exact cliffhanger line, "
             f"cliff_kind from {', '.join(CLIFF_KINDS)}, and how the next part answers it; the final part has an empty "
             "cliffhanger and answer_next), and the ending.")
 
@@ -146,9 +148,9 @@ def check_bible(bible):
         if i < parts and not str(entry.get("answer_next", "")).strip():
             problems.append(f"part {i} needs answer_next (how part {i + 1} answers the cliffhanger)")
     characters = bible.get("characters") or []
-    if not characters:
-        problems.append("a season needs characters")
-    elif not any(len(c.get("arc") or []) >= 2 and str(c["arc"][0]).strip().lower() != str(c["arc"][-1]).strip().lower()
+    if not 3 <= len(characters) <= 4:
+        problems.append(f"a season needs 3-4 characters, not {len(characters)}")
+    if characters and not any(len(c.get("arc") or []) >= 2 and str(c["arc"][0]).strip().lower() != str(c["arc"][-1]).strip().lower()
                  for c in characters):
         problems.append("at least one character's arc must change between the first and the last part")
     return problems
@@ -159,6 +161,9 @@ PART_SIZE = {"seconds": "60-100", "scenes": "3 or 4", "beats": "12-20", "per_sce
 SCENES_RANGE, BEATS_RANGE = (3, 4), (12, 20)
 RECAP_START, RECAP_MAX_WORDS = "last time", 14
 FINAL_QUESTION = "Did you see the twist coming?"
+SPEAKER_PREFIX = re.compile(r"^\s*([A-Za-z][\w .'-]{0,24}):\s+")  # "Vane: I had to..." -> the name is not spoken
+QUESTION_WORDS = {"who", "what", "why", "how", "where", "when", "which", "whose", "is", "are", "was", "were", "do",
+                  "does", "did", "can", "could", "will", "would", "should", "has", "have", "had"}
 SERIAL_SCORES = ("hook", "secret", "twist", "cliffhanger", "characters", "stakes")
 CRITIC_SCHEMA = {
     "type": "OBJECT",
@@ -193,11 +198,14 @@ def part_prompt(bible, n, previous):
     cast_rule = ("Create the cast from the bible's characters." if not previous else
                  "Use EXACTLY this cast (same ids, names, species, voices, outfits); no new characters:\n"
                  + json.dumps(previous[0]["cast"], ensure_ascii=False))
+    ended_on = previous[-1]["scenes"][-1]["beats"][-1]["text"] if previous else ""
     opening = ("The first line is the hook: something strange is already happening." if n == 1 else
-               f"The FIRST beat is the narrator's recap, starting with \"Last time\", at most {RECAP_MAX_WORDS} words. "
-               "The first scene then answers the previous part's cliffhanger.")
-    closing = (f"The LAST beat is the cliffhanger line (close to: \"{plan['cliffhanger']}\"). Its text ends with a "
-               "question mark, or starts with \"But\". Do not resolve it. Count your beats: 12-20 beats in total, "
+               f"Part {n - 1} ended on: \"{ended_on}\". The FIRST beat is the narrator's recap of exactly that moment, "
+               f"starting with \"Last time\", at most {RECAP_MAX_WORDS} words, inventing nothing that did not happen. "
+               "The first scene then answers that cliffhanger.")
+    closing = (f"The LAST beat is the cliffhanger line (close to: \"{plan['cliffhanger']}\"). It is a real question "
+               "(a character's spoken question, or the narrator asking who/what/why...) and ends with a question mark, "
+               "or it is a narrator line starting with \"But\". Never add a question mark to a plain statement. Do not resolve it. Count your beats: 12-20 beats in total, "
                "at least 3 per scene." if n < total else
                "This is the finale: reveal the secret, pay off every twist and show how each character changed. "
                "The last line lands the ending. Count your beats: 12-20 beats in total, at least 3 per scene.")
@@ -205,6 +213,9 @@ def part_prompt(bible, n, previous):
             f"(about {PART_SIZE['seconds']} seconds spoken).\n{CRAFT}\n{GENRE_NOTES[bible['genre']]}\n\n"
             f"Rules:\n{film.format_rules(PART_SIZE, 4)}\n"
             f"- Title: \"{bible['title']}\". Logline: \"{bible['logline']}\". Write `moral` as an empty string; code fills it.\n"
+            "- Each scene label is a 2-4 word chapter title in capitals (like THE LOCKED DOOR). Pick bg, time and "
+            "weather for mood: night, storm, rain and lightning for tension.\n"
+            "- Lines are spoken aloud: never start a line with the speaker's name.\n"
             f"- {opening}\n- {closing}\n- {cast_rule}\n"
             f"- Plant the setups and pay off the reveals this part owns in the bible.\n\n"
             f"Season bible:\n{json.dumps(bible, ensure_ascii=False)}\n\n"
@@ -236,6 +247,14 @@ def normalize_part(data, bible, n, slug, tint, cast):
                 ids[cid] = by_name[str(c["name"]).strip().lower()]
         _remap(story, ids)
         story["cast"] = json.loads(json.dumps(cast))
+    names = {"narrator"} | {cid.lower() for cid in story.get("cast", {})} | \
+        {str(c.get("name", "")).strip().lower() for c in story.get("cast", {}).values()}
+    for s in story.get("scenes", []):
+        s["label"] = str(s.get("label", "")).strip().upper()[:28]
+        for b in s.get("beats", []):
+            prefix = SPEAKER_PREFIX.match(b.get("text", ""))
+            if prefix and prefix.group(1).strip().lower() in names:
+                b["text"] = b["text"][prefix.end():]
     total = bible["parts"]
     question = bible["part_plan"][n - 1]["question"] if n < total else FINAL_QUESTION
     story.update(name=f"{slug}-part-{n}", title=bible["title"], logline=bible["logline"], series=f"PART {n} OF {total}",
@@ -264,9 +283,21 @@ def check_part(story, n, total):
                 or len(first["text"].split()) > RECAP_MAX_WORDS:
             problems.append(f"the first beat must be the narrator's recap starting with \"Last time\", "
                             f"at most {RECAP_MAX_WORDS} words")
-    if beats and n < total and not shorts_playbook.ending_is_cliffhanger([beats[-1].get("text", "")]):
-        problems.append("the last beat must be a cliffhanger that leaves a question open (a question or a 'but' turn)")
+    if beats and n < total and not is_cliffhanger(beats[-1]):
+        problems.append("the last beat must be a cliffhanger that leaves a question open: a real question (spoken, or "
+                        "the narrator asking who/what/why...) or a narrator line starting with 'But'; never a statement "
+                        "with a question mark added")
     return problems
+
+
+def is_cliffhanger(beat):
+    """The playbook's open-ending test, plus: a narrator line ending in '?' must be phrased as a question."""
+    text = beat.get("text", "").strip()
+    if not shorts_playbook.ending_is_cliffhanger([text]):
+        return False
+    if text.endswith("?") and beat.get("who") == "narrator" and not text.lower().startswith("but"):
+        return any(w in QUESTION_WORDS for w in re.findall(r"[a-z']+", text.lower())[:3])
+    return True
 
 
 def critic_prompt(story, bible):
