@@ -488,6 +488,8 @@ class PostNextTests(unittest.TestCase):
         if self.fail_render:
             self.fail_render -= 1
             raise RuntimeError("render failed")
+        self.assertTrue(Path(work).is_dir(), "the render work folder must exist before film.produce runs")
+        self.assertTrue(str(work).startswith(self.tmp.name))
         self.renders.append(story["name"])
         out = Path(self.tmp.name) / f"{story['name']}.mp4"
         out.write_bytes(b"mp4")
@@ -500,7 +502,7 @@ class PostNextTests(unittest.TestCase):
 
     def post(self, upload=True):
         return serial.post_next({"upload": {}}, upload, writer=self.writer, producer=self.producer,
-                                uploader=self.uploader, root=self.root)
+                                uploader=self.uploader, root=self.root, work_root=Path(self.tmp.name) / "out")
 
     def season(self, slug="season-1"):
         return json.loads((self.root / slug / "season.json").read_text(encoding="utf-8"))

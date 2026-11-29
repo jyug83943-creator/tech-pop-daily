@@ -558,7 +558,14 @@ def metadata(season, story, n, links):
             "serial": {"season": season["slug"], "part": n, "of": total, "genre": genre}}
 
 
-def post_next(cfg, upload=False, writer=None, producer=None, uploader=None, root=SERIALS, workers=None):
+def work_dir(slug, n, work_root=OUT):
+    """Render folder for one part (film.produce writes voices and frames into it, so it must exist)."""
+    folder = work_root / f"work_serial_{slug}_{n}"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def post_next(cfg, upload=False, writer=None, producer=None, uploader=None, root=SERIALS, workers=None, work_root=OUT):
     """Render (and with `upload`, post) the next part of the active season; start a new season when none is
     active. One part per call. A part marked pending_upload stops the run so it is never posted twice."""
     writer = writer or write_season
@@ -578,7 +585,7 @@ def post_next(cfg, upload=False, writer=None, producer=None, uploader=None, root
         raise RuntimeError(f"Uncertain upload for {slug} part {n}; put its YouTube ID in season.json before retrying")
     story = film.load_story(root / slug / entry["file"])
     log(f"Serial: {season['title']} part {n} of {len(season['parts'])}")
-    output, film_meta = producer(story, OUT / f"work_serial_{slug}_{n}", look="world")
+    output, film_meta = producer(story, work_dir(slug, n, work_root), look="world")
     links = [f"https://youtu.be/{p['video_id']}" if p.get("video_id") else None for p in season["parts"][:n - 1]]
     meta = {**(film_meta or {}), **metadata(season, story, n, links)}
     sidecar = Path(output).with_suffix(".json")
@@ -649,7 +656,7 @@ def main():
         season = json.loads((SERIALS / args.season / "season.json").read_text(encoding="utf-8"))
         entry = next(p for p in season["parts"] if p["n"] == args.part)
         story = film.load_story(SERIALS / args.season / entry["file"])
-        result, _ = film.produce(story, OUT / f"work_serial_{args.season}_{args.part}", still_only=args.stills,
+        result, _ = film.produce(story, work_dir(args.season, args.part), still_only=args.stills,
                                  workers=args.workers, look=args.look)
         log(str(result))
         return
