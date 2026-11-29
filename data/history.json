@@ -3904,14 +3904,6 @@
   }
  ],
  "recent_clip_ids": [
-  "cm6432800",
-  "cm97318230",
-  "cm140024333",
-  "cm152367408",
-  "cm157927623",
-  "cm17976040",
-  "cm26495185",
-  "cm70774007",
   "cm87838380",
   "cm98894659",
   "cm101052786",
@@ -4851,6 +4843,21 @@
    "publish_at": "2026-11-21T14:37:00Z",
    "pinned_comment": "What did Roger laugh at? Best theory gets pinned.",
    "uploaded": "2026-11-17T08:17:02+00:00"
+  }
+ ],
+ "serials": [
+  {
+   "video_id": "0jq-XiyAVBw",
+   "date": "2026-11-29",
+   "title": "The Ghost in the Server Room | Part 1",
+   "topic": "The Ghost in the Server Room — Part 1",
+   "kind": "serial",
+   "genre": "tech_mystery",
+   "episode": {
+    "series_id": "the-ghost-in-the-server-room",
+    "part": 1,
+    "total_parts": 4
+   }
   }
  ]
 }
