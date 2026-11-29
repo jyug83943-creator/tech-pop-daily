@@ -1,7 +1,11 @@
 import copy
+import json
+import re
+import tempfile
 import unittest
+from pathlib import Path
 
-from src import serial
+from src import film, serial
 
 
 def bible(parts=4):
@@ -84,6 +88,176 @@ class BibleTests(unittest.TestCase):
         for genre in serial.GENRES:
             self.assertEqual(len(serial.IDEAS[genre]), 10)
             self.assertEqual(len(set(serial.IDEAS[genre])), 10)
+
+
+def draft(n, total=4):
+    """A model-shaped part (cast as a list with ids) built from a real story: 4 scenes, 16 beats."""
+    s = copy.deepcopy(film.load_story(film.STORIES / "clocktower-bo.json"))
+    s["cast"] = [dict(c, id=k) for k, c in s["cast"].items()]
+    s["moral"] = ""
+    if n > 1:
+        s["scenes"][0]["beats"][0] = {"who": "narrator", "text": "Last time, the clock stopped and Bo hid the truth.",
+                                      "emotion": "neutral"}
+    last = s["scenes"][-1]["beats"]
+    last[-1] = dict(last[-1], who="narrator", text="But who opened the tower door that night?" if n < total
+                    else "And the clock never lied again.")
+    return s
+
+
+def no_cliffhanger(n, total=4):
+    s = draft(n, total)
+    s["scenes"][-1]["beats"][-1]["text"] = "They all went home and slept well."
+    return s
+
+
+class Room:
+    """Fake Gemini: the bible, then queued part drafts (default: valid drafts in order), and recorded prompts."""
+
+    def __init__(self, parts=None, scores=None):
+        self.prompts, self.parts, self.scores, self.n = [], list(parts or []), list(scores or []), 0
+
+    def room(self, prompt):
+        return bible()
+
+    def ask(self, prompt):
+        self.prompts.append(prompt)
+        if self.parts:
+            return copy.deepcopy(self.parts.pop(0))
+        return draft(int(re.search(r"Write part (\d+) of", prompt).group(1)))
+
+    def critic(self, prompt):
+        base = {k: 9 for k in serial.SERIAL_SCORES}
+        return dict(base, **(self.scores.pop(0) if self.scores else {}), notes=["scene 2 beat 1: sharper line"])
+
+
+class EndCardTests(unittest.TestCase):
+    def test_end_card_non_final(self):
+        self.assertEqual(serial.end_card(2, 4, "Who opened the vault?"),
+                         {"end_label": "TO BE CONTINUED", "cta": "PART 3 TOMORROW · FOLLOW SO YOU DON'T MISS IT",
+                          "moral": "Who opened the vault? Part 3, tomorrow."})
+
+    def test_end_card_final(self):
+        self.assertEqual(serial.end_card(4, 4, "Did you see the twist coming?"),
+                         {"end_label": "THE END", "cta": "A NEW STORY STARTS TOMORROW",
+                          "moral": "Did you see the twist coming?"})
+
+
+class PartTests(unittest.TestCase):
+    def setUp(self):
+        self.part1 = serial.normalize_part(draft(1), bible(), 1, "the-vanished-log", "#3a5a9a", None)
+
+    def test_normalize_sets_serial_fields(self):
+        p = self.part1
+        self.assertEqual(p["name"], "the-vanished-log-part-1")
+        self.assertEqual(p["title"], "The Vanished Log")
+        self.assertEqual(p["series"], "PART 1 OF 4")
+        self.assertEqual(p["end_label"], "TO BE CONTINUED")
+        self.assertEqual(p["moral"], "Who did it in part 1? Part 2, tomorrow.")
+        self.assertTrue(p["freeze"])
+        self.assertEqual((p["grade"], p["tint"]), ("drama", "#3a5a9a"))
+        self.assertEqual(p["serial"], {"season": "the-vanished-log", "part": 1, "of": 4, "genre": "tech_mystery"})
+        film.validate(p)
+
+    def test_final_part_has_no_freeze(self):
+        p = serial.normalize_part(draft(4), bible(), 4, "the-vanished-log", "#3a5a9a", self.part1["cast"])
+        self.assertFalse(p["freeze"])
+        self.assertEqual(p["end_label"], "THE END")
+
+    def test_normalize_part_forces_season_cast(self):
+        d = draft(2)
+        bo = next(c for c in d["cast"] if c["id"] == "bo")
+        bo.update(id="bobby", voice="am_liam", color="#000000")
+        for sc in d["scenes"]:
+            sc["stage"] = [dict(x, id="bobby") if x["id"] == "bo" else x for x in sc["stage"]]
+            for b in sc["beats"]:
+                if b["who"] == "bo":
+                    b["who"] = "bobby"
+                if isinstance(b.get("react"), dict) and "bo" in b["react"]:
+                    b["react"]["bobby"] = b["react"].pop("bo")
+                if isinstance(b.get("move"), dict) and "bo" in b["move"]:
+                    b["move"]["bobby"] = b["move"].pop("bo")
+        p = serial.normalize_part(d, bible(), 2, "the-vanished-log", "#3a5a9a", self.part1["cast"])
+        self.assertEqual(p["cast"], self.part1["cast"])
+        speakers = {b["who"] for sc in p["scenes"] for b in sc["beats"]}
+        self.assertIn("bo", speakers)
+        self.assertNotIn("bobby", speakers)
+        film.validate(p)
+
+    def test_check_part_ok(self):
+        p = serial.normalize_part(draft(2), bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertEqual(serial.check_part(p, 2, 4), [])
+
+    def test_check_part_requires_recap(self):
+        p = serial.normalize_part(draft(1), bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertTrue(any("Last time" in x for x in serial.check_part(p, 2, 4)))
+
+    def test_check_part_requires_cliffhanger(self):
+        p = serial.normalize_part(no_cliffhanger(2), bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertTrue(any("cliffhanger" in x for x in serial.check_part(p, 2, 4)))
+
+    def test_check_part_final_needs_no_cliffhanger(self):
+        p = serial.normalize_part(no_cliffhanger(4), bible(), 4, "s", "#3a5a9a", self.part1["cast"])
+        self.assertEqual(serial.check_part(p, 4, 4), [])
+
+    def test_check_part_beat_count(self):
+        d = draft(1)
+        d["scenes"][0]["beats"] = d["scenes"][0]["beats"][:1]
+        d["scenes"][1]["beats"] = d["scenes"][1]["beats"][:1]
+        p = serial.normalize_part(d, bible(), 1, "s", "#3a5a9a", None)
+        self.assertTrue(any("beats" in x for x in serial.check_part(p, 1, 4)))
+
+
+class WriteSeasonTests(unittest.TestCase):
+    def write(self, fake, root):
+        return serial.write_season("tech_mystery", "a vanished log", {}, root=root, room=fake.room, ask=fake.ask,
+                                   critic=fake.critic, tint="#b07a30")
+
+    def test_write_season_writes_all_parts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.write(Room(), Path(tmp))
+            season = json.loads((folder / "season.json").read_text(encoding="utf-8"))
+            self.assertEqual((season["genre"], season["tint"], season["slug"]), ("tech_mystery", "#b07a30", "the-vanished-log"))
+            self.assertEqual(season["bible"]["title"], "The Vanished Log")
+            self.assertEqual([p["n"] for p in season["parts"]], [1, 2, 3, 4])
+            for entry in season["parts"]:
+                self.assertNotIn("video_id", entry)
+                story = json.loads((folder / entry["file"]).read_text(encoding="utf-8"))
+                film.validate(story)
+                self.assertEqual(story["serial"]["part"], entry["n"])
+
+    def test_write_season_feeds_back_problems(self):
+        fake = Room(parts=[no_cliffhanger(1)])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write(fake, Path(tmp))
+        self.assertIn("cliffhanger", fake.prompts[1])
+        self.assertIn("problems", fake.prompts[1])
+
+    def test_write_season_punch_up_on_low_score(self):
+        fake = Room(scores=[{"twist": 5}])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write(fake, Path(tmp))
+        self.assertEqual(len(fake.prompts), 5)
+        self.assertIn("head writer", fake.prompts[1])
+
+    def test_write_season_failure_leaves_nothing(self):
+        fake = Room(parts=[no_cliffhanger(1)] * 20)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                self.write(fake, Path(tmp))
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_bible_retry_feeds_back_problems(self):
+        prompts, bad = [], bible()
+        bad["twists"] = bad["twists"][:1]
+        replies = [bad, bible()]
+
+        def room(prompt):
+            prompts.append(prompt)
+            return copy.deepcopy(replies.pop(0))
+        fake = Room()
+        with tempfile.TemporaryDirectory() as tmp:
+            serial.write_season("tech_mystery", "x", {}, root=Path(tmp), room=room, ask=fake.ask, critic=fake.critic)
+        self.assertIn("at least 2 twists", prompts[1])
 
 
 if __name__ == "__main__":

@@ -11,8 +11,14 @@ recap (from part 2), ends on a cliffhanger (except the finale), holds the last f
 TO BE CONTINUED card. Seasons live in data/serials/<slug>/ (season.json + part-<n>.json).
 Spec: docs/superpowers/specs/2026-11-29-serial-stories-design.md
 """
+import datetime as dt
 import json
+import shutil
 
+from . import film, shorts_playbook
+from .common import DATA, log, slugify
+
+SERIALS = DATA / "serials"
 GENRES = ("tech_mystery", "drama")
 PARTS_DEFAULT = 4
 PARTS_RANGE = (3, 5)
@@ -143,3 +149,236 @@ def check_bible(bible):
                  for c in characters):
         problems.append("at least one character's arc must change between the first and the last part")
     return problems
+
+
+# ───────────────────────── parts ─────────────────────────
+PART_SIZE = {"seconds": "60-100", "scenes": "3 or 4", "beats": "12-20", "per_scene": "3-6"}
+SCENES_RANGE, BEATS_RANGE = (3, 4), (12, 20)
+RECAP_START, RECAP_MAX_WORDS = "last time", 14
+FINAL_QUESTION = "Did you see the twist coming?"
+SERIAL_SCORES = ("hook", "secret", "twist", "cliffhanger", "characters", "stakes")
+CRITIC_SCHEMA = {
+    "type": "OBJECT",
+    "required": [*SERIAL_SCORES, "notes"],
+    "properties": {**{k: {"type": "INTEGER"} for k in SERIAL_SCORES}, "notes": {"type": "ARRAY", "items": {"type": "STRING"}}},
+}
+
+
+def end_card(n, total, question):
+    """Closing card for part n: label, call to action and the line the narrator reads over it (story `moral`)."""
+    if n < total:
+        return {"end_label": "TO BE CONTINUED", "cta": f"PART {n + 1} TOMORROW · FOLLOW SO YOU DON'T MISS IT",
+                "moral": f"{question} Part {n + 1}, tomorrow."}
+    return {"end_label": "THE END", "cta": "A NEW STORY STARTS TOMORROW", "moral": question}
+
+
+def _lines(story):
+    return [f"{b['who']}: {b['text']}" for s in story["scenes"] for b in s["beats"]]
+
+
+def part_prompt(bible, n, previous):
+    """Everything the writer needs for part n: craft, format rules, the bible, earlier parts and this part's plan."""
+    total = bible["parts"]
+    plan = bible["part_plan"][n - 1]
+    earlier = []
+    for k, story in enumerate(previous, 1):
+        if k == len(previous):
+            earlier.append(f"Part {k} (full script, continue from here):\n" + "\n".join(_lines(story)))
+        else:
+            labels = " / ".join(s.get("label", "") for s in story["scenes"])
+            earlier.append(f"Part {k}: {labels}. Last line: {story['scenes'][-1]['beats'][-1]['text']}")
+    cast_rule = ("Create the cast from the bible's characters." if not previous else
+                 "Use EXACTLY this cast (same ids, names, species, voices, outfits); no new characters:\n"
+                 + json.dumps(previous[0]["cast"], ensure_ascii=False))
+    opening = ("The first line is the hook: something strange is already happening." if n == 1 else
+               f"The FIRST beat is the narrator's recap, starting with \"Last time\", at most {RECAP_MAX_WORDS} words. "
+               "The first scene then answers the previous part's cliffhanger.")
+    closing = (f"The LAST beat is the cliffhanger line (close to: \"{plan['cliffhanger']}\"); it must leave a question "
+               "open (a question mark, or a 'but' turn). Do not resolve it." if n < total else
+               "This is the finale: reveal the secret, pay off every twist and show how each character changed. "
+               "The last line lands the ending.")
+    return (f"Write part {n} of {total} of the animated serial \"{bible['title']}\" as a vertical film "
+            f"(about {PART_SIZE['seconds']} seconds spoken).\n{CRAFT}\n{GENRE_NOTES[bible['genre']]}\n\n"
+            f"Rules:\n{film.format_rules(PART_SIZE, 4)}\n"
+            f"- Title: \"{bible['title']}\". Logline: \"{bible['logline']}\". Write `moral` as an empty string; code fills it.\n"
+            f"- {opening}\n- {closing}\n- {cast_rule}\n"
+            f"- Plant the setups and pay off the reveals this part owns in the bible.\n\n"
+            f"Season bible:\n{json.dumps(bible, ensure_ascii=False)}\n\n"
+            + ("Earlier parts:\n" + "\n".join(earlier) + "\n\n" if earlier else "")
+            + f"This part's plan:\n{json.dumps(plan, ensure_ascii=False)}")
+
+
+def _remap(story, ids):
+    """Point every stage entry, speaker, reaction and move at season cast ids (unknown speakers -> narrator)."""
+    for s in story.get("scenes", []):
+        s["stage"] = [dict(x, id=ids[x["id"]]) for x in s.get("stage", []) if x.get("id") in ids]
+        for b in s.get("beats", []):
+            if b.get("who") != "narrator":
+                b["who"] = ids.get(b.get("who"), "narrator")
+            if b.get("react"):
+                b["react"] = {ids[k]: v for k, v in b["react"].items() if k in ids}
+            if b.get("move"):
+                b["move"] = {ids[k]: v for k, v in film.moves_of(b).items() if k in ids}
+
+
+def normalize_part(data, bible, n, slug, tint, cast):
+    """A model draft -> a renderable part: season cast forced (n > 1), serial fields and end card filled in."""
+    story = film._from_model(data)
+    if cast:
+        by_name = {c["name"].strip().lower(): cid for cid, c in cast.items()}
+        ids = {cid: cid for cid in cast}
+        for cid, c in story.get("cast", {}).items():
+            if cid not in ids and str(c.get("name", "")).strip().lower() in by_name:
+                ids[cid] = by_name[str(c["name"]).strip().lower()]
+        _remap(story, ids)
+        story["cast"] = json.loads(json.dumps(cast))
+    total = bible["parts"]
+    question = bible["part_plan"][n - 1]["question"] if n < total else FINAL_QUESTION
+    story.update(name=f"{slug}-part-{n}", title=bible["title"], logline=bible["logline"], series=f"PART {n} OF {total}",
+                 freeze=n < total, grade="drama", tint=tint, audience="general", theme=bible["genre"].replace("_", " "),
+                 serial={"season": slug, "part": n, "of": total, "genre": bible["genre"]}, **end_card(n, total, question))
+    story.pop("look", None)
+    return film.repair(story)
+
+
+def check_part(story, n, total):
+    """Problems with a part (empty list = fine): renderer rules, size, recap and cliffhanger."""
+    problems = []
+    try:
+        film.validate(story)
+    except ValueError as error:
+        problems += [line.strip(" -") for line in str(error).splitlines()[1:]]
+    scenes = story.get("scenes") or []
+    beats = [b for s in scenes for b in s.get("beats") or []]
+    if not SCENES_RANGE[0] <= len(scenes) <= SCENES_RANGE[1]:
+        problems.append(f"a part needs {SCENES_RANGE[0]}-{SCENES_RANGE[1]} scenes, not {len(scenes)}")
+    if not BEATS_RANGE[0] <= len(beats) <= BEATS_RANGE[1]:
+        problems.append(f"a part needs {BEATS_RANGE[0]}-{BEATS_RANGE[1]} beats in total, not {len(beats)}")
+    if beats and n > 1:
+        first = beats[0]
+        if first.get("who") != "narrator" or not first.get("text", "").lower().startswith(RECAP_START) \
+                or len(first["text"].split()) > RECAP_MAX_WORDS:
+            problems.append(f"the first beat must be the narrator's recap starting with \"Last time\", "
+                            f"at most {RECAP_MAX_WORDS} words")
+    if beats and n < total and not shorts_playbook.ending_is_cliffhanger([beats[-1].get("text", "")]):
+        problems.append("the last beat must be a cliffhanger that leaves a question open (a question or a 'but' turn)")
+    return problems
+
+
+def critic_prompt(story, bible):
+    return ("You are a tough head writer on an animated mystery serial. Score this part 1-10 on: hook (first two lines), "
+            "secret (is the secret felt but hidden, discovered through actions), twist (surprising AND fair, set up "
+            "earlier), cliffhanger (would you subscribe to see the next part?), characters (distinct voices, something "
+            "hidden, visible change), stakes (rise once, turn once). Then give at most 8 concrete notes, each naming the "
+            "scene and beat and the exact fix or replacement line.\n\nSeason bible:\n"
+            + json.dumps(bible, ensure_ascii=False)[:12000] + "\n\nPart:\n" + json.dumps(story, ensure_ascii=False)[:30000])
+
+
+def _gemini(schema, cfg, temperature, timeout):
+    from .script_gen import gemini_json
+    return lambda prompt: gemini_json(prompt, schema, cfg, temperature=temperature, timeout=timeout)
+
+
+def _unique_slug(title, root):
+    base = slugify(title) or "season"
+    slug, k = base, 2
+    while (root / slug).exists() or (root / f"{slug}.tmp").exists():
+        slug, k = f"{base}-{k}", k + 1
+    return slug
+
+
+def _plan_season(genre, idea, parts, room, attempts):
+    prompt = bible_prompt(genre, idea, parts)
+    problems = []
+    for attempt in range(1, attempts + 1):
+        bible = dict(room(prompt), genre=genre, parts=parts)
+        problems = check_bible(bible)
+        if not problems:
+            log(f"Season bible: {bible['title']} ({genre}, {parts} parts)")
+            return bible
+        log(f"Season bible draft {attempt} needs fixes")
+        prompt = (bible_prompt(genre, idea, parts) + "\n\nYour previous bible had these problems:\n- "
+                  + "\n- ".join(problems) + "\n\nPrevious bible:\n" + json.dumps(bible, ensure_ascii=False)
+                  + "\n\nReturn the corrected full bible.")
+    raise ValueError("Season bible is not valid:\n - " + "\n - ".join(problems))
+
+
+def _write_part(bible, n, previous, slug, tint, ask, critic, attempts):
+    total = bible["parts"]
+    cast = previous[0]["cast"] if previous else None
+    base = part_prompt(bible, n, previous)
+
+    def draft(prompt):
+        story, problems = None, []
+        for attempt in range(1, attempts + 1):
+            story = normalize_part(ask(prompt), bible, n, slug, tint, cast)
+            problems = check_part(story, n, total)
+            if not problems:
+                return story, []
+            log(f"Part {n} draft {attempt} needs fixes")
+            prompt = (f"{base}\n\nYour previous draft had these problems:\n- " + "\n- ".join(problems)
+                      + f"\n\nPrevious draft:\n{json.dumps(story, ensure_ascii=False)[:40000]}\n\nReturn the corrected full part.")
+        return story, problems
+
+    story, problems = draft(base)
+    if problems:
+        raise ValueError(f"Part {n} is not valid:\n - " + "\n - ".join(problems))
+    review = None
+    if critic:
+        try:
+            review = critic(critic_prompt(story, bible))
+        except Exception as e:  # noqa: BLE001  a missing review weakens the part but should not stop the season
+            log(f"Part {n} critique skipped: {e}")
+    if review:
+        scores = {k: int(review.get(k) or 0) for k in SERIAL_SCORES}
+        log(f"Part {n} scores: " + ", ".join(f"{k} {v}" for k, v in scores.items()))
+        if min(scores.values()) < film.CRITIC_PASS:
+            notes = "\n".join(f"- {x}" for x in review.get("notes", []))
+            better, problems = draft(f"{base}\n\nA head writer scored your draft {scores}. Apply every note:\n{notes}\n\n"
+                                     f"Draft:\n{json.dumps(story, ensure_ascii=False)[:40000]}\n\n"
+                                     "Return the full improved part: sharper secret, fairer twist, stronger cliffhanger, same rules.")
+            if problems:
+                log(f"Part {n} punch-up failed checks; keeping the first draft")
+            else:
+                story = better
+        story["review"] = {"scores": scores, "notes": review.get("notes", [])}
+    return story
+
+
+def write_season(genre, idea, cfg, parts=PARTS_DEFAULT, room=None, ask=None, critic=None, root=SERIALS, attempts=3,
+                 tint=None):
+    """Plan a season bible, then write every part in order. Files are written only when every part is valid
+    (built in <slug>.tmp/, then renamed), so a failed run leaves no half season behind. Returns the season folder.
+    With an injected `ask`, the bible and critique passes use `room` / `critic` only when they are injected too."""
+    if genre not in GENRES:
+        raise ValueError(f"genre must be one of {', '.join(GENRES)}")
+    if ask is None:
+        ask = _gemini(film.STORY_SCHEMA, cfg, .95, 90)
+        room = room or _gemini(BIBLE_SCHEMA, cfg, 1.0, 120)
+        critic = critic or _gemini(CRITIC_SCHEMA, cfg, .3, 90)
+    if room is None:
+        raise ValueError("write_season needs a bible writer (room)")
+    tint = tint or next(iter(TINTS.values()))
+    bible = _plan_season(genre, idea, parts, room, attempts)
+    slug = _unique_slug(bible["title"], root)
+    stories = []
+    for n in range(1, parts + 1):
+        stories.append(_write_part(bible, n, stories, slug, tint, ask, critic, attempts))
+    root.mkdir(parents=True, exist_ok=True)
+    pending = root / f"{slug}.tmp"
+    try:
+        pending.mkdir()
+        entries = []
+        for n, story in enumerate(stories, 1):
+            (pending / f"part-{n}.json").write_text(json.dumps(story, indent=2, ensure_ascii=False), encoding="utf-8")
+            entries.append({"n": n, "file": f"part-{n}.json"})
+        season = {"slug": slug, "title": bible["title"], "genre": genre, "tint": tint, "idea": idea,
+                  "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "bible": bible,
+                  "parts": entries}
+        (pending / "season.json").write_text(json.dumps(season, indent=2, ensure_ascii=False), encoding="utf-8")
+        pending.rename(root / slug)
+    except BaseException:
+        shutil.rmtree(pending, ignore_errors=True)
+        raise
+    log(f"Season written: {root / slug}")
+    return root / slug
