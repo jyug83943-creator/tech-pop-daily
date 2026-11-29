@@ -259,12 +259,26 @@ def normalize_part(data, bible, n, slug, tint, cast):
             if prefix and prefix.group(1).strip().lower() in names:
                 b["text"] = b["text"][prefix.end():]
     total = bible["parts"]
-    question = bible["part_plan"][n - 1]["question"] if n < total else FINAL_QUESTION
+    question = part_question(story, bible, n)
     story.update(name=f"{slug}-part-{n}", title=bible["title"], logline=bible["logline"], series=f"PART {n} OF {total}",
                  freeze=n < total, grade="drama", tint=tint, audience="general", theme=bible["genre"].replace("_", " "),
                  serial={"season": slug, "part": n, "of": total, "genre": bible["genre"]}, **end_card(n, total, question))
     story.pop("look", None)
     return _drop_colliding_moves(film.repair(story))
+
+
+def part_question(story, bible, n):
+    """The question a part leaves hanging: its written cliffhanger when that is a question (without a leading
+    But/So/And), else the planned one. The finale asks FINAL_QUESTION."""
+    total = bible["parts"]
+    if n >= total:
+        return FINAL_QUESTION
+    beats = [b for s in story.get("scenes", []) for b in s.get("beats", [])]
+    last = beats[-1].get("text", "").strip() if beats else ""
+    if last.endswith("?"):
+        last = re.sub(r"^(but|so|and)\s+", "", last, flags=re.I)
+        return last[:1].upper() + last[1:]
+    return bible["part_plan"][n - 1]["question"]
 
 
 def _drop_colliding_moves(story):
@@ -534,7 +548,7 @@ def metadata(season, story, n, links):
         lines.append(f"Part 1: {links[0]}")
     if n > 2 and len(links) >= n - 1 and links[n - 2]:
         lines.append(f"Previous part: {links[n - 2]}")
-    question = season["bible"]["part_plan"][n - 1]["question"] if n < total else FINAL_QUESTION
+    question = part_question(story, {**season["bible"], "parts": total}, n)
     lines += [f"{question} Tell us in the comments.", film.DISCLOSURE, HASHTAGS[genre]]
     tags = ["animated story", "mystery" if genre == "tech_mystery" else "drama", "story time", "cliffhanger",
             "animation", "techpoptales", season["title"].lower()] + \

@@ -165,11 +165,17 @@ class PartTests(unittest.TestCase):
         self.assertEqual(p["title"], "The Vanished Log")
         self.assertEqual(p["series"], "PART 1 OF 4")
         self.assertEqual(p["end_label"], "TO BE CONTINUED")
-        self.assertEqual(p["moral"], "Who did it in part 1? Part 2, tomorrow.")
+        self.assertEqual(p["moral"], "Who opened the tower door that night? Part 2, tomorrow.")
         self.assertTrue(p["freeze"])
         self.assertEqual((p["grade"], p["tint"]), ("drama", "#3a5a9a"))
         self.assertEqual(p["serial"], {"season": "the-vanished-log", "part": 1, "of": 4, "genre": "tech_mystery"})
         film.validate(p)
+
+    def test_card_falls_back_to_plan_question_for_but_statement(self):
+        d = draft(2)
+        d["scenes"][-1]["beats"][-1]["text"] = "But someone had already copied the log."
+        p = serial.normalize_part(d, bible(), 2, "s", "#3a5a9a", self.part1["cast"])
+        self.assertEqual(p["moral"], "Who did it in part 2? Part 3, tomorrow.")
 
     def test_final_part_has_no_freeze(self):
         p = serial.normalize_part(draft(4), bible(), 4, "the-vanished-log", "#3a5a9a", self.part1["cast"])
@@ -447,6 +453,11 @@ class MetadataTests(unittest.TestCase):
     def test_pinned_comment_is_part_question(self):
         self.assertEqual(self.meta(2)["pinned_comment"], "Who did it in part 2?")
         self.assertEqual(self.meta(4)["pinned_comment"], serial.FINAL_QUESTION)
+
+    def test_pinned_comment_uses_written_cliffhanger(self):
+        season = season_stub("1")
+        story = {"logline": "x", "scenes": [{"beats": [{"who": "narrator", "text": "So who left the door open?"}]}]}
+        self.assertEqual(serial.metadata(season, story, 2, [])["pinned_comment"], "Who left the door open?")
 
 
 class PostNextTests(unittest.TestCase):
