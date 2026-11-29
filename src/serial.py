@@ -11,12 +11,14 @@ recap (from part 2), ends on a cliffhanger (except the finale), holds the last f
 TO BE CONTINUED card. Seasons live in data/serials/<slug>/ (season.json + part-<n>.json).
 Spec: docs/superpowers/specs/2026-11-29-serial-stories-design.md
 """
+import argparse
 import datetime as dt
 import json
 import shutil
+from pathlib import Path
 
 from . import film, shorts_playbook
-from .common import DATA, log, slugify
+from .common import DATA, OUT, load_config, load_history, log, save_history, slugify
 
 SERIALS = DATA / "serials"
 GENRES = ("tech_mystery", "drama")
@@ -382,3 +384,178 @@ def write_season(genre, idea, cfg, parts=PARTS_DEFAULT, room=None, ask=None, cri
         raise
     log(f"Season written: {root / slug}")
     return root / slug
+
+
+# ───────────────────────── seasons and posting ─────────────────────────
+TITLE_MAX = 60
+HASHTAGS = {"tech_mystery": "#shorts #mystery #techpoptales", "drama": "#shorts #story #techpoptales"}
+CATEGORY_FILM = "1"  # YouTube "Film & Animation": serials are stories, not education
+
+
+def load_seasons(root=SERIALS):
+    """Every written season, oldest first (unfinished .tmp folders are ignored)."""
+    seasons = []
+    for f in sorted(root.glob("*/season.json")) if root.exists() else []:
+        if not f.parent.name.endswith(".tmp"):
+            seasons.append(json.loads(f.read_text(encoding="utf-8")))
+    return sorted(seasons, key=lambda s: (s.get("created", ""), s["slug"]))
+
+
+def save_season(season, root=SERIALS):
+    target = root / season["slug"] / "season.json"
+    pending = target.with_suffix(".tmp")
+    pending.write_text(json.dumps(season, indent=2, ensure_ascii=False), encoding="utf-8")
+    pending.replace(target)
+
+
+def active_season(seasons):
+    return next((s for s in seasons if any(not p.get("video_id") for p in s["parts"])), None)
+
+
+def next_genre(seasons):
+    if not seasons:
+        return GENRES[0]
+    return GENRES[(GENRES.index(seasons[-1]["genre"]) + 1) % len(GENRES)]
+
+
+def next_tint(seasons):
+    tints = list(TINTS.values())
+    if not seasons or seasons[-1].get("tint") not in tints:
+        return tints[0]
+    return tints[(tints.index(seasons[-1]["tint"]) + 1) % len(tints)]
+
+
+def next_idea(genre, seasons):
+    used = {s.get("idea") for s in seasons}
+    ideas = IDEAS[genre]
+    return next((i for i in ideas if i not in used), ideas[len(seasons) % len(ideas)])
+
+
+def _title(season_title, n, total):
+    suffix = " | Final Part" if n >= total else f" | Part {n}"
+    room = TITLE_MAX - len(suffix)
+    title = season_title.strip()
+    if len(title) > room:
+        title = title[:room + 1].rsplit(" ", 1)[0].rstrip(" ,:;-") if " " in title[:room + 1] else title[:room]
+    return title + suffix
+
+
+def metadata(season, story, n, links):
+    """Upload metadata for part n. `links` are the URLs of parts 1..n-1 (None where unknown)."""
+    total = len(season["parts"])
+    genre = season["genre"]
+    lines = [story["logline"]]
+    if n > 1 and links and links[0]:
+        lines.append(f"Part 1: {links[0]}")
+    if n > 2 and len(links) >= n - 1 and links[n - 2]:
+        lines.append(f"Previous part: {links[n - 2]}")
+    question = season["bible"]["part_plan"][n - 1]["question"] if n < total else FINAL_QUESTION
+    lines += [f"{question} Tell us in the comments.", film.DISCLOSURE, HASHTAGS[genre]]
+    tags = ["animated story", "mystery" if genre == "tech_mystery" else "drama", "story time", "cliffhanger",
+            "animation", "techpoptales", season["title"].lower()] + \
+        [t.strip() for t in str(story.get("theme", "")).split(",") if t.strip()]
+    return {"title": _title(season["title"], n, total), "description": "\n\n".join(lines),
+            "tags": list(dict.fromkeys(tags))[:12], "ai_disclosure": film.DISCLOSURE, "pinned_comment": question,
+            "serial": {"season": season["slug"], "part": n, "of": total, "genre": genre}}
+
+
+def post_next(cfg, upload=False, writer=None, producer=None, uploader=None, root=SERIALS, workers=None):
+    """Render (and with `upload`, post) the next part of the active season; start a new season when none is
+    active. One part per call. A part marked pending_upload stops the run so it is never posted twice."""
+    writer = writer or write_season
+    producer = producer or (lambda story, work, look="world": film.produce(story, work, workers=workers, look=look))
+    seasons = load_seasons(root)
+    season = active_season(seasons)
+    if season is None:
+        genre = next_genre(seasons)
+        idea = next_idea(genre, seasons)
+        log(f"No active season; writing a {genre} season about: {idea}")
+        folder = writer(genre, idea, cfg, root=root, tint=next_tint(seasons))
+        season = json.loads((folder / "season.json").read_text(encoding="utf-8"))
+    slug = season["slug"]
+    entry = next(p for p in season["parts"] if not p.get("video_id"))
+    n = entry["n"]
+    if entry.get("pending_upload"):
+        raise RuntimeError(f"Uncertain upload for {slug} part {n}; put its YouTube ID in season.json before retrying")
+    story = film.load_story(root / slug / entry["file"])
+    log(f"Serial: {season['title']} part {n} of {len(season['parts'])}")
+    output, film_meta = producer(story, OUT / f"work_serial_{slug}_{n}", look="world")
+    links = [f"https://youtu.be/{p['video_id']}" if p.get("video_id") else None for p in season["parts"][:n - 1]]
+    meta = {**(film_meta or {}), **metadata(season, story, n, links)}
+    sidecar = Path(output).with_suffix(".json")
+    data = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.exists() else {"story": story}
+    data["meta"] = meta
+    sidecar.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not upload:
+        log(f"Ready for review: {output}")
+        return {"season": slug, "part": n, "output": str(output), "meta": meta}
+    up_cfg = {**cfg, "upload": {**cfg.get("upload", {}), "contains_synthetic_media": True, "category_id": CATEGORY_FILM}}
+    thumbnail = None
+    if uploader is None:
+        from . import upload as yt
+        if not yt.credentials_present():
+            raise RuntimeError("YouTube credentials missing (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+        uploader, thumbnail = yt.upload_video, yt.set_thumbnail
+    entry["pending_upload"] = True  # persist intent before the external write
+    save_season(season, root)
+    video_id = uploader(output, meta, up_cfg)
+    now = dt.datetime.now(dt.timezone.utc)
+    entry.update(video_id=video_id, published_at=now.isoformat(timespec="seconds"))
+    entry.pop("pending_upload", None)
+    save_season(season, root)
+    record = {"video_id": video_id, "date": now.date().isoformat(), "title": meta["title"],
+              "topic": f"{season['title']} — Part {n}", "kind": "serial", "genre": season["genre"],
+              "episode": {"series_id": slug, "part": n, "total_parts": len(season["parts"])}}
+    hist = load_history()
+    hist.setdefault("serials", []).append(record)
+    save_history(hist)
+    log(f"Serial part live: https://youtu.be/{video_id}")
+    if thumbnail and meta.get("cover"):
+        try:
+            thumbnail(video_id, meta["cover"])
+        except Exception as e:  # noqa: BLE001
+            log(f"  custom thumbnail skipped: {e}")
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("season", nargs="?", help="season slug under data/serials (with --part)")
+    parser.add_argument("--part", type=int, help="render this part of the season for review")
+    parser.add_argument("--stills", action="store_true", help="only a contact sheet of key moments")
+    parser.add_argument("--look", choices=("world", "flat"), default="world")
+    parser.add_argument("--next", action="store_true", help="the next part of the active season (new season when none)")
+    parser.add_argument("--upload", action="store_true", help="with --next: upload the part to YouTube")
+    parser.add_argument("--write", action="store_true", help="plan and write a new season")
+    parser.add_argument("--genre", choices=GENRES)
+    parser.add_argument("--idea")
+    parser.add_argument("--parts", type=int, default=PARTS_DEFAULT)
+    parser.add_argument("--workers", type=int)
+    parser.add_argument("--list", action="store_true")
+    args = parser.parse_args()
+    if args.list:
+        for s in load_seasons():
+            posted = sum(1 for p in s["parts"] if p.get("video_id"))
+            print(f"{s['slug']:32} {s['genre']:13} {posted}/{len(s['parts'])} posted  {s['title']}")
+        return
+    if args.write:
+        seasons = load_seasons()
+        genre = args.genre or next_genre(seasons)
+        write_season(genre, args.idea or next_idea(genre, seasons), load_config(), parts=args.parts, tint=next_tint(seasons))
+        return
+    if args.next:
+        post_next(load_config(), upload=args.upload, workers=args.workers)
+        return
+    if args.season and args.part:
+        season = json.loads((SERIALS / args.season / "season.json").read_text(encoding="utf-8"))
+        entry = next(p for p in season["parts"] if p["n"] == args.part)
+        story = film.load_story(SERIALS / args.season / entry["file"])
+        result, _ = film.produce(story, OUT / f"work_serial_{args.season}_{args.part}", still_only=args.stills,
+                                 workers=args.workers, look=args.look)
+        log(str(result))
+        return
+    parser.error("give --next, --write, --list or <season> --part N")
+
+
+if __name__ == "__main__":
+    main()

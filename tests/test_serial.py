@@ -4,6 +4,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from src import film, serial
 
@@ -258,6 +259,184 @@ class WriteSeasonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             serial.write_season("tech_mystery", "x", {}, root=Path(tmp), room=room, ask=fake.ask, critic=fake.critic)
         self.assertIn("at least 2 twists", prompts[1])
+
+
+def season_stub(created, genre="tech_mystery", tint="#3a5a9a", idea="x", posted=(), parts=4, slug=None):
+    return {"slug": slug or f"s-{created}", "title": "The Vanished Log", "genre": genre, "tint": tint, "idea": idea,
+            "created": created, "bible": bible(parts),
+            "parts": [dict({"n": n, "file": f"part-{n}.json"}, **({"video_id": f"v{n}"} if n in posted else {}))
+                      for n in range(1, parts + 1)]}
+
+
+class RotationTests(unittest.TestCase):
+    def test_next_genre_alternates(self):
+        self.assertEqual(serial.next_genre([]), "tech_mystery")
+        self.assertEqual(serial.next_genre([season_stub("1")]), "drama")
+        self.assertEqual(serial.next_genre([season_stub("1"), season_stub("2", genre="drama")]), "tech_mystery")
+
+    def test_next_tint_never_repeats(self):
+        seasons = []
+        for i in range(6):
+            tint = serial.next_tint(seasons)
+            self.assertIn(tint, serial.TINTS.values())
+            if seasons:
+                self.assertNotEqual(tint, seasons[-1]["tint"])
+            seasons.append(season_stub(str(i), tint=tint))
+
+    def test_next_idea_skips_used(self):
+        used = [season_stub("1", idea=serial.IDEAS["drama"][0], genre="drama")]
+        self.assertEqual(serial.next_idea("drama", used), serial.IDEAS["drama"][1])
+        self.assertEqual(serial.next_idea("tech_mystery", used), serial.IDEAS["tech_mystery"][0])
+
+    def test_active_season_is_first_unfinished(self):
+        done, live = season_stub("1", posted=(1, 2, 3, 4)), season_stub("2", posted=(1,))
+        self.assertIs(serial.active_season([done, live]), live)
+        self.assertIsNone(serial.active_season([done]))
+
+
+class MetadataTests(unittest.TestCase):
+    def meta(self, n, title="The Vanished Log", genre="tech_mystery", links=()):
+        season = season_stub("1", genre=genre)
+        season["title"] = title
+        story = {"logline": "A server log vanishes.", "theme": "tech mystery"}
+        return serial.metadata(season, story, n, list(links))
+
+    def test_title_format(self):
+        self.assertEqual(self.meta(2)["title"], "The Vanished Log | Part 2")
+
+    def test_title_final_part(self):
+        self.assertEqual(self.meta(4)["title"], "The Vanished Log | Final Part")
+
+    def test_title_trimmed_to_60(self):
+        full = "The Extremely Long Night When Every Server In Brightvale Went Dark"
+        title = self.meta(4, title=full)["title"]
+        self.assertLessEqual(len(title), 60)
+        self.assertTrue(title.endswith(" | Final Part"))
+        kept = title[:-len(" | Final Part")]
+        self.assertTrue(full.startswith(kept))
+        self.assertEqual(full[len(kept)], " ")  # cut on a word boundary
+
+    def test_hashtags_by_genre(self):
+        self.assertTrue(self.meta(1)["description"].rstrip().endswith("#shorts #mystery #techpoptales"))
+        self.assertTrue(self.meta(1, genre="drama")["description"].rstrip().endswith("#shorts #story #techpoptales"))
+
+    def test_description_links_part_one(self):
+        d = self.meta(3, links=["https://youtu.be/v1", "https://youtu.be/v2"])["description"]
+        self.assertIn("Part 1: https://youtu.be/v1", d)
+        self.assertIn("Previous part: https://youtu.be/v2", d)
+        self.assertIn(film.DISCLOSURE, d)
+
+    def test_pinned_comment_is_part_question(self):
+        self.assertEqual(self.meta(2)["pinned_comment"], "Who did it in part 2?")
+        self.assertEqual(self.meta(4)["pinned_comment"], serial.FINAL_QUESTION)
+
+
+class PostNextTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name) / "serials"
+        self.history = {"videos": []}
+        self.uploads, self.writes, self.renders = [], [], []
+        self.fail_render = 0
+        patches = [patch.object(serial, "load_history", lambda: self.history),
+                   patch.object(serial, "save_history", lambda h: None)]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def writer(self, genre, idea, cfg, root, tint):
+        self.writes.append(genre)
+        fake = Room()
+        b = bible()
+        b["title"] = f"Season {len(self.writes)}"
+        fake.room = lambda prompt: copy.deepcopy(b)
+        return serial.write_season(genre, idea, cfg, root=root, room=fake.room, ask=fake.ask, critic=fake.critic, tint=tint)
+
+    def producer(self, story, work, look="world"):
+        if self.fail_render:
+            self.fail_render -= 1
+            raise RuntimeError("render failed")
+        self.renders.append(story["name"])
+        out = Path(self.tmp.name) / f"{story['name']}.mp4"
+        out.write_bytes(b"mp4")
+        return out, {"cover": "c.jpg", "seconds": 80.0}
+
+    def uploader(self, path, meta, cfg):
+        self.assertTrue(cfg["upload"]["contains_synthetic_media"])
+        self.uploads.append(meta["title"])
+        return f"vid{len(self.uploads)}"
+
+    def post(self, upload=True):
+        return serial.post_next({"upload": {}}, upload, writer=self.writer, producer=self.producer,
+                                uploader=self.uploader, root=self.root)
+
+    def season(self, slug="season-1"):
+        return json.loads((self.root / slug / "season.json").read_text(encoding="utf-8"))
+
+    def test_post_next_starts_season_when_none(self):
+        self.post()
+        self.assertEqual(self.writes, ["tech_mystery"])
+        self.assertEqual(self.uploads, ["Season 1 | Part 1"])
+        self.assertEqual(self.season()["parts"][0]["video_id"], "vid1")
+        self.assertEqual(len(self.history["serials"]), 1)
+        rec = self.history["serials"][0]
+        self.assertEqual(rec["episode"], {"series_id": "season-1", "part": 1, "total_parts": 4})
+        self.assertEqual((rec["video_id"], rec["kind"], rec["genre"]), ("vid1", "serial", "tech_mystery"))
+        self.assertEqual(rec["topic"], "Season 1 — Part 1")
+
+    def test_post_next_one_part_per_call(self):
+        self.post()
+        self.post()
+        self.assertEqual(self.writes, ["tech_mystery"])
+        self.assertEqual(self.uploads, ["Season 1 | Part 1", "Season 1 | Part 2"])
+
+    def test_post_next_no_new_season_mid_season(self):
+        for _ in range(3):
+            self.post()
+        self.assertEqual(len(self.writes), 1)
+        self.assertNotIn("video_id", self.season()["parts"][3])
+
+    def test_post_next_pending_upload_raises(self):
+        self.post()
+        season = self.season()
+        season["parts"][1]["pending_upload"] = True
+        serial.save_season(season, self.root)
+        with self.assertRaises(RuntimeError):
+            self.post()
+        self.assertEqual(len(self.uploads), 1)
+
+    def test_post_next_after_finale_starts_drama(self):
+        for _ in range(5):
+            self.post()
+        self.assertEqual(self.writes, ["tech_mystery", "drama"])
+        self.assertEqual(self.uploads[-1], "Season 2 | Part 1")
+        self.assertNotEqual(self.season("season-2")["tint"], self.season("season-1")["tint"])
+
+    def test_post_next_render_failure_retries_same_part(self):
+        self.post()
+        self.fail_render = 1
+        with self.assertRaises(RuntimeError):
+            self.post()
+        self.post()
+        self.assertEqual(self.uploads, ["Season 1 | Part 1", "Season 1 | Part 2"])
+
+    def test_post_next_preview_records_nothing(self):
+        result = self.post(upload=False)
+        self.assertEqual(self.uploads, [])
+        self.assertNotIn("video_id", self.season()["parts"][0])
+        self.assertNotIn("serials", self.history)
+        self.assertEqual(result["part"], 1)
+        meta = json.loads(Path(result["output"]).with_suffix(".json").read_text(encoding="utf-8"))["meta"]
+        self.assertEqual(meta["title"], "Season 1 | Part 1")
+
+    def test_part_two_description_links_part_one(self):
+        self.post()
+        result = self.post(upload=False)
+        meta = json.loads(Path(result["output"]).with_suffix(".json").read_text(encoding="utf-8"))["meta"]
+        self.assertIn("Part 1: https://youtu.be/vid1", meta["description"])
 
 
 if __name__ == "__main__":
