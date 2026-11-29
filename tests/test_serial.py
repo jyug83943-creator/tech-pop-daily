@@ -93,6 +93,10 @@ class BibleTests(unittest.TestCase):
                        "robot or an animal"):
             self.assertIn(needle, prompt)
 
+    def test_craft_demands_plain_spoken_words(self):
+        self.assertIn("no technical jargon", serial.CRAFT)
+        self.assertIn("12-year-old", serial.CRAFT)
+
     def test_ideas_per_genre(self):
         for genre in serial.GENRES:
             self.assertEqual(len(serial.IDEAS[genre]), 10)

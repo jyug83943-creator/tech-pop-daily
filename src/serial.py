@@ -91,6 +91,9 @@ CRAFT = """Craft (this is what makes people wait for the next part):
 - At least one character visibly changes: who they are in part 1 is not who they are in the finale.
 - The narrator is a cinematic storyteller: low, measured, dry, a little ominous. No morals, no lessons preached.
 - Dialogue carries the scenes; about 1 narrator line in 3.
+- Plain spoken words a 12-year-old understands, no technical jargon (no "parameters", "buffers", "hex", "proxy",
+  "protocols"): say "the camera", "the locked phone", "the deleted video". Short lines that sound like people talking.
+- Every line earns its place: it reveals who someone is, raises a question, or moves the story. No filler description.
 - Safe for a 13+ audience: peril, threats, betrayal, spooky ghosts and mild danger are fine; no gore, no sexual
   content, no self-harm, no slurs.
 - Use invented names only: invented people, companies, apps, labs, villages and cities. Never a real person,
