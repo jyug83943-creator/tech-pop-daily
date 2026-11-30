@@ -105,6 +105,19 @@ def upload_video(path, meta: dict, cfg: dict) -> str:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
+    # Anti-spam pacing: a full day pushes this upload to the next day with room (src/pacing.py).
+    # Callers record meta["publish_at"] after the upload, so later runs count it on its release day.
+    try:
+        from . import pacing
+        from .common import load_history
+        later = pacing.defer(meta, cfg, load_history())
+    except Exception as e:  # noqa: BLE001 - pacing must never block an upload
+        log(f"  pacing check skipped: {e}")
+        later = None
+    if later:
+        log(f"  daily post cap reached; scheduling for {later}")
+        meta["publish_at"] = later
+
     creds = Credentials(
         None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),

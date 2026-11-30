@@ -138,6 +138,9 @@ upload:                         # YouTube settings
   made_for_kids: false
   contains_synthetic_media: true   # AI voice + AI-written script: disclose it (safer for monetisation)
   language: en
+  max_public_per_day: 4         # all kinds (Shorts, serial, films, teasers, cinema); extra uploads are scheduled
+                                # to the next UTC day with room (src/pacing.py). Bursts read as spam. 0 = off
+  defer_time_utc: "11:07"       # release time for a deferred immediate upload (16:37 IST)
   extra_hashtags: ["#shorts", "#techhistory"]
 
 instagram:

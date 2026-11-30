@@ -56,6 +56,12 @@ keeps the first that passes length, number grounding, subject, loop echo, `valid
 Retention targets in `performance.next_edit_actions`: stayed to watch 75%+ (under 50% = weak idea), viewed 85%+.
 Tests: `tests/test_cadence.py`.
 
+Daily cap (`src/pacing.py`, all upload kinds): `upload.upload_video` schedules any upload that would put a UTC day
+over `upload.max_public_per_day` (4) public posts (Shorts, serial parts, films, film teasers, cinema films and their
+Shorts, deep dives) to the next day with room, at the caller's own time or `upload.defer_time_utc`. Callers record
+`meta["publish_at"]` after the upload so later runs count it on its release day. Cadence skips a Short before it
+renders; pacing defers whatever still uploads. Pacing errors never block an upload. Tests: `tests/test_pacing.py`.
+
 ## Deep dives (`src/deepdive.py`)
 
 `python -m src.deepdive` lists winning Shorts (measured views, no deep dive yet). `--video-id ID` (or `--topic "<Wikipedia title>" --short-id ID`) has Gemini write a 3-5 minute narrator-only explainer from the Short's own Wikipedia article: 6-10 scenes, 450-780 words, every number must appear in the article (retries feed problems back, 3 tries). Story lands in `assets/explainers/deepdive-<topic>.json` (outside `--next`/`--all`). `--render` renders it with the explainer look; `--upload` posts it, links the Short in the description, records `deepdives` in history and writes `out/deepdive_<name>.md` (the API cannot set "Related video", so that Studio step is manual). Tests: `tests/test_deepdive.py`.

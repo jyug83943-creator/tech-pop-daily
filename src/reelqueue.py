@@ -117,6 +117,8 @@ def post(count: int) -> None:
                 log(f"Published: https://youtube.com/shorts/{vid}")
                 if entry:
                     entry["video_id"] = vid
+                    if meta.get("publish_at"):  # deferred by the daily post cap
+                        entry["publish_at"] = meta["publish_at"]
                     entry.pop("upload_error", None)
                     save_history(history)  # persist before attempting another platform
                     episodes.mark_published(info["script"], video_id=vid)

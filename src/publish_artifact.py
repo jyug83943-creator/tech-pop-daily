@@ -51,6 +51,8 @@ def main():
     else:
         try:
             entry["video_id"] = upload.upload_video(video, info["meta"], cfg)
+            if info["meta"].get("publish_at"):  # deferred by the daily post cap
+                entry["publish_at"] = info["meta"]["publish_at"]
         except Exception as exc:
             entry["upload_error"] = str(exc)[:300]
             save_history(history)

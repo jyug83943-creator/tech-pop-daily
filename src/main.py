@@ -205,6 +205,8 @@ def main():
             try:
                 vid = upload.upload_video(out_path, meta, cfg)
                 entry["video_id"] = vid
+                if meta.get("publish_at"):  # deferred by the daily post cap
+                    entry["publish_at"] = meta["publish_at"]
                 save_history(history)
                 if args.lang == "en":  # Hindi edition never advances the English series
                     episodes.mark_published(script, video_id=vid)

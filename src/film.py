@@ -1098,6 +1098,8 @@ def upload_film(story, output, meta, cfg):
     save_history(hist)
     cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True}}  # AI disclosure stays on
     record["film_id"] = upload.upload_video(output, meta, cfg)
+    if meta.get("publish_at"):  # deferred by the daily post cap
+        record["publish_at"] = meta["publish_at"]
     record.pop("pending_upload", None)
     save_history(hist)
     log(f"Film live: https://youtu.be/{record['film_id']}")
