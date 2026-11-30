@@ -28,6 +28,13 @@ class PublicDays(unittest.TestCase):
 
 
 class Defer(unittest.TestCase):
+    def test_private_or_unlisted_upload_is_never_given_a_public_release(self):
+        full = {"videos": shorts("2026-11-30", 3)}
+        for privacy in ("private", "unlisted"):
+            cfg = {"upload": {**CFG["upload"], "privacy": privacy}}
+            self.assertIsNone(pacing.defer({}, cfg, full, NOW))
+        self.assertIsNotNone(pacing.defer({}, {"upload": {**CFG["upload"], "privacy": "public"}}, full, NOW))
+
     def test_room_left_publishes_now(self):
         self.assertIsNone(pacing.defer({}, CFG, {"videos": shorts("2026-11-30", 2)}, NOW))
 

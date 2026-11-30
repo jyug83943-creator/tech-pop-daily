@@ -64,6 +64,10 @@ def defer(meta: dict, cfg: dict, history: dict, now: dt.datetime | None = None) 
     cap = int(up.get("max_public_per_day") or 0)
     if cap <= 0:
         return None
+    # A scheduled release turns public at publishAt. Never add one to an upload meant to stay
+    # private or unlisted; only a caller that scheduled its own release is moved.
+    if not meta.get("publish_at") and str(up.get("privacy", "public")).lower() != "public":
+        return None
     now = now or dt.datetime.now(dt.timezone.utc)
     counts = public_days(history)
     wanted = meta.get("publish_at")
