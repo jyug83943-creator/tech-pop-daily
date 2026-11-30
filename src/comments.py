@@ -6,6 +6,7 @@ Pinning a comment is a manual YouTube Studio action; the Data API has no pin met
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -52,10 +53,15 @@ def reply_for(text, video):
         return f"Here's the source used for this story: {url}" if url.startswith("https://") else None
     if "?" in text or re.search(r"\b(wrong|false|fake|incorrect|misleading|scam)\b", text):
         return None
+    topic = re.sub(r"[<>@\n\r]", "", str(video.get("topic") or "this gadget"))[:55].strip()
+    variant = int(hashlib.sha256((video.get("video_id", "") + text).encode()).hexdigest()[:8], 16)
     if re.fullmatch(r"(?:lol|lmao|haha|hahaha|😂|🤣|\s|!|\.)+", text):
-        return "The hardware practically wrote its own punchline 😂"
+        return [f"😂 What would you change about {topic}?",
+                "😂 Which everyday tech annoyance should we explain next?"][variant % 2]
     if re.search(r"\b(love this|great video|nice video|cool video|interesting|thank you|thanks)\b", text):
-        return "Glad you enjoyed it! Which everyday gadget should we investigate next?"
+        return [f"Glad you enjoyed it! What would you redesign about {topic}?",
+                "Thanks! Which everyday gadget should we investigate next?",
+                f"Thanks for watching! Have you ever used {topic}?"][variant % 3]
     return None
 
 

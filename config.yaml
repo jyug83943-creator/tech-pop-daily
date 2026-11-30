@@ -102,6 +102,13 @@ episodes:
 music:
   volume: 0.14
 
+discovery:
+  enabled: true
+  region: IN
+  # Google search trends are matched to the actual narration, never labelled
+  # as YouTube popularity data. Stale/unrelated trends are ignored.
+  verified_mentions: []  # {handle: '@Brand', topics: ['Exact topic'], source_url: 'https://...'}
+
 cartoon:
   enabled: true  # supplied cartoon-short-kit: animated host and 3D device over real footage
   prop: auto

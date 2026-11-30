@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, creative, effects, episodes, hindi, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals, visual_beats
+from . import captions, creative, discovery, effects, episodes, hindi, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals, visual_beats
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -31,6 +31,8 @@ def main():
     args = ap.parse_args()
 
     cfg = creative.configure(load_config())
+    if not args.offline:
+        discovery.refresh(cfg)
     if args.queue:
         # news goes stale while it waits in the queue; the fallback bank would repeat itself
         cfg["categories"] = [c for c in cfg["categories"] if script_gen.cat_info(c).get("kind") == "wiki"]
@@ -141,6 +143,7 @@ def main():
     meta = upload.build_metadata(script, cfg, credits)
     meta["related_video_suggestion"] = shorts_playbook.related_video_suggestion(script, history)
     meta["cover"] = cover.name if cover else None
+    discovery.write_pack(out_path, meta)
     artifact = {"meta": meta, "script": script, "quality_checks": {"shorts": check, "visuals": visual_check},
                 "production": creative.production_record(cfg, script),
                 "scene_durations": durs, "seconds": total, "voice_profile": voice.get("voice_profile"),
@@ -152,7 +155,7 @@ def main():
     # A rejected queue item belongs with review artifacts, not in the posting queue.
     if args.queue and quality_blocked:
         for file in [out_path] + [out_path.with_suffix(suffix) for suffix in
-                                 (".json", ".jpg", ".contact.jpg", ".review.md", ".validation.json")]:
+                                 (".json", ".jpg", ".contact.jpg", ".review.md", ".validation.json", ".posting.md")]:
             if file.exists():
                 shutil.move(str(file), OUT / file.name)
         log("Quality checks need review; video saved in out/ instead of the posting queue.")
@@ -168,6 +171,10 @@ def main():
     entry["lang"] = args.lang
     entry["style_recipe"] = cfg.get("creative", {}).get("recipe")
     entry["discussion_question"] = meta.get("pinned_comment", "")
+    entry["discovery"] = {"hashtags": meta["hashtags"],
+                          "trend_terms": [t["term"] for t in meta["engagement_plan"]["matched_trends"]],
+                          "mentions": meta["engagement_plan"]["mentions"],
+                          "music_style": track.get("style", "supplied track"), "music_bpm": track.get("bpm")}
     entry["shorts_check"] = check["status"]
     entry["seconds"] = check["seconds"]
     entry["category"] = script.get("category", "")

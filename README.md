@@ -91,6 +91,21 @@ JSON changes are merged against their common base, preserving independent upload
 receipts. Conflicting IDs or non-JSON conflicts require manual resolution. Run
 summaries show the actual quality blockers and Instagram credential errors.
 
+Every new automatic reel checks fresh Google search trends for `discovery.region`
+(default `IN`). Only terms directly supported by the topic and narration can
+influence its hashtags; these are search signals, not YouTube trend rankings.
+Missing, stale or unrelated trends leave topic-specific tags in place. Add only
+verified, relevant handles to `discovery.verified_mentions` to include a mention.
+
+Each render saves a `.posting.md` pack containing the actual description,
+hashtags, search tags, first comment, Instagram caption and music handoff.
+Trending commercial songs must be selected in the platform's Shorts/Reels audio
+picker before posting; the Data API uploader cannot select a native sound.
+Automatic masters retain original or supplied licensed music under narration.
+Comments reply within the viewer's thread; automatic discussion comments and
+replies require the separate Google authorization described below. These tools
+support real conversations; no view or engagement outcome is guaranteed.
+
 Comment automation adds a topic-specific discussion comment after new YouTube
 uploads and checks for eligible viewer replies every two hours (up to five writes
 per run and twenty per UTC day). It replies to simple thanks, laughter and source

@@ -598,8 +598,8 @@ Writing rules:
 {shorts_playbook.outcome_block(outcome)}
 {copyedit.prompt_block()}
 {_storytelling_rules(cfg)}
-- "tags": 8-12 lowercase search tags.
-- "discussion_question": one specific, friendly choice or redesign question about this story, ending in a question mark. No invented release dates or promises about another part.
+- "tags": 8-12 lowercase search phrases tied to the actual device, mechanism and story. Include its precise name and common search spellings. No unrelated trends, celebrity names, viral/fyp tags or unverified @mentions.
+- "discussion_question": one easy-to-answer choice, personal-use or redesign question about this device, at most 18 words, ending in a question mark. Invite a real opinion in a few words. No generic 'thoughts?', engagement rewards, invented release dates or promises about another part.
 {extra_rules}
 - Accuracy is more important than drama. Preserve exact dates, names, quantities, chronology and qualifiers. Never invent motives, causal links, dollar values, consequences, superlatives, or connections between separate source facts. If the source is uncertain or disputed, say so plainly.
 - "claims": list EVERY factual assertion in the narration and title, including implied comparisons and causal claims. Split compound assertions into separate claims. For each, give "evidence" = one contiguous sentence fragment copied word-for-word from the SOURCE that directly proves it (at least 8 words). Do not paraphrase evidence.

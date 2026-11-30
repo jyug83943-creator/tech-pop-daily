@@ -275,11 +275,19 @@ def pinned_comment(script: dict) -> str:
     """Comment to pin: the script's closing question, or a simple opinion prompt."""
     sents = script.get("sentences", [])
     discussion = script.get("discussion_question", "").strip()
-    if discussion.endswith("?") and len(discussion) <= 240 and not re.search(r"https?://|tomorrow|next part", discussion, re.I):
+    if discussion.endswith("?") and len(discussion) <= 240 and not re.search(r"https?://|@|tomorrow|next part", discussion, re.I):
         return discussion
     topic = script.get("topic", "").lower()
     if "mouse" in topic:
         return "Would you daily-drive a wooden mouse if the electronics were modern?"
+    if "usb" in topic:
+        return "USB-A or USB-C: which do you still use more?"
+    if "bios" in topic:
+        return "Have you ever changed a BIOS setting, or do you leave it alone?"
+    if any(word in topic for word in ("keyboard", " key")):
+        return "Which keyboard key would you replace, and what would it do?"
+    if any(word in topic for word in ("storage", "hard disk", "magnetic tape", "solid-state")):
+        return "Which backup do you trust most: a drive, the cloud or both?"
     last = sents[-1].get("text", "").strip() if sents else ""
     if last.endswith("?"):
         return last

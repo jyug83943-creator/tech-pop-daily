@@ -1,9 +1,8 @@
 """Background music.
 
 If you drop .mp3/.wav/.m4a files into assets/music/, one is chosen at random.
-Otherwise a brand-new, copyright-free track is composed for every video
-(different key, tempo, chords and groove each time), so there is never a
-Content ID claim.
+Otherwise an original instrumental is composed for every video with a different
+key, tempo, chords and groove, without sampling commercial recordings.
 """
 import random
 

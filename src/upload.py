@@ -6,7 +6,7 @@ from urllib.parse import quote_plus
 
 import requests
 
-from . import shorts_playbook
+from . import discovery, shorts_playbook
 from .common import log
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
@@ -39,6 +39,10 @@ def affiliate_link(script: dict, cfg: dict):
 
 
 def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
+    promotion = discovery.package(script, cfg)
+    hashtag_tags = ([h.lstrip('#') for h in promotion["trend_hashtags"]] +
+                    [script.get("topic", "")] + script.get("tags", []))
+    hashtags = shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), hashtag_tags)
     title = shorts_playbook.clean_title(script["title"])
     lines = [script.get("description", "").strip(), ""]
     episode = script.get("episode", {})
@@ -64,12 +68,18 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
     lines.append(strategy.get("subscribe_message", "Subscribe for more technology stories.")
                  + f" {cfg['channel']['handle']}")
     lines.append("")
-    lines.append(shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", [])))
+    lines.append(hashtags)
+    if promotion["mentions"]:
+        lines.append(" ".join(promotion["mentions"]))
     desc = "\n".join(lines)
     keywords = shorts_playbook.keyword_tiers(script, cfg)
+    for trend in promotion["matched_trends"]:
+        term = trend["term"].lower()
+        if term not in keywords["long_tail"]:
+            keywords["long_tail"].insert(0, term)
     tags = shorts_playbook.tag_list(keywords)
     # Instagram caption (links are not clickable there -> "link in bio")
-    ig_tags = shorts_playbook.hashtag_line(cfg["upload"].get("extra_hashtags", []), script.get("tags", []))
+    ig_tags = hashtags
     ig_lines = [script["title"].strip(), "", script.get("description", "").strip(), ""]
     if link:
         ig_lines += ["Link in bio for the price. " + cfg["affiliate"].get("disclosure", ""), ""]
@@ -84,7 +94,9 @@ def build_metadata(script: dict, cfg: dict, credits: list[str]) -> dict:
     return {"title": _clean(title, 100), "description": _clean(desc, 4900), "tags": tags,
             "ig_caption": "\n".join(ig_lines)[:2100], "affiliate_link": link,
             "pinned_comment": shorts_playbook.pinned_comment(script),
-            "keyword_cluster": keywords, "title_alternatives": script.get("title_alternatives", [])}
+            "hashtags": hashtags,
+            "keyword_cluster": keywords, "title_alternatives": script.get("title_alternatives", []),
+            "engagement_plan": dict(promotion, first_comment=shorts_playbook.pinned_comment(script))}
 
 
 def upload_video(path, meta: dict, cfg: dict) -> str:

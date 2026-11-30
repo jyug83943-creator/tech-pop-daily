@@ -142,6 +142,8 @@ def produce(plan, records, work, cfg):
     meta = upload.build_metadata(script, cfg, credits)
     meta["related_video_suggestion"] = shorts_playbook.related_video_suggestion(script, load_history())
     meta["cover"] = str(cover)
+    from . import discovery
+    discovery.write_pack(output, meta)
     artifact = {"meta": meta, "script": script, "sources": records, "check": check,
                 "production": creative.production_record(cfg, script),
                 "seconds": total, "scene_durations": durs,
