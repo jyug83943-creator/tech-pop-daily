@@ -56,9 +56,9 @@ def gemini_json(prompt: str, schema: dict, cfg: dict, temperature: float = 0.9, 
     last = "no model tried"
     available = [m for m in cfg["gemini"]["models"] if m not in _MISSING_MODELS]
     ready = [m for m in available if _COOLDOWN.get(m, 0) <= time.monotonic()]
-    if available and not ready:  # everything is cooling down: try anyway rather than fail
-        ready = available
-        time.sleep(5)
+    if available and not ready:
+        wait = max(1, int(min(_COOLDOWN[m] for m in available) - time.monotonic()) + 1)
+        raise RuntimeError(f"Gemini failed: HTTP 429; all models cooling down, retry after {wait}s")
     for model in ready:
         for attempt in range(2):
             try:

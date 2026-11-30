@@ -43,10 +43,13 @@ class GeminiCooldownTests(unittest.TestCase):
         self.assertEqual(script_gen._cooldown_seconds(FakeResponse(429, headers={"Retry-After": "120"})), 120.0)
         self.assertEqual(script_gen._cooldown_seconds(FakeResponse(429)), 60.0)
 
-    def test_all_models_cooling_still_tries_instead_of_failing(self):
+    def test_all_models_cooling_respects_retry_after_without_another_request(self):
         script_gen._COOLDOWN.update(strong=1e12, lite=1e12)
-        results, post, sleep = self.run_calls([ok(7)], 1)
-        self.assertEqual(results, [{"v": 7}])
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "key"}), \
+                mock.patch.object(script_gen.requests, "post") as post:
+            with self.assertRaisesRegex(RuntimeError, "HTTP 429; all models cooling down"):
+                script_gen.gemini_json("p", {}, self.cfg)
+        post.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -35,6 +35,11 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install effects runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgles2 libegl-mesa0
+
       - name: Install cartoon rendering browser
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -59,6 +64,11 @@ jobs:
         with:
           path: models
           key: kokoro-v1.0-int8
+
+      - name: Check effects runtime
+        run: |
+          python -c "import ctypes; ctypes.CDLL('libEGL.so.1')"
+          python .claude/skills/effects/scripts/fx.py --list > /dev/null
 
       - name: Check topic, script, media and queue regressions
         run: python -m unittest discover -s tests -v -b
@@ -186,20 +196,7 @@ jobs:
           if [ -f data/comment_state.json ]; then git add data/comment_state.json; fi
           if git diff --cached --quiet; then echo "No history change to save"; exit 0; fi
           git commit -m "Log new Short [skip ci]"
-          for attempt in 1 2 3 4 5; do
-            # Be explicit because actions/checkout may leave HEAD detached.
-            # Rebase only our bot commit, then update main without force-pushing.
-            if git fetch -q origin main \
-               && git rebase -q origin/main \
-               && git push -q origin HEAD:main; then
-              exit 0
-            fi
-            echo "History sync attempt $attempt failed; retrying..."
-            git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 5))
-          done
-          echo "History could not be synced after 5 attempts"
-          exit 1
+          python -m src.sync_state
 
       - name: Write run summary
         if: always()

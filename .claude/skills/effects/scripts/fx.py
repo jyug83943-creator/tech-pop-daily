@@ -2308,10 +2308,12 @@ def main():
     aw = 540 if sw <= sh else int(round(540 * sw / sh / 2)) * 2; ah = int(round(aw * sh / sw / 2)) * 2
     fxs = [Fx(d, fps) for d in plan]
     inwin = lambda t: any(f.start - 0.5 <= t < f.end + 0.5 for f in fxs)
-    print(f'Pass 1: tracking you ({len(fxs)} effect{"s" * (len(fxs) > 1)})...', flush=True)
-    trk = Tracker(aw, ah); masks, faces, thumbs = {}, [], []
+    needs_tracking = any(f.name != 'moody' for f in fxs)
+    print(f'Pass 1: {"tracking subject" if needs_tracking else "whole-frame grade; no tracking needed"}...', flush=True)
+    trk = Tracker(aw, ah) if needs_tracking else None
+    masks, faces, thumbs = {}, [], []
     n_thumb = 10; thumb_at = {int(dur * fps * (j + 0.5) / n_thumb) for j in range(n_thumb)}
-    for i, fr_ in enumerate(read_frames(src, aw, ah, fr)):
+    for i, fr_ in enumerate(read_frames(src, aw, ah, fr) if needs_tracking else []):
         t = i / fps
         if i in thumb_at: thumbs.append(Image.fromarray(fr_.copy()))
         if inwin(t):
@@ -2319,7 +2321,7 @@ def main():
         else:
             faces.append(None); trk.prev = None
     sm = smooth(faces, fps)
-    if sm is None: sm = np.tile([aw / 2, ah * 0.33, aw * 0.15], (len(faces), 1))
+    if sm is None: sm = np.tile([aw / 2, ah * 0.33, aw * 0.15], (max(1, len(faces)), 1))
     for f in fxs:
         if f.name in CARD_FX: f.cards = load_cards(f.o.get('images'), thumbs)
     stills = sorted({int(round(float(s) * fps)) for s in a.still.split(',')}) if a.still else None

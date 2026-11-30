@@ -547,31 +547,35 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
         if people and "commons" in providers:      # celebs / founders: real photos first
             providers.remove("commons")
             providers.insert(0, "commons")
-        pending = list(providers if not offline else ["library"])
+        providers = providers if not offline else ["library"]
+        # Recent history is a preference across reels. Do not exhaust a rare
+        # subject's archive and then repeat one picture inside this reel.
+        pending = [(p, False) for p in providers] + [(p, True) for p in providers]
         duplicate_retries = {}
         while pending:
-            prov = pending.pop(0)
+            prov, allow_recent = pending.pop(0)
+            excluded = this_video if allow_recent else used | this_video
             if prov == "library":
                 from . import media_library
-                media = media_library.find(queries, used | this_video, prefer_video=i % 2 == 0)
+                media = media_library.find(queries, excluded, prefer_video=i % 2 == 0)
                 if media and media["kind"] == "image":
                     media["path"] = compose_still(media["path"], workdir / f"still_{i}.jpg", scene_style)
             elif prov == "commons_video":
-                media = commons_video(queries, cfg, workdir, i, used | this_video)
+                media = commons_video(queries, cfg, workdir, i, excluded)
             elif prov == "pexels_video" and pex_key:
-                media = pexels_clip(queries, d, used | this_video, workdir, i, pex_key)
+                media = pexels_clip(queries, d, excluded, workdir, i, pex_key)
             elif prov == "pexels_photo" and pex_key:
-                media = pexels_photo(queries, workdir, i, pex_key, used | this_video, scene_style)
+                media = pexels_photo(queries, workdir, i, pex_key, excluded, scene_style)
             elif prov == "pixabay_video" and pbx_key:
-                media = pixabay_clip(queries, d, used | this_video, workdir, i, pbx_key)
+                media = pixabay_clip(queries, d, excluded, workdir, i, pbx_key)
             elif prov == "pixabay_photo" and pbx_key:
-                media = pixabay_photo(queries, workdir, i, pbx_key, used | this_video, scene_style)
+                media = pixabay_photo(queries, workdir, i, pbx_key, excluded, scene_style)
             elif prov == "unsplash" and uns_key:
-                media = unsplash_photo(queries, workdir, i, uns_key, used | this_video, scene_style)
+                media = unsplash_photo(queries, workdir, i, uns_key, excluded, scene_style)
             elif prov == "commons":
-                media = commons_photo(queries, cfg, workdir, i, used | this_video, scene_style)
+                media = commons_photo(queries, cfg, workdir, i, excluded, scene_style)
             elif prov == "openverse":
-                media = openverse_photo(queries, cfg, workdir, i, used | this_video, scene_style)
+                media = openverse_photo(queries, cfg, workdir, i, excluded, scene_style)
             elif prov == "wiki_article":
                 if wiki_pool is None:
                     wiki_pool = wiki_images(script.get("wiki_title") or script.get("topic"), cfg, workdir)
@@ -591,8 +595,8 @@ def plan_visuals(script, scene_durs, cfg, history, workdir, offline=False, visua
                     # Try the next asset from that provider before reusing it.
                     media = None
                     duplicate_retries[prov] = duplicate_retries.get(prov, 0) + 1
-                    if duplicate_retries[prov] <= 2:
-                        pending.insert(0, prov)
+                    if duplicate_retries[prov] <= len(this_video) + 2:
+                        pending.insert(0, (prov, allow_recent))
                     continue
                 seen_sources.add(identity)
                 break

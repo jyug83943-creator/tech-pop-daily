@@ -15,12 +15,15 @@ def summarize(history, rendered_files):
             youtube += 1
             lines.append(f"- YouTube published: [{title}](https://youtube.com/shorts/{entry['video_id']})")
         elif entry.get("upload_blocked"):
-            lines.append(f"- Not published: {title} — quality review blocked upload ({entry.get('visual_check', 'see master report')}).")
+            reasons = list(dict.fromkeys(str(r).replace("\n", " ") for r in entry.get("block_reasons", []) if r))
+            lines.append(f"- Not published: {title} — quality review blocked upload ({'; '.join(reasons) or 'see master report'}).")
         else:
             lines.append(f"- YouTube not published: {title} — check upload step/credentials.")
         if entry.get("ig_id"):
             instagram += 1
             lines.append(f"- Instagram published: {title} (media ID {entry['ig_id']}).")
+        elif entry.get("ig_error"):
+            lines.append(f"- Instagram not published: {title} — {str(entry['ig_error']).replace(chr(10), ' ')}.")
     lines += ["", f"Actual YouTube uploads: **{youtube}**. Actual Instagram uploads: **{instagram}**."]
     if not entries:
         lines.append("No publication record matches this run's rendered files. A rendered artifact or passing test is not an upload.")

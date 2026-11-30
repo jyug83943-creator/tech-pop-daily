@@ -67,5 +67,4 @@ jobs:
           git add data/comment_state.json data/playlist_state.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Save comment automation journal [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          python -m src.sync_state

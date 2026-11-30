@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-from . import captions, creative, effects, episodes, hindi, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals
+from . import captions, creative, effects, episodes, hindi, learn, music, production_review, render, script_gen, shorts_playbook, tts, upload, visuals, visual_beats
 from .common import OUT, QUEUE, load_config, load_history, log, save_history, slugify
 
 
@@ -84,6 +84,9 @@ def main():
     log(f"Narrator: {cfg['voice'].get('profile_name', cfg['voice']['kokoro_voice'])}")
     log("Recording voiceover…")
     voice = tts.synthesize(sentences, cfg, work)
+    total = voice["duration"] + 0.45
+    script, voice = visual_beats.prepare(script, voice, total)
+    cfg["cartoon"].update(creative.cartoon_settings(cfg, script))
     (work / "voice_timings.json").write_text(json.dumps(voice, default=str, indent=1), encoding="utf-8")
     total = voice["duration"] + 0.45
     log(f"Voice length: {voice['duration']:.1f}s")

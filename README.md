@@ -80,6 +80,17 @@ starting another upload, so an interrupted Instagram upload retains YouTube's ID
 Missing YouTube credentials fail the requested upload; missing optional Instagram
 credentials are recorded while YouTube continues.
 
+Automatic edits split narration lines longer than five seconds into visual beats
+at recorded word boundaries. The WAV and word timestamps stay unchanged; each
+beat keeps its source evidence. Recent archival assets may be reused across reels
+when the fresh pool is exhausted, while the within-video uniqueness gate remains
+enabled. An insufficient archive still blocks publishing.
+
+Bot workflows use `python -m src.sync_state` after committing state. Concurrent
+JSON changes are merged against their common base, preserving independent upload
+receipts. Conflicting IDs or non-JSON conflicts require manual resolution. Run
+summaries show the actual quality blockers and Instagram credential errors.
+
 Comment automation adds a topic-specific discussion comment after new YouTube
 uploads and checks for eligible viewer replies every two hours (up to five writes
 per run and twenty per UTC day). It replies to simple thanks, laughter and source

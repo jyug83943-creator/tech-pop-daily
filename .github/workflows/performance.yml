@@ -46,12 +46,4 @@ jobs:
           git add data/performance/metrics.csv data/performance/summary.md data/history.json
           if git diff --cached --quiet; then echo "No measurement change"; exit 0; fi
           git commit -m "Save Shorts measurements [skip ci]"
-          for attempt in 1 2 3 4 5; do
-            if git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main; then
-              exit 0
-            fi
-            echo "Measurement sync attempt $attempt failed; retrying..."
-            git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 5))
-          done
-          exit 1
+          python -m src.sync_state
