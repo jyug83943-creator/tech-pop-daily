@@ -4,7 +4,7 @@ name: Post a Tech Pop Tales cartoon film
 # the active serial season (src/serial.py: multi-part cliffhanger stories, one part per day).
 on:
   schedule:
-    - cron: "7 5 * * *"    # daily 10:37 IST: long episode (4-6 min)
+    - cron: "7 5 * * 3"    # Wednesdays 10:37 IST: long episode (4-6 min); owner plan 2026-11-26 = 1 long per week first
     - cron: "7 13 * * *"   # daily 18:37 IST: next serial story part (posts as a Short)
   workflow_dispatch:
     inputs:
@@ -112,7 +112,7 @@ jobs:
             exit 0
           fi
           length="${{ inputs.length }}"
-          if [ "${{ github.event.schedule }}" = "7 5 * * *" ]; then length="long"; fi
+          if [ "${{ github.event.schedule }}" = "7 5 * * 3" ]; then length="long"; fi
           if [ -z "$length" ]; then length="short"; fi
           target="--auto"
           if [ -n "$REQUESTED_SLUG" ]; then target="$REQUESTED_SLUG"; fi
