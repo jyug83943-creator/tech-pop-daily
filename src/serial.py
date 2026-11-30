@@ -609,7 +609,8 @@ def post_next(cfg, upload=False, writer=None, producer=None, uploader=None, root
     entry.update(video_id=video_id, published_at=now.isoformat(timespec="seconds"))
     entry.pop("pending_upload", None)
     save_season(season, root)
-    record = {"video_id": video_id, "date": now.date().isoformat(), "title": meta["title"],
+    record = {"video_id": video_id, "date": now.date().isoformat(), "published_at": now.isoformat(timespec="seconds"),
+              "publish_at": meta.get("publish_at"), "title": meta["title"],
               "topic": f"{season['title']} — Part {n}", "kind": "serial", "genre": season["genre"],
               "episode": {"series_id": slug, "part": n, "total_parts": len(season["parts"])}}
     hist = load_history()
@@ -650,7 +651,16 @@ def main():
         write_season(genre, args.idea or next_idea(genre, seasons), load_config(), parts=args.parts, tint=next_tint(seasons))
         return
     if args.next:
-        post_next(load_config(), upload=args.upload, workers=args.workers)
+        cfg = load_config()
+        if args.upload:
+            from . import cadence, learn
+            history = load_history()
+            if learn.refresh_stats(history):
+                save_history(history)
+            if not cadence.gate(history, cfg, log):
+                log("No serial part this slot: the last Short still has the channel to itself.")
+                return
+        post_next(cfg, upload=args.upload, workers=args.workers)
         return
     if args.season and args.part:
         season = json.loads((SERIALS / args.season / "season.json").read_text(encoding="utf-8"))

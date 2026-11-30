@@ -29,12 +29,15 @@ def next_edit_actions(row):
             return None
     actions = []
     stayed, viewed, drop = (number(k) for k in ("stayed_to_watch_percent", "average_percentage_viewed", "retention_drop_second"))
-    if stayed is not None and stayed < 60:
-        actions.append("Test a different first-frame visual and a shorter opening promise in the next reel.")
-    elif stayed is not None and stayed < 70:
-        actions.append("Test one hook change against the 70% stayed-to-watch experiment target.")
-    if viewed is not None and viewed < 90:
-        actions.append("Review the context section for exposition; shorten the next script without cutting the reveal.")
+    # Targets from the owner's Shorts brief (2026-11-30): stayed to watch 75%+, average viewed 85%+.
+    if stayed is not None and stayed < 50:
+        actions.append("Under 50% stayed to watch: the idea itself did not pull. Pick a stronger topic or angle; "
+                       "also test a different first-frame visual and a shorter opening promise.")
+    elif stayed is not None and stayed < 75:
+        actions.append("Test one hook change (and the first-frame visual) against the 75% stayed-to-watch target.")
+    if viewed is not None and viewed < 85:
+        actions.append("Average viewed is under 85%: the story sags. Review the context section for exposition; "
+                       "shorten the next script without cutting the reveal.")
     if drop is not None:
         actions.append(f"Inspect the observed drop at {drop:g}s before deciding whether to remove 4-5 seconds of setup.")
     if stayed is None or viewed is None:

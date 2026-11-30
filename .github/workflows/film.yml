@@ -99,6 +99,7 @@ jobs:
       - name: Render (and upload) film
         env:
           REQUESTED_SLUG: ${{ inputs.slug }}
+          FORCE_POST: ${{ github.event_name == 'workflow_dispatch' }}  # serial parts obey src/cadence.py on schedule only
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

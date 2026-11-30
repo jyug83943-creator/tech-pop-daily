@@ -10,7 +10,7 @@ Full upstream clone: `vendor/claude-youtube/` (gitignored; `git pull` there to u
 `vendor/claude-youtube/skills/claude-youtube/*` into `.claude/skills/youtube/`).
 
 Channel context for the skill's context-gathering step (do not ask the user again):
-- Niche: AI-voiced tech news, gadget launches, rumours and tech-history facts, vertical Shorts only, 3 per day
+- Niche: AI-voiced tech news, gadget launches, rumours and tech-history facts, vertical Shorts only, up to 4 per week (cadence gate, below)
 - Format type: Shorts-first channel (`templates/shorts-first-channel.md`)
 - Size tier: New (< 1K subscribers) – confirm in YouTube Studio before tier-specific advice
 - Goal: Growth first, then YouTube Partner Program monetisation. Owner targets (2026-11-26), double the standard YPP bar:
@@ -42,6 +42,19 @@ upload refresh token does not have.
 - Measurement: `src/analytics.py` fills blank `metrics.csv` snapshot rows from the YouTube Analytics API. It uses its own read-only token (`get_refresh_token.py --analytics`, secrets `YT_ANALYTICS_*`) and waits until a window's days are final. Hand-typed Studio values are kept; refused or missing metrics stay blank. "Stayed to watch" is Studio-only. `.github/workflows/performance.yml` runs `src.performance` daily
 - Long-form: `cinema.retention_notes` (part cliffhangers + `open_loop_gaps`, a new question or "but" turn at least every 90 s) is appended to `beats.md`; `film.open_loop_notes` is logged and saved as `retention_notes` in the film JSON
 - `main.py`: logs a pre-upload `Shorts check` (hook length, hook seconds, long scenes, title length, plus advice `tip:` lines for the 30-45s dead zone, loop echo and keyword in the description lead) and stores it in `data/history.json`; saves a cover still next to each video (`render.extract_cover`)
+
+## Posting cadence (`src/cadence.py`)
+
+Owner's Shorts brief (2026-11-30): quality over volume, give each Short time to be tested. `cadence.decide` lets a
+Short post only when the last Short (daily `videos` + `serials`, by `publish_at` > `published_at` > `date`) is at
+least `cadence.min_gap_hours` (24) old, 48 h (`winner_hold_hours`) when it already has `winner_multiple` (2x) the
+median views of the previous 10, and at most `max_per_week` (4) in any 7 days, spread 168/4 = 42 h apart.
+`shorts.yml` runs it as a cheap `gate` job before installing anything; `src.daily` and `src.serial --next --upload`
+re-check after refreshing view counts. Manual runs bypass it (`ignore_cadence` input / `FORCE_POST=true`).
+`script_gen.hook_pass` writes the hook last: `content_strategy.hook_candidates` (10) hooks for the finished script,
+keeps the first that passes length, number grounding, subject, loop echo, `validate_script` and scores as well.
+Retention targets in `performance.next_edit_actions`: stayed to watch 75%+ (under 50% = weak idea), viewed 85%+.
+Tests: `tests/test_cadence.py`.
 
 ## Deep dives (`src/deepdive.py`)
 

@@ -2,7 +2,8 @@ name: Post a Short
 
 on:
   schedule:
-    # 3 videos a day (times are UTC). India time = UTC + 5:30
+    # 3 chances a day (times are UTC). India time = UTC + 5:30. The cadence gate (src/cadence.py) posts
+    # only when the last Short has had its 24-48 h alone and the week has room (4 a week, ~42 h apart).
     - cron: "7 3 * * *"     # 08:37 IST
     - cron: "7 8 * * *"     # 13:37 IST
     - cron: "37 14 * * *"   # 20:07 IST  (evening prime time)
@@ -12,6 +13,10 @@ on:
         description: "Upload to YouTube + Instagram? (untick to only make the video)"
         type: boolean
         default: true
+      ignore_cadence:
+        description: "Post even if the last Short is younger than the cadence gap"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,24 @@ env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
 jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.cadence.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the posting gap (24 h, 48 h for a winner, 4 a week)
+        id: cadence
+        env:
+          FORCE_POST: ${{ inputs.ignore_cadence || (github.event_name == 'workflow_dispatch' && !inputs.upload) }}
+        run: |
+          python3 -m pip install --quiet pyyaml || true
+          python3 -m src.cadence --github
+
   make-short:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -126,6 +148,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG }}
           UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+          FORCE_POST: ${{ inputs.ignore_cadence || false }}
         run: python -m src.daily
 
       - name: Add discussion comment to new YouTube Shorts

@@ -699,6 +699,80 @@ def _editor_pass(cfg, art, draft, score, misses):
     return draft, score
 
 
+HOOK_SCHEMA = {"type": "object", "properties": {"hooks": {"type": "array", "items": {"type": "object", "properties": {
+    "text": {"type": "string"}, "mechanism": {"type": "string"}, "why": {"type": "string"}},
+    "required": ["text", "mechanism"]}}}, "required": ["hooks"]}
+
+_GENERIC_OPEN = re.compile(r"(?i)^(did you know|imagine|in today|hey|hello|welcome)")
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d[\d,.]*", text.replace(",", "")))
+
+
+def hook_ok_for(hook: str, script: dict, source_text: str) -> bool:
+    """A replacement hook may only re-word what the script already says: right length, no generic opener,
+    every number already spoken later in the narration, and on the same subject as the rest of the script."""
+    rest = " ".join(s["text"] for s in script["sentences"][1:])
+    if not shorts_playbook.hook_ok(hook) or _GENERIC_OPEN.match(hook) or BANNED.search(hook) or FIN_HYPE.search(hook):
+        return False
+    if not _numbers(hook) <= _numbers(rest):
+        return False
+    return bool(shorts_playbook._content_words(hook) & shorts_playbook._content_words(rest + " " + script.get("title", "")))
+
+
+def hook_pass(cfg, art, script, score):
+    """Script first, hooks second: once the story is written, ask for N hooks for that exact script and keep
+    the strongest one that passes every gate. The writer's hook stays unless a candidate scores at least as
+    well, keeps the replay loop and leaves the script valid."""
+    n = int(cfg.get("content_strategy", {}).get("hook_candidates", 10))
+    if n < 2 or not cfg.get("content_strategy", {}).get("hook_pass", True):
+        return script
+    sents = script["sentences"]
+    narration = chr(10).join(f"{i + 1}. {s['text']}" for i, s in enumerate(sents))
+    names = ", ".join(h["name"] for h in shorts_playbook.HOOK_TYPES)
+    prompt = f"""You write the first line of a YouTube Short about "{art['title']}". The script is finished:
+
+{narration}
+
+Sentence 1 is the current hook. Write {n} NEW alternative hooks for this exact script, each in a different way.
+Rules:
+- 5-7 words, spoken in under 3 seconds, makes a fast scroller stop.
+- Use only facts the script already states in sentences 2-{len(sents)}. No new facts, numbers, names, quotes or promises.
+- Keep the payoff for the end: tease it, never reveal it.
+- Never start with "Did you know", "Imagine", "In today's video", or a greeting.
+- "mechanism" is one of: {names}.
+Return the hooks ranked from strongest to weakest."""
+    try:
+        result = gemini_json(prompt, HOOK_SCHEMA, cfg, temperature=0.9)
+    except RuntimeError as e:
+        log(f"  Hook pass skipped: {e}")
+        return script
+    cands = [clean_sentence(h.get("text", "")) for h in (result.get("hooks") or [])][:n]
+    mechs = {clean_sentence(h.get("text", "")): h.get("mechanism", "") for h in (result.get("hooks") or [])}
+    script["hook_candidates"] = [sents[0]["text"]] + cands
+    keep_loop = shorts_playbook.loop_echo(script)
+    valid_types = {h["name"] for h in shorts_playbook.HOOK_TYPES}
+    for hook in cands:
+        if hook == sents[0]["text"] or not hook_ok_for(hook, script, art["text"]):
+            continue
+        trial = {**script, "sentences": [{**sents[0], "text": copyedit.polish(hook)}] + sents[1:]}
+        if keep_loop and not shorts_playbook.loop_echo(trial):
+            continue
+        if validate_script(trial, cfg, art["text"]):
+            continue
+        new_score, _ = quality_score(trial)
+        if new_score < score:
+            continue
+        log(f"  Hook pass: '{sents[0]['text']}' -> '{trial['sentences'][0]['text']}' (best of {len(cands)})")
+        trial["hook_origin"] = "hook pass"
+        if mechs.get(hook) in valid_types:
+            trial["hook_type"] = mechs[hook]
+        return trial
+    log(f"  Hook pass: kept the writer's hook ({len(cands)} alternatives did not beat it)")
+    return script
+
+
 def _finish(s, art, category, fmt, source_label):
     s.update({
         "topic": art["title"], "wiki_title": art["title"] if source_label == "Wikipedia" else "",
@@ -737,6 +811,7 @@ def _try_write(cfg, art, category, fmt, teaser):
                 best, best_score = s, score
         loop_ok = attempt == 2 or not any("callback" in m for m in creative_misses)
         if not problems and loop_ok and score >= max(88, int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80))):
+            s = hook_pass(cfg, art, s, score)
             s["quality_score"] = score
             log(f"  Creative quality: {score}/100")
             return s
@@ -747,6 +822,7 @@ def _try_write(cfg, art, category, fmt, teaser):
         feedback = ("\nIMPROVE THE NEXT DRAFT: " + "; ".join(all_feedback) + ". Preserve source accuracy.\n"
                     + draft_feedback(s, cfg, art["text"]))
     if best is not None and best_score >= int(cfg.get("content_strategy", {}).get("minimum_quality_score", 80)):
+        best = hook_pass(cfg, art, best, best_score)
         best["quality_score"] = best_score
         log(f"  Creative quality: {best_score}/100 (best verified draft)")
         return best

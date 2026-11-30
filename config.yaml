@@ -30,6 +30,8 @@ content_strategy:
   follow_message: "Follow for the hidden history of everyday tech."
   minimum_quality_score: 80
   editor_pass: true  # second Gemini pass sharpens valid drafts; kept only if claims stay source-backed and score rises
+  hook_pass: true    # script first, hooks second: write hook_candidates alternatives for the finished script, keep the best valid one
+  hook_candidates: 10
   reference_channel: "https://www.youtube.com/@PlainPaisa"
   storytelling_rules:
     - "Open with a familiar object and one concrete question; show what the answer changes for an everyday user."
@@ -119,6 +121,16 @@ creative:
 
 review:
   enforce_creative_package: true
+
+cadence:                        # Shorts posting rhythm (src/cadence.py): daily Shorts + serial parts share it
+  enabled: true
+  min_gap_hours: 24             # no new Short until the last one has had 24 h alone to be tested
+  max_per_week: 4               # rolling 7 days; with spread_evenly the gap becomes 168/4 = 42 h
+  spread_evenly: true
+  winner_hold_hours: 48         # last Short at >= winner_multiple x the recent median views: give it 48 h
+  winner_multiple: 2.0
+  winner_min_refs: 3            # earlier Shorts with view counts needed before judging a winner
+  grace_hours: 1.5              # GitHub cron starts late; accept a slot this much early
 
 upload:                         # YouTube settings
   privacy: public               # set to private for the first day while you check quality

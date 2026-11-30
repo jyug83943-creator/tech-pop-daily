@@ -4,7 +4,7 @@ import sys
 import os
 import uuid
 
-from .common import load_config, log
+from .common import load_config, load_history, log, save_history
 
 
 def run(attempts=2):
@@ -19,5 +19,18 @@ def run(attempts=2):
     return 2
 
 
+def main():
+    cfg = load_config()
+    if os.environ.get("UPLOAD", "true").lower() != "false":
+        from . import cadence, learn
+        history = load_history()
+        if learn.refresh_stats(history):
+            save_history(history)  # fresh views decide the winner hold
+        if not cadence.gate(history, cfg, log):
+            log("No Short this slot: the last one still has the channel to itself.")
+            return 0
+    return run(cfg.get("fallback", {}).get("daily_quality_attempts", 2))
+
+
 if __name__ == "__main__":
-    raise SystemExit(run(load_config().get("fallback", {}).get("daily_quality_attempts", 2)))
+    raise SystemExit(main())
