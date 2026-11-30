@@ -4986,6 +4986,24 @@
    "title": "What If Xerox Never Let Apple In?",
    "date": "2026-11-26",
    "film_id": "rCmQ9vhHKLQ"
+  },
+  {
+   "name": "the-glowing-tap",
+   "title": "The Glowing Tap",
+   "date": "2026-11-30",
+   "film_id": "gLVsShNnx_A",
+   "teasers": [
+    {
+     "label": "hook",
+     "publish_at": "2026-12-01T09:30:00Z",
+     "id": "r9Rj6B09a44"
+    },
+    {
+     "label": "The Twist",
+     "publish_at": "2026-12-02T09:30:00Z",
+     "id": "9KFzNvvoi4U"
+    }
+   ]
   }
  ]
 }
