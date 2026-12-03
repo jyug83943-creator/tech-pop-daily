@@ -1,0 +1,668 @@
+{
+  "name": "the-backup-sun",
+  "title": "Saving the Noon",
+  "logline": "Can an overconfident fox and a nervous mouse restore the sun?",
+  "moral": "Always keep backups because things always break.",
+  "theme": "Preparedness",
+  "cast": {
+    "finn": {
+      "name": "Finn",
+      "species": "fox",
+      "color": "#ff5500",
+      "voice": "am_puck",
+      "outfit": {
+        "tunic": "#0055ff"
+      },
+      "pitch": 1.5,
+      "speed": 1.1
+    },
+    "pip": {
+      "name": "Pip",
+      "species": "mouse",
+      "color": "#55aa55",
+      "voice": "af_sky",
+      "outfit": {
+        "scarf": "#ffff00"
+      },
+      "pitch": 2.5,
+      "speed": 1.0
+    }
+  },
+  "narrator": {
+    "pitch": 0.0,
+    "speed": 1.0,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The great clockwork sun of Clockville picked precisely noon to grind to a dramatic halt.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "finn",
+          "text": "One try is all I need, and by try I mean my only try!",
+          "emotion": "proud",
+          "pose": "point",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "That is statistically unlikely to end well, given the seventy four percent failure rate.",
+          "emotion": "worried",
+          "emote": "sweat",
+          "react": {
+            "finn": "laugh"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "Finn tossed his golden wrench high into the air with magnificent swagger.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "finn",
+          "text": "Watch and learn, little mouse, for genius requires no redundancy!",
+          "emotion": "happy",
+          "pose": "up"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "While Finn admired his own reflection, Pip organized his emergency pouches with extreme care.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pip",
+          "text": "One, two, three, four, five, six, seven backup gears safely secured in my oversized backpack.",
+          "emotion": "neutral",
+          "pose": "temple"
+        },
+        {
+          "who": "finn",
+          "text": "One try is all I need!",
+          "emotion": "proud",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip opened his backpack and items kept tumbling out in an endless cascade.",
+          "emotion": "surprised",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "Grand piano, traffic cone, and a surprisingly judgmental potted fern.",
+          "emotion": "worried",
+          "emote": "sweat"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bench",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "THE PLAN",
+      "bg": "mountain",
+      "time": "day",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Our brave heroes marched toward the solar tower with absolute confidence.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "finn",
+          "text": "I shall scale the heights using a vine, a trampoline, and a catapult built like a toaster!",
+          "emotion": "proud",
+          "pose": "belly"
+        },
+        {
+          "who": "pip",
+          "text": "That violates twelve safety codes in three separate provinces.",
+          "emotion": "worried",
+          "emote": "?"
+        },
+        {
+          "who": "narrator",
+          "text": "Finn prepared to leap across the vast mountain chasm.",
+          "emotion": "neutral",
+          "move": {
+            "finn": "center"
+          }
+        },
+        {
+          "who": "finn",
+          "text": "One try is all I need!",
+          "emotion": "excited",
+          "pose": "reach"
+        }
+      ],
+      "props": [
+        {
+          "kind": "rock",
+          "x": "farright",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "FIRST TROUBLE",
+      "bg": "workshop",
+      "time": "dawn",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "They reached the engine core, where the main gear shattered into smithereens before they even touched it.",
+          "emotion": "surprised",
+          "shot": "wide"
+        },
+        {
+          "who": "finn",
+          "text": "This gear is completely stripped and useless, which means it will hold forever!",
+          "emotion": "proud",
+          "pose": "cross",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "It did not hold forever. It held for precisely half a second.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pip",
+          "text": "The lighting is suboptimal as the sky turns pitch black at noon.",
+          "emotion": "sad",
+          "emote": "sad"
+        },
+        {
+          "who": "finn",
+          "text": "Purely a minor tactical setback!",
+          "emotion": "worried",
+          "emote": "sweat"
+        }
+      ],
+      "props": [
+        {
+          "kind": "chest",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "IT GETS WORSE",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Things escalated rapidly when a massive steam-vent burst open from the floor.",
+          "emotion": "surprised"
+        },
+        {
+          "who": "finn",
+          "text": "Aha! I shall conquer this vapor with the sheer power of my ego!",
+          "emotion": "angry",
+          "pose": "shield"
+        },
+        {
+          "who": "narrator",
+          "text": "Finn turned around and ran screaming from the steam-vent at remarkable speed.",
+          "emotion": "laugh",
+          "move": {
+            "finn": "off"
+          }
+        },
+        {
+          "who": "pip",
+          "text": "He did not run.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "He ran. Very fast indeed.",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "kind": "lamp",
+          "x": "left",
+          "layer": "front"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left",
+          "enter": "later"
+        },
+        {
+          "id": "pip",
+          "slot": "center"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Cornered by machinery and stripped of all pride, Finn faced his absolute limit.",
+          "emotion": "neutral",
+          "move": {
+            "finn": "left"
+          }
+        },
+        {
+          "who": "finn",
+          "text": "My master wrench has failed me. My cleverness is exhausted.",
+          "emotion": "sad",
+          "pose": "hang",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "My heart rate is currently one hundred forty beats per minute from sheer terror.",
+          "emotion": "worried",
+          "emote": "heart"
+        },
+        {
+          "who": "finn",
+          "text": "Pip... your excessive backup system. Is there any hope left in those pouches?",
+          "emotion": "surprised",
+          "emote": "?"
+        },
+        {
+          "who": "pip",
+          "text": "Probability of success is now ninety nine percent if we use the right spare.",
+          "emotion": "happy",
+          "pose": "up"
+        }
+      ],
+      "props": [
+        {
+          "kind": "books",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "ROCK BOTTOM",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The main winch snapped completely, dropping them into utter darkness.",
+          "emotion": "sad",
+          "shot": "wide"
+        },
+        {
+          "who": "finn",
+          "text": "I was wrong to trust only my own brilliance.",
+          "emotion": "sad",
+          "pose": "cheek"
+        },
+        {
+          "who": "pip",
+          "text": "Admitting error is the first step in structural remediation.",
+          "emotion": "neutral",
+          "pose": "temple"
+        },
+        {
+          "who": "narrator",
+          "text": "With the town plunging into perpetual gloom, Pip's backpack became their only salvation.",
+          "emotion": "worried"
+        },
+        {
+          "who": "finn",
+          "text": "Please, Pip, save us with your backups!",
+          "emotion": "excited",
+          "emote": "star"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "left",
+          "layer": "front"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "THE CHANGE",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Pip unzipped his oversized backpack with steady, methodical precision.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "pip",
+          "text": "Opening pouch one, pouch two, pouch three, pouch four, pouch five, pouch six.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "finn",
+          "text": "I will never rely on just one try ever again.",
+          "emotion": "proud",
+          "pose": "thumb",
+          "shot": "close"
+        },
+        {
+          "who": "pip",
+          "text": "And finally, pouch seven containing the exact titanium sun gear.",
+          "emotion": "happy",
+          "emote": "idea"
+        },
+        {
+          "who": "narrator",
+          "text": "It was the exact gear needed to restart the magnificent clockwork machine.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "THE FIX",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "With a glorious click, the clockwork sun roared back to life, scorching Finn's tail in the process.",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "who": "finn",
+          "text": "Teamwork and backup plans make dream works!",
+          "emotion": "proud",
+          "pose": "up"
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, that is one hundred percent accurate.",
+          "emotion": "happy",
+          "emote": "sparkle"
+        },
+        {
+          "who": "narrator",
+          "text": "Finn tossed his wrench again, and it missed completely as usual.",
+          "emotion": "laugh"
+        },
+        {
+          "who": "finn",
+          "text": "One try is all I need... plus seven backups!",
+          "emotion": "laugh",
+          "pose": "thumb"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "finn",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "And so the town bathed in warm sunlight once more, thoroughly prepared for anything.",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "I have already cataloged forty two spare screws for tomorrow.",
+          "emotion": "neutral",
+          "pose": "temple"
+        },
+        {
+          "who": "finn",
+          "text": "Because as we stubbornly say around here...",
+          "emotion": "proud",
+          "pose": "point"
+        },
+        {
+          "who": "pip",
+          "text": "Always keep backups because things always break.",
+          "emotion": "happy",
+          "pose": "up",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "Even for a boastful fox, redundancy is truly a virtue.",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "kind": "flowerpot",
+          "x": "right",
+          "layer": "front"
+        }
+      ],
+      "transition": "fade"
+    }
+  ],
+  "review": {
+    "scores": {
+      "hook": 6,
+      "characters": 7,
+      "humor": 6,
+      "narrator": 8,
+      "stakes": 5,
+      "payoff": 7
+    },
+    "notes": [
+      "Scene THE HOOK, Beat 2: Replace Finn's line with 'One try is all I need, and by try I mean my only try!' to sharpen the catchphrase setup.",
+      "Scene ONCE UPON A TIME, Beat 4: Change Pip's line to 'Grand piano, traffic cone, and a surprisingly judgmental potted fern.' for a stronger punchline.",
+      "Scene THE PLAN, Beat 1: Replace Finn's line with 'I shall scale the heights using a vine, a trampoline, and a catapult built like a toaster!' to improve the joke rhythm.",
+      "Scene FIRST TROUBLE, Beat 1: Fix narrator text to 'They reached the engine core, where the main gear shattered into smithereens before they even touched it.' to heighten immediate conflict.",
+      "Scene IT GETS WORSE, Beat 2: Change Finn's line to 'Aha! I shall conquer this vapor with the sheer power of my ego!' for better character specific humor.",
+      "Scene ROCK BOTTOM, Beat 4: Update narrator text to 'With the town plunging into perpetual gloom, Pip's backpack became their only salvation.' to raise the narrative stakes.",
+      "Scene THE FIX, Beat 1: Replace narrator text to 'With a glorious click, the clockwork sun roared back to life, scorching Finn's tail in the process.' to add visual physical comedy.",
+      "Scene HAPPILY EVER AFTER, Beat 3: Change Finn's line to 'Because as we stubbornly say around here...' to give him a fun final beat of self-awareness."
+    ]
+  },
+  "bible": {
+    "premise": "When the town's central clockwork sun malfunctions, an overconfident fox and a chronic-worrier mouse must use their poorly maintained backup systems to restore the daylight before eternal twilight sets in.",
+    "characters": [
+      {
+        "name": "Finn",
+        "species": "fox",
+        "want": "To fix the sun in record time and become town hero.",
+        "flaw": "Thinks he never needs a backup plan because he is too clever.",
+        "quirk": "Tosses a golden wrench in the air and always fails to catch it.",
+        "catchphrase": "One try is all I need!",
+        "voice_style": "Grand and wordy, using overly theatrical vocabulary.",
+        "arc": "Learns that preparing for failure is the true mark of a master."
+      },
+      {
+        "name": "Pip",
+        "species": "mouse",
+        "want": "To feel safe and ensure everything has three layers of redundancy.",
+        "flaw": "Paralyzed by anxiety and spends too much time organizing spares.",
+        "quirk": "Counts everything out loud, especially his heartbeats.",
+        "catchphrase": "That is statistically unlikely to end well.",
+        "voice_style": "Counts every number and statistic in every sentence.",
+        "arc": "Learns to trust his carefully stored backups to save the day."
+      }
+    ],
+    "narrator_persona": "Warm, dry, and a little cheeky, sounding like a storyteller who has seen every foolish scheme and loves them all.",
+    "running_gag": "Finn tosses his wrench, misses, and it hits a passing tortoise in the shell with a loud metallic gong.",
+    "setups_and_payoffs": [
+      "Setup: Pip insists on carrying seven different spare gears in his oversized backpack. Payoff: The exact gear needed to fix the sun is the seventh one in the pack.",
+      "Setup: Finn boasts that he never runs from a challenge. Payoff: Finn runs screaming from a steam-vent and the narrator corrects the record."
+    ],
+    "jokes": [
+      "Rule of three: Finn prepares to leap across the chasm using a vine, a trampoline, and a completely unnecessary catapult shaped like a giant toaster.",
+      "Deadpan understatement: As the sky turns pitch black at noon, Pip remarks, 'The lighting is suboptimal.'",
+      "Confident wrong thing: Finn proudly declares, 'This gear is completely stripped and useless, which means it will hold forever!' right before it shatters.",
+      "Visual gag: Pip opens his backpack and items keep tumbling out in an endless cascade, including a grand piano, a traffic cone, and a live potted fern."
+    ],
+    "beat_outline": [
+      "The town clockwork sun grinds to a halt at noon, plunging the market square into awkward purple shadow.",
+      "Finn boasts that his single master wrench is all it takes, while Pip frantically packs seven backup gears.",
+      "Finn's primary gear breaks immediately, escalating the trouble as the sun begins to drift backward into the night sky.",
+      "They reach the high tower, but the main winch snaps, costing them their primary ascent tool and leaving them in total darkness.",
+      "Finn finally humbles himself and asks Pip to use his excessive backup system.",
+      "Pip opens his seventh backup pouch, retrieves the exact missing gear, and successfully restarts the sun.",
+      "Narrator delivers the final line and the moral is shown through action."
+    ]
+  },
+  "length": "long",
+  "idea": "backups save you when things break"
+}
