@@ -1,14 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm156691242",
-  "cm175993004",
-  "cm193321277",
-  "cm97468441",
-  "cm105263978",
-  "cm177585124",
-  "cm188057842",
-  "cm33608439",
-  "cm45178397",
   "cm6754519",
   "cm82032801",
   "cm89260150",
@@ -599,7 +590,16 @@
   "cm2456691",
   "ovc24d9f4d-618b-4055-a2ef-e17207ae0c27",
   "wikiNone",
-  "cm62988186"
+  "cm62988186",
+  "cm136363280",
+  "cm140443320",
+  "cm140534434",
+  "cm140551489",
+  "cm140551490",
+  "cm140771253",
+  "cm140771254",
+  "cm19623983",
+  "cm60170264"
  ],
  "videos": [
   {
@@ -4646,6 +4646,54 @@
    "visual_check": "PASS",
    "seconds": 22.1,
    "recovered_from_run": "https://github.com/jyug83943-creator/tech-pop-daily/actions/runs/46314750738"
+  },
+  {
+   "date": "2026-12-06 12:04",
+   "topic": "Solid-state drive",
+   "title": "Your SSD Can Silently Lose Data",
+   "origin": "gemini",
+   "file": "20261206_114502_solid-state-drive.mp4",
+   "video_id": "L5fyQJ6PO5I",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Solid-state_drive",
+   "quality_score": 82,
+   "creative_id": 3,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Anton",
+    "palette": 5,
+    "entrance": 5,
+    "pattern": "box",
+    "humor": "a deadpan reaction",
+    "grade": "noir",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "peek",
+    "seed": "20261206_114502-3",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "How often do you plug in your offline backup drives to protect your data?",
+   "discovery": {
+    "hashtags": "#shorts #Solidstatedrive #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "curious-chill",
+    "music_bpm": 82
+   },
+   "shorts_check": "PASS",
+   "seconds": 25.7,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "hidden reason",
+   "hook_type": "problem / agitation",
+   "title_style": "main",
+   "viewer_outcome": "mitigate risk",
+   "upload_blocked": false,
+   "generation_run": "e74999baa77d42149ae8bea3da3c0225",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -4675,7 +4723,6 @@
   }
  ],
  "recent_creatives": [
-  19,
   15,
   27,
   20,
@@ -4698,7 +4745,8 @@
   12,
   17,
   14,
-  21
+  21,
+  3
  ],
  "presenter": [
   {
@@ -4754,21 +4802,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Anton",
-   "palette": 2,
-   "entrance": 3,
-   "pattern": "box",
-   "humor": "expectation versus reality",
-   "grade": "noir",
-   "frame": "letterbox",
-   "caption_zone": "low",
-   "mascot": "full",
-   "seed": "20261116_042031-7",
-   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
-   "voice": "warm baritone"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Poppins Black",
@@ -4933,6 +4966,21 @@
    "seed": "20261130_134557-21",
    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Anton",
+   "palette": 5,
+   "entrance": 5,
+   "pattern": "box",
+   "humor": "a deadpan reaction",
+   "grade": "noir",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "peek",
+   "seed": "20261206_114502-3",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "warm baritone"
   }
  ],
  "films": [
