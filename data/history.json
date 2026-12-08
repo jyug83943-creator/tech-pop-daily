@@ -1,19 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm6754519",
-  "cm82032801",
-  "cm89260150",
-  "cm115984312",
-  "cm135618301",
-  "cm175108590",
-  "cm175696662",
-  "cm180519973",
-  "cm193756511",
-  "cm196082338",
-  "cm24050248",
-  "cm147771073",
-  "cm148481318",
-  "cm198049059",
   "cm26365914",
   "cm32219642",
   "cm91167671",
@@ -599,7 +585,21 @@
   "cm140771253",
   "cm140771254",
   "cm19623983",
-  "cm60170264"
+  "cm60170264",
+  "cm146642369",
+  "cm153491964",
+  "cm55317968",
+  "cm76077800",
+  "cm10654460",
+  "cm114368045",
+  "cm149408532",
+  "cm149532097",
+  "cm20599837",
+  "cm34192177",
+  "cm43340260",
+  "cm7121507",
+  "cm892396",
+  "cm97257977"
  ],
  "videos": [
   {
@@ -4694,6 +4694,104 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-08 14:36",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20261208_141704_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 16,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 4,
+    "entrance": 2,
+    "pattern": "shadow",
+    "humor": "dry understatement",
+    "grade": "clean",
+    "frame": "full",
+    "caption_zone": "low",
+    "mascot": "compact",
+    "seed": "20261208_141704-16",
+    "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 116
+   },
+   "shorts_check": "PASS",
+   "seconds": 23.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "7bc7031a630e4bc5a4bf93ce3375432b",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2026-12-08 14:52",
+   "topic": "Cut, copy, and paste",
+   "title": "Your keyboard hides physical scissors",
+   "origin": "gemini",
+   "file": "20261208_143649_cut-copy-and-paste.mp4",
+   "video_id": "I0rfB8fdIWk",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cut,_copy,_and_paste",
+   "quality_score": 82,
+   "creative_id": 13,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Anton",
+    "palette": 0,
+    "entrance": 0,
+    "pattern": "box",
+    "humor": "playful object personification",
+    "grade": "cool-steel",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "full",
+    "seed": "20261208_143649-13",
+    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Do you use keyboard shortcuts or mouse menus for copying text?",
+   "discovery": {
+    "hashtags": "#shorts #Cutcopyandpaste #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 104
+   },
+   "shorts_check": "PASS",
+   "seconds": 24.6,
+   "category": "surprising software, app and operating-system origins",
+   "format": "myth versus reality",
+   "hook_type": "shock / contradiction",
+   "title_style": "main",
+   "viewer_outcome": "save time",
+   "upload_blocked": false,
+   "generation_run": "7bc7031a630e4bc5a4bf93ce3375432b",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -4723,8 +4821,6 @@
   }
  ],
  "recent_creatives": [
-  15,
-  27,
   20,
   18,
   10,
@@ -4746,7 +4842,9 @@
   17,
   14,
   21,
-  3
+  3,
+  16,
+  13
  ],
  "presenter": [
   {
@@ -4802,36 +4900,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins Black",
-   "palette": 3,
-   "entrance": 2,
-   "pattern": "outline",
-   "humor": "playful object personification",
-   "grade": "clean",
-   "frame": "inset",
-   "caption_zone": "mid",
-   "mascot": "peek",
-   "seed": "20261116_042834-22",
-   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 4,
-   "entrance": 4,
-   "pattern": "shadow",
-   "humor": "a short setup with a callback",
-   "grade": "noir",
-   "frame": "full",
-   "caption_zone": "low",
-   "mascot": "compact",
-   "seed": "20261117_035733-33",
-   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Anton",
@@ -4981,6 +5049,36 @@
    "seed": "20261206_114502-3",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
    "voice": "warm baritone"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 4,
+   "entrance": 2,
+   "pattern": "shadow",
+   "humor": "dry understatement",
+   "grade": "clean",
+   "frame": "full",
+   "caption_zone": "low",
+   "mascot": "compact",
+   "seed": "20261208_141704-16",
+   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Anton",
+   "palette": 0,
+   "entrance": 0,
+   "pattern": "box",
+   "humor": "playful object personification",
+   "grade": "cool-steel",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "full",
+   "seed": "20261208_143649-13",
+   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
