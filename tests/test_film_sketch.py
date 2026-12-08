@@ -1,4 +1,5 @@
 """Sketch look: 16:9 hand-drawn explainer videos (tech news, IPL, money, systems, life stories)."""
+import copy
 import unittest
 
 from src import film
@@ -18,6 +19,96 @@ class SketchLookTests(unittest.TestCase):
         self.assertFalse(film.wants_teasers({"length": "long"}, "sketch"))
         self.assertTrue(film.wants_teasers({"length": "long"}, "world"))
         self.assertFalse(film.wants_teasers({}, "world"))
+
+
+def sketch_story():
+    """Three narrated scenes with boards, in the sketch look (no backgrounds needed)."""
+    line = "ये एक छोटी सी test line है जो कुछ शब्द लंबी है।"
+    def scene(label, board, beats=2):
+        return {"label": label, "stage": [{"id": "guide", "slot": "left"}], "board": board,
+                "beats": [{"who": "narrator", "text": line, "emotion": "neutral"} for _ in range(beats)]}
+    return {"name": "sketch-fixture", "format": "explainer", "look": "sketch", "lang": "hi", "host": "guide",
+            "title": "Test title", "logline": "A test logline here.", "moral": "The answer is short.",
+            "cast": {"guide": {"name": "Guide", "color": "#c98a1e", "voice": "am_eric", "outfit": {"tunic": "#6f8fa8"}}},
+            "narrator": {"voice": "am_michael"}, "sources": [{"title": "Source", "url": "https://example.org"}],
+            "scenes": [
+                scene("HOW IT WORKS", {"type": "flow", "title": "Auction day", "items": [{"label": "Purse"}, {"label": "Bid"}, {"label": "Sold"}]}),
+                scene("THE MONEY", {"type": "bars", "title": "Purse left", "as_of": "8 Dec 2026", "unit": "Cr",
+                                    "items": [{"label": "A", "value": 20.5}, {"label": "B", "value": 9}]}),
+                scene("THE TEAMS", {"type": "table", "title": "Released", "as_of": "8 Dec 2026", "columns": ["Team", "Player"],
+                                    "items": [{"cells": ["A", "X"]}, {"cells": ["B", "Y"]}]}),
+            ]}
+
+
+def voices(s):
+    d = {"title": 1.5, "moral": 4.0}
+    for i, sc in enumerate(s["scenes"]):
+        for j, _ in enumerate(sc["beats"]):
+            d[f"s{i}b{j}"] = 3.0
+    return {"durations": d, "files": {}}
+
+
+class SketchBoardTests(unittest.TestCase):
+    def test_fixture_is_valid(self):
+        film.validate(sketch_story())
+
+    def test_bad_boards_are_rejected(self):
+        s = sketch_story()
+        s["scenes"][0]["board"]["type"] = "pie"
+        s["scenes"][1]["board"] = {"type": "lineup", "title": "XI", "items": [{"label": f"P{i}"} for i in range(13)]}
+        s["scenes"][2]["board"]["items"][0]["cells"] = ["only one"]
+        del s["scenes"][2]["board"]["as_of"]
+        s2 = sketch_story()
+        s2["scenes"][0]["board"]["items"][0]["label"] = "X" * 29
+        with self.assertRaises(ValueError) as ctx:
+            film.validate(s)
+        msg = str(ctx.exception)
+        self.assertIn("scene 1: board type must be one of", msg)
+        self.assertIn("scene 2: board lineup needs 11-12 items", msg)
+        self.assertIn("scene 3: board table needs as_of", msg)
+        self.assertIn("scene 3: board item 1 needs 2 cells", msg)
+        with self.assertRaises(ValueError) as ctx:
+            film.validate(s2)
+        self.assertIn("scene 1: board item 1 label must be text of at most 28 characters", str(ctx.exception))
+
+    def test_host_must_be_in_the_cast(self):
+        s = sketch_story()
+        s["host"] = "nobody"
+        with self.assertRaises(ValueError) as ctx:
+            film.validate(s)
+        self.assertIn("host must be a cast member", str(ctx.exception))
+
+    def test_items_follow_the_narration(self):
+        s = sketch_story()
+        s["scenes"][0]["beats"].append(copy.deepcopy(s["scenes"][0]["beats"][0]))
+        s["scenes"][0]["beats"][0]["show"] = 1
+        s["scenes"][0]["beats"][1]["show"] = 3
+        spec, _, _ = film.build_timeline(s, voices(s))
+        sc = spec["scenes"][0]
+        at, b0, b1 = sc["board"]["at"], sc["beats"][0], sc["beats"][1]
+        self.assertEqual(len(at), 3)
+        self.assertEqual(at, sorted(at))
+        self.assertTrue(b0["a"] <= at[0] < b0["b"])
+        self.assertTrue(all(b1["a"] <= t < b1["b"] for t in at[1:]))
+        self.assertEqual((spec["host"], spec["lang"]), ("guide", "hi"))
+
+    def test_items_spread_evenly_without_show(self):
+        s = sketch_story()
+        spec, _, _ = film.build_timeline(s, voices(s))
+        for sc in spec["scenes"]:
+            at = sc["board"]["at"]
+            self.assertEqual(len(at), len(sc["board"]["items"]))
+            self.assertEqual(at, sorted(at))
+            self.assertTrue(all(sc["a"] <= t < sc["b"] for t in at))
+            self.assertGreater(at[-1] - at[0], 30)  # not all at once
+
+    def test_show_must_count_up_within_the_board(self):
+        s = sketch_story()
+        s["scenes"][0]["beats"][0]["show"] = 3
+        s["scenes"][0]["beats"][1]["show"] = 2
+        with self.assertRaises(ValueError) as ctx:
+            film.validate(s)
+        self.assertIn("scene 1 beat 2: show must be 1-3 and never go down", str(ctx.exception))
 
 
 if __name__ == "__main__":

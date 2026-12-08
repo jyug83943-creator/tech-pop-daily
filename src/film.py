@@ -139,6 +139,80 @@ def blocking(story):
     return out
 
 
+# sketch boards: one hand-drawn diagram per scene; (min items, max items) per type
+BOARDS = {"flow": (2, 5), "compare": (2, 2), "timeline": (2, 6), "table": (1, 8), "bars": (2, 8), "lineup": (11, 12)}
+BOARD_TEXT = 28  # characters for a label, date, role, point or cell
+LANGS = ("en", "hi")
+
+
+def _text_ok(value, limit):
+    return isinstance(value, str) and 0 < len(value) <= limit
+
+
+def _board_errors(board, where):
+    """Problems with a scene's sketch board, each prefixed with `where` (e.g. "scene 2")."""
+    kind = board.get("type") if isinstance(board, dict) else None
+    if kind not in BOARDS:
+        return [f"{where}: board type must be one of {', '.join(BOARDS)}"]
+    errors, items = [], board.get("items")
+    if not _text_ok(board.get("title"), 50):
+        errors.append(f"{where}: board title must be text of at most 50 characters")
+    lo, hi = BOARDS[kind]
+    if not isinstance(items, list) or not lo <= len(items) <= hi:
+        return errors + [f"{where}: board {kind} needs {lo}-{hi} items" if lo != hi else f"{where}: board {kind} needs {lo} items"]
+    if kind in ("table", "bars") and not _text_ok(board.get("as_of"), 24):
+        errors.append(f"{where}: board {kind} needs as_of (the date the numbers were read)")
+    columns = board.get("columns") or []
+    if kind == "table" and not (2 <= len(columns) <= 4 and all(_text_ok(c, BOARD_TEXT) for c in columns)):
+        errors.append(f"{where}: board table needs 2-4 columns of at most {BOARD_TEXT} characters")
+    fields = {"flow": ("label",), "compare": ("label",), "timeline": ("when", "label"), "bars": ("label",), "lineup": ("label",)}
+    for n, item in enumerate(items, 1):
+        tag = f"{where}: board item {n}"
+        if not isinstance(item, dict):
+            errors.append(f"{tag} must be an object")
+            continue
+        for field in fields.get(kind, ()):
+            if not _text_ok(item.get(field), BOARD_TEXT):
+                errors.append(f"{tag} {field} must be text of at most {BOARD_TEXT} characters")
+        if item.get("role") is not None and not _text_ok(item["role"], BOARD_TEXT):
+            errors.append(f"{tag} role must be text of at most {BOARD_TEXT} characters")
+        if kind == "compare":
+            points = item.get("points") or []
+            if not (isinstance(points, list) and len(points) <= 3 and all(_text_ok(x, BOARD_TEXT) for x in points)):
+                errors.append(f"{tag} needs up to 3 points of at most {BOARD_TEXT} characters")
+        if kind == "bars" and (isinstance(item.get("value"), bool) or not isinstance(item.get("value"), (int, float)) or item["value"] < 0):
+            errors.append(f"{tag} value must be a number of at least 0")
+        if kind == "table":
+            cells = item.get("cells") or []
+            if len(cells) != len(columns):
+                errors.append(f"{tag} needs {len(columns)} cells")
+            elif not all(_text_ok(c, BOARD_TEXT) for c in cells):
+                errors.append(f"{tag} cells must be text of at most {BOARD_TEXT} characters")
+    return errors
+
+
+def _board_times(board, beats, a, b):
+    """One frame per board item, when its stroke starts drawing. A beat's `show` (items visible by the end of that
+    beat) spreads the newly shown items over the beat; items after the last `show` spread over the rest of the
+    scene. Without any `show` the items spread evenly over the whole scene."""
+    n, lead = len(board["items"]), 10
+
+    def spread(count, start, end):
+        start = min(start, b - 1)
+        end = max(start + 1, min(end, b))
+        return [min(b - 1, start + round((end - start) * j / count)) for j in range(count)]
+
+    times, shown, after = [], 0, a + lead
+    for beat in beats:
+        want = min(n, beat.get("show") or 0)
+        if want > shown:
+            times += spread(want - shown, beat["a"] + (lead if beat["a"] == a else 0), beat["b"] - lead)
+            shown, after = want, beat["b"]
+    if shown < n:
+        times += spread(n - shown, after, b - lead)
+    return times
+
+
 def validate(story):
     """Raise ValueError with every problem found, so a bad story is fixed in one pass."""
     errors = []
@@ -159,6 +233,11 @@ def validate(story):
         errors.append("a story needs at least 3 scenes (setup, trouble, resolution)")
     if story.get("look") not in (None, *LOOKS):
         errors.append(f"look must be one of {', '.join(LOOKS)}")
+    if story.get("lang") not in (None, *LANGS):
+        errors.append(f"lang must be one of {', '.join(LANGS)}")
+    if story.get("host") is not None and story["host"] not in cast:
+        errors.append("host must be a cast member")
+    sketch = story.get("look") == "sketch"
     if is_explainer(story):
         sources = story.get("sources") or []
         if not sources or any(not str(x.get("url", "")).startswith("http") or not x.get("title") for x in sources):
@@ -175,8 +254,18 @@ def validate(story):
         for field, allowed in (("bg", BACKGROUNDS), ("time", TIMES), ("weather", WEATHER), ("transition", TRANSITIONS)):
             if field in s and s[field] not in allowed:
                 errors.append(f"{where}: {field} must be one of {', '.join(allowed)}")
-        if s.get("bg") is None:
+        if s.get("bg") is None and not sketch:  # the sketch look draws paper, not a set
             errors.append(f"{where}: needs a bg")
+        if s.get("board") is not None:
+            errors += _board_errors(s["board"], where)
+        shown, top = 0, len((s.get("board") or {}).get("items") or [])
+        for j, b in enumerate(s.get("beats") or []):
+            if b.get("show") is None:
+                continue
+            if not (isinstance(b["show"], int) and not isinstance(b["show"], bool) and shown <= b["show"] <= top and b["show"] >= 1):
+                errors.append(f"{where} beat {j + 1}: show must be 1-{top} and never go down")
+            else:
+                shown = b["show"]
         stage = s.get("stage") or []
         if not stage:
             errors.append(f"{where}: needs a stage")
@@ -701,7 +790,7 @@ def build_timeline(story, voices):
             at, to = positions[n][k]
             item = {"a": ba, "b": bb, "who": bt["who"], "text": bt["text"], "emotion": bt.get("emotion", "neutral"),
                     "words": _words(bt["text"], va, vb), "at": at, "to": to}
-            for opt in ("emote", "shot", "pose", "react", "emote_who", "verdict", "stat"):
+            for opt in ("emote", "shot", "pose", "react", "emote_who", "verdict", "stat", "show"):
                 if bt.get(opt):
                     item[opt] = bt[opt]
             beats.append(item)
@@ -710,6 +799,8 @@ def build_timeline(story, voices):
                  "transition": sc["scene"].get("transition", TRANSITIONS[n % len(TRANSITIONS)]),
                  "props": sc["scene"].get("props", []), "stage": stage, "beats": beats}
         scene.update({k: sc["scene"][k] for k in ("place", "era", "era_sub", "tag") if sc["scene"].get(k)})
+        if sc["scene"].get("board"):
+            scene["board"] = dict(sc["scene"]["board"], at=_board_times(sc["scene"]["board"], beats, a, b))
         spec_scenes.append(scene)
     explainer = is_explainer(story)
     spec = {"frames": frames, "fps": FPS,
@@ -721,7 +812,7 @@ def build_timeline(story, voices):
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
-    for key in ("grade", "tint"):
+    for key in ("grade", "tint", "host", "lang"):
         if story.get(key):
             spec[key] = story[key]
     if freeze_a is not None:
