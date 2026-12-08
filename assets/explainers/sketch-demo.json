@@ -1,0 +1,416 @@
+{
+  "name": "sketch-demo",
+  "format": "explainer",
+  "look": "sketch",
+  "lang": "hi",
+  "host": "guide",
+  "title": "DEMO: Sketch Board Test",
+  "logline": "नकली data, सिर्फ़ engine check करने के लिए।",
+  "moral": "ये demo है। असली video में हर number का source होगा।",
+  "question": "कौन सा board सबसे साफ़ दिखा? Comments में बताओ।",
+  "theme": "demo",
+  "review": "Invented demo data. Never upload.",
+  "cast": {
+    "guide": {
+      "name": "Guide",
+      "color": "#c98a1e",
+      "voice": "am_eric",
+      "outfit": {
+        "tunic": "#2f5f9a",
+        "skin": "#c99067",
+        "hair": "#1e1714",
+        "glasses": true
+      }
+    }
+  },
+  "narrator": {
+    "voice": "hm_omega",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "sources": [
+    {
+      "title": "Demo data, not real",
+      "url": "https://example.org"
+    }
+  ],
+  "scenes": [
+    {
+      "label": "FLOW",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "flow",
+        "title": "Auction कैसे चलता है, step by step",
+        "items": [
+          {
+            "label": "Purse तय होता है"
+          },
+          {
+            "label": "Retained players की list"
+          },
+          {
+            "label": "Bidding शुरू, paddle ऊपर"
+          },
+          {
+            "label": "Hammer गिरा, player sold!"
+          },
+          {
+            "label": "Squad पूरा: 18 से 25"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "पहले हर team का purse तय होता है और retained players की list आती है।",
+          "emotion": "neutral",
+          "show": 2
+        },
+        {
+          "who": "narrator",
+          "text": "फिर bidding शुरू होती है, और hammer गिरते ही player sold हो जाता है।",
+          "emotion": "neutral",
+          "show": 4,
+          "emote": "idea"
+        },
+        {
+          "who": "narrator",
+          "text": "आख़िर में हर squad में 18 से 25 players होने चाहिए।",
+          "emotion": "neutral",
+          "show": 5
+        }
+      ]
+    },
+    {
+      "label": "COMPARE",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "tag": "SPECULATION",
+      "board": {
+        "type": "compare",
+        "title": "दो रास्ते: बड़ा star या कई सस्ते players",
+        "items": [
+          {
+            "label": "एक बड़ा star",
+            "points": [
+              "पूरा purse एक नाम पर",
+              "Injury हुई तो बड़ा risk",
+              "Brand और fans दोनों खुश"
+            ]
+          },
+          {
+            "label": "कई सस्ते players",
+            "points": [
+              "Bench मज़बूत रहता है",
+              "Risk बँट जाता है",
+              "Match winner कम मिलते हैं"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "अब सवाल ये है कि एक बड़ा star लें या कई सस्ते players?",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "दोनों के फ़ायदे हैं, और दोनों में risk भी है।",
+          "emotion": "thinking"
+        }
+      ]
+    },
+    {
+      "label": "TIMELINE",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "timeline",
+        "title": "Demo timeline",
+        "items": [
+          {
+            "when": "2008",
+            "label": "पहला auction"
+          },
+          {
+            "when": "2011",
+            "label": "दस teams वाला साल"
+          },
+          {
+            "when": "2018",
+            "label": "Mega auction"
+          },
+          {
+            "when": "2022",
+            "label": "दो नई teams आईं"
+          },
+          {
+            "when": "2025",
+            "label": "Mega auction फिर से"
+          },
+          {
+            "when": "2026",
+            "label": "Mini auction में नए नाम आए"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "ये timeline सिर्फ़ demo है, इसकी तारीख़ें check नहीं की गईं।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "हर बिंदु narration के साथ एक एक करके आता है।",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "label": "TABLE",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "table",
+        "title": "Demo table: released players",
+        "as_of": "8 Dec 2026",
+        "columns": [
+          "Team",
+          "Player",
+          "Role"
+        ],
+        "items": [
+          {
+            "cells": [
+              "Team A",
+              "Player One",
+              "Batter"
+            ]
+          },
+          {
+            "cells": [
+              "Team B",
+              "Player Two",
+              "Bowler"
+            ]
+          },
+          {
+            "cells": [
+              "Team C",
+              "बहुत लंबा नाम वाला player",
+              "All-rounder"
+            ]
+          },
+          {
+            "cells": [
+              "Team D",
+              "Player Four",
+              "Keeper"
+            ]
+          },
+          {
+            "cells": [
+              "Team E",
+              "Player Five",
+              "Spinner"
+            ]
+          },
+          {
+            "cells": [
+              "Team F",
+              "Player Six",
+              "Pacer"
+            ]
+          },
+          {
+            "cells": [
+              "Team G",
+              "Player Seven",
+              "Batter"
+            ]
+          },
+          {
+            "cells": [
+              "Team H",
+              "Player Eight",
+              "Bowler"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "आठ rows वाली table भी captions के ऊपर ही रहनी चाहिए।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "जो row अभी बोली जा रही है, वो highlight होती है।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "₹27.5 Cr",
+            "label": "Demo number, नकली"
+          }
+        }
+      ]
+    },
+    {
+      "label": "BARS",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "bars",
+        "title": "Purse बचा हुआ (demo)",
+        "as_of": "8 Dec 2026",
+        "unit": "Cr",
+        "items": [
+          {
+            "label": "Team A",
+            "value": 31.5
+          },
+          {
+            "label": "Team B",
+            "value": 22
+          },
+          {
+            "label": "Team C",
+            "value": 17.75
+          },
+          {
+            "label": "Team D",
+            "value": 9
+          },
+          {
+            "label": "Team E",
+            "value": 6.5
+          },
+          {
+            "label": "Team F",
+            "value": 3.2
+          },
+          {
+            "label": "Team G",
+            "value": 1.0
+          },
+          {
+            "label": "Team H",
+            "value": 0.5
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Bars बढ़ते हैं और number साथ में गिनता है।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "ये दावा कि सबसे बड़ा purse हमेशा जीतता है, कितना सच है?",
+          "emotion": "surprised",
+          "verdict": "MOSTLY FALSE"
+        }
+      ]
+    },
+    {
+      "label": "LINEUP",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "tag": "SPECULATION",
+      "board": {
+        "type": "lineup",
+        "title": "Demo playing XI + impact player",
+        "items": [
+          {
+            "label": "Player Number 1",
+            "role": "Opener"
+          },
+          {
+            "label": "Player Number 2",
+            "role": "Opener"
+          },
+          {
+            "label": "Player Number 3",
+            "role": "No. 3"
+          },
+          {
+            "label": "Player Number 4",
+            "role": "Keeper"
+          },
+          {
+            "label": "Player Number 5",
+            "role": "Finisher"
+          },
+          {
+            "label": "Player Number 6",
+            "role": "All-rounder"
+          },
+          {
+            "label": "Player Number 7",
+            "role": "Spinner"
+          },
+          {
+            "label": "Player Number 8",
+            "role": "Pacer"
+          },
+          {
+            "label": "Player Number 9",
+            "role": "Pacer"
+          },
+          {
+            "label": "Player Number 10",
+            "role": "Spinner"
+          },
+          {
+            "label": "Player Number 11",
+            "role": "Pacer"
+          },
+          {
+            "label": "बहुत लंबा नाम वाला player",
+            "role": "Impact player"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "बारह नाम, ग्यारह players और एक impact player, सब साफ़ दिखने चाहिए।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "ये prediction है, इसलिए ऊपर speculation का tag लगा है।",
+          "emotion": "neutral"
+        }
+      ]
+    }
+  ]
+}
