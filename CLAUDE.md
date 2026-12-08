@@ -92,6 +92,19 @@ The Hindi edition never advances the English series (`episodes.mark_published` i
   with `pip install -e vendor/earshot` (base only; the 2 GB listening models come with `earshot[listen]`). Run it as
   `python -m earshot`, the `earshot.exe` script dir is not on PATH.
 
+## Sketch videos (16:9, `--look sketch`)
+
+Owner asked 2026-12-08 for proper long videos in full-screen 16:9 with animated sketches, in Hinglish, across
+niches: tech news, IPL (auction, targets, XIs, stats, uncapped players' stories, statements, controversies), money,
+systems, life stories, keeping what earns views. `python -m src.film <story>` on an `assets/explainers/` story with
+`"look": "sketch"` renders 1920x1080: paper, a host (`host`, slot `left`) who acts the narration, one animated board
+per scene (`flow`, `compare`, `timeline`, `table`, `bars`, `lineup`; `film/boards.js`), stat and verdict cards,
+Hinglish captions. `"lang": "hi"` narrates with Edge `hi-IN-MadhurNeural` (whole film falls back to Kokoro
+`hm_omega`). `python -m src.sketch_plan` picks the next niches and topics (`assets/sketch_niches.json`): every niche
+twice first, then weighted by measured views; uploads record `niche` and `topic`. `.github/workflows/sketch.yml`
+renders on demand and never uploads. First video: `ipl-2027-auction-preview` (auction 16 Dec 2026). Guide:
+`.claude/skills/techpop/sub-skills/sketch.md`. Tests: `tests/test_film_sketch.py`, `tests/test_sketch_plan.py`.
+
 ## Cinema films (`src/cinema.py`)
 
 Long-form films drawn entirely in code (canvas engine in `assets/cinema/engine/`), one continuous camera
@@ -137,5 +150,5 @@ Project skill `/techpop` (`.claude/skills/techpop/`, same layout as the youtube 
 - `python -m src.performance` prepares 48-hour and 7-day measurement rows for published IDs; blank metrics remain unknown.
 - Main and queue posting both check media coverage, uniqueness and source credits. Recorded failed reviews block publishing.
 - Run `python -m unittest discover -s tests -v` before changing topic, media or upload retry behavior.
-- Cartoon films (Tech Pop Tales): `python -m src.film <story>` renders a fully animated original story (title card, acts, per-character voices, "THE MORAL" card). Cast can be people or `species` cat/fox/bear/rabbit/dog/mouse/owl/robot; scenes take `props`, `transition`, stage `enter: later`/`exit`; beats take `move`. `--stills` contact sheet, `--all` every story, `--long` lifts the 175 s Shorts cap, `--workers N` parallel browsers, `--generate "<lesson>"` writes a Gemini story (auto-repaired, errors fed back up to 3 tries). Engines: `--look world` (default) renders the cartoon kit's inked 3D world in `assets/cartoon-kit/film3d/main.js` (three.js sets for all 12 `bg`s, toon materials + paint.js textures, ink/DOF/grade passes, beat-driven camera); `--look flat` keeps the 2D stage in `assets/cartoon-kit/film/main.js`. Both share staging, acting, captions and cards via `film/stage.js` (critters.js, props.js draw the cards). `--upload` posts the film (16:9, AI disclosure on) and records it under `films` in history; `--next` picks the first unposted story. `.github/workflows/film.yml` posts the next one on Wednesdays.
+- Cartoon films (Tech Pop Tales): `python -m src.film <story>` renders a fully animated original story (title card, acts, per-character voices, "THE MORAL" card). Cast can be people or `species` cat/fox/bear/rabbit/dog/mouse/owl/robot; scenes take `props`, `transition`, stage `enter: later`/`exit`; beats take `move`. `--stills` contact sheet, `--all` every story, `--long` lifts the 175 s Shorts cap, `--workers N` parallel browsers, `--generate "<lesson>"` writes a Gemini story (auto-repaired, errors fed back up to 3 tries). Engines: `--look world` (default) renders the cartoon kit's inked 3D world in `assets/cartoon-kit/film3d/main.js` (three.js sets for all 12 `bg`s, toon materials + paint.js textures, ink/DOF/grade passes, beat-driven camera); `--look flat` keeps the 2D stage in `assets/cartoon-kit/film/main.js`. Both share staging, acting, captions and cards via `film/stage.js` (critters.js, props.js draw the cards). `--upload` posts the film (rendered 1080x1920, AI disclosure on) and records it under `films` in history; `--next` picks the first unposted story. `.github/workflows/film.yml` posts the next one on Wednesdays.
 - Explainer films (PlainPaisa-inspired, `docs/plainpaisa-direction.md`): `python -m src.film <name>` on a story in `assets/explainers/` with `"format": "explainer"` renders `--look explainer` (flat stage + muted warm grade + `film/explainer.js` cards: scene `place`/`era`/`era_sub`/`tag`, beat `stat`/`verdict`, question title, THE ANSWER ending). Narrator-only and `sources` are enforced. `assets/explainers/` is not in `--next`/`--all`, so the Wednesday job never posts explainers. Tests: `tests/test_film_explainer.py`.

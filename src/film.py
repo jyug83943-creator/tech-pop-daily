@@ -39,7 +39,8 @@ from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, ru
 FPS = 30
 KIT = ASSETS / "cartoon-kit"
 ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js", "stage.js", "explainer.js")
-LOOKS = ("world", "flat", "explainer")
+LOOKS = ("world", "flat", "explainer", "sketch")
+WIDE_LOOKS = ("sketch",)  # 16:9 looks; every other look renders a vertical 1080x1920 frame
 DEFAULT_LOOK = "world"
 # explainer format (narrated, source-backed what-if / myth-check stories in the PlainPaisa-inspired style)
 TAGS = ("SPECULATION", "THOUGHT EXPERIMENT", "ESTIMATE", "DEBATED")
@@ -59,12 +60,25 @@ def look_for(story, asked=None):
     return asked or story.get("look") or ("explainer" if is_explainer(story) else DEFAULT_LOOK)
 
 
+def frame_size(look=DEFAULT_LOOK):
+    """(width, height) of a rendered frame: 1920x1080 for the wide sketch look, 1080x1920 for the rest."""
+    return (1920, 1080) if look in WIDE_LOOKS else (1080, 1920)
+
+
+def wants_teasers(story, look=DEFAULT_LOOK):
+    """Vertical teaser Shorts are cut straight from a long vertical episode, never from a 16:9 film."""
+    return story.get("length") == "long" and look not in WIDE_LOOKS
+
+
 def engine_sources(look=DEFAULT_LOOK):
     """(source path, name in the web folder) for every file the chosen look renders with."""
     if look not in LOOKS:
         raise ValueError(f"look must be one of {', '.join(LOOKS)}")
     own = KIT / ("film3d" if look == "world" else "film")
-    files = [(own / "index.html", "index.html"), (own / "main.js", "main.js")]
+    if look == "sketch":
+        files = [(own / "sketch.html", "index.html"), (own / "sketch.js", "main.js"), (own / "boards.js", "boards.js")]
+    else:
+        files = [(own / "index.html", "index.html"), (own / "main.js", "main.js")]
     files += [(KIT / "film" / n, n) for n in ENGINE_FILES if n not in ("index.html", "main.js")]
     files.append((KIT / "engine/motion.js", "motion.js"))
     if look == "world":
@@ -125,6 +139,80 @@ def blocking(story):
     return out
 
 
+# sketch boards: one hand-drawn diagram per scene; (min items, max items) per type
+BOARDS = {"flow": (2, 5), "compare": (2, 2), "timeline": (2, 6), "table": (1, 8), "bars": (2, 10), "lineup": (11, 12)}
+BOARD_TEXT = 28  # characters for a label, date, role, point or cell
+LANGS = ("en", "hi")
+
+
+def _text_ok(value, limit):
+    return isinstance(value, str) and 0 < len(value) <= limit
+
+
+def _board_errors(board, where):
+    """Problems with a scene's sketch board, each prefixed with `where` (e.g. "scene 2")."""
+    kind = board.get("type") if isinstance(board, dict) else None
+    if kind not in BOARDS:
+        return [f"{where}: board type must be one of {', '.join(BOARDS)}"]
+    errors, items = [], board.get("items")
+    if not _text_ok(board.get("title"), 50):
+        errors.append(f"{where}: board title must be text of at most 50 characters")
+    lo, hi = BOARDS[kind]
+    if not isinstance(items, list) or not lo <= len(items) <= hi:
+        return errors + [f"{where}: board {kind} needs {lo}-{hi} items" if lo != hi else f"{where}: board {kind} needs {lo} items"]
+    if kind in ("table", "bars") and not _text_ok(board.get("as_of"), 24):
+        errors.append(f"{where}: board {kind} needs as_of (the date the numbers were read)")
+    columns = board.get("columns") or []
+    if kind == "table" and not (2 <= len(columns) <= 4 and all(_text_ok(c, BOARD_TEXT) for c in columns)):
+        errors.append(f"{where}: board table needs 2-4 columns of at most {BOARD_TEXT} characters")
+    fields = {"flow": ("label",), "compare": ("label",), "timeline": ("when", "label"), "bars": ("label",), "lineup": ("label",)}
+    for n, item in enumerate(items, 1):
+        tag = f"{where}: board item {n}"
+        if not isinstance(item, dict):
+            errors.append(f"{tag} must be an object")
+            continue
+        for field in fields.get(kind, ()):
+            if not _text_ok(item.get(field), BOARD_TEXT):
+                errors.append(f"{tag} {field} must be text of at most {BOARD_TEXT} characters")
+        if item.get("role") is not None and not _text_ok(item["role"], BOARD_TEXT):
+            errors.append(f"{tag} role must be text of at most {BOARD_TEXT} characters")
+        if kind == "compare":
+            points = item.get("points") or []
+            if not (isinstance(points, list) and len(points) <= 3 and all(_text_ok(x, BOARD_TEXT) for x in points)):
+                errors.append(f"{tag} needs up to 3 points of at most {BOARD_TEXT} characters")
+        if kind == "bars" and (isinstance(item.get("value"), bool) or not isinstance(item.get("value"), (int, float)) or item["value"] < 0):
+            errors.append(f"{tag} value must be a number of at least 0")
+        if kind == "table":
+            cells = item.get("cells") or []
+            if len(cells) != len(columns):
+                errors.append(f"{tag} needs {len(columns)} cells")
+            elif not all(_text_ok(c, BOARD_TEXT) for c in cells):
+                errors.append(f"{tag} cells must be text of at most {BOARD_TEXT} characters")
+    return errors
+
+
+def _board_times(board, beats, a, b):
+    """One frame per board item, when its stroke starts drawing. A beat's `show` (items visible by the end of that
+    beat) spreads the newly shown items over the beat; items after the last `show` spread over the rest of the
+    scene. Without any `show` the items spread evenly over the whole scene."""
+    n, lead = len(board["items"]), 10
+
+    def spread(count, start, end):
+        start = min(start, b - 1)
+        end = max(start + 1, min(end, b))
+        return [min(b - 1, start + round((end - start) * j / count)) for j in range(count)]
+
+    times, shown, after = [], 0, a + lead
+    for beat in beats:
+        want = min(n, beat.get("show") or 0)
+        if want > shown:
+            times += spread(want - shown, beat["a"] + (lead if beat["a"] == a else 0), beat["b"] - lead)
+            shown, after = want, beat["b"]
+    if shown < n:
+        times += spread(n - shown, after, b - lead)
+    return times
+
+
 def validate(story):
     """Raise ValueError with every problem found, so a bad story is fixed in one pass."""
     errors = []
@@ -145,6 +233,11 @@ def validate(story):
         errors.append("a story needs at least 3 scenes (setup, trouble, resolution)")
     if story.get("look") not in (None, *LOOKS):
         errors.append(f"look must be one of {', '.join(LOOKS)}")
+    if story.get("lang") not in (None, *LANGS):
+        errors.append(f"lang must be one of {', '.join(LANGS)}")
+    if story.get("host") is not None and story["host"] not in cast:
+        errors.append("host must be a cast member")
+    sketch = story.get("look") == "sketch"
     if is_explainer(story):
         sources = story.get("sources") or []
         if not sources or any(not str(x.get("url", "")).startswith("http") or not x.get("title") for x in sources):
@@ -161,8 +254,18 @@ def validate(story):
         for field, allowed in (("bg", BACKGROUNDS), ("time", TIMES), ("weather", WEATHER), ("transition", TRANSITIONS)):
             if field in s and s[field] not in allowed:
                 errors.append(f"{where}: {field} must be one of {', '.join(allowed)}")
-        if s.get("bg") is None:
+        if s.get("bg") is None and not sketch:  # the sketch look draws paper, not a set
             errors.append(f"{where}: needs a bg")
+        if s.get("board") is not None:
+            errors += _board_errors(s["board"], where)
+        shown, top = 0, len((s.get("board") or {}).get("items") or [])
+        for j, b in enumerate(s.get("beats") or []):
+            if b.get("show") is None:
+                continue
+            if not (isinstance(b["show"], int) and not isinstance(b["show"], bool) and shown <= b["show"] <= top and b["show"] >= 1):
+                errors.append(f"{where} beat {j + 1}: show must be 1-{top} and never go down")
+            else:
+                shown = b["show"]
         stage = s.get("stage") or []
         if not stage:
             errors.append(f"{where}: needs a stage")
@@ -576,13 +679,45 @@ def _pitch(audio, sr, semitones, work, tag):
     return out
 
 
-def speak(text, who, story, work, tag):
-    k = tts._kokoro()
+HINDI_EDGE = "hi-IN-MadhurNeural"  # Hinglish narration: Edge first, Kokoro's Hindi voice when Edge is unreachable
+HINDI_KOKORO = "hm_omega"
+
+
+def hindi_engine():
+    """"edge" unless edge_tts is missing or FILM_HINDI_VOICE=kokoro; chosen once per recording run."""
+    if os.environ.get("FILM_HINDI_VOICE") == "kokoro" or importlib.util.find_spec("edge_tts") is None:
+        return "kokoro"
+    return "edge"
+
+
+def _speak_kokoro(text, voice, speed, lang):
+    samples, sr = tts._kokoro().create(tts.spoken(text, "hi" if lang == "hi" else "en"), voice=voice, speed=speed, lang=lang)
+    return np.asarray(samples, dtype=np.float32), sr
+
+
+def _speak_edge(text, voice, work, tag, speed=1.0):
+    import asyncio
+    mp3, _ = asyncio.run(tts._edge_one(tts.spoken(text, "hi"), voice, f"{round((speed - 1) * 100):+d}%"))
+    if not mp3:
+        raise RuntimeError("Edge returned no audio")
+    src, dst = work / f"edge_{tag}.mp3", work / f"edge_{tag}.wav"
+    src.write_bytes(mp3)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-ac", "1", "-ar", "24000", str(dst)])
+    audio, sr = sf.read(dst, dtype="float32")
+    return audio, sr
+
+
+def speak(text, who, story, work, tag, engine=None):
     v = _voice_of(story, who)
-    voice = v["voice"] if v["voice"] in k.get_voices() else "am_michael"
-    lang = "en-gb" if voice.startswith("b") else "en-us"
-    samples, sr = k.create(tts.spoken(text), voice=voice, speed=v["speed"], lang=lang)
-    audio = tts._trim(np.asarray(samples, dtype=np.float32), sr)
+    if story.get("lang") == "hi":
+        if engine == "edge":
+            audio, sr = _speak_edge(text, (story.get("narrator") or {}).get("edge_voice", HINDI_EDGE), work, tag)
+        else:
+            audio, sr = _speak_kokoro(text, HINDI_KOKORO, v["speed"], "hi")
+    else:
+        voice = v["voice"] if v["voice"] in tts._kokoro().get_voices() else "am_michael"
+        audio, sr = _speak_kokoro(text, voice, v["speed"], "en-gb" if voice.startswith("b") else "en-us")
+    audio = tts._trim(audio, sr)
     return _pitch(audio, sr, v["pitch"], work, tag), sr
 
 
@@ -591,6 +726,8 @@ def _ending_line(story):
     A story with its own `end_label` (serial parts) speaks its closing line as written."""
     if story.get("end_label"):
         return story["moral"]
+    if story.get("lang") == "hi" and is_explainer(story):
+        return "तो जवाब ये है। " + story["moral"]
     return ("So, the answer. " if is_explainer(story) else "The moral of the story. ") + story["moral"]
 
 
@@ -598,6 +735,8 @@ def _signature(story):
     keep = {"cast": {k: [c.get("voice"), c.get("speed"), c.get("pitch")] for k, c in story["cast"].items()},
             "narrator": story.get("narrator"), "lines": [story["title"], _ending_line(story)] +
             [(b["who"], b["text"]) for s in story["scenes"] for b in s["beats"]]}
+    if story.get("lang"):  # only when set, so older films keep their recorded voices
+        keep["lang"] = story["lang"]
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 
 
@@ -615,14 +754,27 @@ def record_voices(story, work):
         for j, b in enumerate(s["beats"]):
             lines.append((f"s{i}b{j}", b["who"], b["text"]))
     lines.append(("moral", "narrator", _ending_line(story)))
-    files, durations = {}, {}
-    for key, who, text in lines:
-        log(f"Recording {who}: {text[:48]}")
-        audio, sr = speak(text, who, story, work, key)
-        sf.write(work / f"line_{key}.wav", audio, sr)
-        files[key] = f"line_{key}.wav"
-        durations[key] = len(audio) / sr
-    data = {"signature": sig, "sr": sr, "files": files, "durations": durations}
+    engine = hindi_engine() if story.get("lang") == "hi" else "kokoro"
+
+    def record(engine):
+        files, durations, sr = {}, {}, None
+        for key, who, text in lines:
+            log(f"Recording {who}: {text[:48]}")
+            audio, sr = speak(text, who, story, work, key, engine)
+            sf.write(work / f"line_{key}.wav", audio, sr)
+            files[key] = f"line_{key}.wav"
+            durations[key] = len(audio) / sr
+        return files, durations, sr
+
+    try:
+        files, durations, sr = record(engine)
+    except Exception as e:  # noqa: BLE001  one narrator per film: start over with Kokoro rather than mix two voices
+        if engine != "edge":
+            raise
+        log(f"Edge voice failed ({e}); recording the whole film with Kokoro")
+        engine = "kokoro"
+        files, durations, sr = record(engine)
+    data = {"signature": sig, "sr": sr, "files": files, "durations": durations, "engine": engine}
     cache.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
 
@@ -687,7 +839,7 @@ def build_timeline(story, voices):
             at, to = positions[n][k]
             item = {"a": ba, "b": bb, "who": bt["who"], "text": bt["text"], "emotion": bt.get("emotion", "neutral"),
                     "words": _words(bt["text"], va, vb), "at": at, "to": to}
-            for opt in ("emote", "shot", "pose", "react", "emote_who", "verdict", "stat"):
+            for opt in ("emote", "shot", "pose", "react", "emote_who", "verdict", "stat", "show"):
                 if bt.get(opt):
                     item[opt] = bt[opt]
             beats.append(item)
@@ -696,18 +848,22 @@ def build_timeline(story, voices):
                  "transition": sc["scene"].get("transition", TRANSITIONS[n % len(TRANSITIONS)]),
                  "props": sc["scene"].get("props", []), "stage": stage, "beats": beats}
         scene.update({k: sc["scene"][k] for k in ("place", "era", "era_sub", "tag") if sc["scene"].get(k)})
+        if sc["scene"].get("board"):
+            scene["board"] = dict(sc["scene"]["board"], at=_board_times(sc["scene"]["board"], beats, a, b))
         spec_scenes.append(scene)
     explainer = is_explainer(story)
+    hindi = story.get("lang") == "hi"
     spec = {"frames": frames, "fps": FPS,
             "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"],
                       "series": story.get("series") or (EXPLAINER_SERIES if explainer else SERIES)},
             "moral": {"a": f(moral_start - .2), "b": frames,
-                      "label": story.get("end_label") or ("THE ANSWER" if explainer else "THE MORAL"),
-                      "text": story["moral"], "cta": story.get("cta") or (EXPLAINER_CTA if explainer else CTA)},
+                      "label": story.get("end_label") or (("जवाब" if hindi else "THE ANSWER") if explainer else "THE MORAL"),
+                      "text": story["moral"],
+                      "cta": story.get("cta") or (("COMMENTS में बताओ" if hindi else EXPLAINER_CTA) if explainer else CTA)},
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
-    for key in ("grade", "tint"):
+    for key in ("grade", "tint", "host", "lang"):
         if story.get(key):
             spec[key] = story[key]
     if freeze_a is not None:
@@ -853,7 +1009,8 @@ def prepare_web(spec, work, look=DEFAULT_LOOK):
     (web / "lib").mkdir(exist_ok=True)
     for src, name in engine_sources(look):
         shutil.copy2(src, web / name)
-    for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf"):
+    for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf", "NotoSansDevanagari-Bold.ttf",
+                 "Caveat[wght].ttf"):
         shutil.copy2(FONTS / name, web / "fonts" / name)
     node = shutil.which("node")
     if not node:
@@ -930,11 +1087,13 @@ def stills(spec, work, look=DEFAULT_LOOK, workers=None):
     marks = key_moments(spec)
     frames = draw_frames(spec, work, sorted(set(marks)), "film_stills", workers, look)
     cols = 4
+    w, h = frame_size(look)
+    cw, ch = w // 4, h // 4  # 270x480 cells for vertical looks, 480x270 for wide ones
     rows = (len(marks) + cols - 1) // cols
-    sheet = Image.new("RGB", (270 * cols, 480 * rows), "#14243c")
+    sheet = Image.new("RGB", (cw * cols, ch * rows), "#14243c")
     for i, m in enumerate(marks):
         with Image.open(frames / f"f{m:04d}.jpg") as im:
-            sheet.paste(im.resize((270, 480)), ((i % cols) * 270, (i // cols) * 480))
+            sheet.paste(im.resize((cw, ch)), ((i % cols) * cw, (i // cols) * ch))
     target = Path(work) / "film-look.jpg"
     sheet.save(target, quality=90)
     return target
@@ -946,13 +1105,14 @@ def explainer_metadata(story, spec, total, chapters, acts):
     numbers = [f"{b['stat']['value']} {b['stat'].get('label', '').lower()}".strip()
                for sc in spec["scenes"] for b in sc["beats"] if b.get("stat")]
     sources = [f"{x['title']}: {x['url']}" for x in story["sources"]]
-    tags = [t.strip() for t in story.get("theme", "").split(",") if t.strip()] + \
+    tags = list(story["tags"]) if story.get("tags") else [t.strip() for t in story.get("theme", "").split(",") if t.strip()] + \
         ["tech history", "what if", "explained", "myth check", "animated explainer"]
     question = story.get("question") or "What do you think? Tell us in the comments."
     description = "\n\n".join(part for part in (
         story["logline"], "CHAPTERS\n" + "\n".join(chapters),
         "KEY NUMBERS\n" + "\n".join(numbers) if numbers else "", "SOURCES\n" + "\n".join(sources),
-        f"{question}\n\n{EXPLAINER_NOTE}\n{DISCLOSURE.replace('Original story. ', '')}", "#techhistory #explained #whatif") if part)
+        f"{question}\n\n{EXPLAINER_NOTE}\n{DISCLOSURE.replace('Original story. ', '')}",
+        story.get("hashtags") or "#techhistory #explained #whatif") if part)
     return {"title": story["title"][:100], "description": description, "tags": tags[:12], "moral": story["moral"],
             "seconds": round(total, 1), "acts": acts, "ai_disclosure": DISCLOSURE, "pinned_comment": question,
             "sources": story["sources"]}
@@ -1088,6 +1248,7 @@ def upload_film(story, output, meta, cfg):
     record = next((r for r in records if r["name"] == story["name"]), None)
     if record is None:
         record = {"name": story["name"], "title": story["title"], "date": dt.date.today().isoformat()}
+        record.update({k: story[k] for k in ("niche", "topic") if story.get(k)})  # src/sketch_plan.py reads these
         records.append(record)
     if record.get("film_id"):
         log(f"Already posted: https://youtu.be/{record['film_id']}")
@@ -1096,7 +1257,8 @@ def upload_film(story, output, meta, cfg):
         raise RuntimeError(f"Uncertain film upload for {story['name']}; reconcile its YouTube ID in history before retrying")
     record["pending_upload"] = True  # persist intent before the external write
     save_history(hist)
-    cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True}}  # AI disclosure stays on
+    cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True,  # AI disclosure stays on
+                             **({"language": "hi"} if story.get("lang") == "hi" else {})}}
     record["film_id"] = upload.upload_video(output, meta, cfg)
     if meta.get("publish_at"):  # deferred by the daily post cap
         record["publish_at"] = meta["publish_at"]
@@ -1161,13 +1323,14 @@ def main():
         story = load_story(path)
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
-        long_form = args.long or args.upload or story.get("length") == "long"
-        result, meta = produce(story, work, args.stills, long_form, args.workers, look_for(story, args.look))
+        look = look_for(story, args.look)
+        long_form = args.long or args.upload or story.get("length") == "long" or look in WIDE_LOOKS
+        result, meta = produce(story, work, args.stills, long_form, args.workers, look)
         log(str(result))
         if not meta:
             continue
         teasers = []
-        if story.get("length") == "long":
+        if wants_teasers(story, look):
             spec = json.loads((work / "film_spec.json").read_text(encoding="utf-8"))
             teasers = film_teasers.make(story, result, spec)
         if args.upload:

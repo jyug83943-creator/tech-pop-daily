@@ -1,0 +1,911 @@
+{
+  "name": "ipl-2027-auction-preview",
+  "niche": "ipl",
+  "topic": "IPL 2027 auction preview",
+  "format": "explainer",
+  "look": "sketch",
+  "lang": "hi",
+  "host": "guide",
+  "title": "IPL 2027 Auction: किसके पास कितना पैसा?",
+  "logline": "297.95 करोड़ रुपये, 66 जगहें, 282 नाम।",
+  "moral": "16 दिसंबर को सबसे ज़्यादा पैसा Lucknow के पास होगा, सबसे ज़्यादा खाली जगहें Delhi और Mumbai के पास, और सबसे कम पैसा Gujarat के पास।",
+  "question": "आपकी team को इस auction में किसे खरीदना चाहिए? Comments में बताओ।",
+  "theme": "ipl 2027 auction",
+  "tags": [
+    "IPL 2027",
+    "IPL auction",
+    "IPL 2027 auction",
+    "IPL auction Hindi",
+    "IPL purse",
+    "MS Dhoni mentor",
+    "Hardik Pandya trade",
+    "Rishabh Pant",
+    "Ben Stokes IPL",
+    "cricket explained"
+  ],
+  "hashtags": "#IPL2027 #IPLAuction #Cricket",
+  "review": "Every number read on iplt20.com pages listed in sources on 2026-12-08. Re-check before upload.",
+  "cast": {
+    "guide": {
+      "name": "Guide",
+      "color": "#c98a1e",
+      "voice": "am_eric",
+      "outfit": {
+        "tunic": "#2f5f9a",
+        "skin": "#c99067",
+        "hair": "#1e1714",
+        "glasses": true
+      }
+    }
+  },
+  "narrator": {
+    "voice": "hm_omega",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "sources": [
+    {
+      "title": "TATA IPL 2027 Player Auction List Announced (IPL, 3 Dec 2026)",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2027-player-auction-list-announced"
+    },
+    {
+      "title": "TATA IPL 2027 Auction List, 3rd December (PDF)",
+      "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/1C2rzkzPKzoAooxX6DUxJ2/98f575a1549feb25c4834476e1cfd4cb/TATA_IPL_2027_Auction_List_3rd_December.pdf"
+    },
+    {
+      "title": "1,220 players feature on Auction Register (IPL, 25 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/1-220-players-feature-on-auction-register-for-tata-ipl-2027-player-auction"
+    },
+    {
+      "title": "TATA IPL 2027 Player Retentions announced (IPL, 18 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced"
+    },
+    {
+      "title": "Hardik Pandya and Arshdeep Singh trade (IPL, 11 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/hardik-pandya-and-arshdeep-singh-complete-major-trade-between-pbks-and-mi"
+    },
+    {
+      "title": "Rishabh Pant and Kuldeep Yadav trade (IPL, 23 Jun 2026)",
+      "url": "https://www.iplt20.com/news/article/rishabh-pant-and-kuldeep-yadav-complete-high-profile-trade-between-dc-and-lsg"
+    },
+    {
+      "title": "Mohd Shami and M. Siddharth to RR, Sam Curran to LSG (IPL, 17 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/mohd-shami-and-m-siddharth-traded-to-rajasthan-royals-sam-curran-traded-to-lucknow-super-giants"
+    },
+    {
+      "title": "Harshal Patel traded to Gujarat Titans (IPL, 17 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/harshal-patel-traded-to-gujarat-titans-from-sunrisers-hyderabad"
+    },
+    {
+      "title": "Captain Cool to Mentor: MS Dhoni (IPL, 17 Nov 2026)",
+      "url": "https://www.iplt20.com/news/article/captain-cool-to-mentor-the-beginning-of-a-new-innings-for-ms-dhoni"
+    }
+  ],
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "flow",
+        "title": "1,220 से 66 तक",
+        "items": [
+          {
+            "label": "1,220 का register"
+          },
+          {
+            "label": "282 की final list"
+          },
+          {
+            "label": "66 जगहें, 25 overseas"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "16 दिसंबर को Goa में IPL 2027 का auction है। दस teams के पास कुल 297.95 करोड़ रुपये बचे हैं।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "₹297.95 Cr",
+            "label": "दस teams का बचा purse"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "लेकिन जगह? सिर्फ़ 66 players की। तो ये पैसा किस पर लगेगा, और कौन खाली हाथ लौटेगा?",
+          "emotion": "thinking",
+          "emote": "?"
+        },
+        {
+          "who": "narrator",
+          "text": "शुरुआत में 1,220 players ने auction के लिए register किया था।",
+          "emotion": "neutral",
+          "show": 1
+        },
+        {
+          "who": "narrator",
+          "text": "3 दिसंबर को आई final list में 282 नाम हैं।",
+          "emotion": "neutral",
+          "show": 2
+        },
+        {
+          "who": "narrator",
+          "text": "और इनमें से ज़्यादा से ज़्यादा 66 ही बिकेंगे, जिनमें 25 जगहें overseas players की हैं।",
+          "emotion": "surprised",
+          "show": 3
+        },
+        {
+          "who": "narrator",
+          "text": "किसके पास कितना पैसा है, और कौन से बड़े नाम auction में हैं? चलिए समझते हैं।",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "label": "AUCTION से पहले के धमाके",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "timeline",
+        "title": "Auction से पहले किसने team बदली",
+        "items": [
+          {
+            "when": "23 Jun",
+            "label": "Pant वापस DC में"
+          },
+          {
+            "when": "11 Nov",
+            "label": "Hardik PBKS, Arshdeep MI"
+          },
+          {
+            "when": "17 Nov",
+            "label": "Shami RR, Curran LSG"
+          },
+          {
+            "when": "17 Nov",
+            "label": "Harshal Patel GT में"
+          },
+          {
+            "when": "17 Nov",
+            "label": "Dhoni अब CSK mentor"
+          },
+          {
+            "when": "18 Nov",
+            "label": "Retentions: 184 players"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Auction से पहले ही कई बड़े खिलाड़ी trades से team बदल चुके हैं। पर किसने, और कब?",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "23 जून 2026 को Rishabh Pant, Lucknow Super Giants से वापस Delhi Capitals में आए।",
+          "emotion": "neutral",
+          "show": 1
+        },
+        {
+          "who": "narrator",
+          "text": "11 नवंबर को सबसे बड़ा swap हुआ। Mumbai के captain Hardik Pandya, Punjab Kings में गए, और Arshdeep Singh, Mumbai में आए।",
+          "emotion": "surprised",
+          "show": 2,
+          "emote": "!"
+        },
+        {
+          "who": "narrator",
+          "text": "17 नवंबर को Mohd Shami, Rajasthan Royals में गए और Sam Curran, Lucknow पहुँचे।",
+          "emotion": "neutral",
+          "show": 3
+        },
+        {
+          "who": "narrator",
+          "text": "उसी दिन Harshal Patel, Sunrisers Hyderabad से Gujarat Titans में आए।",
+          "emotion": "neutral",
+          "show": 4
+        },
+        {
+          "who": "narrator",
+          "text": "और उसी दिन ख़बर आई कि MS Dhoni इस बार खिलाड़ी नहीं, CSK के team mentor होंगे।",
+          "emotion": "surprised",
+          "show": 5
+        },
+        {
+          "who": "narrator",
+          "text": "18 नवंबर को retentions आए। दस teams ने कुल 184 players रखे और 89 को छोड़ दिया।",
+          "emotion": "neutral",
+          "show": 6
+        }
+      ]
+    },
+    {
+      "label": "TRADE का हिसाब",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "table",
+        "title": "Trade के बाद किसकी fee कितनी",
+        "as_of": "17 Nov 2026",
+        "columns": [
+          "Player",
+          "Move",
+          "नई fee"
+        ],
+        "items": [
+          {
+            "cells": [
+              "Hardik Pandya",
+              "MI से PBKS",
+              "₹18 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Arshdeep Singh",
+              "PBKS से MI",
+              "₹18 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Rishabh Pant",
+              "LSG से DC",
+              "₹15 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Kuldeep Yadav",
+              "DC से LSG",
+              "₹13.50 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Mohd Shami",
+              "LSG से RR",
+              "₹8 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Harshal Patel",
+              "SRH से GT",
+              "₹4 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "Sam Curran",
+              "RR से LSG",
+              "₹2.4 Cr"
+            ]
+          },
+          {
+            "cells": [
+              "M. Siddharth",
+              "LSG से RR",
+              "₹75 lakh"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "अब पैसों की बात। Trade में fee भी बदलती है। तो किसकी fee बढ़ी और किसकी घटी?",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Hardik Pandya की fee 16.35 करोड़ से बढ़कर 18 करोड़ हो गई। Arshdeep अपनी 18 करोड़ की fee के साथ Mumbai गए।",
+          "emotion": "neutral",
+          "show": 2
+        },
+        {
+          "who": "narrator",
+          "text": "Rishabh Pant को Lucknow ने 2025 के auction में 27 करोड़ में खरीदा था। Delhi में उनकी नई fee 15 करोड़ है।",
+          "emotion": "surprised",
+          "show": 3
+        },
+        {
+          "who": "narrator",
+          "text": "यानी 12 करोड़ कम। Kuldeep Yadav अपनी 13.50 करोड़ की fee के साथ Lucknow गए।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "₹12 Cr",
+            "label": "Pant की fee में कमी"
+          },
+          "show": 4
+        },
+        {
+          "who": "narrator",
+          "text": "Shami की fee 10 करोड़ से घटकर 8 करोड़ हुई, और Harshal Patel की 8 करोड़ से 4 करोड़।",
+          "emotion": "neutral",
+          "show": 6
+        },
+        {
+          "who": "narrator",
+          "text": "Sam Curran 2.4 करोड़ और M. Siddharth 75 लाख की पुरानी fee पर ही गए।",
+          "emotion": "neutral",
+          "show": 8
+        },
+        {
+          "who": "narrator",
+          "text": "मतलब, पिछली बोली हमेशा अगली fee तय नहीं करती। Fee ऊपर भी जा सकती है और नीचे भी।",
+          "emotion": "thinking",
+          "emote": "idea"
+        }
+      ]
+    },
+    {
+      "label": "DHONI का नया रोल",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "table",
+        "title": "MS Dhoni: IPL के आँकड़े",
+        "as_of": "17 Nov 2026",
+        "columns": [
+          "Record",
+          "Number"
+        ],
+        "items": [
+          {
+            "cells": [
+              "Captain के तौर पर titles",
+              "5"
+            ]
+          },
+          {
+            "cells": [
+              "IPL matches",
+              "278"
+            ]
+          },
+          {
+            "cells": [
+              "IPL runs",
+              "5,439"
+            ]
+          },
+          {
+            "cells": [
+              "Captain के तौर पर जीत",
+              "136"
+            ]
+          },
+          {
+            "cells": [
+              "Wicketkeeper dismissals",
+              "201"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "और इस season की सबसे बड़ी ख़बर क्या है? 19 seasons के बाद MS Dhoni अब CSK के team mentor होंगे।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Captain के तौर पर उन्होंने पाँच IPL titles जीते: 2010, 2011, 2018, 2021 और 2023।",
+          "emotion": "neutral",
+          "show": 1,
+          "stat": {
+            "value": "5",
+            "label": "IPL titles as captain"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "278 IPL matches में उन्होंने 5,439 runs बनाए।",
+          "emotion": "neutral",
+          "show": 3
+        },
+        {
+          "who": "narrator",
+          "text": "Captain के तौर पर 136 जीत, और wicketkeeper के तौर पर 201 dismissals, जो league में सबसे ज़्यादा हैं।",
+          "emotion": "proud",
+          "show": 5
+        },
+        {
+          "who": "narrator",
+          "text": "अब सवाल ये है कि mentor Dhoni के रहते CSK अपने 28.05 करोड़ किस पर लगाएगी?",
+          "emotion": "thinking",
+          "emote": "?"
+        }
+      ]
+    },
+    {
+      "label": "किसके पास कितना पैसा",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "bars",
+        "title": "हर team का बचा purse",
+        "as_of": "18 Nov 2026",
+        "unit": "Cr",
+        "items": [
+          {
+            "label": "LSG",
+            "value": 47.45
+          },
+          {
+            "label": "KKR",
+            "value": 41.65
+          },
+          {
+            "label": "SRH",
+            "value": 40.15
+          },
+          {
+            "label": "DC",
+            "value": 39.5
+          },
+          {
+            "label": "MI",
+            "value": 32.6
+          },
+          {
+            "label": "CSK",
+            "value": 28.05
+          },
+          {
+            "label": "RR",
+            "value": 27.05
+          },
+          {
+            "label": "PBKS",
+            "value": 18.6
+          },
+          {
+            "label": "RCB",
+            "value": 14.15
+          },
+          {
+            "label": "GT",
+            "value": 8.75
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "अब असली खेल, पैसा। Retentions के बाद किस team के पास सबसे ज़्यादा पैसा बचा है?",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Lucknow Super Giants सबसे आगे हैं, 47.45 करोड़ के साथ। फिर Kolkata Knight Riders, 41.65 करोड़।",
+          "emotion": "neutral",
+          "show": 2
+        },
+        {
+          "who": "narrator",
+          "text": "Sunrisers Hyderabad के पास 40.15 करोड़ हैं और Delhi Capitals के पास 39.50 करोड़।",
+          "emotion": "neutral",
+          "show": 4
+        },
+        {
+          "who": "narrator",
+          "text": "Mumbai Indians के पास 32.60, Chennai के पास 28.05 और Rajasthan के पास 27.05 करोड़ हैं।",
+          "emotion": "neutral",
+          "show": 7
+        },
+        {
+          "who": "narrator",
+          "text": "Punjab के पास 18.60, Bengaluru के पास 14.15, और Gujarat के पास सिर्फ़ 8.75 करोड़ बचे हैं।",
+          "emotion": "worried",
+          "show": 10
+        },
+        {
+          "who": "narrator",
+          "text": "और याद रखिए, teams अपने retained players पर पहले ही 1,002.05 करोड़ रुपये खर्च कर चुकी हैं।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "1,002.05",
+            "label": "करोड़, retained players पर"
+          }
+        }
+      ]
+    },
+    {
+      "label": "अमीर VS ग़रीब PURSE",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "compare",
+        "title": "सबसे बड़ा purse vs सबसे छोटा purse",
+        "items": [
+          {
+            "label": "Lucknow (LSG)",
+            "points": [
+              "₹47.45 Cr बचे",
+              "7 जगहें, 3 overseas",
+              "हर जगह पर औसत ₹6.8 Cr"
+            ]
+          },
+          {
+            "label": "Gujarat (GT)",
+            "points": [
+              "₹8.75 Cr बचे",
+              "3 जगहें, 2 overseas",
+              "हर जगह पर औसत ₹2.9 Cr"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "पर क्या ज़्यादा पैसा हमेशा ज़्यादा ताक़त है? दो teams को आमने सामने रखिए।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Lucknow के पास 47.45 करोड़ हैं और भरने के लिए 7 जगहें, जिनमें 3 overseas।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Gujarat के पास 8.75 करोड़ हैं और सिर्फ़ 3 जगहें, जिनमें 2 overseas।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "यानी Lucknow हर जगह पर औसतन लगभग 6.8 करोड़ लगा सकता है, और Gujarat लगभग 2.9 करोड़।",
+          "emotion": "neutral",
+          "emote": "idea"
+        },
+        {
+          "who": "narrator",
+          "text": "अपने घर के budget में भी यही बात है: सिर्फ़ ये मत देखो कि पैसा कितना है, ये भी देखो कि उससे कितनी ज़रूरतें पूरी करनी हैं।",
+          "emotion": "thinking"
+        },
+        {
+          "who": "narrator",
+          "text": "सबसे ज़्यादा जगहें Delhi और Mumbai को भरनी हैं, दोनों को 9 players चाहिए।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "9",
+            "label": "DC और MI के खाली slots"
+          }
+        }
+      ]
+    },
+    {
+      "label": "बड़े नाम",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "table",
+        "title": "₹2 Cr base price वाले कुछ बड़े नाम",
+        "as_of": "3 Dec 2026",
+        "columns": [
+          "Player",
+          "Country",
+          "Role"
+        ],
+        "items": [
+          {
+            "cells": [
+              "Ben Stokes",
+              "England",
+              "All-rounder"
+            ]
+          },
+          {
+            "cells": [
+              "Trent Boult",
+              "New Zealand",
+              "Bowler"
+            ]
+          },
+          {
+            "cells": [
+              "Anrich Nortje",
+              "South Africa",
+              "Bowler"
+            ]
+          },
+          {
+            "cells": [
+              "Matheesha Pathirana",
+              "Sri Lanka",
+              "Bowler"
+            ]
+          },
+          {
+            "cells": [
+              "Wanindu Hasaranga",
+              "Sri Lanka",
+              "All-rounder"
+            ]
+          },
+          {
+            "cells": [
+              "Rachin Ravindra",
+              "New Zealand",
+              "All-rounder"
+            ]
+          },
+          {
+            "cells": [
+              "Avesh Khan",
+              "India",
+              "Bowler"
+            ]
+          },
+          {
+            "cells": [
+              "Deepak Chahar",
+              "India",
+              "Bowler"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "अब खिलाड़ियों की बात। सबसे ऊँची base price किसकी है? Auction list में 25 players की base price 2 करोड़ रुपये है।",
+          "emotion": "neutral",
+          "stat": {
+            "value": "25",
+            "label": "players, ₹2 Cr base price"
+          }
+        },
+        {
+          "who": "narrator",
+          "text": "इनमें England के Ben Stokes हैं, और New Zealand के Trent Boult भी।",
+          "emotion": "excited",
+          "show": 2
+        },
+        {
+          "who": "narrator",
+          "text": "तेज़ गेंदबाज़ों में South Africa के Anrich Nortje और Sri Lanka के Matheesha Pathirana हैं।",
+          "emotion": "neutral",
+          "show": 4
+        },
+        {
+          "who": "narrator",
+          "text": "Sri Lanka के Wanindu Hasaranga और New Zealand के Rachin Ravindra भी इसी group में हैं।",
+          "emotion": "neutral",
+          "show": 6
+        },
+        {
+          "who": "narrator",
+          "text": "इन 25 में सिर्फ़ दो Indian हैं: Avesh Khan और Deepak Chahar।",
+          "emotion": "surprised",
+          "show": 8,
+          "emote": "!"
+        },
+        {
+          "who": "narrator",
+          "text": "ध्यान रहे, 2 करोड़ सिर्फ़ शुरुआत है। असली कीमत bidding तय करेगी।",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "label": "नए चेहरे",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "compare",
+        "title": "Capped vs Uncapped: final list में कौन कितने",
+        "items": [
+          {
+            "label": "Capped: 76",
+            "points": [
+              "12 Indian",
+              "64 overseas",
+              "International खेल चुके"
+            ]
+          },
+          {
+            "label": "Uncapped: 206",
+            "points": [
+              "196 Indian",
+              "10 overseas",
+              "International cap अभी नहीं"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "लेकिन final list में नए चेहरे कितने हैं, जिन्हें अभी कम लोग जानते हैं?",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "Final list के 282 में से 76 players capped हैं, यानी international cricket खेल चुके हैं। इनमें 12 Indian और 64 overseas हैं।",
+          "emotion": "neutral"
+        },
+        {
+          "who": "narrator",
+          "text": "बाकी 206 uncapped हैं। इनमें 196 Indian हैं और सिर्फ़ 10 overseas।",
+          "emotion": "surprised"
+        },
+        {
+          "who": "narrator",
+          "text": "इन नए खिलाड़ियों की कहानियों पर हम अलग videos लाएँगे, सिर्फ़ पक्के sources के साथ।",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "label": "कौन किस पर दाँव लगाएगा",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "table",
+        "title": "Overseas stars के लिए सबसे ready teams",
+        "as_of": "18 Nov 2026",
+        "columns": [
+          "Team",
+          "Purse",
+          "Overseas slots"
+        ],
+        "items": [
+          {
+            "cells": [
+              "DC",
+              "₹39.50 Cr",
+              "4"
+            ]
+          },
+          {
+            "cells": [
+              "LSG",
+              "₹47.45 Cr",
+              "3"
+            ]
+          },
+          {
+            "cells": [
+              "KKR",
+              "₹41.65 Cr",
+              "3"
+            ]
+          },
+          {
+            "cells": [
+              "SRH",
+              "₹40.15 Cr",
+              "3"
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "तो ये बड़े नाम किसके पास जा सकते हैं? ये हमारा अंदाज़ा है, पक्की ख़बर नहीं।",
+          "emotion": "thinking"
+        },
+        {
+          "who": "narrator",
+          "text": "Delhi के पास 4 overseas जगहें और 39.50 करोड़ हैं।",
+          "emotion": "neutral",
+          "show": 1
+        },
+        {
+          "who": "narrator",
+          "text": "Lucknow, Kolkata और Sunrisers, तीनों के पास 3 overseas जगहें और 40 करोड़ से ज़्यादा हैं।",
+          "emotion": "neutral",
+          "show": 4
+        },
+        {
+          "who": "narrator",
+          "text": "इसलिए Stokes या Boult जैसे नामों पर इन चार teams के बीच तगड़ी bidding देखने को मिल सकती है।",
+          "emotion": "excited"
+        },
+        {
+          "who": "narrator",
+          "text": "वहीं RCB के पास सिर्फ़ 1 overseas जगह है, तो वो शायद Indian players पर ज़्यादा ध्यान दे।",
+          "emotion": "neutral"
+        }
+      ],
+      "tag": "SPECULATION"
+    },
+    {
+      "label": "MYTH CHECK",
+      "stage": [
+        {
+          "id": "guide",
+          "slot": "left"
+        }
+      ],
+      "board": {
+        "type": "flow",
+        "title": "Base price से hammer price तक",
+        "items": [
+          {
+            "label": "Base price: बोली की शुरुआत"
+          },
+          {
+            "label": "Teams बोली बढ़ाती हैं"
+          },
+          {
+            "label": "Hammer price: final कीमत"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "आख़िर में एक आम ग़लतफ़हमी: क्या base price ही खिलाड़ी की final कीमत होती है?",
+          "emotion": "thinking"
+        },
+        {
+          "who": "narrator",
+          "text": "Base price, यानी reserve price, वो रकम है जहाँ से उस खिलाड़ी की bidding शुरू होती है।",
+          "emotion": "neutral",
+          "show": 1
+        },
+        {
+          "who": "narrator",
+          "text": "फिर teams बोली बढ़ाती हैं, और जहाँ hammer गिरता है, वही final कीमत होती है।",
+          "emotion": "neutral",
+          "show": 3
+        },
+        {
+          "who": "narrator",
+          "text": "तो base price ही final price है? नहीं, ये बात गलत है।",
+          "emotion": "surprised",
+          "verdict": "FALSE"
+        },
+        {
+          "who": "narrator",
+          "text": "और हर team की बोली उसके बचे purse से बँधी है। इसीलिए Gujarat के 8.75 करोड़ इस बार इतने अहम हैं।",
+          "emotion": "neutral"
+        }
+      ]
+    }
+  ]
+}
