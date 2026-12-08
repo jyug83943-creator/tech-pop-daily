@@ -27,6 +27,7 @@ try{
  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
  await page.waitForFunction(()=>window.ready||window.err,null,{timeout:240000});
  const error=await page.evaluate(()=>window.err);if(error)throw new Error(error);
+ const size=await page.evaluate(()=>{const c=document.getElementById('c');return {width:c.width,height:c.height};});await page.setViewportSize(size);
  let done=0;
  for(const f of frames){
   const data=await page.evaluate(f=>{window.renderFrame(f);return document.getElementById('c').toDataURL('image/jpeg',0.98);},f);

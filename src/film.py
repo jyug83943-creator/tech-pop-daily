@@ -39,7 +39,8 @@ from .common import ASSETS, FONTS, OUT, ROOT, load_config, load_history, log, ru
 FPS = 30
 KIT = ASSETS / "cartoon-kit"
 ENGINE_FILES = ("index.html", "main.js", "critters.js", "props.js", "stage.js", "explainer.js")
-LOOKS = ("world", "flat", "explainer")
+LOOKS = ("world", "flat", "explainer", "sketch")
+WIDE_LOOKS = ("sketch",)  # 16:9 looks; every other look renders a vertical 1080x1920 frame
 DEFAULT_LOOK = "world"
 # explainer format (narrated, source-backed what-if / myth-check stories in the PlainPaisa-inspired style)
 TAGS = ("SPECULATION", "THOUGHT EXPERIMENT", "ESTIMATE", "DEBATED")
@@ -59,12 +60,25 @@ def look_for(story, asked=None):
     return asked or story.get("look") or ("explainer" if is_explainer(story) else DEFAULT_LOOK)
 
 
+def frame_size(look=DEFAULT_LOOK):
+    """(width, height) of a rendered frame: 1920x1080 for the wide sketch look, 1080x1920 for the rest."""
+    return (1920, 1080) if look in WIDE_LOOKS else (1080, 1920)
+
+
+def wants_teasers(story, look=DEFAULT_LOOK):
+    """Vertical teaser Shorts are cut straight from a long vertical episode, never from a 16:9 film."""
+    return story.get("length") == "long" and look not in WIDE_LOOKS
+
+
 def engine_sources(look=DEFAULT_LOOK):
     """(source path, name in the web folder) for every file the chosen look renders with."""
     if look not in LOOKS:
         raise ValueError(f"look must be one of {', '.join(LOOKS)}")
     own = KIT / ("film3d" if look == "world" else "film")
-    files = [(own / "index.html", "index.html"), (own / "main.js", "main.js")]
+    if look == "sketch":
+        files = [(own / "sketch.html", "index.html"), (own / "sketch.js", "main.js"), (own / "boards.js", "boards.js")]
+    else:
+        files = [(own / "index.html", "index.html"), (own / "main.js", "main.js")]
     files += [(KIT / "film" / n, n) for n in ENGINE_FILES if n not in ("index.html", "main.js")]
     files.append((KIT / "engine/motion.js", "motion.js"))
     if look == "world":
@@ -853,7 +867,8 @@ def prepare_web(spec, work, look=DEFAULT_LOOK):
     (web / "lib").mkdir(exist_ok=True)
     for src, name in engine_sources(look):
         shutil.copy2(src, web / name)
-    for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf"):
+    for name in ("Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf", "Anton-Regular.ttf", "NotoSansDevanagari-Bold.ttf",
+                 "Caveat[wght].ttf"):
         shutil.copy2(FONTS / name, web / "fonts" / name)
     node = shutil.which("node")
     if not node:
@@ -930,11 +945,13 @@ def stills(spec, work, look=DEFAULT_LOOK, workers=None):
     marks = key_moments(spec)
     frames = draw_frames(spec, work, sorted(set(marks)), "film_stills", workers, look)
     cols = 4
+    w, h = frame_size(look)
+    cw, ch = w // 4, h // 4  # 270x480 cells for vertical looks, 480x270 for wide ones
     rows = (len(marks) + cols - 1) // cols
-    sheet = Image.new("RGB", (270 * cols, 480 * rows), "#14243c")
+    sheet = Image.new("RGB", (cw * cols, ch * rows), "#14243c")
     for i, m in enumerate(marks):
         with Image.open(frames / f"f{m:04d}.jpg") as im:
-            sheet.paste(im.resize((270, 480)), ((i % cols) * 270, (i // cols) * 480))
+            sheet.paste(im.resize((cw, ch)), ((i % cols) * cw, (i // cols) * ch))
     target = Path(work) / "film-look.jpg"
     sheet.save(target, quality=90)
     return target
@@ -1161,13 +1178,14 @@ def main():
         story = load_story(path)
         work = OUT / ("work_film_" + slugify(story["name"]))
         work.mkdir(parents=True, exist_ok=True)
-        long_form = args.long or args.upload or story.get("length") == "long"
-        result, meta = produce(story, work, args.stills, long_form, args.workers, look_for(story, args.look))
+        look = look_for(story, args.look)
+        long_form = args.long or args.upload or story.get("length") == "long" or look in WIDE_LOOKS
+        result, meta = produce(story, work, args.stills, long_form, args.workers, look)
         log(str(result))
         if not meta:
             continue
         teasers = []
-        if story.get("length") == "long":
+        if wants_teasers(story, look):
             spec = json.loads((work / "film_spec.json").read_text(encoding="utf-8"))
             teasers = film_teasers.make(story, result, spec)
         if args.upload:

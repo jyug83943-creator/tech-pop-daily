@@ -157,3 +157,8 @@ Added 2026-12-08 from the owner's message "make life stories animations skills w
 - [ ] **Step 1:** Write the failing test, run it, see FAIL.
 - [ ] **Step 2:** Write the workflow (copy the setup steps of `.github/workflows/film.yml`), the sub-skill and the route.
 - [ ] **Step 3:** Run the full suite. Expected: PASS. Commit `Add the sketch video skill and render workflow`.
+
+**Task 6 addition (owner, 2026-12-08: "get niches", "cover all domains", keep what gets views; explain money, finance and systems):**
+- Create `assets/sketch_niches.json`: domains `tech_news`, `ipl`, `money_explained`, `systems_explained`, `life_stories`, each with 5+ starter topics, angle and source rules.
+- Add `src/sketch_plan.py`: `next_niche(history) -> str` rotates through every domain until each has 2 measured videos, then weights by measured views (`learn.weights(history, "niche")`). `python -m src.sketch_plan` prints the next 4 topics.
+- Tests: `test_every_domain_gets_tried_first`, `test_winning_domain_gets_more_slots`.

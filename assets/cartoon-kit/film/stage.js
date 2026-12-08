@@ -4,8 +4,10 @@
 import { M, idle, blinkAt } from './motion.js';
 import { drawCritter, critterHeadY } from './critters.js';
 
-export const W = 1080, H = 1920, GY = 1290, SCALE = 0.95;
-export const SLOT = { farleft: 150, left: 275, center: 540, right: 805, farright: 930 };
+export let W = 1080, H = 1920, GY = 1290, SCALE = 0.95;
+export let SLOT = { farleft: 150, left: 275, center: 540, right: 805, farright: 930 };
+/** Change the stage size for a look with another frame (the 16:9 sketch look). Call before init(). */
+export function setStage(o) { ({ W = W, H = H, GY = GY, SCALE = SCALE, SLOT = SLOT } = o); }
 export const INK = '#241726';
 export const MOVE = 36;
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -55,17 +57,20 @@ export function placeOf(seg, sc, id, f) {
   let x, step = 0, dir = 0;
   if (from === to) x = from === 'off' ? null : SLOT[from];
   else {
-    const fx = from === 'off' ? (SLOT[to] > 540 ? W + 280 : -280) : SLOT[from];
-    const tx = to === 'off' ? (SLOT[from] > 540 ? W + 300 : -300) : SLOT[to];
+    const fx = from === 'off' ? (SLOT[to] > W / 2 ? W + 280 : -280) : SLOT[from];
+    const tx = to === 'off' ? (SLOT[from] > W / 2 ? W + 300 : -300) : SLOT[to];
     const p = clamp((f - beat.a) / MOVE); x = lerp(fx, tx, M.smooth(p));
     if (p < 1) { step = (((f - beat.a) * .045) % 1) + .001; dir = Math.sign(tx - fx); }
     if (p >= 1 && to === 'off') x = null;
   }
   const st = sc.stage.find(s => s.id === id);
-  if (x !== null && st && st.exit === 'walk') { const p = clamp((f - (sc.b - 30)) / 30); if (p > 0) { const tx = x > 540 ? W + 300 : -300; dir = Math.sign(tx - x); x = lerp(x, tx, M.easeIn(p)); if (p < 1) step = ((f * .045) % 1) + .001; } }
+  if (x !== null && st && st.exit === 'walk') { const p = clamp((f - (sc.b - 30)) / 30); if (p > 0) { const tx = x > W / 2 ? W + 300 : -300; dir = Math.sign(tx - x); x = lerp(x, tx, M.easeIn(p)); if (p < 1) step = ((f * .045) % 1) + .001; } }
   return { x, step, dir };
 }
-export function speakerX(sc, beat) { if (!beat || beat.who === 'narrator') return null; const s = beat.to[beat.who]; return s && s !== 'off' ? SLOT[s] : null; }
+export function speakerX(sc, beat) { const who = voiceOf(beat); if (!who || who === 'narrator') return null; const s = beat.to[who]; return s && s !== 'off' ? SLOT[s] : null; }
+
+/** Who acts a beat: the host character takes the narrator's lines when the spec names one (sketch look). */
+export function voiceOf(beat) { return beat && beat.who === 'narrator' && spec.host ? spec.host : beat && beat.who; }
 
 // ───────────── acting ─────────────
 const EXPR = { neutral: ['smile', 'grin'], happy: ['smile_closed', 'relief_open'], proud: ['smile', 'grin'], sad: ['nervous', 'pained'], worried: ['nervous', 'shock'],
@@ -80,14 +85,14 @@ export function actorStates(seg, f) {
   const people = sc.stage.map(s => ({ s, p: placeOf(seg, sc, s.id, f) })).filter(o => o.p.x !== null).sort((a, b) => a.p.x - b.p.x);
   return people.map(({ s, p }) => {
     const c = cast[s.id], x = p.x;
-    const speaking = seg.kind === 'scene' && beat && beat.who === s.id;
+    const speaking = seg.kind === 'scene' && beat && voiceOf(beat) === s.id;
     const mood = (speaking ? beat.emotion : (beat && beat.react && beat.react[s.id])) || (seg.kind === 'moral' ? 'happy' : 'neutral');
     const [closed, open] = EXPR[mood] || EXPR.neutral;
     let mouthOpen = false;
     if (speaking && beat.words) { const w = beat.words.find(w => f >= w.a && f < w.b); mouthOpen = !!w && Math.floor((f - w.a) / 3) % 2 === 0; }
     const life = idle(f, c.seed), blink = blinkAt(f, c.seed);
     // face the direction of travel, otherwise the speaker, otherwise the middle of the stage
-    let dir = p.dir || (sx !== null && !speaking && Math.abs(sx - x) > 20 ? Math.sign(sx - x) : (x > 540 ? -1 : 1));
+    let dir = p.dir || (sx !== null && !speaking && Math.abs(sx - x) > 20 ? Math.sign(sx - x) : (x > W / 2 ? -1 : 1));
     if (!p.dir && speaking && people.length > 1) { const others = people.filter(o => o.s.id !== s.id); const near = others.reduce((m, o) => Math.abs(o.p.x - x) < Math.abs(m.p.x - x) ? o : m); dir = Math.sign(near.p.x - x) || dir; }
     const look = speaking ? .2 : (sx !== null ? .9 : 0);
     const poses = POSES[mood] || POSES.neutral;
