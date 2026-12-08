@@ -679,13 +679,45 @@ def _pitch(audio, sr, semitones, work, tag):
     return out
 
 
-def speak(text, who, story, work, tag):
-    k = tts._kokoro()
+HINDI_EDGE = "hi-IN-MadhurNeural"  # Hinglish narration: Edge first, Kokoro's Hindi voice when Edge is unreachable
+HINDI_KOKORO = "hm_omega"
+
+
+def hindi_engine():
+    """"edge" unless edge_tts is missing or FILM_HINDI_VOICE=kokoro; chosen once per recording run."""
+    if os.environ.get("FILM_HINDI_VOICE") == "kokoro" or importlib.util.find_spec("edge_tts") is None:
+        return "kokoro"
+    return "edge"
+
+
+def _speak_kokoro(text, voice, speed, lang):
+    samples, sr = tts._kokoro().create(tts.spoken(text, "hi" if lang == "hi" else "en"), voice=voice, speed=speed, lang=lang)
+    return np.asarray(samples, dtype=np.float32), sr
+
+
+def _speak_edge(text, voice, work, tag, speed=1.0):
+    import asyncio
+    mp3, _ = asyncio.run(tts._edge_one(tts.spoken(text, "hi"), voice, f"{round((speed - 1) * 100):+d}%"))
+    if not mp3:
+        raise RuntimeError("Edge returned no audio")
+    src, dst = work / f"edge_{tag}.mp3", work / f"edge_{tag}.wav"
+    src.write_bytes(mp3)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-ac", "1", "-ar", "24000", str(dst)])
+    audio, sr = sf.read(dst, dtype="float32")
+    return audio, sr
+
+
+def speak(text, who, story, work, tag, engine=None):
     v = _voice_of(story, who)
-    voice = v["voice"] if v["voice"] in k.get_voices() else "am_michael"
-    lang = "en-gb" if voice.startswith("b") else "en-us"
-    samples, sr = k.create(tts.spoken(text), voice=voice, speed=v["speed"], lang=lang)
-    audio = tts._trim(np.asarray(samples, dtype=np.float32), sr)
+    if story.get("lang") == "hi":
+        if engine == "edge":
+            audio, sr = _speak_edge(text, (story.get("narrator") or {}).get("edge_voice", HINDI_EDGE), work, tag)
+        else:
+            audio, sr = _speak_kokoro(text, HINDI_KOKORO, v["speed"], "hi")
+    else:
+        voice = v["voice"] if v["voice"] in tts._kokoro().get_voices() else "am_michael"
+        audio, sr = _speak_kokoro(text, voice, v["speed"], "en-gb" if voice.startswith("b") else "en-us")
+    audio = tts._trim(audio, sr)
     return _pitch(audio, sr, v["pitch"], work, tag), sr
 
 
@@ -694,6 +726,8 @@ def _ending_line(story):
     A story with its own `end_label` (serial parts) speaks its closing line as written."""
     if story.get("end_label"):
         return story["moral"]
+    if story.get("lang") == "hi" and is_explainer(story):
+        return "तो जवाब ये है। " + story["moral"]
     return ("So, the answer. " if is_explainer(story) else "The moral of the story. ") + story["moral"]
 
 
@@ -701,6 +735,8 @@ def _signature(story):
     keep = {"cast": {k: [c.get("voice"), c.get("speed"), c.get("pitch")] for k, c in story["cast"].items()},
             "narrator": story.get("narrator"), "lines": [story["title"], _ending_line(story)] +
             [(b["who"], b["text"]) for s in story["scenes"] for b in s["beats"]]}
+    if story.get("lang"):  # only when set, so older films keep their recorded voices
+        keep["lang"] = story["lang"]
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 
 
@@ -718,14 +754,27 @@ def record_voices(story, work):
         for j, b in enumerate(s["beats"]):
             lines.append((f"s{i}b{j}", b["who"], b["text"]))
     lines.append(("moral", "narrator", _ending_line(story)))
-    files, durations = {}, {}
-    for key, who, text in lines:
-        log(f"Recording {who}: {text[:48]}")
-        audio, sr = speak(text, who, story, work, key)
-        sf.write(work / f"line_{key}.wav", audio, sr)
-        files[key] = f"line_{key}.wav"
-        durations[key] = len(audio) / sr
-    data = {"signature": sig, "sr": sr, "files": files, "durations": durations}
+    engine = hindi_engine() if story.get("lang") == "hi" else "kokoro"
+
+    def record(engine):
+        files, durations, sr = {}, {}, None
+        for key, who, text in lines:
+            log(f"Recording {who}: {text[:48]}")
+            audio, sr = speak(text, who, story, work, key, engine)
+            sf.write(work / f"line_{key}.wav", audio, sr)
+            files[key] = f"line_{key}.wav"
+            durations[key] = len(audio) / sr
+        return files, durations, sr
+
+    try:
+        files, durations, sr = record(engine)
+    except Exception as e:  # noqa: BLE001  one narrator per film: start over with Kokoro rather than mix two voices
+        if engine != "edge":
+            raise
+        log(f"Edge voice failed ({e}); recording the whole film with Kokoro")
+        engine = "kokoro"
+        files, durations, sr = record(engine)
+    data = {"signature": sig, "sr": sr, "files": files, "durations": durations, "engine": engine}
     cache.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
 
@@ -803,12 +852,14 @@ def build_timeline(story, voices):
             scene["board"] = dict(sc["scene"]["board"], at=_board_times(sc["scene"]["board"], beats, a, b))
         spec_scenes.append(scene)
     explainer = is_explainer(story)
+    hindi = story.get("lang") == "hi"
     spec = {"frames": frames, "fps": FPS,
             "title": {"a": 0, "b": f(t_title), "text": story["title"], "logline": story["logline"],
                       "series": story.get("series") or (EXPLAINER_SERIES if explainer else SERIES)},
             "moral": {"a": f(moral_start - .2), "b": frames,
-                      "label": story.get("end_label") or ("THE ANSWER" if explainer else "THE MORAL"),
-                      "text": story["moral"], "cta": story.get("cta") or (EXPLAINER_CTA if explainer else CTA)},
+                      "label": story.get("end_label") or (("जवाब" if hindi else "THE ANSWER") if explainer else "THE MORAL"),
+                      "text": story["moral"],
+                      "cta": story.get("cta") or (("COMMENTS में बताओ" if hindi else EXPLAINER_CTA) if explainer else CTA)},
             "cast": {k: {"name": c["name"], "color": c["color"], "outfit": c.get("outfit", {}),
                          "species": c.get("species", "human")} for k, c in story["cast"].items()},
             "scenes": spec_scenes}
@@ -1054,13 +1105,14 @@ def explainer_metadata(story, spec, total, chapters, acts):
     numbers = [f"{b['stat']['value']} {b['stat'].get('label', '').lower()}".strip()
                for sc in spec["scenes"] for b in sc["beats"] if b.get("stat")]
     sources = [f"{x['title']}: {x['url']}" for x in story["sources"]]
-    tags = [t.strip() for t in story.get("theme", "").split(",") if t.strip()] + \
+    tags = list(story["tags"]) if story.get("tags") else [t.strip() for t in story.get("theme", "").split(",") if t.strip()] + \
         ["tech history", "what if", "explained", "myth check", "animated explainer"]
     question = story.get("question") or "What do you think? Tell us in the comments."
     description = "\n\n".join(part for part in (
         story["logline"], "CHAPTERS\n" + "\n".join(chapters),
         "KEY NUMBERS\n" + "\n".join(numbers) if numbers else "", "SOURCES\n" + "\n".join(sources),
-        f"{question}\n\n{EXPLAINER_NOTE}\n{DISCLOSURE.replace('Original story. ', '')}", "#techhistory #explained #whatif") if part)
+        f"{question}\n\n{EXPLAINER_NOTE}\n{DISCLOSURE.replace('Original story. ', '')}",
+        story.get("hashtags") or "#techhistory #explained #whatif") if part)
     return {"title": story["title"][:100], "description": description, "tags": tags[:12], "moral": story["moral"],
             "seconds": round(total, 1), "acts": acts, "ai_disclosure": DISCLOSURE, "pinned_comment": question,
             "sources": story["sources"]}
@@ -1204,7 +1256,8 @@ def upload_film(story, output, meta, cfg):
         raise RuntimeError(f"Uncertain film upload for {story['name']}; reconcile its YouTube ID in history before retrying")
     record["pending_upload"] = True  # persist intent before the external write
     save_history(hist)
-    cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True}}  # AI disclosure stays on
+    cfg = {**cfg, "upload": {**cfg["upload"], "contains_synthetic_media": True,  # AI disclosure stays on
+                             **({"language": "hi"} if story.get("lang") == "hi" else {})}}
     record["film_id"] = upload.upload_video(output, meta, cfg)
     if meta.get("publish_at"):  # deferred by the daily post cap
         record["publish_at"] = meta["publish_at"]

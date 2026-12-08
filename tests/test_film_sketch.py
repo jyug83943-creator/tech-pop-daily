@@ -1,6 +1,11 @@
 """Sketch look: 16:9 hand-drawn explainer videos (tech news, IPL, money, systems, life stories)."""
 import copy
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
 
 from src import film
 
@@ -109,6 +114,55 @@ class SketchBoardTests(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             film.validate(s)
         self.assertIn("scene 1 beat 2: show must be 1-3 and never go down", str(ctx.exception))
+
+
+class SketchVoiceAndMetadataTests(unittest.TestCase):
+    def test_signature_changes_with_language(self):
+        s = sketch_story()
+        hindi = film._signature(s)
+        s["lang"] = "en"
+        self.assertNotEqual(hindi, film._signature(s))
+
+    def test_edge_failure_uses_one_voice_for_the_whole_film(self):
+        s = sketch_story()
+        calls = {"edge": 0, "kokoro": 0}
+
+        def edge(text, voice, work, tag):
+            calls["edge"] += 1
+            if calls["edge"] == 3:
+                raise ConnectionError("edge offline")
+            return np.zeros(2400, np.float32) + .1, 24000
+
+        def kokoro(text, voice, speed, lang):
+            calls["kokoro"] += 1
+            self.assertEqual((voice, lang), ("hm_omega", "hi"))
+            return np.zeros(2400, np.float32) + .1, 24000
+
+        lines = 2 + sum(len(sc["beats"]) for sc in s["scenes"])
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(film, "hindi_engine", return_value="edge"),                 mock.patch.object(film, "_speak_edge", edge), mock.patch.object(film, "_speak_kokoro", kokoro):
+            data = film.record_voices(s, Path(tmp))
+        self.assertEqual(data["engine"], "kokoro")
+        self.assertEqual(calls["kokoro"], lines)  # every line, not only the ones after the failure
+
+    def test_hindi_ending_is_hindi(self):
+        self.assertTrue(film._ending_line(sketch_story()).startswith("तो जवाब ये है।"))
+
+    def test_story_tags_replace_tech_history_tags(self):
+        s = sketch_story()
+        s["tags"], s["hashtags"] = ["IPL 2027", "IPL auction"], "#IPL2027 #IPLAuction"
+        spec, _, total = film.build_timeline(s, voices(s))
+        meta = film.metadata(s, spec, total)
+        self.assertTrue(meta["description"].endswith("#IPL2027 #IPLAuction"))
+        self.assertIn("IPL 2027", meta["tags"])
+        self.assertNotIn("tech history", meta["tags"])
+
+    def test_hindi_upload_is_marked_hi(self):
+        from src import upload
+        seen, hist = {}, {"films": []}
+        with mock.patch.object(upload, "credentials_present", return_value=True),                 mock.patch.object(upload, "upload_video", side_effect=lambda out, meta, cfg: seen.update(cfg=cfg) or "vid123"),                 mock.patch.object(upload, "set_thumbnail"), mock.patch.object(film, "load_history", return_value=hist),                 mock.patch.object(film, "save_history"):
+            film.upload_film(sketch_story(), Path("x.mp4"), {"cover": "c.jpg"}, {"upload": {"language": "en"}})
+        self.assertEqual(seen["cfg"]["upload"]["language"], "hi")
+        self.assertTrue(seen["cfg"]["upload"]["contains_synthetic_media"])
 
 
 if __name__ == "__main__":
