@@ -140,7 +140,7 @@ def blocking(story):
 
 
 # sketch boards: one hand-drawn diagram per scene; (min items, max items) per type
-BOARDS = {"flow": (2, 5), "compare": (2, 2), "timeline": (2, 6), "table": (1, 8), "bars": (2, 8), "lineup": (11, 12)}
+BOARDS = {"flow": (2, 5), "compare": (2, 2), "timeline": (2, 6), "table": (1, 8), "bars": (2, 10), "lineup": (11, 12)}
 BOARD_TEXT = 28  # characters for a label, date, role, point or cell
 LANGS = ("en", "hi")
 
@@ -1248,6 +1248,7 @@ def upload_film(story, output, meta, cfg):
     record = next((r for r in records if r["name"] == story["name"]), None)
     if record is None:
         record = {"name": story["name"], "title": story["title"], "date": dt.date.today().isoformat()}
+        record.update({k: story[k] for k in ("niche", "topic") if story.get(k)})  # src/sketch_plan.py reads these
         records.append(record)
     if record.get("film_id"):
         log(f"Already posted: https://youtu.be/{record['film_id']}")

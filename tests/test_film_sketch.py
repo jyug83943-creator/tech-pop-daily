@@ -76,6 +76,15 @@ class SketchBoardTests(unittest.TestCase):
             film.validate(s2)
         self.assertIn("scene 1: board item 1 label must be text of at most 28 characters", str(ctx.exception))
 
+    def test_bars_fit_all_ten_teams(self):
+        s = sketch_story()
+        s["scenes"][1]["board"]["items"] = [{"label": f"T{i}", "value": i} for i in range(10)]
+        film.validate(s)
+        s["scenes"][1]["board"]["items"].append({"label": "T10", "value": 10})
+        with self.assertRaises(ValueError) as ctx:
+            film.validate(s)
+        self.assertIn("board bars needs 2-10 items", str(ctx.exception))
+
     def test_host_must_be_in_the_cast(self):
         s = sketch_story()
         s["host"] = "nobody"
@@ -163,6 +172,21 @@ class SketchVoiceAndMetadataTests(unittest.TestCase):
             film.upload_film(sketch_story(), Path("x.mp4"), {"cover": "c.jpg"}, {"upload": {"language": "en"}})
         self.assertEqual(seen["cfg"]["upload"]["language"], "hi")
         self.assertTrue(seen["cfg"]["upload"]["contains_synthetic_media"])
+
+    def test_upload_records_niche_and_topic_for_the_planner(self):
+        from src import upload
+        hist = {"films": []}
+        s = dict(sketch_story(), niche="ipl", topic="IPL 2027 auction preview")
+        with mock.patch.object(upload, "credentials_present", return_value=True),                 mock.patch.object(upload, "upload_video", return_value="vid9"), mock.patch.object(upload, "set_thumbnail"),                 mock.patch.object(film, "load_history", return_value=hist), mock.patch.object(film, "save_history"):
+            film.upload_film(s, Path("x.mp4"), {"cover": "c.jpg"}, {"upload": {}})
+        self.assertEqual((hist["films"][0]["niche"], hist["films"][0]["topic"]), ("ipl", "IPL 2027 auction preview"))
+
+    def test_the_workflow_never_uploads(self):
+        text = (Path(film.ROOT) / ".github/workflows/sketch.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch", text)
+        self.assertNotIn("schedule:", text)
+        self.assertNotIn("--upload", text)
+        self.assertIn("upload-artifact", text)
 
 
 if __name__ == "__main__":

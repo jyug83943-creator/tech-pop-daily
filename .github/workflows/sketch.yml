@@ -1,0 +1,101 @@
+name: Render a 16:9 sketch video
+
+# Long 16:9 sketch explainers (src/film.py, look "sketch"): tech news, IPL, money, systems and life stories.
+# Manual only, and render only: the MP4, its metadata JSON and cover come back as an artifact for review.
+# Uploading stays a separate step, run by hand with the upload flag of src/film.py after the owner says yes.
+# Next topics: python -m src.sketch_plan (assets/sketch_niches.json).
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story name under assets/explainers (for example ipl-2027-auction-preview)"
+        type: string
+        required: true
+      stills:
+        description: "Only render the contact sheet (fast check)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sketch-render
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install rendering browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: |
+          for attempt in 1 2 3; do
+            pip install -r requirements.txt && exit 0
+            echo "Package install attempt $attempt failed; retrying..."
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Cache offline voice model
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-v1.0-int8
+
+      - name: Download offline voice (fallback when Edge is unreachable)
+        run: |
+          for attempt in 1 2 3; do
+            python -m src.download_models && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Check sketch engine
+        run: |
+          python -m unittest discover -s tests -p "test_film_sketch.py" -v
+          python -m unittest discover -s tests -p "test_sketch_plan.py" -v
+
+      - name: Render
+        env:
+          STORY: ${{ inputs.story }}
+        run: |
+          case "$STORY" in *[!a-z0-9-]*|"") echo "story must be a lowercase name like ipl-2027-auction-preview"; exit 1;; esac
+          if [ "${{ inputs.stills }}" = "true" ]; then
+            python -m src.film "$STORY" --stills --workers 4
+            cp "out/work_film_$STORY/film-look.jpg" "out/film_$STORY-look.jpg"
+          else
+            python -m src.film "$STORY" --workers 4
+          fi
+
+      - name: Keep the video (7 days)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sketch-${{ inputs.story }}-${{ github.run_number }}
+          path: |
+            out/film_*.mp4
+            out/film_*.json
+            out/film_*.jpg
+          retention-days: 7
+          if-no-files-found: ignore

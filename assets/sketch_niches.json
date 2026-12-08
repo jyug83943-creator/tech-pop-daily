@@ -1,0 +1,159 @@
+{
+  "niches": {
+    "tech_news": {
+      "label": "Tech news, explained",
+      "angle": "What a big tech story changes for your job, your phone or your wallet.",
+      "rules": "Only reported news from established outlets or the company's own release. Rumours are tagged SPECULATION and named as rumours.",
+      "topics": [
+        {
+          "title": "AI phone: real use or marketing?",
+          "angle": "Which AI features run on the phone and which need the internet; what that means for price and privacy."
+        },
+        {
+          "title": "How a UPI payment moves",
+          "angle": "The steps from tap to credit, who keeps the record, why a payment can get stuck."
+        },
+        {
+          "title": "Who sets a smartphone's price?",
+          "angle": "Chips, screens, taxes and margins as a flow; why the same phone costs differently in two countries."
+        },
+        {
+          "title": "How an OTP scam works",
+          "angle": "The scammer's script step by step, the one moment you can stop it; official advice only."
+        },
+        {
+          "title": "Data centres and your electricity bill",
+          "angle": "Why AI needs power, where the new data centres are, what reports say about grid demand."
+        },
+        {
+          "title": "This week's biggest tech launch",
+          "angle": "Pick the week's most-discussed launch; what is new, what is not, who it is for."
+        }
+      ]
+    },
+    "ipl": {
+      "label": "IPL: auction, money and stats",
+      "angle": "The money and the numbers behind IPL decisions.",
+      "rules": "Numbers from iplt20.com or BCCI first. Predicted targets and XIs carry SPECULATION. No logos, official photos, footage, betting or fantasy tips. Statements reported in indirect speech with the outlet named; controversies give the record and the other side; no rumours or private life.",
+      "topics": [
+        {
+          "title": "IPL 2027 auction preview",
+          "angle": "Purse, slots, trades, big names; story ipl-2027-auction-preview."
+        },
+        {
+          "title": "IPL 2027 auction: who spent what",
+          "angle": "After 16 Dec 2026: the official sold list, biggest buys, purse left."
+        },
+        {
+          "title": "Uncapped players who went for crores",
+          "angle": "Back-stories of uncapped buys, only from published interviews and reports."
+        },
+        {
+          "title": "How an IPL team makes money",
+          "angle": "Media rights, sponsors, tickets, prize money as a flow, from published reports."
+        },
+        {
+          "title": "Impact player rule, explained",
+          "angle": "What the rule allows, how teams use it, what changed for all-rounders."
+        },
+        {
+          "title": "Purse and salary cap maths",
+          "angle": "Why a team cannot spend its whole purse on one player; minimum squad rules."
+        }
+      ]
+    },
+    "money_explained": {
+      "label": "Money, decoded",
+      "angle": "How money works in everyday life: salary, prices, loans, taxes.",
+      "rules": "Concepts and official figures only (RBI, government, regulators). No buy or sell advice, no promised returns, no named products to buy.",
+      "topics": [
+        {
+          "title": "Where does salary go on day one?",
+          "angle": "Taxes, EMIs, auto-debits and spending as a flow; the order money leaves."
+        },
+        {
+          "title": "Why 100 rupees buys less every year",
+          "angle": "Inflation as a system: official CPI figures and what pushes prices."
+        },
+        {
+          "title": "How a credit score is made",
+          "angle": "The factors the bureaus publish and what changes a score."
+        },
+        {
+          "title": "The real cost of an EMI",
+          "angle": "Interest maths with one worked example; total paid vs price."
+        },
+        {
+          "title": "How income tax slabs work",
+          "angle": "Marginal rates with one worked example from the official slab table."
+        },
+        {
+          "title": "Why an emergency fund exists",
+          "angle": "The idea, the published rules of thumb, what it protects against; no product picks."
+        }
+      ]
+    },
+    "systems_explained": {
+      "label": "Systems, explained",
+      "angle": "How big systems around you actually run, step by step.",
+      "rules": "Official sources first (RBI, ministries, railways, exchanges). Simplify, never misstate.",
+      "topics": [
+        {
+          "title": "When RBI changes the repo rate",
+          "angle": "From the policy meeting to your loan EMI, step by step."
+        },
+        {
+          "title": "How petrol prices are set",
+          "angle": "Crude, taxes, dealer margin as a flow from official breakdowns."
+        },
+        {
+          "title": "How the train waiting list moves",
+          "angle": "Quotas, RAC and charting as a flow, from Indian Railways rules."
+        },
+        {
+          "title": "Where a bank keeps your money",
+          "angle": "Deposits, loans, reserves, deposit insurance from RBI and DICGC."
+        },
+        {
+          "title": "Where GST money goes",
+          "angle": "Centre and state shares, the GST Council, from official documents."
+        },
+        {
+          "title": "How a stock exchange matches a trade",
+          "angle": "Order book, matching, settlement days; education only."
+        }
+      ]
+    },
+    "life_stories": {
+      "label": "Life stories",
+      "angle": "Real people's turning points and what the decisions cost them.",
+      "rules": "Only facts published in reliable sources or the person's own memoir or interviews. Real people are narrated, never quoted with invented words. No private-life claims.",
+      "topics": [
+        {
+          "title": "MS Dhoni: from ticket collector to captain",
+          "angle": "Railway job, first selection, captaincy; published biography facts."
+        },
+        {
+          "title": "APJ Abdul Kalam's early years",
+          "angle": "From Rameswaram to rocket science, from his own books."
+        },
+        {
+          "title": "How Infosys started",
+          "angle": "Seven founders and the first capital, from the company's published history."
+        },
+        {
+          "title": "Kalpana Chawla's road to space",
+          "angle": "From Karnal to NASA, from NASA's biography."
+        },
+        {
+          "title": "Dhirubhai Ambani's first business",
+          "angle": "From Aden to Reliance's start, from published histories."
+        },
+        {
+          "title": "Ratan Tata and the Nano",
+          "angle": "The promise, the price, the result, from reported coverage."
+        }
+      ]
+    }
+  }
+}
