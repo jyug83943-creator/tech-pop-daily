@@ -1,16 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm26365914",
-  "cm32219642",
-  "cm91167671",
-  "cm97867915",
-  "cm110257246",
-  "cm116129425",
-  "cm151778726",
-  "cm173736685",
-  "cm189753155",
-  "cm33654634",
-  "cm42013817",
   "cm4940538",
   "cm8198998",
   "cm67319377",
@@ -599,7 +588,18 @@
   "cm43340260",
   "cm7121507",
   "cm892396",
-  "cm97257977"
+  "cm97257977",
+  "cm114550251",
+  "cm17492106",
+  "cm93057129",
+  "ovb777e552-0f34-42a7-8e73-72c7fd6732db",
+  "wikiNone",
+  "cm115215614",
+  "cm115215616",
+  "cm115215618",
+  "cm195820705",
+  "cm19752095",
+  "cm28586277"
  ],
  "videos": [
   {
@@ -4792,6 +4792,106 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-10 18:19",
+   "topic": "Random-access memory",
+   "title": "Your Computer RAM Forgets Without Power",
+   "origin": "gemini",
+   "file": "20261210_180047_random-access-memory.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Random-access_memory",
+   "quality_score": 82,
+   "creative_id": 11,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins Black",
+    "palette": 3,
+    "entrance": 3,
+    "pattern": "outline",
+    "humor": "dry understatement",
+    "grade": "punchy",
+    "frame": "inset",
+    "caption_zone": "high-low",
+    "mascot": "peek",
+    "seed": "20261210_180047-11",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "Would you prefer faster RAM that loses data or slower permanent memory?",
+   "discovery": {
+    "hashtags": "#shorts #Randomaccessmemory #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 116
+   },
+   "shorts_check": "PASS",
+   "seconds": 25.4,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "shock / contradiction",
+   "title_style": "main",
+   "viewer_outcome": "save time",
+   "upload_blocked": true,
+   "generation_run": "2fe5215d5ade40a6becf4845121461fe",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2026-12-10 18:34",
+   "topic": "Control key",
+   "title": "Your keyboard hides a teletype trick",
+   "origin": "gemini",
+   "file": "20261210_181956_control-key.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Control_key",
+   "quality_score": 82,
+   "creative_id": 8,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Anton",
+    "palette": 5,
+    "entrance": 4,
+    "pattern": "shadow",
+    "humor": "expectation versus reality",
+    "grade": "faded-print",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20261210_181956-8",
+    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Do you prefer the traditional Control key position or the modern caps lock layout?",
+   "discovery": {
+    "hashtags": "#shorts #Controlkey #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 108
+   },
+   "shorts_check": "PASS",
+   "seconds": 26.1,
+   "category": "surprising software, app and operating-system origins",
+   "format": "myth versus reality",
+   "hook_type": "shock / contradiction",
+   "title_style": "curiosity gap",
+   "viewer_outcome": "make money",
+   "upload_blocked": true,
+   "generation_run": "2fe5215d5ade40a6becf4845121461fe",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
   }
  ],
  "cinema": [
@@ -4821,8 +4921,6 @@
   }
  ],
  "recent_creatives": [
-  20,
-  18,
   10,
   21,
   32,
@@ -4844,7 +4942,9 @@
   21,
   3,
   16,
-  13
+  13,
+  11,
+  8
  ],
  "presenter": [
   {
@@ -4900,36 +5000,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Anton",
-   "palette": 2,
-   "entrance": 2,
-   "pattern": "outline",
-   "humor": "a relatable everyday comparison",
-   "grade": "warm-film",
-   "frame": "inset",
-   "caption_zone": "high-low",
-   "mascot": "peek",
-   "seed": "20261117_041025-13",
-   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Poppins Black",
-   "palette": 5,
-   "entrance": 5,
-   "pattern": "box",
-   "humor": "a deadpan reaction",
-   "grade": "punchy",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261126_114412-25",
-   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
-   "voice": "British storyteller"
-  },
   {
    "preset": "cinematic-tech",
    "font_name": "Poppins SemiBold",
@@ -5079,6 +5149,36 @@
    "seed": "20261208_143649-13",
    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins Black",
+   "palette": 3,
+   "entrance": 3,
+   "pattern": "outline",
+   "humor": "dry understatement",
+   "grade": "punchy",
+   "frame": "inset",
+   "caption_zone": "high-low",
+   "mascot": "peek",
+   "seed": "20261210_180047-11",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "warm baritone"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Anton",
+   "palette": 5,
+   "entrance": 4,
+   "pattern": "shadow",
+   "humor": "expectation versus reality",
+   "grade": "faded-print",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20261210_181956-8",
+   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+   "voice": "British storyteller"
   }
  ],
  "films": [
