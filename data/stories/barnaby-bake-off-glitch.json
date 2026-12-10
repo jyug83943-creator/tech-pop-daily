@@ -1,0 +1,859 @@
+{
+  "name": "barnaby-bake-off-glitch",
+  "title": "Barnaby's Big Bake Glitch",
+  "logline": "A lazy fox ignores tech updates before a big contest.",
+  "moral": "Always update your apps before they cause a big mess.",
+  "theme": "responsibility",
+  "cast": {
+    "barnaby": {
+      "name": "Barnaby",
+      "species": "fox",
+      "color": "#d96b27",
+      "voice": "am_fenrir",
+      "outfit": {
+        "fur": "orange",
+        "hat": "chef",
+        "tunic": "white"
+      },
+      "pitch": 1.1,
+      "speed": 1.0
+    },
+    "orson": {
+      "name": "Orson",
+      "species": "bear",
+      "color": "#7a4b2a",
+      "voice": "bm_george",
+      "outfit": {
+        "fur": "brown",
+        "glasses": true,
+        "tunic": "blue"
+      },
+      "pitch": -1.2,
+      "speed": 0.9
+    },
+    "chip": {
+      "name": "Chip",
+      "species": "robot",
+      "color": "#4a90e2",
+      "voice": "am_echo",
+      "outfit": {
+        "cap": "red",
+        "tunic": "silver"
+      },
+      "pitch": 1.5,
+      "speed": 1.1
+    }
+  },
+  "narrator": {
+    "pitch": 0,
+    "speed": 1,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "orson",
+          "slot": "right"
+        },
+        {
+          "id": "chip",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Welcome to the Great Forest Kitchen, where culinary dreams are born, and updates are ignored.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Observe, my furry friend! My automated kitchen is truly flawless! It kneads dough, it tempers chocolate, and it hurls raw eggs at passersby!",
+          "emotion": "proud",
+          "pose": "point",
+          "shot": "mid"
+        },
+        {
+          "who": "orson",
+          "text": "That is one bad sign, two bad signs, three bad signs!",
+          "emotion": "worried",
+          "emote": "sweat",
+          "pose": "cheek",
+          "react": {
+            "barnaby": "laugh"
+          }
+        },
+        {
+          "who": "chip",
+          "text": "Alert! System update ten point zero is available! Should I install high speed sprinkles now?",
+          "emotion": "excited",
+          "emote": "!",
+          "pose": "up"
+        },
+        {
+          "who": "barnaby",
+          "text": "Nonsense! Why update today what works perfectly fine right now? Spatula, dismiss that pop-up!",
+          "emotion": "happy",
+          "pose": "hip"
+        },
+        {
+          "who": "narrator",
+          "text": "Little did Barnaby know, wedging his manual hand-crank eggbeater into the pantry door was a recipe for total blackout.",
+          "emotion": "thinking"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "clock",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "town",
+      "time": "day",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "orson",
+          "slot": "center"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The Great Forest Bake-Off was only hours away, and the grand prize trophy was pure gold.",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "With our automated pastry-o-matic 3000, that golden trophy is already on my mantel!",
+          "emotion": "proud",
+          "pose": "thumb"
+        },
+        {
+          "who": "chip",
+          "text": "Question! Un-updated translation protocols swap granulated sugar with sea salt! Shall I ignore this?",
+          "emotion": "worried",
+          "emote": "?",
+          "pose": "temple"
+        },
+        {
+          "who": "barnaby",
+          "text": "Ignore all warnings! Remind me tomorrow! We have a magnificent cake to auto-bake!",
+          "emotion": "excited",
+          "pose": "wave"
+        },
+        {
+          "who": "orson",
+          "text": "I see one glitchy light, two flickering screens, three smoky knobs! This is dangerous!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "cross"
+        },
+        {
+          "who": "barnaby",
+          "text": "Relax, big guy! Genius requires no software patches! Perfection needs no downloads!",
+          "emotion": "laugh",
+          "pose": "hip"
+        }
+      ],
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "center",
+          "label": "Bake Off",
+          "layer": "back"
+        },
+        {
+          "kind": "bench",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "THE PLAN",
+      "bg": "workshop",
+      "time": "sunset",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "orson",
+          "slot": "left"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "With sunset approaching, Barnaby set his automated appliances to full automatic speed.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "Chip, program the smart-oven for eight hundred degrees of automated pastry glory!",
+          "emotion": "proud",
+          "pose": "point"
+        },
+        {
+          "who": "chip",
+          "text": "Processing request! Would you like to update software before initiating extreme heat?",
+          "emotion": "neutral",
+          "emote": "?"
+        },
+        {
+          "who": "barnaby",
+          "text": "Never! Why update today what works perfectly fine right now?",
+          "emotion": "happy",
+          "pose": "hip"
+        },
+        {
+          "who": "orson",
+          "text": "That is one burnt pie, two ruined crusts, three ruined snacks! I am wringing my apron!",
+          "emotion": "sad",
+          "pose": "belly"
+        },
+        {
+          "who": "narrator",
+          "text": "The warning lights flashed red, but Barnaby simply slapped a slice of cheese over the screen.",
+          "emotion": "thinking"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "computer",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "FIRST TROUBLE",
+      "bg": "town",
+      "time": "sunset",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "right"
+        },
+        {
+          "id": "orson",
+          "slot": "center"
+        },
+        {
+          "id": "chip",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The competition began under the setting sun, surrounded by expectant forest judge folks.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "chip",
+          "text": "Baking routine initiated! Warning! Cream whipping protocol corrupted! Launching flour now!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "reach"
+        },
+        {
+          "who": "orson",
+          "text": "That is one flying tray, two flying trays, three flying trays headed right for my snout!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "shield"
+        },
+        {
+          "who": "barnaby",
+          "text": "Minor glitch! That airborne flour is just pre-dusting the kitchen with aggressive precision!",
+          "emotion": "worried",
+          "pose": "temple"
+        },
+        {
+          "who": "orson",
+          "text": "Barnaby, your smart-mixer is currently singing opera in binary while burning your apron!",
+          "emotion": "angry",
+          "pose": "point",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "It adds artistic flair! Do not panic!",
+          "emotion": "proud",
+          "pose": "wave"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "cake",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "IT GETS WORSE",
+      "bg": "town",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "orson",
+          "slot": "center"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Storm clouds gathered as the automated gadgets began taking orders far too literally.",
+          "emotion": "worried",
+          "shot": "wide"
+        },
+        {
+          "who": "chip",
+          "text": "Error four hundred four! Dispensing sea salt into cake batter per outdated translation code!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "up"
+        },
+        {
+          "who": "orson",
+          "text": "No you don't! I am blocking that spout with my bear hands!",
+          "emotion": "angry",
+          "pose": "reach"
+        },
+        {
+          "who": "barnaby",
+          "text": "Observe, Orson! The update reminder is merely a scare tactic written by nervous nerds! Nothing bad could possibly—",
+          "emotion": "proud",
+          "pose": "thumb",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "Before Barnaby could finish his sentence, the smart-oven froze into a solid block of arctic ice.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "chip",
+          "text": "Error! Thermal regulators compromised! Deploying emergency ice-pocalypse protocol!",
+          "emotion": "scared",
+          "emote": "zzz"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "lamp",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "curtain"
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "workshop",
+      "time": "storm",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "orson",
+          "slot": "right"
+        },
+        {
+          "id": "chip",
+          "slot": "left"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Here at the climax, Chip's internal B-plot quest for sprinkles collided directly with disaster.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "chip",
+          "text": "System overload! To unlock emergency defrost, mandatory firmware update ten point zero is required immediately!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "up"
+        },
+        {
+          "who": "barnaby",
+          "text": "Then hit update! Hit it right now!",
+          "emotion": "scared",
+          "pose": "reach"
+        },
+        {
+          "who": "chip",
+          "text": "Unable to connect! Network antenna is trapped inside the locked pantry behind that eggbeater!",
+          "emotion": "worried",
+          "emote": "?",
+          "pose": "temple"
+        },
+        {
+          "who": "orson",
+          "text": "One locked door, two frozen ovens, three ruined batters! We are doomed!",
+          "emotion": "scared",
+          "emote": "sweat",
+          "pose": "cheek"
+        },
+        {
+          "who": "narrator",
+          "text": "Fortunately, our brave hero Barnaby remained a tranquil pillar of cool, unshakeable composure.",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "kind": "crate",
+          "x": "left",
+          "layer": "back"
+        },
+        {
+          "kind": "computer",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "diamond"
+    },
+    {
+      "label": "ROCK BOTTOM",
+      "bg": "workshop",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "orson",
+          "slot": "left"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "barnaby",
+          "text": "I am vibrating with pure, unadulterated panic!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "up",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby contradicted the storyteller, which is strictly against theatrical decorum.",
+          "emotion": "thinking"
+        },
+        {
+          "who": "barnaby",
+          "text": "All my fancy automated gadgets are useless! I kept hitting delay because I was lazy!",
+          "emotion": "sad",
+          "pose": "hang"
+        },
+        {
+          "who": "orson",
+          "text": "Baking was never about pushing shiny buttons, Barnaby. It takes heart, patience, and manual elbow grease.",
+          "emotion": "thinking",
+          "pose": "belly"
+        },
+        {
+          "who": "barnaby",
+          "text": "You are right, Orson. I am truly sorry, Chip. I should have taken care of your software.",
+          "emotion": "sad",
+          "pose": "temple",
+          "shot": "mid"
+        },
+        {
+          "who": "chip",
+          "text": "Apology accepted! Processing emotional understanding dot exe!",
+          "emotion": "happy",
+          "emote": "heart"
+        }
+      ],
+      "props": [
+        {
+          "kind": "bench",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "clock",
+          "x": "right",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "THE CHANGE",
+      "bg": "town",
+      "time": "dawn",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "center"
+        },
+        {
+          "id": "orson",
+          "slot": "left"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "As dawn broke over the forest, Barnaby finally chose honest work over lazy shortcuts.",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "who": "barnaby",
+          "text": "Orson, quick! Help me yank that old manual hand crank eggbeater out of the pantry door!",
+          "emotion": "excited",
+          "pose": "reach"
+        },
+        {
+          "who": "orson",
+          "text": "One strong pull, two heavy tugs, three pops! The pantry is open!",
+          "emotion": "proud",
+          "pose": "lift"
+        },
+        {
+          "who": "chip",
+          "text": "Signal restored! Initiating download for system update ten point zero!",
+          "emotion": "excited",
+          "emote": "sparkle",
+          "pose": "up"
+        },
+        {
+          "who": "barnaby",
+          "text": "While Chip updates, we will mix this fresh tart batter entirely by hand!",
+          "emotion": "proud",
+          "pose": "thumb"
+        },
+        {
+          "who": "orson",
+          "text": "Now that is a plan I can count on!",
+          "emotion": "happy",
+          "pose": "hip"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "bread",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "THE FIX",
+      "bg": "town",
+      "time": "dawn",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "orson",
+          "slot": "center"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "With swift paws and true teamwork, they baked a rustic berry tart from scratch.",
+          "emotion": "happy"
+        },
+        {
+          "who": "chip",
+          "text": "Update complete! Rainbow sprinkle cannon is now fully operational!",
+          "emotion": "excited",
+          "emote": "star",
+          "pose": "up"
+        },
+        {
+          "who": "barnaby",
+          "text": "Behold! Simple hand-crafted perfection, crowned with high-speed automated sprinkles!",
+          "emotion": "proud",
+          "pose": "wave",
+          "shot": "mid"
+        },
+        {
+          "who": "orson",
+          "text": "I count one delicious crust, two sweet berries, three perfect slices!",
+          "emotion": "happy",
+          "pose": "thumb"
+        },
+        {
+          "who": "narrator",
+          "text": "The judges awarded them the special Craftsmanship Trophy for authentic effort under pressure.",
+          "emotion": "proud"
+        },
+        {
+          "who": "barnaby",
+          "text": "From now on, I will update every app the second it asks!",
+          "emotion": "happy",
+          "pose": "hip"
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "cake",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "meadow",
+      "time": "day",
+      "weather": "petals",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "orson",
+          "slot": "center"
+        },
+        {
+          "id": "chip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "And so, peace returned to the kitchen, along with up-to-date firmware.",
+          "emotion": "happy",
+          "shot": "wide"
+        },
+        {
+          "who": "chip",
+          "text": "Reminder! Software update eleven point zero is ready to install!",
+          "emotion": "excited",
+          "emote": "!"
+        },
+        {
+          "who": "barnaby",
+          "text": "Install it immediately! Never delay maintenance!",
+          "emotion": "proud",
+          "pose": "point"
+        },
+        {
+          "who": "orson",
+          "text": "I count one ignored update, two frozen knobs, three reasons to run!",
+          "emotion": "laugh",
+          "emote": "music",
+          "pose": "hip",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "Orson! Do not start that again!",
+          "emotion": "surprised",
+          "emote": "!",
+          "pose": "temple"
+        },
+        {
+          "who": "narrator",
+          "text": "A stitch in time saves nine, but an app update saves your pie from becoming a hockey puck.",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "table",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "slide"
+    }
+  ],
+  "review": {
+    "scores": {
+      "hook": 7,
+      "characters": 8,
+      "humor": 7,
+      "narrator": 8,
+      "stakes": 7,
+      "payoff": 8
+    },
+    "notes": [
+      "Scene 'THE HOOK', Beat 6 (Narrator): Explaining the eggbeater prop explicitly slows down the comedic momentum. Replace text with: 'Little did Barnaby know, wedging his manual hand-crank eggbeater into the pantry door was a recipe for total blackout.'",
+      "Scene 'ONCE UPON A TIME', Beat 2 (Barnaby): Dialogue repeats the theme too early. Replace line with: 'With our automated pastry-o-matic 3000, that golden trophy is already on my mantel!'",
+      "Scene 'THE PLAN', Beat 5 (Orson): Orson breaks his signature counting rule here. Replace line with: 'That is one burnt pie, two ruined crusts, three ruined snacks! I am wringing my apron!'",
+      "Scene 'FIRST TROUBLE', Beat 4 (Barnaby): Dialogue lacks visual flair. Replace line with: 'Minor glitch! That airborne flour is just pre-dusting the kitchen with aggressive precision!'",
+      "Scene 'IT GETS WORSE', Beat 5 (Chip): Make the freezer transition punchier. Replace line with: 'Error! Thermal regulators compromised! Deploying emergency ice-pocalypse protocol!'",
+      "Scene 'THE TWIST', Beat 6 (Narrator): Enhance the sarcastic contrast before Rock Bottom. Replace line with: 'Fortunately, our brave hero Barnaby remained a tranquil pillar of cool, unshakeable composure.'",
+      "Scene 'HAPPILY EVER AFTER', Beat 4 (Orson): Orson should combine his joke with his counting quirk. Replace line with: 'I count one ignored update, two frozen knobs, three reasons to run!'",
+      "Scene 'HAPPILY EVER AFTER', Beat 6 (Narrator): Punch up the final punchline. Replace line with: 'A stitch in time saves nine, but an app update saves your pie from becoming a hockey puck.'"
+    ]
+  },
+  "bible": {
+    "premise": "An arrogant fox chef refuses to update his smart-kitchen gadget apps right before the Great Forest Bake-Off, causing his automated appliances to catastrophically glitch during the competition.",
+    "characters": [
+      {
+        "name": "Barnaby",
+        "species": "fox",
+        "want": "Win the Great Forest Bake-Off effortlessly using high-tech automated baking appliances.",
+        "flaw": "Stubborn procrastination and hubris regarding routine software maintenance.",
+        "quirk": "Aggressively taps his golden pocket watch and strikes dramatic poses whenever challenged.",
+        "catchphrase": "Why update today what works perfectly fine right now?",
+        "voice_style": "Grand, wordy, theatrical, and overly pompous.",
+        "arc": "Learns that taking a brief moment for routine care saves total collapse, choosing manual effort over lazy shortcuts."
+      },
+      {
+        "name": "Orson",
+        "species": "bear",
+        "want": "Keep the kitchen safe and eat a peaceful slice of pie.",
+        "flaw": "Severe anxiety and fear of sudden changes.",
+        "quirk": "Counts items out loud in groups of three while wringing his flour-dusted apron.",
+        "catchphrase": "That is one bad sign, two bad signs, three bad signs!",
+        "voice_style": "Blunt, hurried, and prone to counting everything out loud.",
+        "arc": "Gains the confidence to step in and handle high-stress kitchen chaos."
+      },
+      {
+        "name": "Chip",
+        "species": "robot",
+        "want": "Download Firmware Version 10.0 to unlock high-speed sprinkles.",
+        "flaw": "Literal-minded obedience to buggy, un-updated code.",
+        "quirk": "Emits a high-pitched microwave beep whenever a software glitch occurs.",
+        "catchphrase": "Remind me tomorrow!",
+        "voice_style": "Cheerful monotone that incessantly asks clarifying questions."
+      }
+    ],
+    "narrator_persona": "A dry, warm, cheeky storyteller who talks like an amused veteran stage manager, often poking fun at Barnaby's grandiosity and getting contradicted by characters.",
+    "running_gag": "Barnaby repeatedly swats away glowing red update notifications using increasingly absurd kitchen tools, from a rubber spatula to a baguette to a fried egg.",
+    "setups_and_payoffs": [
+      "Setup: Barnaby uses an antique manual hand-crank eggbeater as a lazy doorstop in scene one. Payoff: When all digital appliances freeze up during the climax, Barnaby unblocks the door and uses the manual eggbeater to finish the batter by hand.",
+      "Setup: Chip warns that un-updated translation protocols swap the code for 'granulated sugar' with 'sea salt'. Payoff: During the chaotic bake, the automated dispenser almost ruins the pie until Orson physically blocks the spout.",
+      "Setup: Barnaby boasts that his smart-oven never needs updates because genius requires no patches. Payoff: The smart-oven locks its doors and enters self-cleaning cryogenic freeze mode right when the cake goes inside."
+    ],
+    "jokes": [
+      "Rule of three: 'My automated kitchen is flawless! It kneads dough, it tempers chocolate, and it hurls raw eggs at passersby.'",
+      "Confident wrong thing: 'Observe, Orson! The update reminder is merely a scare tactic written by nervous nerds. Nothing bad could possibly—' [Smart-oven instantly freezes into a block of solid ice].",
+      "Deadpan understatement: 'Barnaby, your smart-mixer is currently singing opera in binary while burning your apron.'",
+      "Narrator contradiction: Narrator: 'Barnaby remained a pillar of cool composure.' Barnaby: 'I am vibrating with pure, unadulterated panic!'",
+      "Callback catchphrase: At the end, Orson looks at his glitching digital watch and smirks: 'Why update today what works perfectly fine right now?'"
+    ],
+    "beat_outline": [
+      "Hook & Setup: Barnaby the fox boasts about his automated kitchen gadgets to anxious Orson the bear, casually hitting 'Remind Me Tomorrow' on every persistent system update prompt.",
+      "First Escalation: As the Bake-Off timer starts, un-updated robot assistant Chip glitches, interpreting 'whip cream' as 'catapult flour across the room', causing Orson to count three flying baking trays.",
+      "Second Escalation: The smart-oven's outdated OS crashes mid-recipe, locking its doors in arctic freeze mode and trapping the cake batter inside while update alerts cover every screen.",
+      "Low Point: All automated gadgets shut down completely in an emergency reboot cycle, leaving Barnaby with no cake, ruined supplies, and seconds on the clock. Barnaby admits his lazy procrastination caused this mess.",
+      "Quiet Sincere Beat: Orson reminds Barnaby that baking was always about love and patience, not just pushing buttons. Barnaby genuinely apologizes to Chip and Orson.",
+      "Climax & Resolution: Barnaby grabs the manual hand-crank eggbeater from the door, and together with Orson, manually whips up a simple tart while Chip finally gets his system update.",
+      "Moral & Ending: The judges award them honorable mention for authentic craft. Chip finishes updating and shoots victory sprinkles. Narrator: 'A stitch in time saves nine, but an update in time saves dinner.'"
+    ]
+  },
+  "length": "long",
+  "idea": "update your apps before they break"
+}
