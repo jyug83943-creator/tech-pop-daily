@@ -1,17 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm4940538",
-  "cm8198998",
-  "cm67319377",
-  "cm91104687",
-  "cm109475510",
-  "cm116549846",
-  "cm177257978",
-  "cm177732774",
-  "cm186069726",
-  "cm2126859",
-  "cm61994353",
-  "cm73648999",
   "cm116942164",
   "cm130842385",
   "cm140821626",
@@ -599,7 +587,19 @@
   "cm115215618",
   "cm195820705",
   "cm19752095",
-  "cm28586277"
+  "cm28586277",
+  "cm10224030",
+  "cm135320321",
+  "cm29178859",
+  "cm65627363",
+  "cm1135054",
+  "cm151883626",
+  "cm39389763",
+  "cm39389801",
+  "cm526991",
+  "cm82432102",
+  "cm82432107",
+  "cm82445447"
  ],
  "videos": [
   {
@@ -4892,6 +4892,104 @@
     "too many scenes repeat the same visual",
     "too many scenes repeat the same visual"
    ]
+  },
+  {
+   "date": "2026-12-11 01:31",
+   "topic": "Domain Name System",
+   "title": "DNS Explained: Names Become Numbers",
+   "origin": "fallback",
+   "file": "20261211_012544_domain-name-system.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "quality_score": null,
+   "creative_id": 32,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins Black",
+    "palette": 3,
+    "entrance": 1,
+    "pattern": "box",
+    "humor": "a relatable everyday comparison",
+    "grade": "clean",
+    "frame": "inset",
+    "caption_zone": "low",
+    "mascot": "peek",
+    "seed": "20261211_012544-32",
+    "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "What would you change about dns explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #DomainNameSystem #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 92
+   },
+   "shorts_check": "PASS",
+   "seconds": 24.8,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "example first",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "37125bc285c94efd96ea36948dadcff5",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2026-12-11 01:41",
+   "topic": "Magnetic tape",
+   "title": "Your data archive uses 1928 tape",
+   "origin": "gemini",
+   "file": "20261211_013131_magnetic-tape.mp4",
+   "video_id": "n4Wf58fcFJ8",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Magnetic_tape",
+   "quality_score": 87,
+   "creative_id": 19,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 1,
+    "entrance": 2,
+    "pattern": "outline",
+    "humor": "a deadpan reaction",
+    "grade": "warm-film",
+    "frame": "full",
+    "caption_zone": "high-low",
+    "mascot": "full",
+    "seed": "20261211_013131-19",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Why do you think data centers still use magnetic tape?",
+   "discovery": {
+    "hashtags": "#shorts #Magnetictape #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "curious-chill",
+    "music_bpm": 90
+   },
+   "shorts_check": "PASS",
+   "seconds": 27.3,
+   "category": "surprising laptop and PC design history",
+   "format": "hidden reason",
+   "hook_type": "proof first",
+   "title_style": "main",
+   "viewer_outcome": "earn status",
+   "upload_blocked": false,
+   "generation_run": "37125bc285c94efd96ea36948dadcff5",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -4921,8 +5019,6 @@
   }
  ],
  "recent_creatives": [
-  10,
-  21,
   32,
   35,
   1,
@@ -4944,7 +5040,9 @@
   16,
   13,
   11,
-  8
+  8,
+  32,
+  19
  ],
  "presenter": [
   {
@@ -5000,36 +5098,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Poppins SemiBold",
-   "palette": 1,
-   "entrance": 2,
-   "pattern": "shadow",
-   "humor": "expectation versus reality",
-   "grade": "cool-steel",
-   "frame": "full",
-   "caption_zone": "low",
-   "mascot": "peek",
-   "seed": "20261126_120938-2",
-   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Anton",
-   "palette": 0,
-   "entrance": 3,
-   "pattern": "outline",
-   "humor": "playful object personification",
-   "grade": "faded-print",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261129_134627-15",
-   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Poppins ExtraBold",
@@ -5178,6 +5246,36 @@
    "mascot": "compact",
    "seed": "20261210_181956-8",
    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins Black",
+   "palette": 3,
+   "entrance": 1,
+   "pattern": "box",
+   "humor": "a relatable everyday comparison",
+   "grade": "clean",
+   "frame": "inset",
+   "caption_zone": "low",
+   "mascot": "peek",
+   "seed": "20261211_012544-32",
+   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+   "voice": "warm baritone"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 1,
+   "entrance": 2,
+   "pattern": "outline",
+   "humor": "a deadpan reaction",
+   "grade": "warm-film",
+   "frame": "full",
+   "caption_zone": "high-low",
+   "mascot": "full",
+   "seed": "20261211_013131-19",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
    "voice": "British storyteller"
   }
  ],
