@@ -1,13 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm30400139",
-  "cm33974180",
-  "cm49146498",
-  "cm105767960",
-  "cm108127192",
-  "cm115941286",
-  "cm135209899",
-  "cm181576664",
   "cm3685995",
   "cm46650206",
   "cm61684324",
@@ -599,6 +591,14 @@
   "cm30189075",
   "cm90954496",
   "ovc3a84a44-6cb7-48ce-98e3-31cc8a5105cb",
+  "wikiNone",
+  "cm32773244",
+  "cm51484595",
+  "cm68641306",
+  "cm68641887",
+  "cm68643370",
+  "cm84194032",
+  "cm86293451",
   "wikiNone"
  ],
  "videos": [
@@ -5088,6 +5088,54 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-14 19:21",
+   "topic": "UNIX System V",
+   "title": "Unix System V is not just old code",
+   "origin": "gemini",
+   "file": "20261214_190014_unix-system-v.mp4",
+   "video_id": "Fo041eQE7TE",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/UNIX_System_V",
+   "quality_score": 90,
+   "creative_id": 14,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Anton",
+    "palette": 0,
+    "entrance": 2,
+    "pattern": "outline",
+    "humor": "playful object personification",
+    "grade": "clean",
+    "frame": "full",
+    "caption_zone": "high-low",
+    "mascot": "compact",
+    "seed": "20261214_190014-14",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "Which legacy operating system surprised you the most by still running modern infrastructure?",
+   "discovery": {
+    "hashtags": "#shorts #UNIXSystemV #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 104
+   },
+   "shorts_check": "PASS",
+   "seconds": 21.4,
+   "category": "surprising software, app and operating-system origins",
+   "format": "myth versus reality",
+   "hook_type": "story open",
+   "title_style": "main",
+   "viewer_outcome": "save money",
+   "upload_blocked": false,
+   "generation_run": "05a3c10bd6744abc9db1836755468794",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5117,7 +5165,6 @@
   }
  ],
  "recent_creatives": [
-  1,
   11,
   12,
   24,
@@ -5140,7 +5187,8 @@
   32,
   19,
   22,
-  24
+  24,
+  14
  ],
  "presenter": [
   {
@@ -5196,21 +5244,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 3,
-   "entrance": 2,
-   "pattern": "outline",
-   "humor": "dry understatement",
-   "grade": "punchy",
-   "frame": "letterbox",
-   "caption_zone": "high-low",
-   "mascot": "peek",
-   "seed": "20261130_132453-17",
-   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
-   "voice": "deep cinematic"
-  },
   {
    "preset": "kinetic-tech",
    "font_name": "Anton",
@@ -5375,6 +5408,21 @@
    "seed": "20261213_001036-24",
    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
    "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Anton",
+   "palette": 0,
+   "entrance": 2,
+   "pattern": "outline",
+   "humor": "playful object personification",
+   "grade": "clean",
+   "frame": "full",
+   "caption_zone": "high-low",
+   "mascot": "compact",
+   "seed": "20261214_190014-14",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "warm baritone"
   }
  ],
  "films": [
