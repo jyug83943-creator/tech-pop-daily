@@ -1,8 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm3685995",
-  "cm46650206",
-  "cm61684324",
   "cm100922548",
   "cm113839708",
   "cm118482495",
@@ -599,7 +596,10 @@
   "cm68643370",
   "cm84194032",
   "cm86293451",
-  "wikiNone"
+  "wikiNone",
+  "cm10224030",
+  "cm65627363",
+  "cm95653485"
  ],
  "videos": [
   {
@@ -5136,6 +5136,106 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-16 14:38",
+   "topic": "Domain Name System",
+   "title": "DNS Explained: Names Become Numbers",
+   "origin": "fallback",
+   "file": "20261216_141406_domain-name-system.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "quality_score": null,
+   "creative_id": 18,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 4,
+    "entrance": 5,
+    "pattern": "shadow",
+    "humor": "a relatable everyday comparison",
+    "grade": "faded-print",
+    "frame": "inset",
+    "caption_zone": "low",
+    "mascot": "peek",
+    "seed": "20261216_141406-18",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "What would you change about dns explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #DomainNameSystem #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 120
+   },
+   "shorts_check": "PASS",
+   "seconds": 27.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "example first",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "c6cb0c1c9df445f183beff7a59453893",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2026-12-16 14:55",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20261216_143857_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 33,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Anton",
+    "palette": 1,
+    "entrance": 0,
+    "pattern": "box",
+    "humor": "dry understatement",
+    "grade": "cool-steel",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20261216_143857-33",
+    "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 104
+   },
+   "shorts_check": "PASS",
+   "seconds": 17.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "c6cb0c1c9df445f183beff7a59453893",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
   }
  ],
  "cinema": [
@@ -5165,8 +5265,6 @@
   }
  ],
  "recent_creatives": [
-  11,
-  12,
   24,
   7,
   22,
@@ -5188,7 +5286,9 @@
   19,
   22,
   24,
-  14
+  14,
+  18,
+  33
  ],
  "presenter": [
   {
@@ -5244,36 +5344,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Anton",
-   "palette": 5,
-   "entrance": 0,
-   "pattern": "box",
-   "humor": "a deadpan reaction",
-   "grade": "faded-print",
-   "frame": "full",
-   "caption_zone": "low",
-   "mascot": "full",
-   "seed": "20261130_133800-14",
-   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
-   "voice": "British storyteller"
-  },
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 4,
-   "entrance": 2,
-   "pattern": "shadow",
-   "humor": "a short setup with a callback",
-   "grade": "cool-steel",
-   "frame": "inset",
-   "caption_zone": "high-low",
-   "mascot": "compact",
-   "seed": "20261130_134557-21",
-   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
-   "voice": "deep cinematic"
-  },
   {
    "preset": "kinetic-tech",
    "font_name": "Anton",
@@ -5423,6 +5493,36 @@
    "seed": "20261214_190014-14",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
    "voice": "warm baritone"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 4,
+   "entrance": 5,
+   "pattern": "shadow",
+   "humor": "a relatable everyday comparison",
+   "grade": "faded-print",
+   "frame": "inset",
+   "caption_zone": "low",
+   "mascot": "peek",
+   "seed": "20261216_141406-18",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Anton",
+   "palette": 1,
+   "entrance": 0,
+   "pattern": "box",
+   "humor": "dry understatement",
+   "grade": "cool-steel",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20261216_143857-33",
+   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
