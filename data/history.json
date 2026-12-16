@@ -1,13 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm100922548",
-  "cm113839708",
-  "cm118482495",
-  "cm144680335",
-  "cm146190887",
-  "cm159743438",
-  "cm99950",
-  "cm104658932",
   "cm113243911",
   "cm136090032",
   "cm164899624",
@@ -599,7 +591,15 @@
   "wikiNone",
   "cm10224030",
   "cm65627363",
-  "cm95653485"
+  "cm95653485",
+  "cm128022622",
+  "cm145170350",
+  "cm27839380",
+  "cm29381874",
+  "cm32257999",
+  "cm32318661",
+  "cm75730933",
+  "cm79667252"
  ],
  "videos": [
   {
@@ -5236,6 +5236,54 @@
     "too many scenes repeat the same visual",
     "too many scenes repeat the same visual"
    ]
+  },
+  {
+   "date": "2026-12-16 23:06",
+   "topic": "ICQ",
+   "title": "Why ICQ gave users permanent numbers",
+   "origin": "gemini",
+   "file": "20261216_225552_icq.mp4",
+   "video_id": "1QXYRSqBE0I",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/ICQ",
+   "quality_score": 87,
+   "creative_id": 4,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins Black",
+    "palette": 2,
+    "entrance": 2,
+    "pattern": "shadow",
+    "humor": "expectation versus reality",
+    "grade": "faded-print",
+    "frame": "full",
+    "caption_zone": "high-low",
+    "mascot": "full",
+    "seed": "20261216_225552-4",
+    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "What was your very first instant messaging username or number?",
+   "discovery": {
+    "hashtags": "#shorts #ICQ #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 112
+   },
+   "shorts_check": "PASS",
+   "seconds": 24.0,
+   "category": "early internet, browsers, email and messaging history",
+   "format": "surprising tech origin",
+   "hook_type": "curiosity gap",
+   "title_style": "curiosity gap",
+   "viewer_outcome": "make money",
+   "upload_blocked": false,
+   "generation_run": "c17a72a147284ae88a6e22936da8b8e7",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5265,7 +5313,6 @@
   }
  ],
  "recent_creatives": [
-  24,
   7,
   22,
   33,
@@ -5288,7 +5335,8 @@
   24,
   14,
   18,
-  33
+  33,
+  4
  ],
  "presenter": [
   {
@@ -5359,21 +5407,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Anton",
-   "palette": 5,
-   "entrance": 5,
-   "pattern": "box",
-   "humor": "a deadpan reaction",
-   "grade": "noir",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "peek",
-   "seed": "20261206_114502-3",
-   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
-   "voice": "warm baritone"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Poppins ExtraBold",
@@ -5538,6 +5571,21 @@
    "seed": "20261216_143857-33",
    "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins Black",
+   "palette": 2,
+   "entrance": 2,
+   "pattern": "shadow",
+   "humor": "expectation versus reality",
+   "grade": "faded-print",
+   "frame": "full",
+   "caption_zone": "high-low",
+   "mascot": "full",
+   "seed": "20261216_225552-4",
+   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
+   "voice": "warm baritone"
   }
  ],
  "films": [
