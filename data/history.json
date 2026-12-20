@@ -1,13 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm113243911",
-  "cm136090032",
-  "cm164899624",
-  "cm177828236",
-  "cm26575836",
-  "cm36500633",
-  "cm116999035",
-  "cm133669396",
   "cm146668030",
   "cm190955611",
   "cm196361916",
@@ -599,7 +591,15 @@
   "cm32257999",
   "cm32318661",
   "cm75730933",
-  "cm79667252"
+  "cm79667252",
+  "cm130539127",
+  "cm130539688",
+  "cm130545029",
+  "cm4585309",
+  "cm58325980",
+  "cm59929870",
+  "cm76520291",
+  "cm89962189"
  ],
  "videos": [
   {
@@ -5284,6 +5284,54 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-20 09:34",
+   "topic": "Optical mouse",
+   "title": "Your 1980 Mouse Needed Custom Metal",
+   "origin": "gemini",
+   "file": "20261220_091553_optical-mouse.mp4",
+   "video_id": "_704k4OHmuo",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Optical_mouse",
+   "quality_score": 83,
+   "creative_id": 17,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 5,
+    "entrance": 4,
+    "pattern": "outline",
+    "humor": "a deadpan reaction",
+    "grade": "cool-steel",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20261220_091553-17",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Did you ever use a vintage mousepad that required a specific grid layout?",
+   "discovery": {
+    "hashtags": "#shorts #Opticalmouse #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 100
+   },
+   "shorts_check": "PASS",
+   "seconds": 23.7,
+   "category": "surprising origins of keyboards, mice, screens and everyday computer hardware",
+   "format": "then versus now",
+   "hook_type": "proof first",
+   "title_style": "main",
+   "viewer_outcome": "reduce effort",
+   "upload_blocked": false,
+   "generation_run": "8953b43573d34037b7b00abac07dbd38",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5313,7 +5361,6 @@
   }
  ],
  "recent_creatives": [
-  7,
   22,
   33,
   13,
@@ -5336,7 +5383,8 @@
   14,
   18,
   33,
-  4
+  4,
+  17
  ],
  "presenter": [
   {
@@ -5407,21 +5455,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 4,
-   "entrance": 2,
-   "pattern": "shadow",
-   "humor": "dry understatement",
-   "grade": "clean",
-   "frame": "full",
-   "caption_zone": "low",
-   "mascot": "compact",
-   "seed": "20261208_141704-16",
-   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
-   "voice": "British storyteller"
-  },
   {
    "preset": "cinematic-tech",
    "font_name": "Anton",
@@ -5586,6 +5619,21 @@
    "seed": "20261216_225552-4",
    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
    "voice": "warm baritone"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 5,
+   "entrance": 4,
+   "pattern": "outline",
+   "humor": "a deadpan reaction",
+   "grade": "cool-steel",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20261220_091553-17",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
