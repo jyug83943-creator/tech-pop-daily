@@ -1,18 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm146668030",
-  "cm190955611",
-  "cm196361916",
-  "cm23534547",
-  "cm30957927",
-  "cm50582938",
-  "cm130819492",
-  "cm154843683",
-  "cm17044376",
-  "cm17099135",
-  "cm188894167",
-  "cm2405182",
-  "cm9823175",
   "cm172973602",
   "cm17306",
   "cm184907066",
@@ -599,7 +586,20 @@
   "cm58325980",
   "cm59929870",
   "cm76520291",
-  "cm89962189"
+  "cm89962189",
+  "cm146642369",
+  "cm153491964",
+  "cm55317806",
+  "cm76077800",
+  "cm11278668",
+  "cm120610265",
+  "cm130389256",
+  "cm130389258",
+  "cm130805665",
+  "cm20599969",
+  "cm2289786",
+  "cm27940250",
+  "cm27941467"
  ],
  "videos": [
   {
@@ -5332,6 +5332,104 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-22 10:21",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20261222_100333_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 34,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Anton",
+    "palette": 3,
+    "entrance": 3,
+    "pattern": "box",
+    "humor": "a relatable everyday comparison",
+    "grade": "noir",
+    "frame": "inset",
+    "caption_zone": "low",
+    "mascot": "peek",
+    "seed": "20261222_100333-34",
+    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 112
+   },
+   "shorts_check": "PASS",
+   "seconds": 23.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "76fd582828654b2f8a59216844cd90a9",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2026-12-22 10:27",
+   "topic": "Hard disk drive",
+   "title": "Why 1973 IBM Hard Drives Landed",
+   "origin": "gemini",
+   "file": "20261222_102106_hard-disk-drive.mp4",
+   "video_id": "jxgeRkITGNI",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Hard_disk_drive",
+   "quality_score": 82,
+   "creative_id": 6,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 2,
+    "entrance": 5,
+    "pattern": "outline",
+    "humor": "a deadpan reaction",
+    "grade": "cool-steel",
+    "frame": "letterbox",
+    "caption_zone": "high-low",
+    "mascot": "compact",
+    "seed": "20261222_102106-6",
+    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Did you know hard drive heads landed like airplanes?",
+   "discovery": {
+    "hashtags": "#shorts #Harddiskdrive #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 92
+   },
+   "shorts_check": "PASS",
+   "seconds": 24.1,
+   "category": "surprising laptop and PC design history",
+   "format": "the twist",
+   "hook_type": "curiosity gap",
+   "title_style": "main",
+   "viewer_outcome": "save time",
+   "upload_blocked": false,
+   "generation_run": "76fd582828654b2f8a59216844cd90a9",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5361,8 +5459,6 @@
   }
  ],
  "recent_creatives": [
-  22,
-  33,
   13,
   25,
   2,
@@ -5384,7 +5480,9 @@
   18,
   33,
   4,
-  17
+  17,
+  34,
+  6
  ],
  "presenter": [
   {
@@ -5455,36 +5553,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Anton",
-   "palette": 0,
-   "entrance": 0,
-   "pattern": "box",
-   "humor": "playful object personification",
-   "grade": "cool-steel",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "full",
-   "seed": "20261208_143649-13",
-   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins Black",
-   "palette": 3,
-   "entrance": 3,
-   "pattern": "outline",
-   "humor": "dry understatement",
-   "grade": "punchy",
-   "frame": "inset",
-   "caption_zone": "high-low",
-   "mascot": "peek",
-   "seed": "20261210_180047-11",
-   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
-   "voice": "warm baritone"
-  },
   {
    "preset": "cinematic-tech",
    "font_name": "Anton",
@@ -5633,6 +5701,36 @@
    "mascot": "compact",
    "seed": "20261220_091553-17",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Anton",
+   "palette": 3,
+   "entrance": 3,
+   "pattern": "box",
+   "humor": "a relatable everyday comparison",
+   "grade": "noir",
+   "frame": "inset",
+   "caption_zone": "low",
+   "mascot": "peek",
+   "seed": "20261222_100333-34",
+   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 2,
+   "entrance": 5,
+   "pattern": "outline",
+   "humor": "a deadpan reaction",
+   "grade": "cool-steel",
+   "frame": "letterbox",
+   "caption_zone": "high-low",
+   "mascot": "compact",
+   "seed": "20261222_102106-6",
+   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
    "voice": "deep cinematic"
   }
  ],
