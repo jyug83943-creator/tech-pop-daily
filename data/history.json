@@ -5821,6 +5821,24 @@
      "id": "CKkrG6tNljU"
     }
    ]
+  },
+  {
+   "name": "barnaby-bake-off-glitch",
+   "title": "Barnaby's Big Bake Glitch",
+   "date": "2026-12-23",
+   "film_id": "_Js2p2qAoNU",
+   "teasers": [
+    {
+     "label": "hook",
+     "publish_at": "2026-12-24T09:30:00Z",
+     "id": "wfl_Fxi_SCo"
+    },
+    {
+     "label": "The Twist",
+     "publish_at": "2026-12-25T09:30:00Z",
+     "id": "6Bk9CisX0lk"
+    }
+   ]
   }
  ]
 }
