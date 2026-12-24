@@ -1,12 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm172973602",
-  "cm17306",
-  "cm184907066",
-  "cm186234749",
-  "cm199940410",
-  "cm2965793",
-  "cm5899500",
   "cm61014556",
   "cm112971299",
   "cm154120789",
@@ -599,7 +592,14 @@
   "cm20599969",
   "cm2289786",
   "cm27940250",
-  "cm27941467"
+  "cm27941467",
+  "cm113940836",
+  "cm114359340",
+  "cm124771394",
+  "cm27550132",
+  "cm30561436",
+  "cm83690511",
+  "wikiNone"
  ],
  "videos": [
   {
@@ -5430,6 +5430,54 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-24 10:30",
+   "topic": "EEPROM",
+   "title": "Your car key erases single bytes",
+   "origin": "gemini",
+   "file": "20261224_101002_eeprom.mp4",
+   "video_id": "_s-xkhbB95o",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/EEPROM",
+   "quality_score": 82,
+   "creative_id": 26,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Anton",
+    "palette": 1,
+    "entrance": 4,
+    "pattern": "box",
+    "humor": "playful object personification",
+    "grade": "warm-film",
+    "frame": "full",
+    "caption_zone": "low",
+    "mascot": "peek",
+    "seed": "20261224_101002-26",
+    "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Do you prefer physical car keys or keyless remote fobs?",
+   "discovery": {
+    "hashtags": "#shorts #EEPROM #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 108
+   },
+   "shorts_check": "PASS",
+   "seconds": 30.7,
+   "category": "origins of RAM, SSDs, GPUs and PC hardware",
+   "format": "myth versus reality",
+   "hook_type": "curiosity gap",
+   "title_style": "main",
+   "viewer_outcome": "reduce effort",
+   "upload_blocked": false,
+   "generation_run": "683e11405acb4af5b84cd6398c285b0c",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5459,7 +5507,6 @@
   }
  ],
  "recent_creatives": [
-  13,
   25,
   2,
   15,
@@ -5482,7 +5529,8 @@
   4,
   17,
   34,
-  6
+  6,
+  26
  ],
  "presenter": [
   {
@@ -5553,21 +5601,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Anton",
-   "palette": 5,
-   "entrance": 4,
-   "pattern": "shadow",
-   "humor": "expectation versus reality",
-   "grade": "faded-print",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261210_181956-8",
-   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Poppins Black",
@@ -5732,6 +5765,21 @@
    "seed": "20261222_102106-6",
    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Anton",
+   "palette": 1,
+   "entrance": 4,
+   "pattern": "box",
+   "humor": "playful object personification",
+   "grade": "warm-film",
+   "frame": "full",
+   "caption_zone": "low",
+   "mascot": "peek",
+   "seed": "20261224_101002-26",
+   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
+   "voice": "British storyteller"
   }
  ],
  "films": [
