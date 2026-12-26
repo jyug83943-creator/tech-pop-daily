@@ -1,3 +1,288 @@
 {
-  "active": null
+  "active": {
+    "series_id": "0600c3514bb8d072",
+    "topic": "Screensaver",
+    "gap_days": 2,
+    "parts": [
+      {
+        "script": {
+          "usable": true,
+          "label": "CRT SCREEN BURN 1/2",
+          "title": "Crt Screen Burn Origins Part 1",
+          "sentences": [
+            {
+              "text": "Why did early screens wait 30 seconds?",
+              "visual": "vintage calculator LED screen close up",
+              "emoji": "⏱️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "In 1976, the TI-30 calculator ran a moving point.",
+              "visual": "TI 30 LED display component detail",
+              "emoji": "📟",
+              "onscreen": "1976 TI-30 CALCULATOR",
+              "kind": "fact"
+            },
+            {
+              "text": "By 1983, PC monitors waited 3 minutes.",
+              "visual": "IBM PC monitor green screen text",
+              "emoji": "🖥️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Other hardware waited 15 minutes.",
+              "visual": "Zenith Data Systems computer terminal screen",
+              "emoji": "⏳",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Static images damaged hardware.",
+              "visual": "cathode ray tube monitor phosphor glass",
+              "emoji": "⚠️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Phosphor coatings on CRT monitors burned permanently into ghost images.",
+              "visual": "CRT display showing permanent ghost text",
+              "emoji": "👻",
+              "onscreen": "PHOSPHOR BURN-IN DAMAGE",
+              "kind": "fact"
+            },
+            {
+              "text": "Guess old screens hated static relationships!",
+              "visual": "animated screensaver graphics on vintage display",
+              "emoji": "💔",
+              "onscreen": "",
+              "kind": "humor"
+            },
+            {
+              "text": "Why hurt LCD screens? Part 2 drops in 2 days.",
+              "visual": "modern LCD screen panel backlight glare",
+              "emoji": "❓",
+              "onscreen": "",
+              "kind": "cta"
+            }
+          ],
+          "claims": [
+            {
+              "claim": "The 1976 TI-30 calculator ran a moving point after 30 seconds.",
+              "evidence": "the first model of the TI-30 calculator from 1976 featured a screensaver, which consisted of a decimal point running across the display after 30 seconds of inactivity."
+            },
+            {
+              "claim": "By 1983 a PC screensaver blanked the screen after 3 minutes.",
+              "evidence": "The screensaver, named scrnsave, was published in the December 1983 issue of the Softalk magazine. It simply blanked the screen after three minutes of inactivity."
+            },
+            {
+              "claim": "Other terminal hardware waited 15 minutes to blank the display.",
+              "evidence": "telling InfoWorld that it \"blanks out the display after 15 minutes of nonactivity, preventing burned-in character displays.\""
+            },
+            {
+              "claim": "Static images damaged older computer screens.",
+              "evidence": "Older machines designed without burn-in problems taken into consideration often display evidence of screen damage"
+            },
+            {
+              "claim": "Phosphor coatings on CRT screens burned permanently into ghost images.",
+              "evidence": "the properties of the exposed areas of the phosphor coating on the inside of the screen gradually and permanently change, eventually leading to a darkened shadow or \"ghost\" image on the screen, called screen burn-in."
+            },
+            {
+              "claim": "Old CRT monitors suffered screen burn-in ghost images.",
+              "evidence": "the properties of the exposed areas of the phosphor coating on the inside of the screen gradually and permanently change, eventually leading to a darkened shadow or \"ghost\" image on the screen, called screen burn-in."
+            }
+          ],
+          "description": "Why did early screens use 30 second timers? Discover how phosphor burn-in forced the invention of screensavers.",
+          "tags": [
+            "screensaver",
+            "screen saver",
+            "crt monitor",
+            "burn in",
+            "phosphor burn in",
+            "ti 30 calculator",
+            "ghost image",
+            "computer monitor",
+            "tech history"
+          ],
+          "product": "",
+          "discussion_question": "Have you ever seen screen burn-in on an old computer monitor?",
+          "hook_type": "shock / contradiction",
+          "viewer_outcome": "make money",
+          "title_style": "series",
+          "title_alternatives": [
+            {
+              "style": "main",
+              "title": "Your Old Monitor Burned Ghost Images"
+            },
+            {
+              "style": "high stakes",
+              "title": "Static Images Permanently Ruin Monitors"
+            }
+          ],
+          "quality_score": 97,
+          "topic": "Screensaver — Part 1",
+          "wiki_title": "Screensaver",
+          "source_url": "https://en.wikipedia.org/wiki/Screensaver",
+          "source_name": "Wikipedia",
+          "category": "hidden tech history multipart",
+          "format": "multipart mini documentary",
+          "origin": "gemini",
+          "people": false,
+          "finance": false,
+          "episode": {
+            "series_id": "0600c3514bb8d072",
+            "part": 1,
+            "total_parts": 2,
+            "gap_days": 2,
+            "next_topic": "Why running a screensaver on a traditional LCD screen can backfire"
+          }
+        },
+        "published_at": null,
+        "video_url": null
+      },
+      {
+        "script": {
+          "usable": true,
+          "label": "CRT SCREEN BURN 2/2",
+          "title": "Crt Screen Burn Origins Part 2",
+          "sentences": [
+            {
+              "text": "Screensavers were never meant for LCD screens.",
+              "visual": "LCD computer monitor display screen closeup",
+              "emoji": "🖥️",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "Those old CRT screens needed burn-in protection.",
+              "visual": "vintage CRT computer monitor screen glowing",
+              "emoji": "📺",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "But Wikipedia records LCD backlights stay lit.",
+              "visual": "fluorescent backlight LCD monitor assembly component",
+              "emoji": "💡",
+              "onscreen": "Backlight Stays Lit",
+              "kind": "fact"
+            },
+            {
+              "text": "So running a screensaver just ages the tube.",
+              "visual": "dim fluorescent lamp tube computer hardware",
+              "emoji": "⏳",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "A typical LCD screen loses fifty percent brightness.",
+              "visual": "dim desktop computer screen display comparison",
+              "emoji": "📉",
+              "onscreen": "Loses 50% Brightness",
+              "kind": "fact"
+            },
+            {
+              "text": "That screen saver becomes a screen destroyer!",
+              "visual": "computer desktop screen saver graphic animation",
+              "emoji": "🎭",
+              "onscreen": "",
+              "kind": "humor"
+            },
+            {
+              "text": "Turning off your LCD screen prevents damage.",
+              "visual": "hand pressing computer monitor power button",
+              "emoji": "🔌",
+              "onscreen": "",
+              "kind": "fact"
+            },
+            {
+              "text": "New hidden tech origin every day.",
+              "visual": "Tech Pop Daily channel end graphic",
+              "emoji": "🚀",
+              "onscreen": "",
+              "kind": "cta"
+            }
+          ],
+          "claims": [
+            {
+              "claim": "Running a screensaver on an LCD screen decreases display lifetime because the backlight stays lit.",
+              "evidence": "Using a screensaver with a flat panel or TFT LCD screen instead of powering down the screen can actually decrease the lifetime of the display, since the fluorescent backlight remains lit and ages faster than it would if the screen is turned off and on frequently."
+            },
+            {
+              "claim": "A typical LCD screen loses about 50% of its brightness over its product lifetime.",
+              "evidence": "A typical LCD screen loses about 50% of its brightness during a normal product lifetime."
+            },
+            {
+              "claim": "CRT screens needed protection from image burn-in.",
+              "evidence": "When an image is displayed on a CRT screen for a long period, the properties of the exposed areas of the phosphor coating on the inside of the screen gradually and permanently change, eventually leading to a darkened shadow or \"ghost\" image on the screen, called screen burn-in."
+            },
+            {
+              "claim": "Turning off the monitor is the best way to save the screen.",
+              "evidence": "the best way to save the screen and also save electricity consumed by screen would simply be to have the computer turn off the monitor."
+            }
+          ],
+          "description": "Running a screensaver on your LCD screen can age the backlight and dim the monitor faster. Turning off the display is the real way to protect your hardware.",
+          "tags": [
+            "lcd screen",
+            "screensaver",
+            "crt monitor",
+            "screen burn in",
+            "backlight",
+            "fluorescent tube",
+            "tech pop daily",
+            "computer monitor"
+          ],
+          "product": "LCD Monitor",
+          "discussion_question": "Do you still use a screensaver on your computer monitor?",
+          "hook_type": "curiosity gap",
+          "viewer_outcome": "make money",
+          "title_style": "series",
+          "title_alternatives": [
+            {
+              "style": "main",
+              "title": "Your LCD Screen Hates Screensavers"
+            },
+            {
+              "style": "high stakes",
+              "title": "Screensavers Can Dim Your LCD Screen"
+            }
+          ],
+          "hook_candidates": [
+            "Your LCD screen secretly hates screensavers.",
+            "Your screensaver is destroying your screen.",
+            "Screensavers were never meant for LCD screens.",
+            "LCD backlights stay lit during screensavers.",
+            "Stop using screensavers on modern displays.",
+            "Old CRT protection ruins modern LCD screens.",
+            "That screensaver ages your display right now.",
+            "LCD screens lose half their brightness slowly.",
+            "Why running a screensaver ages your display.",
+            "CRT burn-in protection causes modern screen damage.",
+            "Turning off your LCD prevents hidden damage."
+          ],
+          "hook_origin": "hook pass",
+          "quality_score": 87,
+          "topic": "Screensaver — Part 2",
+          "wiki_title": "Screensaver",
+          "source_url": "https://en.wikipedia.org/wiki/Screensaver",
+          "source_name": "Wikipedia",
+          "category": "hidden tech history multipart",
+          "format": "multipart mini documentary",
+          "origin": "gemini",
+          "people": false,
+          "finance": false,
+          "episode": {
+            "series_id": "0600c3514bb8d072",
+            "part": 2,
+            "total_parts": 2,
+            "gap_days": 2,
+            "next_topic": ""
+          }
+        },
+        "published_at": null,
+        "video_url": null
+      }
+    ]
+  }
 }
