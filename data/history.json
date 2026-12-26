@@ -1,13 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm168307808",
-  "cm17917467",
-  "cm20481550",
-  "cm48712474",
-  "cm51971710",
-  "cm59034446",
-  "cm90031391",
-  "cm115909780",
   "cm194283005",
   "cm196777512",
   "cm2738140",
@@ -599,7 +591,15 @@
   "cm113889389",
   "cm155342346",
   "cm36916050",
-  "cm74272314"
+  "cm74272314",
+  "ov100c6ef1-84f8-46d0-82a8-9b348a300410",
+  "ov11b08f3f-07d0-49e1-b554-b2509c24f519",
+  "ov3096e5a9-3634-403e-acc7-11c60bb25860",
+  "ovb5523fcb-d19b-4004-a299-2f8a09367c18",
+  "ovd413442c-080a-4732-92ba-36c683ba7981",
+  "ove83afbf9-345f-4dc3-8759-d62b3e62ba11",
+  "ovf88f3568-062b-4fab-a9ae-b4ec8efbafc9",
+  "ovf9d7ef7e-eeba-49f4-9a0d-821b6b1a1372"
  ],
  "videos": [
   {
@@ -5637,6 +5637,61 @@
     "too many scenes repeat the same visual",
     "too many scenes repeat the same visual"
    ]
+  },
+  {
+   "date": "2026-12-26 14:58",
+   "topic": "Screensaver — Part 1",
+   "title": "Crt Screen Burn Origins Part 1",
+   "origin": "gemini",
+   "file": "20261226_145128_screensaver-part-1.mp4",
+   "video_id": "aJ4Kzw67evo",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Screensaver",
+   "quality_score": 97,
+   "creative_id": 28,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 1,
+    "entrance": 4,
+    "pattern": "box",
+    "humor": "dry understatement",
+    "grade": "warm-film",
+    "frame": "inset",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20261226_145128-28",
+    "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Have you ever seen screen burn-in on an old computer monitor?",
+   "discovery": {
+    "hashtags": "#shorts #ScreensaverPart1 #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "curious-chill",
+    "music_bpm": 78
+   },
+   "shorts_check": "PASS",
+   "seconds": 25.3,
+   "category": "hidden tech history multipart",
+   "format": "multipart mini documentary",
+   "hook_type": "shock / contradiction",
+   "title_style": "series",
+   "viewer_outcome": "make money",
+   "upload_blocked": false,
+   "generation_run": "42b4519d46e24b4086507a47983eb028",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "episode": {
+    "series_id": "0600c3514bb8d072",
+    "part": 1,
+    "total_parts": 2,
+    "gap_days": 2,
+    "next_topic": "Why running a screensaver on a traditional LCD screen can backfire"
+   },
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5666,7 +5721,6 @@
   }
  ],
  "recent_creatives": [
-  12,
   17,
   14,
   21,
@@ -5689,7 +5743,8 @@
   26,
   7,
   14,
-  18
+  18,
+  28
  ],
  "presenter": [
   {
@@ -5760,21 +5815,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Poppins Black",
-   "palette": 1,
-   "entrance": 1,
-   "pattern": "box",
-   "humor": "a deadpan reaction",
-   "grade": "punchy",
-   "frame": "inset",
-   "caption_zone": "low",
-   "mascot": "full",
-   "seed": "20261213_001036-24",
-   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Anton",
@@ -5939,6 +5979,21 @@
    "seed": "20261226_101254-18",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
    "voice": "British storyteller"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 1,
+   "entrance": 4,
+   "pattern": "box",
+   "humor": "dry understatement",
+   "grade": "warm-film",
+   "frame": "inset",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20261226_145128-28",
+   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
