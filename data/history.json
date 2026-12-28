@@ -1,14 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm194283005",
-  "cm196777512",
-  "cm2738140",
-  "cm38934153",
-  "cm5990354",
-  "cm128265589",
-  "cm174683909",
-  "cm181035153",
-  "cm19113725",
   "cm48922093",
   "cm73154590",
   "cm756581",
@@ -599,7 +590,16 @@
   "ovd413442c-080a-4732-92ba-36c683ba7981",
   "ove83afbf9-345f-4dc3-8759-d62b3e62ba11",
   "ovf88f3568-062b-4fab-a9ae-b4ec8efbafc9",
-  "ovf9d7ef7e-eeba-49f4-9a0d-821b6b1a1372"
+  "ovf9d7ef7e-eeba-49f4-9a0d-821b6b1a1372",
+  "cm16041053",
+  "cm17413686",
+  "cm190662088",
+  "cm36107412",
+  "cm81154884",
+  "cm81154885",
+  "cm8511203",
+  "ovd05c4fd9-212d-4eee-ba40-9233a4ab8cb0",
+  "ove74fb334-a92d-4cfd-a97c-2f5f50e4f960"
  ],
  "videos": [
   {
@@ -5692,6 +5692,54 @@
     "next_topic": "Why running a screensaver on a traditional LCD screen can backfire"
    },
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-28 11:25",
+   "topic": "Punched card",
+   "title": "Your screen width is not modern",
+   "origin": "gemini",
+   "file": "20261228_111410_punched-card.mp4",
+   "video_id": "vdCcbrO40ks",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Punched_card",
+   "quality_score": 90,
+   "creative_id": 22,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Anton",
+    "palette": 5,
+    "entrance": 2,
+    "pattern": "shadow",
+    "humor": "expectation versus reality",
+    "grade": "faded-print",
+    "frame": "letterbox",
+    "caption_zone": "high-low",
+    "mascot": "full",
+    "seed": "20261228_111410-22",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "Does your code editor still enforce an 80-character line limit?",
+   "discovery": {
+    "hashtags": "#shorts #Punchedcard #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 112
+   },
+   "shorts_check": "PASS",
+   "seconds": 29.1,
+   "category": "old technology still powering modern computers and data centres",
+   "format": "the twist",
+   "hook_type": "shock / contradiction",
+   "title_style": "main",
+   "viewer_outcome": "save money",
+   "upload_blocked": false,
+   "generation_run": "fe230407f8ac41a9ae6e2b299f2b81e9",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5721,7 +5769,6 @@
   }
  ],
  "recent_creatives": [
-  17,
   14,
   21,
   3,
@@ -5744,7 +5791,8 @@
   7,
   14,
   18,
-  28
+  28,
+  22
  ],
  "presenter": [
   {
@@ -5815,21 +5863,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Anton",
-   "palette": 0,
-   "entrance": 2,
-   "pattern": "outline",
-   "humor": "playful object personification",
-   "grade": "clean",
-   "frame": "full",
-   "caption_zone": "high-low",
-   "mascot": "compact",
-   "seed": "20261214_190014-14",
-   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
-   "voice": "warm baritone"
-  },
   {
    "preset": "cinematic-tech",
    "font_name": "Poppins SemiBold",
@@ -5994,6 +6027,21 @@
    "seed": "20261226_145128-28",
    "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Anton",
+   "palette": 5,
+   "entrance": 2,
+   "pattern": "shadow",
+   "humor": "expectation versus reality",
+   "grade": "faded-print",
+   "frame": "letterbox",
+   "caption_zone": "high-low",
+   "mascot": "full",
+   "seed": "20261228_111410-22",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "warm baritone"
   }
  ],
  "films": [
