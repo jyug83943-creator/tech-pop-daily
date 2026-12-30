@@ -1,13 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm48922093",
-  "cm73154590",
-  "cm756581",
-  "cm135575514",
-  "cm153588905",
-  "cm158184113",
-  "cm169578648",
-  "cm179195529",
   "cm199577904",
   "cm240839",
   "cm733208",
@@ -599,7 +591,15 @@
   "cm81154885",
   "cm8511203",
   "ovd05c4fd9-212d-4eee-ba40-9233a4ab8cb0",
-  "ove74fb334-a92d-4cfd-a97c-2f5f50e4f960"
+  "ove74fb334-a92d-4cfd-a97c-2f5f50e4f960",
+  "cm145007186",
+  "cm190823491",
+  "cm194328849",
+  "ov3500cc37-ba20-4bdb-a894-0e349d49b074",
+  "ov49eb74a7-11d8-46d0-84e0-ebdb9269d3df",
+  "ov7e7e63c3-181b-4f7f-a4a2-5286f61d8292",
+  "ova325c29e-0327-453a-9f59-a9f83118749a",
+  "ovd0528c75-8059-4b63-938d-63d8e0d3d5ea"
  ],
  "videos": [
   {
@@ -5740,6 +5740,62 @@
    "visual_check": "PASS",
    "block_reasons": [],
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2026-12-30 10:39",
+   "topic": "Screensaver — Part 2",
+   "title": "Crt Screen Burn Origins Part 2",
+   "origin": "gemini",
+   "file": "20261230_103609_screensaver-part-2.mp4",
+   "video_id": "6gVv-MikmZ0",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Screensaver",
+   "quality_score": 87,
+   "creative_id": 9,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 2,
+    "entrance": 4,
+    "pattern": "outline",
+    "humor": "playful object personification",
+    "grade": "clean",
+    "frame": "inset",
+    "caption_zone": "low",
+    "mascot": "compact",
+    "seed": "20261230_103609-9",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Do you still use a screensaver on your computer monitor?",
+   "discovery": {
+    "hashtags": "#shorts #ScreensaverPart2 #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 96
+   },
+   "shorts_check": "PASS",
+   "seconds": 22.6,
+   "category": "hidden tech history multipart",
+   "format": "multipart mini documentary",
+   "hook_type": "curiosity gap",
+   "title_style": "series",
+   "viewer_outcome": "make money",
+   "upload_blocked": false,
+   "generation_run": "cf94ed1341ff45118fe96504141fb732",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "episode": {
+    "series_id": "0600c3514bb8d072",
+    "part": 2,
+    "total_parts": 2,
+    "gap_days": 2,
+    "next_topic": "",
+    "previous_url": "https://youtube.com/shorts/aJ4Kzw67evo"
+   },
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -5769,7 +5825,6 @@
   }
  ],
  "recent_creatives": [
-  14,
   21,
   3,
   16,
@@ -5792,7 +5847,8 @@
   14,
   18,
   28,
-  22
+  22,
+  9
  ],
  "presenter": [
   {
@@ -5863,21 +5919,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Poppins SemiBold",
-   "palette": 4,
-   "entrance": 5,
-   "pattern": "shadow",
-   "humor": "a relatable everyday comparison",
-   "grade": "faded-print",
-   "frame": "inset",
-   "caption_zone": "low",
-   "mascot": "peek",
-   "seed": "20261216_141406-18",
-   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Anton",
@@ -6042,6 +6083,21 @@
    "seed": "20261228_111410-22",
    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
    "voice": "warm baritone"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 2,
+   "entrance": 4,
+   "pattern": "outline",
+   "humor": "playful object personification",
+   "grade": "clean",
+   "frame": "inset",
+   "caption_zone": "low",
+   "mascot": "compact",
+   "seed": "20261230_103609-9",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
