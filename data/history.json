@@ -6205,6 +6205,24 @@
      "id": "6Bk9CisX0lk"
     }
    ]
+  },
+  {
+   "name": "shadow-paw-real-talk",
+   "title": "Shadow Paw Real Talk",
+   "date": "2026-12-30",
+   "film_id": "dGMQ7pkvU_c",
+   "teasers": [
+    {
+     "label": "hook",
+     "publish_at": "2026-12-31T09:30:00Z",
+     "id": "xcIrE1ezsy8"
+    },
+    {
+     "label": "The Twist",
+     "publish_at": "2027-01-01T09:30:00Z",
+     "id": "PwZfFCpmDsI"
+    }
+   ]
   }
  ]
 }

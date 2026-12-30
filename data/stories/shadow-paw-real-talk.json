@@ -1,0 +1,678 @@
+{
+  "name": "shadow-paw-real-talk",
+  "title": "Shadow Paw Real Talk",
+  "logline": "A gamer rabbit meets his legendary online partner offline.",
+  "moral": "Real friends are better than perfect online profiles.",
+  "theme": "Honesty in online friendships",
+  "cast": {
+    "barnaby": {
+      "name": "Barnaby",
+      "species": "rabbit",
+      "color": "#7b68ee",
+      "voice": "am_puck",
+      "outfit": {
+        "fur": "white",
+        "tunic": "purple"
+      },
+      "pitch": 1.2,
+      "speed": 1.1
+    },
+    "pip": {
+      "name": "Pip",
+      "species": "mouse",
+      "color": "#4682b4",
+      "voice": "bm_daniel",
+      "outfit": {
+        "fur": "gray",
+        "glasses": true,
+        "scarf": "yellow"
+      },
+      "pitch": 1.5,
+      "speed": 1.0
+    },
+    "flip": {
+      "name": "Flip",
+      "species": "frog",
+      "color": "#2e8b57",
+      "voice": "am_adam",
+      "outfit": {
+        "skin": "green",
+        "tunic": "red"
+      },
+      "pitch": -0.5,
+      "speed": 0.95
+    }
+  },
+  "narrator": {
+    "pitch": 0.0,
+    "speed": 1.0,
+    "voice": "bm_fable"
+  },
+  "scenes": [
+    {
+      "label": "THE HOOK",
+      "bg": "workshop",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Barnaby twitching his ear meant another legendary online gaming victory was right around the corner.",
+          "emotion": "happy"
+        },
+        {
+          "who": "barnaby",
+          "text": "Look at these high scores Pip! The screen never lies, and my partner ShadowPaw99 is an absolute gaming titan!",
+          "emotion": "excited",
+          "pose": "up",
+          "react": {
+            "pip": "worried"
+          }
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, this ends in bandages. You have never even met this pixelated phantom in person.",
+          "emotion": "thinking",
+          "pose": "temple"
+        },
+        {
+          "who": "barnaby",
+          "text": "ShadowPaw99 told me he is six-foot-four, wrestles cyber-bears, and drinks overclocked coolant for breakfast!",
+          "emotion": "proud",
+          "pose": "thumb"
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, anyone who eats lightning has severe digestive regret.",
+          "emotion": "neutral",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "He has flawless stats, perfect reflexes, and zero flaws!",
+          "emotion": "excited"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby brushed off the math, completely unaware that virtual glory was about to get a very real reality check.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "x": "left",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "ONCE UPON A TIME",
+      "bg": "town",
+      "time": "day",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Today was the big day when the Forest Gaming Cup required both teammates to check in physically.",
+          "emotion": "happy"
+        },
+        {
+          "who": "barnaby",
+          "text": "We just stand right here by the banner, and my six-foot shadow ninja will arrive in style!",
+          "emotion": "excited",
+          "pose": "wave"
+        },
+        {
+          "who": "pip",
+          "text": "I am calculating a ninety-eight percent chance that your internet friend is actually three raccoons in a coat.",
+          "emotion": "worried",
+          "pose": "cross"
+        },
+        {
+          "who": "barnaby",
+          "text": "Nonsense! He promised he brings one hundred percent authentic ninja energy to every battle!",
+          "emotion": "proud"
+        },
+        {
+          "who": "pip",
+          "text": "I brought industrial sticky fly-paper to anchor your expectations to reality.",
+          "emotion": "thinking",
+          "shot": "mid"
+        },
+        {
+          "who": "barnaby",
+          "text": "We do not need fly-paper, Pip! We have pure digital greatness!",
+          "emotion": "happy",
+          "pose": "hip"
+        },
+        {
+          "who": "narrator",
+          "text": "Pip unrolled the tape anyway, counting down seconds until disaster struck.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "banner",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "iris"
+    },
+    {
+      "label": "THE PLAN",
+      "bg": "town",
+      "time": "sunset",
+      "weather": "leaves",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "farright",
+          "enter": "later"
+        }
+      ],
+      "beats": [
+        {
+          "who": "barnaby",
+          "text": "There is literally zero chance a high-ranking grandmaster would lie on the internet!",
+          "emotion": "proud",
+          "pose": "point"
+        },
+        {
+          "who": "flip",
+          "text": "Stand aside mortals! I bring one hundred percent authentic ninja energy!",
+          "emotion": "excited",
+          "move": {
+            "flip": "right"
+          },
+          "pose": "lift",
+          "shot": "wide"
+        },
+        {
+          "who": "narrator",
+          "text": "The grand warrior was actually a tiny frog wearing oversized cardboard shoulder pads.",
+          "emotion": "laugh"
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, those cardboard pads fall below basic architectural safety standards.",
+          "emotion": "worried",
+          "pose": "temple"
+        },
+        {
+          "who": "flip",
+          "text": "My cyber-armor is currently rendered in low-polygon budget mode due to solar flares!",
+          "emotion": "surprised",
+          "emote": "!",
+          "pose": "hip"
+        },
+        {
+          "who": "barnaby",
+          "text": "Wait, you are ShadowPaw99? Where is the bear-wrestling cyber giant?",
+          "emotion": "surprised",
+          "emote": "?"
+        },
+        {
+          "who": "narrator",
+          "text": "The cyber giant was currently struggling to keep his cardboard cape off the dusty ground.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "signpost",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "wipe"
+    },
+    {
+      "label": "FIRST TROUBLE",
+      "bg": "library",
+      "time": "night",
+      "weather": "none",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "flip",
+          "text": "Avatars are just artistic interpretations! Watch me smash this arcade controller with pure instinct!",
+          "emotion": "excited",
+          "pose": "up"
+        },
+        {
+          "who": "narrator",
+          "text": "Flip button-mashed with incredible enthusiasm and absolutely zero actual strategy.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "But your online bio said you could shadow-step through entire game levels without taking damage!",
+          "emotion": "worried",
+          "pose": "cross"
+        },
+        {
+          "who": "flip",
+          "text": "Filters and dramatic bios make the digital world much more exciting, my fuzzy friend!",
+          "emotion": "happy",
+          "pose": "wave"
+        },
+        {
+          "who": "pip",
+          "text": "There is a ninety-nine percent chance this plan fails!",
+          "emotion": "scared",
+          "shot": "close"
+        },
+        {
+          "who": "barnaby",
+          "text": "So you are saying there is a one percent chance we look awesome?",
+          "emotion": "excited",
+          "pose": "thumb"
+        },
+        {
+          "who": "narrator",
+          "text": "The math suggested otherwise, but the tournament clock was already ticking down.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": "center",
+          "layer": "back"
+        },
+        {
+          "kind": "table",
+          "x": "right",
+          "layer": "front"
+        }
+      ],
+      "transition": "slide"
+    },
+    {
+      "label": "IT GETS WORSE",
+      "bg": "forest",
+      "time": "storm",
+      "weather": "rain",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "The main stage was slippery, chaotic, and completely overwhelming for team Shadow-Rabbit.",
+          "emotion": "worried"
+        },
+        {
+          "who": "flip",
+          "text": "Leave it to me! I shall execute the ultimate hyper-jump button combo right now!",
+          "emotion": "excited",
+          "pose": "lift"
+        },
+        {
+          "who": "narrator",
+          "text": "Flip leaped wildly, missed the joystick entirely, and tangled himself in the stage wiring.",
+          "emotion": "neutral",
+          "shot": "wide"
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, this ends in bandages! Look out for that tilting trophy rig!",
+          "emotion": "scared",
+          "emote": "!",
+          "pose": "shield"
+        },
+        {
+          "who": "barnaby",
+          "text": "The screen never lies, but my grandmaster partner is currently tied to a power strip by his own cape!",
+          "emotion": "sad",
+          "emote": "sweat"
+        },
+        {
+          "who": "flip",
+          "text": "My cape is stuck on the main power breaker!",
+          "emotion": "scared",
+          "pose": "hang"
+        },
+        {
+          "who": "narrator",
+          "text": "The heavy metal tournament trophy rocked precariously above the main gaming server.",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "x": "center",
+          "layer": "front"
+        }
+      ],
+      "transition": "curtain"
+    },
+    {
+      "label": "THE TWIST",
+      "bg": "forest",
+      "time": "storm",
+      "weather": "lightning",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "As the heavy metal trophy tipped over, Pip unrolled his sticky fly-paper across the main stage frame.",
+          "emotion": "happy"
+        },
+        {
+          "who": "pip",
+          "text": "Safety protocol engaged! Fly-paper trap activated at maximum adhesive power!",
+          "emotion": "proud",
+          "pose": "up",
+          "shot": "mid"
+        },
+        {
+          "who": "narrator",
+          "text": "The falling trophy snapped onto the sticky paper, saving the main gaming console from total destruction.",
+          "emotion": "laugh"
+        },
+        {
+          "who": "flip",
+          "text": "I am sorry Barnaby. I lied because I thought nobody would team up with a button-mashing frog.",
+          "emotion": "sad",
+          "emote": "sad",
+          "pose": "cheek"
+        },
+        {
+          "who": "narrator",
+          "text": "Barnaby stood completely firm, unflinching in the face of truth.",
+          "emotion": "neutral"
+        },
+        {
+          "who": "barnaby",
+          "text": "I am NOT flinching, my ears are just shielding my eyes from your tragic stats!",
+          "emotion": "angry",
+          "shot": "close"
+        },
+        {
+          "who": "narrator",
+          "text": "He was currently hiding inside his own ears.",
+          "emotion": "laugh"
+        }
+      ],
+      "props": [
+        {
+          "kind": "trophy",
+          "x": "center",
+          "layer": "front"
+        }
+      ],
+      "transition": "diamond"
+    },
+    {
+      "label": "THE CHANGE AND THE FIX",
+      "bg": "meadow",
+      "time": "dawn",
+      "weather": "sparkles",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "barnaby",
+          "text": "You know what? You did not have to pretend to be a six-foot cyber ninja for me to play games with you.",
+          "emotion": "relieved",
+          "pose": "reach"
+        },
+        {
+          "who": "flip",
+          "text": "Really? Even though I button-mash and wear fake cardboard armor?",
+          "emotion": "surprised",
+          "emote": "?"
+        },
+        {
+          "who": "barnaby",
+          "text": "Honest friends beat cool avatars every single day. Now let us play our own way!",
+          "emotion": "happy",
+          "pose": "thumb"
+        },
+        {
+          "who": "pip",
+          "text": "If we combine Flip's chaotic button-hopping with Barnaby's thumb speed, win probability rises by sixty percent!",
+          "emotion": "happy",
+          "pose": "temple"
+        },
+        {
+          "who": "flip",
+          "text": "One hundred percent authentic real energy time!",
+          "emotion": "excited",
+          "pose": "up"
+        },
+        {
+          "who": "narrator",
+          "text": "With real honesty on their side, the trio stepped up to the final console.",
+          "emotion": "happy"
+        },
+        {
+          "who": "barnaby",
+          "text": "Let us show them what real teamwork looks like!",
+          "emotion": "excited"
+        }
+      ],
+      "props": [
+        {
+          "kind": "computer",
+          "x": "center",
+          "layer": "back"
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "label": "HAPPILY EVER AFTER",
+      "bg": "meadow",
+      "time": "day",
+      "weather": "petals",
+      "stage": [
+        {
+          "id": "barnaby",
+          "slot": "left"
+        },
+        {
+          "id": "pip",
+          "slot": "farleft"
+        },
+        {
+          "id": "flip",
+          "slot": "right"
+        }
+      ],
+      "beats": [
+        {
+          "who": "narrator",
+          "text": "Working together as themselves, the trio scored the funniest comeback in gaming history.",
+          "emotion": "happy"
+        },
+        {
+          "who": "flip",
+          "text": "We actually won third place and an oversized sticky fly-paper badge!",
+          "emotion": "excited",
+          "pose": "wave"
+        },
+        {
+          "who": "barnaby",
+          "text": "The screen might lie, but a real button-mashing friend never glitches out when it counts!",
+          "emotion": "happy",
+          "pose": "hip",
+          "shot": "mid"
+        },
+        {
+          "who": "pip",
+          "text": "Statistically speaking, this ended with zero bandages and maximum ice cream.",
+          "emotion": "proud",
+          "pose": "thumb"
+        },
+        {
+          "who": "narrator",
+          "text": "And so Barnaby learned that real connections are not found in stats, but in showing up as yourself.",
+          "emotion": "happy",
+          "shot": "close"
+        }
+      ],
+      "props": [],
+      "transition": "iris"
+    }
+  ],
+  "review": {
+    "scores": {
+      "hook": 7,
+      "characters": 8,
+      "humor": 7,
+      "narrator": 8,
+      "stakes": 7,
+      "payoff": 8
+    },
+    "notes": [
+      "Scene 1 (THE HOOK), Beat 4: Replace Barnaby's line with 'ShadowPaw99 told me he is six-foot-four, wrestles cyber-bears, and drinks overclocked coolant for breakfast!' to heighten the absurd gaming hyperbole.",
+      "Scene 2 (ONCE UPON A TIME), Beat 5: Replace Pip's line with 'I brought industrial sticky fly-paper to anchor your expectations to reality.' to make the item setup sound more deliberate.",
+      "Scene 3 (THE PLAN), Beat 5: Replace Flip's line with 'My cyber-armor is currently rendered in low-polygon budget mode due to solar flares!' to lean harder into ridiculous video game jargon.",
+      "Scene 5 (IT GETS WORSE), Beat 5: Replace Barnaby's line with 'The screen never lies, but my grandmaster partner is currently tied to a power strip by his own cape!' for tighter physical comedic timing.",
+      "Scene 6 (THE TWIST), Beat 5: Replace Barnaby's line with 'I am NOT flinching, my ears are just shielding my eyes from your tragic stats!' to better tie his catchphrase to the visual gag.",
+      "Scene 8 (HAPPILY EVER AFTER), Beat 3: Replace Barnaby's line with 'The screen might lie, but a real button-mashing friend never glitches out when it counts!' to give his realization a punchier twist."
+    ]
+  },
+  "bible": {
+    "premise": "When Barnaby the hyperactive rabbit enters a duo gaming tournament with his legendary online partner 'ShadowPaw99', he discovers his mystery team-mate in the real world is not a towering cyber-ninja warrior, but a timid frog who button-mashes.",
+    "characters": [
+      {
+        "name": "Barnaby",
+        "species": "rabbit",
+        "want": "To win the Forest Gaming Cup alongside his legendary online partner, ShadowPaw99.",
+        "flaw": "Gullible and obsessively trusting of shiny online profiles without checking reality.",
+        "quirk": "Left ear twitches in Morse code whenever he views a digital screen.",
+        "catchphrase": "The screen never lies!",
+        "voice_style": "Rapid-fire gaming jargon delivered in breathless bursts.",
+        "arc": "Learns to value real-world honesty and friendship over polished internet personas."
+      },
+      {
+        "name": "Pip",
+        "species": "mouse",
+        "want": "To keep Barnaby safe from ridiculous decisions and online scams.",
+        "flaw": "Paranoid and overly obsessive with safety statistics and worst-case scenarios.",
+        "quirk": "Adjusts tiny brass goggles and counts down seconds before taking any physical step.",
+        "catchphrase": "Statistically speaking, this ends in bandages.",
+        "voice_style": "Precise, clinical, and blunt, full of numerical probabilities.",
+        "arc": "Learns to give people a chance even when the odds look terrible."
+      },
+      {
+        "name": "Flip",
+        "species": "frog",
+        "want": "To be accepted as a cool gamer despite his slow reflexes and small stature.",
+        "flaw": "Insecure, hiding behind dramatic avatars, fake bios, and exaggerations.",
+        "quirk": "Throat pouch inflates with a loud squeak whenever he tells a lie.",
+        "catchphrase": "100% authentic ninja energy!",
+        "voice_style": "Grand, overly wordy, and theatrical with occasional accidental croaks."
+      }
+    ],
+    "narrator_persona": "Dry, warm, and cheeky storyteller who loves pointing out the characters' questionable choices.",
+    "running_gag": "Pip's oversized mechanical danger-detector continuously calculates absurdity levels and explodes into confetti instead of alarming.",
+    "setups_and_payoffs": [
+      "Setup: Early on, Pip carries an extra-sticky fly-paper reel for 'pest-proofing the console.' Payoff: During the tournament climax, the sticky paper traps the rogue tournament trophy when it falls off the unstable stage.",
+      "Setup: Barnaby insists that ShadowPaw99's online avatar has a six-pack and shadow-stepping abilities. Payoff: Flip arrives wearing oversized cardboard shoulder pads that collapse immediately upon stepping on a stage cable."
+    ],
+    "jokes": [
+      "Barnaby: 'ShadowPaw99 told me he's six-foot-four, wrestles bears, and eats lightning for breakfast!' Pip: 'Statistically speaking, anyone who eats lightning has severe digestive regret.'",
+      "Narrator: 'Barnaby stood completely firm, unflinching in the face of truth.' Barnaby: 'I am NOT flinching!' Narrator: 'He was currently hiding inside his own ears.'",
+      "Barnaby: 'There is literally zero chance a high-ranking grandmaster would lie on the internet!' *A tiny frog wearing cardboard shoulder pads trips through the door and croaks loudly.*",
+      "Pip: 'There's a ninety-nine percent chance this plan fails!' Barnaby: 'So you're saying there's a one percent chance we look awesome?'"
+    ],
+    "beat_outline": [
+      "Scene 1: Hook - Barnaby flexes his thumb agility while boasting to Pip about his invincible internet teammate, ShadowPaw99. The narrator dryly questions Barnaby's blind faith in a pixelated avatar.",
+      "Scene 2: Inciting Incident - The Forest Gaming Cup registration requires real-world partner check-in. Barnaby sets up a grand meet-up spot at the arcade entrance.",
+      "Scene 3: Escalation 1 - Instead of a shadowy panther cyber-warrior, Flip the frog stumbles in, tripping over cardboard shoulder pads and squeaking nervously.",
+      "Scene 4: Escalation 2 - Barnaby refuses to believe Flip is ShadowPaw99 until Flip demonstrates his signature button-mash combo, revealing his online photos were totally fake filters.",
+      "Scene 5: Low Point - Desperate to maintain his cool profile, Flip tries to play the tournament alone and accidentally freezes the console stage, leaving Barnaby humiliated and team-less in front of the crowd.",
+      "Scene 6: Choice & Change - Flip sincerely apologizes for pretending to be someone else out of fear of rejection. Barnaby realizes he loved playing games with his friend, regardless of avatars, and forgives him.",
+      "Scene 7: Climax & Resolution - Barnaby, Flip, and Pip team up locally. Using Flip's unpredictable button-hopping and Pip's fly-paper setup to catch a falling rig, they pull off an messy, hilarious victory.",
+      "Scene 8: Moral Beat - Sitting on the curb eating real ice cream, Barnaby admits real friends are better than perfect profiles. Narrator drops the final cheeky line: 'And so Barnaby learned that real connections aren't found in stats, but in showing up as yourself... ear-twitch and all.'"
+    ]
+  },
+  "length": "long",
+  "idea": "strangers online are not always who they say"
+}
