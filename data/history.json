@@ -1,14 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm4400612",
-  "cm5748478",
-  "cm104578668",
-  "cm121913282",
-  "cm157746490",
-  "cm24990771",
-  "cm49810046",
-  "cm53628720",
-  "cm62646423",
   "cm74147026",
   "cm198343032",
   "cm32105923",
@@ -599,6 +590,15 @@
   "cm51248420",
   "wiki17608351",
   "wiki17825480",
+  "wikiNone",
+  "cm10224030",
+  "cm29178859",
+  "cm29178865",
+  "cm65627363",
+  "cm133571018",
+  "cm36916050",
+  "cm75617889",
+  "cm89575747",
   "wikiNone"
  ],
  "videos": [
@@ -5948,6 +5948,161 @@
     "too many scenes repeat the same visual",
     "too many scenes repeat the same visual"
    ]
+  },
+  {
+   "date": "2027-01-01 16:44",
+   "topic": "Domain Name System",
+   "title": "DNS Explained: Names Become Numbers",
+   "origin": "fallback",
+   "file": "20270101_163402_domain-name-system.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "quality_score": null,
+   "creative_id": 26,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins SemiBold",
+    "palette": 0,
+    "entrance": 4,
+    "pattern": "outline",
+    "humor": "a short setup with a callback",
+    "grade": "warm-film",
+    "frame": "full",
+    "caption_zone": "mid",
+    "mascot": "full",
+    "seed": "20270101_163402-26",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "What would you change about dns explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #DomainNameSystem #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 120
+   },
+   "shorts_check": "PASS",
+   "seconds": 22.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "example first",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "e05b8c6ca8a9453097e34c978cfb4a51",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2027-01-01 16:50",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20270101_164434_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 10,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins Black",
+    "palette": 5,
+    "entrance": 3,
+    "pattern": "box",
+    "humor": "a relatable everyday comparison",
+    "grade": "cool-steel",
+    "frame": "inset",
+    "caption_zone": "low",
+    "mascot": "compact",
+    "seed": "20270101_164434-10",
+    "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
+    "voice": "warm baritone"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 112
+   },
+   "shorts_check": "PASS",
+   "seconds": 20.0,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "e05b8c6ca8a9453097e34c978cfb4a51",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual",
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual",
+    "required production feature missing: fullscreen_visuals",
+    "required production feature missing: transition_plan",
+    "required production feature missing: visual_effects"
+   ]
+  },
+  {
+   "date": "2027-01-01 16:56",
+   "topic": "NCSA Mosaic",
+   "title": "Your Web Browser Used Separate Windows",
+   "origin": "gemini",
+   "file": "20270101_165014_ncsa-mosaic.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/NCSA_Mosaic",
+   "quality_score": 82,
+   "creative_id": 27,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 2,
+    "entrance": 0,
+    "pattern": "shadow",
+    "humor": "playful object personification",
+    "grade": "faded-print",
+    "frame": "full",
+    "caption_zone": "high-low",
+    "mascot": "full",
+    "seed": "20270101_165014-27",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Would you still use a text-only web browser today?",
+   "discovery": {
+    "hashtags": "#shorts #NCSAMosaic #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "curious-chill",
+    "music_bpm": 78
+   },
+   "shorts_check": "PASS",
+   "seconds": 22.0,
+   "category": "early internet, browsers, email and messaging history",
+   "format": "myth versus reality",
+   "hook_type": "shock / contradiction",
+   "title_style": "curiosity gap",
+   "viewer_outcome": "save time",
+   "upload_blocked": true,
+   "generation_run": "e05b8c6ca8a9453097e34c978cfb4a51",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
   }
  ],
  "cinema": [
@@ -5977,9 +6132,6 @@
   }
  ],
  "recent_creatives": [
-  13,
-  11,
-  8,
   32,
   19,
   22,
@@ -6000,7 +6152,10 @@
   9,
   16,
   21,
-  30
+  30,
+  26,
+  10,
+  27
  ],
  "presenter": [
   {
@@ -6071,51 +6226,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Anton",
-   "palette": 3,
-   "entrance": 3,
-   "pattern": "box",
-   "humor": "a relatable everyday comparison",
-   "grade": "noir",
-   "frame": "inset",
-   "caption_zone": "low",
-   "mascot": "peek",
-   "seed": "20261222_100333-34",
-   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
-   "voice": "British storyteller"
-  },
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins SemiBold",
-   "palette": 2,
-   "entrance": 5,
-   "pattern": "outline",
-   "humor": "a deadpan reaction",
-   "grade": "cool-steel",
-   "frame": "letterbox",
-   "caption_zone": "high-low",
-   "mascot": "compact",
-   "seed": "20261222_102106-6",
-   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Anton",
-   "palette": 1,
-   "entrance": 4,
-   "pattern": "box",
-   "humor": "playful object personification",
-   "grade": "warm-film",
-   "frame": "full",
-   "caption_zone": "low",
-   "mascot": "peek",
-   "seed": "20261224_101002-26",
-   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
-   "voice": "British storyteller"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Poppins SemiBold",
@@ -6250,6 +6360,51 @@
    "seed": "20270101_111454-30",
    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
    "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins SemiBold",
+   "palette": 0,
+   "entrance": 4,
+   "pattern": "outline",
+   "humor": "a short setup with a callback",
+   "grade": "warm-film",
+   "frame": "full",
+   "caption_zone": "mid",
+   "mascot": "full",
+   "seed": "20270101_163402-26",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "deep cinematic"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins Black",
+   "palette": 5,
+   "entrance": 3,
+   "pattern": "box",
+   "humor": "a relatable everyday comparison",
+   "grade": "cool-steel",
+   "frame": "inset",
+   "caption_zone": "low",
+   "mascot": "compact",
+   "seed": "20270101_164434-10",
+   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
+   "voice": "warm baritone"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 2,
+   "entrance": 0,
+   "pattern": "shadow",
+   "humor": "playful object personification",
+   "grade": "faded-print",
+   "frame": "full",
+   "caption_zone": "high-low",
+   "mascot": "full",
+   "seed": "20270101_165014-27",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
   }
  ],
  "films": [
