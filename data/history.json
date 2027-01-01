@@ -6223,6 +6223,21 @@
     "part": 2,
     "total_parts": 4
    }
+  },
+  {
+   "video_id": "zGaJgYQ0MFc",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T22:10:51+00:00",
+   "publish_at": null,
+   "title": "The Ghost in the Server Room | Part 3",
+   "topic": "The Ghost in the Server Room — Part 3",
+   "kind": "serial",
+   "genre": "tech_mystery",
+   "episode": {
+    "series_id": "the-ghost-in-the-server-room",
+    "part": 3,
+    "total_parts": 4
+   }
   }
  ],
  "recent_styles": [
