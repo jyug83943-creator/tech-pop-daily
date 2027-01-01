@@ -1,14 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm74147026",
-  "cm198343032",
-  "cm32105923",
-  "cm35682571",
-  "cm61043245",
-  "cm77522704",
-  "cm79643548",
-  "cm9471254",
-  "cm10433480",
   "cm146006006",
   "cm147971222",
   "cm149705407",
@@ -599,6 +590,15 @@
   "cm36916050",
   "cm75617889",
   "cm89575747",
+  "wikiNone",
+  "cm55317968",
+  "cm102412",
+  "cm113816819",
+  "cm12205173",
+  "cm181146188",
+  "cm40004391",
+  "cm59655977",
+  "wiki54318421",
   "wikiNone"
  ],
  "videos": [
@@ -6103,6 +6103,106 @@
     "too many scenes repeat the same visual",
     "too many scenes repeat the same visual"
    ]
+  },
+  {
+   "date": "2027-01-01 22:21",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20270101_221257_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 23,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins Black",
+    "palette": 3,
+    "entrance": 3,
+    "pattern": "outline",
+    "humor": "dry understatement",
+    "grade": "punchy",
+    "frame": "inset",
+    "caption_zone": "mid",
+    "mascot": "compact",
+    "seed": "20270101_221257-23",
+    "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "curious-chill",
+    "music_bpm": 86
+   },
+   "shorts_check": "PASS",
+   "seconds": 23.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "3448065fefc049d3b55955addeee5a18",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual",
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2027-01-01 22:28",
+   "topic": "Margaret Hamilton (software engineer)",
+   "title": "Hardware did not save the moon landing",
+   "origin": "gemini",
+   "file": "20270101_222114_margaret-hamilton-software-engineer.mp4",
+   "video_id": "tVuMqLzUrIQ",
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)",
+   "quality_score": 82,
+   "creative_id": 14,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Anton",
+    "palette": 1,
+    "entrance": 5,
+    "pattern": "shadow",
+    "humor": "a short setup with a callback",
+    "grade": "warm-film",
+    "frame": "letterbox",
+    "caption_zone": "high-low",
+    "mascot": "peek",
+    "seed": "20270101_222114-14",
+    "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "Would you trust an automated system to drop low priority tasks during an emergency?",
+   "discovery": {
+    "hashtags": "#shorts #MargaretHamiltonsoftwareengineer #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 96
+   },
+   "shorts_check": "PASS",
+   "seconds": 19.7,
+   "category": "surprising software, app and operating-system origins",
+   "format": "hidden reason",
+   "hook_type": "proof first",
+   "title_style": "contrarian",
+   "viewer_outcome": "earn status",
+   "upload_blocked": false,
+   "generation_run": "3448065fefc049d3b55955addeee5a18",
+   "visual_check": "PASS",
+   "block_reasons": [],
+   "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
   }
  ],
  "cinema": [
@@ -6132,8 +6232,6 @@
   }
  ],
  "recent_creatives": [
-  32,
-  19,
   22,
   24,
   14,
@@ -6155,7 +6253,9 @@
   30,
   26,
   10,
-  27
+  27,
+  23,
+  14
  ],
  "presenter": [
   {
@@ -6241,36 +6341,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins SemiBold",
-   "palette": 0,
-   "entrance": 0,
-   "pattern": "shadow",
-   "humor": "a short setup with a callback",
-   "grade": "cool-steel",
-   "frame": "inset",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261226_094654-7",
-   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "kinetic-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 2,
-   "entrance": 4,
-   "pattern": "box",
-   "humor": "expectation versus reality",
-   "grade": "punchy",
-   "frame": "letterbox",
-   "caption_zone": "high-low",
-   "mascot": "peek",
-   "seed": "20261226_100502-14",
-   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
-   "voice": "warm baritone"
-  },
   {
    "preset": "playful-tech",
    "font_name": "Anton",
@@ -6419,6 +6489,36 @@
    "mascot": "full",
    "seed": "20270101_165014-27",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins Black",
+   "palette": 3,
+   "entrance": 3,
+   "pattern": "outline",
+   "humor": "dry understatement",
+   "grade": "punchy",
+   "frame": "inset",
+   "caption_zone": "mid",
+   "mascot": "compact",
+   "seed": "20270101_221257-23",
+   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Anton",
+   "palette": 1,
+   "entrance": 5,
+   "pattern": "shadow",
+   "humor": "a short setup with a callback",
+   "grade": "warm-film",
+   "frame": "letterbox",
+   "caption_zone": "high-low",
+   "mascot": "peek",
+   "seed": "20270101_222114-14",
+   "closing": "ONE NEW TECH SECRET EVERY DAY - FOLLOW",
    "voice": "deep cinematic"
   }
  ],
