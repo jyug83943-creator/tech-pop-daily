@@ -1,15 +1,5 @@
 {
  "recent_clip_ids": [
-  "cm199577904",
-  "cm240839",
-  "cm733208",
-  "cm90022458",
-  "cm146377197",
-  "cm184601545",
-  "cm191315141",
-  "cm2111144",
-  "cm23372733",
-  "cm27644641",
   "cm4400612",
   "cm5748478",
   "cm104578668",
@@ -599,7 +589,17 @@
   "ov49eb74a7-11d8-46d0-84e0-ebdb9269d3df",
   "ov7e7e63c3-181b-4f7f-a4a2-5286f61d8292",
   "ova325c29e-0327-453a-9f59-a9f83118749a",
-  "ovd0528c75-8059-4b63-938d-63d8e0d3d5ea"
+  "ovd0528c75-8059-4b63-938d-63d8e0d3d5ea",
+  "cm106258736",
+  "cm126695300",
+  "ovc24d9f4d-618b-4055-a2ef-e17207ae0c27",
+  "wikiNone",
+  "cm153491964",
+  "cm76077800",
+  "cm51248420",
+  "wiki17608351",
+  "wiki17825480",
+  "wikiNone"
  ],
  "videos": [
   {
@@ -5796,6 +5796,158 @@
     "previous_url": "https://youtube.com/shorts/aJ4Kzw67evo"
    },
    "ig_error": "Missing credentials: IG_USER_ID, IG_ACCESS_TOKEN"
+  },
+  {
+   "date": "2027-01-01 11:10",
+   "topic": "GPRS",
+   "title": "GPRS Networks Ended Per Minute Billing",
+   "origin": "gemini",
+   "file": "20270101_105716_gprs.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/GPRS",
+   "quality_score": 82,
+   "creative_id": 16,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "cinematic-tech",
+    "font_name": "Poppins Black",
+    "palette": 0,
+    "entrance": 3,
+    "pattern": "box",
+    "humor": "expectation versus reality",
+    "grade": "faded-print",
+    "frame": "letterbox",
+    "caption_zone": "mid",
+    "mascot": "full",
+    "seed": "20270101_105716-16",
+    "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Do you remember paying for mobile web browsing by the minute or by the megabyte?",
+   "discovery": {
+    "hashtags": "#shorts #GPRS #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "digital-drive",
+    "music_bpm": 108
+   },
+   "shorts_check": "PASS",
+   "seconds": 31.9,
+   "category": "how mobile networks evolved from 1G to 6G",
+   "format": "tiny timeline",
+   "hook_type": "curiosity gap",
+   "title_style": "high stakes",
+   "viewer_outcome": "save money",
+   "upload_blocked": true,
+   "generation_run": "40f1d62465d14c6c84218145a8a75b63",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2027-01-01 11:14",
+   "topic": "Cache (computing)",
+   "title": "Cache Explained: Why Repeats Load Fast",
+   "origin": "fallback",
+   "file": "20270101_111033_cache-computing.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "quality_score": null,
+   "creative_id": 21,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "playful-tech",
+    "font_name": "Poppins ExtraBold",
+    "palette": 5,
+    "entrance": 1,
+    "pattern": "shadow",
+    "humor": "dry understatement",
+    "grade": "cool-steel",
+    "frame": "full",
+    "caption_zone": "high-low",
+    "mascot": "compact",
+    "seed": "20270101_111033-21",
+    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+    "voice": "deep cinematic"
+   },
+   "discussion_question": "What would you change about cache explained if you could redesign it?",
+   "discovery": {
+    "hashtags": "#shorts #Cachecomputing #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "tech-pulse",
+    "music_bpm": 96
+   },
+   "shorts_check": "PASS",
+   "seconds": 17.6,
+   "category": "tech concepts explained simply with everyday examples",
+   "format": "explain it simply",
+   "hook_type": "",
+   "title_style": "",
+   "viewer_outcome": "",
+   "upload_blocked": true,
+   "generation_run": "40f1d62465d14c6c84218145a8a75b63",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual",
+    "too many scenes lack real photos or footage",
+    "too many scenes repeat the same visual"
+   ]
+  },
+  {
+   "date": "2027-01-01 11:20",
+   "topic": "PowerBook 500 series",
+   "title": "Mice did not always control every laptop",
+   "origin": "gemini",
+   "file": "20270101_111454_powerbook-500-series.mp4",
+   "video_id": null,
+   "ig_id": null,
+   "source_url": "https://en.wikipedia.org/wiki/PowerBook_500_series",
+   "quality_score": 82,
+   "creative_id": 30,
+   "lang": "en",
+   "style_recipe": {
+    "preset": "kinetic-tech",
+    "font_name": "Anton",
+    "palette": 1,
+    "entrance": 0,
+    "pattern": "box",
+    "humor": "a deadpan reaction",
+    "grade": "punchy",
+    "frame": "letterbox",
+    "caption_zone": "low",
+    "mascot": "peek",
+    "seed": "20270101_111454-30",
+    "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+    "voice": "British storyteller"
+   },
+   "discussion_question": "Would you trade a modern mouse for a vintage 1994 trackpad?",
+   "discovery": {
+    "hashtags": "#shorts #PowerBook500series #techhistory",
+    "trend_terms": [],
+    "mentions": [],
+    "music_style": "future-pop",
+    "music_bpm": 108
+   },
+   "shorts_check": "PASS",
+   "seconds": 28.9,
+   "category": "surprising laptop and PC design history",
+   "format": "then versus now",
+   "hook_type": "shock / contradiction",
+   "title_style": "contrarian",
+   "viewer_outcome": "make money",
+   "upload_blocked": true,
+   "generation_run": "40f1d62465d14c6c84218145a8a75b63",
+   "visual_check": "WARN",
+   "block_reasons": [
+    "too many scenes repeat the same visual",
+    "too many scenes repeat the same visual"
+   ]
   }
  ],
  "cinema": [
@@ -5825,9 +5977,6 @@
   }
  ],
  "recent_creatives": [
-  21,
-  3,
-  16,
   13,
   11,
   8,
@@ -5848,7 +5997,10 @@
   18,
   28,
   22,
-  9
+  9,
+  16,
+  21,
+  30
  ],
  "presenter": [
   {
@@ -5919,51 +6071,6 @@
   }
  ],
  "recent_styles": [
-  {
-   "preset": "playful-tech",
-   "font_name": "Anton",
-   "palette": 1,
-   "entrance": 0,
-   "pattern": "box",
-   "humor": "dry understatement",
-   "grade": "cool-steel",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261216_143857-33",
-   "closing": "SEND THIS TO SOMEONE WHO USES ONE DAILY",
-   "voice": "deep cinematic"
-  },
-  {
-   "preset": "cinematic-tech",
-   "font_name": "Poppins Black",
-   "palette": 2,
-   "entrance": 2,
-   "pattern": "shadow",
-   "humor": "expectation versus reality",
-   "grade": "faded-print",
-   "frame": "full",
-   "caption_zone": "high-low",
-   "mascot": "full",
-   "seed": "20261216_225552-4",
-   "closing": "NOW YOU CAN'T UNSEE IT - FOLLOW FOR MORE",
-   "voice": "warm baritone"
-  },
-  {
-   "preset": "playful-tech",
-   "font_name": "Poppins ExtraBold",
-   "palette": 5,
-   "entrance": 4,
-   "pattern": "outline",
-   "humor": "a deadpan reaction",
-   "grade": "cool-steel",
-   "frame": "letterbox",
-   "caption_zone": "mid",
-   "mascot": "compact",
-   "seed": "20261220_091553-17",
-   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
-   "voice": "deep cinematic"
-  },
   {
    "preset": "cinematic-tech",
    "font_name": "Anton",
@@ -6098,6 +6205,51 @@
    "seed": "20261230_103609-9",
    "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
    "voice": "deep cinematic"
+  },
+  {
+   "preset": "cinematic-tech",
+   "font_name": "Poppins Black",
+   "palette": 0,
+   "entrance": 3,
+   "pattern": "box",
+   "humor": "expectation versus reality",
+   "grade": "faded-print",
+   "frame": "letterbox",
+   "caption_zone": "mid",
+   "mascot": "full",
+   "seed": "20270101_105716-16",
+   "closing": "FOLLOW FOR MORE HIDDEN TECH HISTORY",
+   "voice": "British storyteller"
+  },
+  {
+   "preset": "playful-tech",
+   "font_name": "Poppins ExtraBold",
+   "palette": 5,
+   "entrance": 1,
+   "pattern": "shadow",
+   "humor": "dry understatement",
+   "grade": "cool-steel",
+   "frame": "full",
+   "caption_zone": "high-low",
+   "mascot": "compact",
+   "seed": "20270101_111033-21",
+   "closing": "WOULD YOU HAVE GUESSED? TELL ME BELOW",
+   "voice": "deep cinematic"
+  },
+  {
+   "preset": "kinetic-tech",
+   "font_name": "Anton",
+   "palette": 1,
+   "entrance": 0,
+   "pattern": "box",
+   "humor": "a deadpan reaction",
+   "grade": "punchy",
+   "frame": "letterbox",
+   "caption_zone": "low",
+   "mascot": "peek",
+   "seed": "20270101_111454-30",
+   "closing": "WHAT EVERYDAY TECH SHOULD WE DECODE NEXT?",
+   "voice": "British storyteller"
   }
  ],
  "films": [
